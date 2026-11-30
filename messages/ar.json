@@ -460,12 +460,9 @@
       "winPortableHint": "بلا تثبيت — فك الضغط وشغّل. مناسب لوحدات USB أو الحواسيب دون صلاحيات مسؤول.",
       "blockMacDescription": "موقّع وموثّق من Apple لنظام macOS 12 Monterey وما بعده.",
       "blockWinDescription": "ملف تثبيت موقّع بـ Authenticode لنظامي Windows 10 و11، مع ملف .zip محمول يعمل دون تثبيت.",
-      "blockLinuxDescription": "يكتشف glibc والمعمارية تلقائيًا، ويثبّت في ~/.local.",
+      "blockLinuxDescription": "اختر الحزمة التي تناسب توزيعة Linux ومعمارية المعالج.",
       "blockIosDescription": "تطبيق iOS في نسخة تجريبية عامة على TestFlight. افتح رابط الدعوة أدناه على iPhone أو iPad.",
       "blockAndroidDescription": "ملف APK موقّع. ثبّته مباشرة على هاتف Android حديث.",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "اقرأ البرنامج النصي",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "مكتشف",
       "iosTestFlight": {
         "joinCta": "انضم إلى نسخة TestFlight التجريبية",

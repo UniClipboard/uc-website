@@ -460,12 +460,9 @@
       "winPortableHint": "इंस्टॉल करने की ज़रूरत नहीं — अनज़िप करें और चलाएँ। USB ड्राइव या बिना एडमिन अधिकार वाली मशीनों के लिए उपयोगी।",
       "blockMacDescription": "macOS 12 Monterey और बाद के संस्करणों के लिए साइन किया गया और नोटराइज़्ड।",
       "blockWinDescription": "Windows 10 और 11 के लिए Authenticode-साइन किया गया इंस्टॉलर, साथ में बिना इंस्टॉल चलने वाली पोर्टेबल .zip फ़ाइल।",
-      "blockLinuxDescription": "glibc और आर्किटेक्चर अपने आप पहचानकर ~/.local में इंस्टॉल करता है।",
+      "blockLinuxDescription": "अपने Linux वितरण और प्रोसेसर आर्किटेक्चर के लिए पैकेज चुनें।",
       "blockIosDescription": "iOS ऐप TestFlight पर सार्वजनिक बीटा में है। नीचे का आमंत्रण लिंक अपने iPhone या iPad पर खोलें।",
       "blockAndroidDescription": "साइन किया गया APK। आधुनिक Android फ़ोन पर सीधे इंस्टॉल करें।",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "स्क्रिप्ट पढ़ें",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "पहचाना गया",
       "iosTestFlight": {
         "joinCta": "TestFlight बीटा से जुड़ें",

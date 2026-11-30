@@ -460,12 +460,9 @@
       "winPortableHint": "설치 없이 압축을 풀고 실행하세요. USB 드라이브나 관리자 권한이 없는 컴퓨터에 적합합니다.",
       "blockMacDescription": "macOS 12 Monterey 이상용으로 서명 및 공증되었습니다.",
       "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
-      "blockLinuxDescription": "glibc와 아키텍처를 자동 감지하여 ~/.local에 설치합니다.",
+      "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
       "blockIosDescription": "iOS 앱은 TestFlight 공개 베타입니다. iPhone이나 iPad에서 아래 초대 링크를 여세요.",
       "blockAndroidDescription": "서명된 APK입니다. 최신 Android 휴대폰에 직접 설치하세요.",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "스크립트 읽기",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "감지됨",
       "iosTestFlight": {
         "joinCta": "TestFlight 베타 참여",

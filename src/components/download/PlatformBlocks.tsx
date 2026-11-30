@@ -356,6 +356,8 @@ function Panel({
           >
             {labels.noDownloads}
           </p>
+        ) : block.os === "linux" ? (
+          <LinuxPackages items={block.items} />
         ) : (
           <ul className="flex flex-col gap-1">
             {block.items.map((it, i) => (
@@ -401,6 +403,56 @@ function Panel({
         </footer>
       )}
     </div>
+  );
+}
+
+const LINUX_PACKAGE_FORMATS = [
+  { ext: ".deb", distributions: "Debian / Ubuntu" },
+  { ext: ".rpm", distributions: "Fedora" },
+  { ext: ".pkg.tar.zst", distributions: "Arch Linux" },
+  { ext: ".AppImage" },
+];
+
+function LinuxPackages({ items }: { items: PlatformBlockItem[] }) {
+  return (
+    <ul className="divide-border border-border divide-y border-y">
+      {LINUX_PACKAGE_FORMATS.map(({ ext, distributions }) => {
+        const packages = items.filter((item) => item.ext === ext);
+        if (packages.length === 0) return null;
+
+        return (
+          <li
+            key={ext}
+            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4"
+          >
+            <div>
+              <h4 className="text-foreground text-base font-semibold">
+                <bdi dir="ltr">{ext}</bdi>
+              </h4>
+              {distributions && (
+                <p className="text-muted-foreground mt-0.5 text-sm">
+                  <bdi dir="ltr">{distributions}</bdi>
+                </p>
+              )}
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {packages.map((item) => (
+                <li key={item.url}>
+                  <a
+                    href={item.url}
+                    aria-label={`${ext} ${item.arch}`}
+                    className="border-border text-foreground hover:bg-bg2 inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm transition-colors"
+                  >
+                    <bdi dir="ltr">{item.arch}</bdi>
+                    <ArrowDown aria-hidden size={14} strokeWidth={1.75} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

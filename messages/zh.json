@@ -460,12 +460,9 @@
       "winPortableHint": "免安装，解压即用。适合 U 盘随身携带或没有管理员权限的电脑。",
       "blockMacDescription": "已签名并经苹果公证，支持 macOS 12 Monterey 及以上。",
       "blockWinDescription": "Authenticode 签名安装包，支持 Windows 10 / 11；另提供免安装的便携版 .zip。",
-      "blockLinuxDescription": "自动识别 glibc 与 CPU 架构，安装到 ~/.local。",
+      "blockLinuxDescription": "选择适用于你的 Linux 发行版和 CPU 架构的安装包。",
       "blockIosDescription": "iOS App 处于 TestFlight Public Beta，用 iPhone 或 iPad 打开下方邀请链接即可加入。",
       "blockAndroidDescription": "签名 APK，可直接在任意现代安卓手机上侧载安装。",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "查看脚本源码",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "已识别",
       "iosTestFlight": {
         "joinCta": "在 TestFlight 中加入公测",

@@ -52,32 +52,31 @@ test("first-fold headings remain visible without hydration", async ({
   await context.close();
 });
 
-test("RTL download tabs preserve installer URLs and commands", async ({
+test("RTL download tabs preserve FlareRelease installer URLs", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/ar/download");
   const results = [];
-  for (const [id, expected] of [
-    ["mac", "UniClipboard_9.8.7_aarch64.dmg"],
-    ["win", "UniClipboard_9.8.7_x64-setup.exe"],
-    ["android", "UniClip-9.8.7-arm64-v8a.apk"],
+  for (const { id, product, suffix } of [
+    { id: "mac", product: "desktop", suffix: "-darwin-arm64.dmg" },
+    { id: "win", product: "desktop", suffix: "-windows-amd64-setup.exe" },
+    { id: "linux", product: "desktop", suffix: "-linux-amd64.deb" },
+    { id: "android", product: "android", suffix: "-arm64-v8a.apk" },
   ]) {
     await page.locator(`#platform-tab-${id}`).click();
     const link = page
       .locator('[role="tabpanel"]')
-      .locator(`a[href$="${expected}"]`);
+      .locator(`a[href$="${suffix}"]`);
     await expect(link).toBeVisible();
     const href = await link.getAttribute("href");
-    expect(href).toBe(
-      `https://release.uniclipboard.app/synthetic-local-only/${expected}`,
+    const url = new URL(href!);
+    expect(url.origin).toBe("https://release.uniclipboard.app");
+    expect(url.pathname).toMatch(
+      new RegExp(`^/artifacts/${product}/\\d+\\.\\d+\\.\\d+/build\\.\\d+/`),
     );
     results.push({ id, href });
   }
-  await page.locator("#platform-tab-linux").click();
-  await expect(page.locator('[role="tabpanel"] code')).toHaveText(
-    "curl -fsSL https://uniclipboard.app/install.sh | bash",
-  );
   await page.locator("#platform-tab-ios").click();
   await expect(
     page

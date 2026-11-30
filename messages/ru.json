@@ -460,12 +460,9 @@
       "winPortableHint": "Установка не нужна — распакуйте и запустите. Подходит для USB-накопителей и машин без прав администратора.",
       "blockMacDescription": "Подписано и нотаризовано для macOS 12 Monterey и новее.",
       "blockWinDescription": "Установщик с подписью Authenticode для Windows 10 и 11, а также портативный .zip, работающий без установки.",
-      "blockLinuxDescription": "Автоматически определяет glibc и архитектуру, устанавливается в ~/.local.",
+      "blockLinuxDescription": "Выберите пакет для своего дистрибутива Linux и архитектуры процессора.",
       "blockIosDescription": "Приложение для iOS в открытой бете TestFlight — откройте ссылку-приглашение ниже на iPhone или iPad.",
       "blockAndroidDescription": "Подписанный APK. Устанавливается напрямую на любой современный телефон с Android.",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "Посмотреть скрипт",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "Определено",
       "iosTestFlight": {
         "joinCta": "Присоединиться к бете в TestFlight",

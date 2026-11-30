@@ -166,7 +166,7 @@ const ANDROID_HINT_KEYS: Record<string, keyof MobileGroupLabels> = {
 
 export function buildMobileGroups(
   labels: MobileGroupLabels,
-  androidRelease: AndroidRelease,
+  androidRelease: AndroidRelease | null,
 ): MobileGroup[] {
   // iOS group carries no download items — consumers render an email signup
   // form for it instead of a list of installers.
@@ -180,7 +180,7 @@ export function buildMobileGroups(
   const androidGroup: MobileGroup = {
     os: "android",
     label: labels.platformAndroid,
-    items: androidRelease.items.map((it) => {
+    items: (androidRelease?.items ?? []).map((it) => {
       const hintKey = ANDROID_HINT_KEYS[it.arch];
       const hint = hintKey ? labels[hintKey] : undefined;
       return {

@@ -460,12 +460,9 @@
       "winPortableHint": "Keine Installation nötig — entpacken und starten. Gut für USB-Sticks oder Computer ohne Administratorrechte.",
       "blockMacDescription": "Signiert und notarisiert für macOS 12 Monterey und neuer.",
       "blockWinDescription": "Authenticode-signierter Installer für Windows 10 und 11 sowie eine portable .zip-Datei ohne Installation.",
-      "blockLinuxDescription": "Erkennt glibc und Architektur automatisch und installiert nach ~/.local.",
+      "blockLinuxDescription": "Wähle das Paket für deine Linux-Distribution und Prozessorarchitektur.",
       "blockIosDescription": "Die iOS-App ist als öffentliche TestFlight-Beta verfügbar. Öffne den Einladungslink unten auf deinem iPhone oder iPad.",
       "blockAndroidDescription": "Signierte APK. Direkt auf einem modernen Android-Handy installieren.",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "Skript lesen",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "Erkannt",
       "iosTestFlight": {
         "joinCta": "An der TestFlight-Beta teilnehmen",

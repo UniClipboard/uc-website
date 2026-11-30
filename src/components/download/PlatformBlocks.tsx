@@ -30,8 +30,8 @@ export type PlatformBlock = {
   scriptSourceLabel?: string;
   scriptSourceUrl?: string;
   // Overrides the panel-wide `version`/`fallbackUrl` footer for platforms that
-  // ship on their own release cadence (e.g. Android tracks its own GitHub repo).
-  footerVersion?: string;
+  // ship on their own release cadence. Null means their version is unavailable.
+  footerVersion?: string | null;
   footerReleaseUrl?: string;
 };
 
@@ -239,13 +239,14 @@ function Panel({
   fallbackUrl: string;
   iosTestFlight?: PlatformBlocksProps["iosTestFlight"];
 }) {
-  const footerVersion = block.footerVersion ?? version;
+  const footerVersion =
+    block.footerVersion === undefined ? version : block.footerVersion;
   const footerReleaseUrl = block.footerReleaseUrl ?? fallbackUrl;
   // The release could not be read: the body carries the GitHub fallback, so
   // the footer (version + the same link) is left out.
   const releaseUnavailable =
     block.os !== "ios" &&
-    block.os !== "linux" &&
+    !block.installCommand &&
     block.items.length === 0 &&
     !footerVersion;
 
@@ -329,7 +330,7 @@ function Panel({
             labels={iosTestFlight.labels}
             url={iosTestFlight.url}
           />
-        ) : block.os === "linux" ? (
+        ) : block.os === "linux" && block.installCommand ? (
           <LinuxBody block={block} labels={labels} />
         ) : releaseUnavailable ? (
           <div

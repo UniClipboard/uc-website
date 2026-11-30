@@ -19,74 +19,19 @@ import {
 import { Link } from "@/i18n/navigation";
 import {
   buildMobileGroups,
-  getAndroidRelease,
   IOS_RELEASE,
   IOS_TESTFLIGHT_URL,
 } from "@/lib/mobile-releases";
+import { FALLBACK_RELEASE_URL } from "@/lib/release-feed/fetch-stable-release";
 import {
-  FALLBACK_RELEASE_URL,
-  fetchStableRelease,
-} from "@/lib/release-feed/fetch-stable-release";
-import {
-  normalizeStableRelease,
-  type StableReleaseViewModel,
-} from "@/lib/release-feed/normalize-release";
+  getAndroidDownloadRelease,
+  getDesktopDownloadRelease,
+} from "@/lib/release-feed/flarerelease-downloads";
 import { siteConfig } from "@/lib/site-config";
 
 type LocaleParam = { params: Promise<{ locale: string }> };
 
-const buildDegradedFallback = (): StableReleaseViewModel => ({
-  status: "degraded",
-  version: null,
-  publishedAt: null,
-  notes: ["notes unavailable"],
-  downloads: [],
-  fallbackReleaseUrl: FALLBACK_RELEASE_URL,
-  blockedPlatforms: [],
-  degradedReason: "network-error",
-});
-
 type GroupOS = "mac" | "win" | "linux";
-
-function getFileExtension(url: string): string {
-  const match = url.match(/\.([a-zA-Z0-9]+)(?:\?.*)?$/);
-  return match ? `.${match[1]}` : "";
-}
-
-function getOS(platform: string): GroupOS | null {
-  if (platform.startsWith("macOS")) return "mac";
-  if (platform.startsWith("Windows")) return "win";
-  if (platform.startsWith("Linux")) return "linux";
-  return null;
-}
-
-function getArchLabel(
-  platform: string,
-  archLabels: { arm: string; intel: string; x64: string; appimage: string },
-): string {
-  if (platform.includes("ARM64") && platform.startsWith("macOS"))
-    return archLabels.arm;
-  if (platform.includes("x86_64") && platform.startsWith("macOS"))
-    return archLabels.intel;
-  if (platform.startsWith("Linux") && platform.includes("AppImage"))
-    return archLabels.appimage;
-  if (platform.includes("x86_64") || platform.includes("x64"))
-    return archLabels.x64;
-  if (platform.includes("ARM64") || platform.includes("arm64")) return "ARM64";
-  return platform;
-}
-
-function getMinOSLabel(
-  platform: string,
-  labels: { mac: string; win: string; linuxX64: string; linuxArm: string },
-): string {
-  if (platform.startsWith("macOS")) return labels.mac;
-  if (platform.startsWith("Windows")) return labels.win;
-  if (platform.startsWith("Linux") && platform.includes("ARM64"))
-    return labels.linuxArm;
-  if (platform.startsWith("Linux")) return labels.linuxX64;
-  return "";
-}
 
 function fmtPublished(iso: string | null, locale: string): string | null {
   if (!iso) return null;
@@ -170,14 +115,13 @@ type FaqItem = { q: string; a: string };
 
 export default async function DownloadPage({ params }: LocaleParam) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "downloadPage" });
-
-  let release = buildDegradedFallback();
-  try {
-    release = normalizeStableRelease(await fetchStableRelease());
-  } catch {
-    release = buildDegradedFallback();
-  }
+  const [t, release, androidRelease] = await Promise.all([
+    getTranslations({ locale, namespace: "downloadPage" }),
+    getDesktopDownloadRelease(),
+    getAndroidDownloadRelease(),
+  ]);
+  const version = release?.version ?? null;
+  const releasePageUrl = release?.releasePageUrl ?? FALLBACK_RELEASE_URL;
 
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const homePath = localePathPrefix(locale) || "/";
@@ -185,53 +129,32 @@ export default async function DownloadPage({ params }: LocaleParam) {
   const pageUrl = `${baseUrl}${canonical}`;
 
   const archLabels = {
-    arm: t("direct.archArm"),
-    intel: t("direct.archIntel"),
-    x64: t("direct.archX64"),
-    appimage: t("direct.archAppimage"),
+    mac: { arm64: t("direct.archArm"), amd64: t("direct.archIntel") },
+    win: { arm64: "ARM64", amd64: t("direct.archX64") },
+    linux: { arm64: "ARM64", amd64: t("direct.archX64") },
   };
   const minOSLabels = {
     mac: t("direct.minOSMac"),
     win: t("direct.minOSWin"),
-    linuxX64: t("direct.minOSLinuxX64"),
-    linuxArm: t("direct.minOSLinuxArm"),
   };
 
-  const groupedItems: Record<
-    GroupOS,
-    Array<{ arch: string; ext: string; url: string; minOS: string }>
-  > = { mac: [], win: [], linux: [] };
-
-  for (const entry of release.downloads) {
-    const os = getOS(entry.platform);
-    if (!os) continue;
+  const groupedItems: Record<GroupOS, PlatformBlock["items"]> = {
+    mac: [],
+    win: [],
+    linux: [],
+  };
+  for (const { os, arch, ext, url } of release?.downloads ?? []) {
+    const label = archLabels[os][arch];
+    const portable = os === "win" && ext === ".zip";
     groupedItems[os].push({
-      arch: getArchLabel(entry.platform, archLabels),
-      ext: getFileExtension(entry.url),
-      url: entry.url,
-      minOS: getMinOSLabel(entry.platform, minOSLabels),
+      arch: portable ? `${label} ${t("direct.winPortableLabel")}` : label,
+      ext,
+      url,
+      minOS: os === "linux" ? undefined : minOSLabels[os],
+      hint: portable ? t("direct.winPortableHint") : undefined,
     });
   }
 
-  // The release feed only lists the Windows NSIS installer
-  // (UniClipboard_<version>_<arch>-setup.exe). Each release also publishes a
-  // portable sibling (UniClipboard_<version>_<arch>-portable.zip), so derive
-  // its URL the same way macOS .dmg links are derived from the updater bundle.
-  const winItems: PlatformBlock["items"] = groupedItems.win.flatMap((it) => {
-    if (!/-setup\.exe$/.test(it.url)) return [it];
-    return [
-      it,
-      {
-        arch: `${it.arch} ${t("direct.winPortableLabel")}`,
-        ext: ".zip",
-        url: it.url.replace(/-setup\.exe$/, "-portable.zip"),
-        minOS: it.minOS,
-        hint: t("direct.winPortableHint"),
-      },
-    ];
-  });
-
-  const androidRelease = await getAndroidRelease();
   const mobileGroups = buildMobileGroups(
     {
       platformIOS: t("direct.platformIOS"),
@@ -261,24 +184,23 @@ export default async function DownloadPage({ params }: LocaleParam) {
       os: "win",
       label: t("direct.platformWindows"),
       description: t("direct.blockWinDescription"),
-      items: winItems,
+      items: groupedItems.win,
     },
     {
       os: "linux",
       label: t("direct.platformLinux"),
       description: t("direct.blockLinuxDescription"),
-      items: groupedItems.linux.map((it) => ({ ...it, external: false })),
-      installCommand: t("direct.linuxInstallCommand"),
-      scriptSourceLabel: t("direct.linuxScriptSourceLabel"),
-      scriptSourceUrl: t("direct.linuxScriptSourceUrl"),
+      items: groupedItems.linux,
     },
     {
       os: "android",
       label: t("direct.platformAndroid"),
       description: t("direct.blockAndroidDescription"),
       items: androidMobileGroup?.items ?? [],
-      footerVersion: androidRelease.version,
-      footerReleaseUrl: androidRelease.releasePageUrl,
+      footerVersion: androidRelease?.version ?? null,
+      footerReleaseUrl:
+        androidRelease?.releasePageUrl ??
+        "https://github.com/UniClipboard/UniClipboard/releases?q=android%2Fv",
     },
     {
       os: "ios",
@@ -291,8 +213,8 @@ export default async function DownloadPage({ params }: LocaleParam) {
     },
   ];
 
-  const publishedAtLabel = fmtPublished(release.publishedAt, locale);
-  const isDegraded = release.status === "degraded";
+  const publishedAtLabel = fmtPublished(release?.publishedAt ?? null, locale);
+  const isDegraded = !release?.downloads.length;
 
   const sysReqRows = t.raw("sysreq.rows") as SysReqRow[];
   const verifyItems = t.raw("verify.items") as VerifyItem[];
@@ -311,9 +233,11 @@ export default async function DownloadPage({ params }: LocaleParam) {
     image: ogImage,
     inLanguage: metaFor(locale).inLanguage,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    softwareVersion: release.version ?? undefined,
+    softwareVersion: version ?? undefined,
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
-    downloadUrl: release.fallbackReleaseUrl,
+    downloadUrl: release?.downloads.length
+      ? `${pageUrl}#direct`
+      : releasePageUrl,
     sameAs: ["https://github.com/UniClipboard/UniClipboard"],
   };
 
@@ -400,7 +324,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
                   >
                     {t("hero.versionLabel")}
                   </span>
-                  {release.version ? (
+                  {version ? (
                     <div className="flex flex-wrap items-baseline gap-3">
                       <span
                         className="text-foreground"
@@ -411,7 +335,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
                           letterSpacing: "-0.01em",
                         }}
                       >
-                        <bdi dir="ltr">v{release.version}</bdi>
+                        <bdi dir="ltr">v{version}</bdi>
                       </span>
                       <span
                         className="text-muted2 inline-flex items-center gap-1.5"
@@ -471,7 +395,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
                 </div>
 
                 <a
-                  href={release.fallbackReleaseUrl}
+                  href={releasePageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-foreground border-border bg-card hover:bg-foreground/5 inline-flex w-fit shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 transition-colors"
@@ -528,8 +452,8 @@ export default async function DownloadPage({ params }: LocaleParam) {
             <AnimateIn delay={0.14} duration={0.55}>
               <PlatformBlocks
                 blocks={platformBlocks}
-                version={release.version}
-                fallbackUrl={release.fallbackReleaseUrl}
+                version={version}
+                fallbackUrl={releasePageUrl}
                 labels={{
                   detected: t("direct.detectedBadge"),
                   downloadAction: t("direct.downloadAction"),
@@ -888,7 +812,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
                   <ArrowDown size={13} className="-rotate-90" />
                 </Link>
                 <a
-                  href={release.fallbackReleaseUrl}
+                  href="https://github.com/UniClipboard/UniClipboard/releases"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-foreground border-border bg-bg2 hover:bg-foreground/5 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 transition-colors"

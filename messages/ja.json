@@ -460,12 +460,9 @@
       "winPortableHint": "インストール不要。展開して実行するだけです。USB メモリや管理者権限のないパソコンに便利です。",
       "blockMacDescription": "macOS 12 Monterey 以降向け。署名・公証済み。",
       "blockWinDescription": "Windows 10・11 用の Authenticode 署名済みインストーラーと、インストール不要のポータブル .zip を提供。",
-      "blockLinuxDescription": "glibc とアーキテクチャを自動検出し、~/.local にインストールします。",
+      "blockLinuxDescription": "Linux ディストリビューションと CPU アーキテクチャに合ったパッケージを選択してください。",
       "blockIosDescription": "iOS アプリは TestFlight でパブリックベータ公開中です。iPhone または iPad で下の招待リンクを開いてください。",
       "blockAndroidDescription": "署名済み APK。現在の Android スマートフォンに直接インストールできます。",
-      "linuxInstallCommand": "curl -fsSL https://uniclipboard.app/install.sh | bash",
-      "linuxScriptSourceLabel": "スクリプトを読む",
-      "linuxScriptSourceUrl": "https://github.com/UniClipboard/UniClipboard/blob/main/scripts/install.sh",
       "detectedBadge": "検出済み",
       "iosTestFlight": {
         "joinCta": "TestFlight ベータに参加",

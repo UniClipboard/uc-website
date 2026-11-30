@@ -62,21 +62,21 @@ for (const locale of routing.locales) {
           );
         }
         if (path === "/download") {
+          if (width > 767) await page.locator("#platform-tab-mac").click();
           const hrefs = await page
-            .locator('a[href*="release.uniclipboard.app/synthetic-local-only"]')
+            .locator('a[href^="https://release.uniclipboard.app/artifacts/"]')
             .evaluateAll((nodes) =>
               [
                 ...new Set(nodes.map((node) => node.getAttribute("href"))),
               ].sort(),
             );
-          if (width > 767)
-            expect(hrefs).toContain(
-              "https://release.uniclipboard.app/synthetic-local-only/UniClipboard_9.8.7_aarch64.dmg",
-            );
-          if (width > 767)
-            expect(hrefs).toContain(
-              "https://release.uniclipboard.app/synthetic-local-only/UniClipboard_9.8.7_x64.dmg",
-            );
+          if (width > 767) {
+            for (const arch of ["amd64", "arm64"]) {
+              expect(
+                hrefs.some((href) => href?.endsWith(`-darwin-${arch}.dmg`)),
+              ).toBe(true);
+            }
+          }
           expect(hrefs.some((href) => href?.endsWith(".app.tar.gz"))).toBe(
             false,
           );

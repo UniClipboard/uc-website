@@ -55,7 +55,7 @@ export function HeroMobileCta({
   }
 
   const baseClass =
-    "bg-primary text-primary-foreground mb-5 flex w-full items-center justify-center rounded-[10px] px-5 py-3.5 text-[15px] font-medium transition-colors hover:bg-primary/90";
+    "pixel-btn-primary mb-4 flex w-full items-center justify-center px-5 py-3.5 text-[15px] font-medium";
 
   const isInternalRoute = href.startsWith("/");
 

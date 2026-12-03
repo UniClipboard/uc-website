@@ -8,6 +8,8 @@ import { Footer } from "@/components/landing/Footer";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { IosAppBanner } from "@/components/landing/mobile/IosAppBanner";
 import { Navigation } from "@/components/landing/Navigation";
+import { QuickStartSection } from "@/components/landing/QuickStartSection";
+import { WhyUnicSection } from "@/components/landing/WhyUnicSection";
 import { localePathPrefix, metaFor } from "@/i18n/locale-meta";
 import { fetchGitHubStars } from "@/lib/github-stars";
 import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
@@ -172,7 +174,9 @@ const LandingPage = async ({ params }: LandingPageProps) => {
       <Navigation />
       <main>
         <HeroSection stars={stars} />
+        <WhyUnicSection />
         <FeaturesSection />
+        <QuickStartSection />
         <ComparisonSection />
         <FaqSection />
         <FinalDownloadCta release={stableRelease} />

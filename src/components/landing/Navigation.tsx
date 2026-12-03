@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 import { Icons } from "@/components/icons";
+import { BrandLogo } from "@/components/landing/BrandLogo";
 import {
   LangSheetButton,
   LangSwitcher,
@@ -99,20 +100,23 @@ export function Navigation() {
     pathname === matchPrefix || pathname.startsWith(`${matchPrefix}/`);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
-      <nav className="landing-shell flex items-center justify-between py-7">
-        <Link href="/" className="flex items-baseline gap-3">
-          <span className="wordmark text-foreground text-[28px]">
-            UniClipboard
+    <header className="border-border bg-background/90 fixed inset-x-0 top-0 z-50 border-b border-dashed backdrop-blur-xs">
+      <nav className="landing-shell flex items-center justify-between py-4">
+        <Link href="/" className="group flex items-center gap-2.5">
+          <span className="pixel-box-soft bg-background inline-flex shrink-0 p-[2px] transition-transform duration-100 group-hover:-translate-y-[1px]">
+            <BrandLogo size={26} blink />
+          </span>
+          <span className="wordmark text-foreground text-[17px] sm:text-[19px]">
+            Unic
           </span>
         </Link>
 
-        <div className="text-muted-foreground hidden items-center gap-7 text-[13px] md:flex">
+        <div className="text-muted-foreground hidden items-center gap-1.5 text-[13.5px] md:flex">
           {navItems.map((item) => {
             const active = isItemActive(item.matchPrefix);
             const className = active
-              ? "text-foreground transition-colors"
-              : "hover:text-foreground transition-colors";
+              ? "bg-foreground text-background inline-flex items-center gap-1.5 px-2.5 py-1 transition-none"
+              : "hover:bg-bg2 hover:text-foreground inline-flex items-center gap-1.5 px-2.5 py-1 transition-none";
             if (item.external) {
               return (
                 <a
@@ -153,7 +157,7 @@ export function Navigation() {
             aria-label={themeLabels[currentTheme]}
             title={mounted ? themeLabels[currentTheme] : undefined}
             onClick={() => setTheme(nextTheme)}
-            className="border-border bg-foreground/5 text-muted-foreground hover:text-foreground hidden size-[30px] cursor-pointer items-center justify-center rounded-full border transition-colors sm:inline-flex"
+            className="pixel-box-soft bg-card text-muted-foreground hover:bg-bg2 hover:text-foreground hidden size-7 cursor-pointer items-center justify-center transition-none sm:inline-flex"
             suppressHydrationWarning
           >
             {themeIcon}
@@ -165,14 +169,14 @@ export function Navigation() {
             rel="noopener noreferrer"
             aria-label={t("github")}
             title={t("github")}
-            className="border-border text-foreground hover:bg-foreground/5 hidden size-8 items-center justify-center rounded-lg border transition-colors sm:inline-flex"
+            className="pixel-box-soft bg-card text-foreground hover:bg-bg2 hidden size-7 items-center justify-center transition-none sm:inline-flex"
           >
-            <Github className="size-4" />
+            <Github className="size-3.5" />
           </a>
 
           <Link
             href="/download"
-            className="bg-primary text-primary-foreground hidden items-center justify-center rounded-lg px-3 py-2 text-[12px] font-medium md:inline-flex"
+            className="pixel-btn-primary hidden h-7 items-center justify-center px-3 text-[12px] font-medium md:inline-flex"
           >
             {t("download")}
           </Link>
@@ -183,7 +187,7 @@ export function Navigation() {
             aria-label={menuOpen ? t("menuClose") : t("menu")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="border-border text-foreground hover:bg-foreground/5 inline-flex size-8 items-center justify-center rounded-lg border transition-colors md:hidden"
+            className="pixel-box-soft bg-card text-foreground hover:bg-bg2 inline-flex size-7 items-center justify-center transition-none md:hidden"
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -192,7 +196,7 @@ export function Navigation() {
 
       {menuOpen && (
         <div
-          className="bg-background border-border fixed inset-x-0 top-[78px] bottom-0 z-40 border-t md:hidden"
+          className="bg-background border-border fixed inset-x-0 top-[64px] bottom-0 z-40 border-t border-dashed md:hidden"
           role="dialog"
           aria-modal="true"
         >
@@ -200,12 +204,11 @@ export function Navigation() {
             {navItems.map((item) => {
               const active = isItemActive(item.matchPrefix);
               const itemClass =
-                "text-foreground hover:bg-foreground/5 flex items-center justify-between rounded-lg px-3 py-3.5 text-[16px] font-medium transition-colors";
+                "text-foreground hover:bg-bg2 flex items-center justify-between border-b border-hair2 px-3 py-3.5 text-[16px] font-medium transition-colors";
               const chevron = (
                 <span
-                  className="text-muted2"
+                  className="text-muted2 font-pixel"
                   style={{
-                    fontFamily: "var(--font-mono)",
                     fontSize: 11,
                     letterSpacing: "0.05em",
                   }}
@@ -247,13 +250,13 @@ export function Navigation() {
               );
             })}
 
-            <div className="border-border mt-4 flex items-center gap-3 border-t pt-5">
+            <div className="mt-5 flex items-center gap-3 pt-2">
               <button
                 type="button"
                 aria-label={themeLabels[currentTheme]}
                 title={mounted ? themeLabels[currentTheme] : undefined}
                 onClick={() => setTheme(nextTheme)}
-                className="border-border bg-foreground/5 text-muted-foreground hover:text-foreground inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full border transition-colors"
+                className="border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex size-9 cursor-pointer items-center justify-center border transition-colors"
                 suppressHydrationWarning
               >
                 {themeIcon}
@@ -264,7 +267,7 @@ export function Navigation() {
                 rel="noopener noreferrer"
                 aria-label={t("github")}
                 title={t("github")}
-                className="border-border text-foreground hover:bg-foreground/5 inline-flex size-8 items-center justify-center rounded-lg border transition-colors"
+                className="border-border bg-background text-foreground hover:border-foreground hover:bg-bg2 inline-flex size-9 items-center justify-center border transition-colors"
               >
                 <Github className="size-4" />
               </a>

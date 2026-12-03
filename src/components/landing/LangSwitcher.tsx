@@ -83,7 +83,7 @@ export function LangSwitcher({ className }: { className?: string }) {
       <Combobox.Trigger
         data-testid="language-trigger"
         aria-label={t("label")}
-        className={`border-border bg-foreground/5 text-muted-foreground hover:text-foreground data-[popup-open]:text-foreground inline-flex h-[30px] max-w-44 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors ${className ?? ""}`}
+        className={`pixel-box-soft bg-card text-foreground hover:bg-bg2 data-[popup-open]:bg-bg2 inline-flex h-7 max-w-44 cursor-pointer items-center gap-1.5 px-2.5 text-xs transition-none ${className ?? ""}`}
       >
         <Globe aria-hidden className="size-3.5 shrink-0" />
         <bdi className="truncate">{current.nativeName}</bdi>
@@ -102,12 +102,12 @@ export function LangSwitcher({ className }: { className?: string }) {
         >
           <Combobox.Popup
             dir={current.dir}
-            className="border-border bg-background text-foreground w-[min(18rem,calc(100vw-2rem))] rounded-xl border p-1.5 shadow-xl"
+            className="pixel-card bg-background text-foreground w-[min(18rem,calc(100vw-2rem))] p-1.5"
           >
             <Combobox.Input
               aria-label={t("search")}
               placeholder={t("search")}
-              className="border-border bg-foreground/5 placeholder:text-muted2 focus:border-foreground/30 mb-1.5 h-9 w-full rounded-lg border px-3 text-base transition-colors outline-none sm:text-sm"
+              className="border-border bg-bg2 placeholder:text-muted2 focus:border-foreground mb-1.5 h-9 w-full border px-3 text-base transition-colors outline-none sm:text-sm"
             />
             <Combobox.Empty className="text-muted-foreground px-3 text-sm empty:hidden [&:not(:empty)]:py-3">
               {t("empty")}
@@ -118,13 +118,13 @@ export function LangSwitcher({ className }: { className?: string }) {
                   key={item.code}
                   value={item}
                   data-locale={item.code}
-                  className="data-[highlighted]:bg-bg2 text-muted-foreground data-[highlighted]:text-foreground data-[selected]:text-foreground flex h-9 cursor-pointer items-center gap-2 rounded-md px-2.5 text-start text-sm"
+                  className="data-[highlighted]:bg-bg2 text-muted-foreground data-[highlighted]:text-foreground data-[selected]:text-foreground flex h-9 cursor-pointer items-center gap-2 px-2.5 text-start text-sm"
                 >
                   <bdi lang={item.inLanguage} className="shrink-0">
                     {item.nativeName}
                   </bdi>
                   {recommended.includes(item.code) && (
-                    <span className="border-border text-muted-foreground shrink-0 rounded-full border px-1.5 py-px text-[10px] leading-4">
+                    <span className="border-border text-muted-foreground shrink-0 border px-1.5 py-px text-[10px] leading-4">
                       {t("recommended")}
                     </span>
                   )}
@@ -186,7 +186,7 @@ export function LangSheetButton() {
           setRequested(true);
           setOpen(true);
         }}
-        className="border-border text-foreground hover:bg-foreground/5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors"
+        className="pixel-box-soft bg-card text-foreground hover:bg-bg2 inline-flex h-7 cursor-pointer items-center gap-1.5 px-2.5 text-xs transition-none"
       >
         <Globe aria-hidden className="size-3.5 shrink-0" />
         <span dir="ltr">{current.label}</span>

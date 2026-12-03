@@ -50,13 +50,18 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   }, [items.length]);
 
   return (
-    <div className="border-border border-t" style={{ minHeight }}>
+    <div className="pixel-card bg-card" style={{ minHeight }}>
       {items.map((it, i) => {
         const isOpen = open === i;
         const panelHeight = panelHeights[i] ?? 0;
         const measured = panelHeights.length === items.length;
         return (
-          <div key={i} className="border-border border-b">
+          <div
+            key={i}
+            className={
+              i < items.length - 1 ? "border-border border-b border-dashed" : ""
+            }
+          >
             <button
               ref={(el) => {
                 buttonRefs.current[i] = el;
@@ -64,24 +69,32 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? -1 : i)}
-              className="text-foreground flex w-full cursor-pointer items-center justify-between bg-transparent py-5 text-start"
+              className="text-foreground hover:bg-bg2 group flex w-full cursor-pointer items-center justify-between gap-4 bg-transparent px-5 py-4 text-start transition-none"
               style={{
-                fontSize: 17,
-                fontWeight: 500,
+                fontSize: 16,
                 letterSpacing: "-0.005em",
               }}
             >
-              <span>{it.q}</span>
+              <span className="flex items-center gap-3">
+                <span
+                  className={
+                    isOpen
+                      ? "bg-foreground text-background font-pixel inline-flex shrink-0 px-1.5 py-0.5 text-[10px] tracking-[0.04em]"
+                      : "bg-bg2 text-muted-foreground font-pixel inline-flex shrink-0 px-1.5 py-0.5 text-[10px] tracking-[0.04em]"
+                  }
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{it.q}</span>
+              </span>
               <span
-                className="text-muted-foreground"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 14,
-                  transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                  transition: "transform .25s",
-                }}
+                className={
+                  isOpen
+                    ? "bg-foreground text-background font-pixel inline-flex size-6 shrink-0 items-center justify-center text-[12px] transition-none"
+                    : "pixel-box-soft bg-background text-foreground group-hover:bg-bg2 font-pixel inline-flex size-6 shrink-0 items-center justify-center text-[12px] transition-none"
+                }
               >
-                +
+                {isOpen ? "-" : "+"}
               </span>
             </button>
             <div
@@ -89,7 +102,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 height: isOpen ? (measured ? panelHeight : "auto") : 0,
                 overflow: "hidden",
                 transition: measured
-                  ? "height .35s cubic-bezier(.2,.7,.3,1)"
+                  ? "height .28s cubic-bezier(.2,.7,.3,1)"
                   : "none",
               }}
             >
@@ -97,29 +110,27 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 ref={(el) => {
                   innerRefs.current[i] = el;
                 }}
-                className="text-muted-foreground pb-[22px]"
+                className="text-muted-foreground px-5 pt-1 pb-5"
                 style={{
-                  fontSize: 15,
+                  fontSize: 14.5,
                   lineHeight: 1.65,
-                  maxWidth: 580,
                   whiteSpace: "pre-line",
                 }}
               >
-                {it.a}
-                {it.cta && (
-                  <a
-                    href={it.cta.href}
-                    className="text-foreground hover:text-foreground/70 mt-3.5 inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:underline"
-                    style={{
-                      fontSize: 14,
-                      fontWeight: 500,
-                      letterSpacing: "-0.005em",
-                    }}
-                  >
-                    {it.cta.label}
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
+                <div className="border-foreground/40 border-s-2 ps-4">
+                  {it.a}
+                  {it.cta && (
+                    <div>
+                      <a
+                        href={it.cta.href}
+                        className="pixel-btn-secondary mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold"
+                      >
+                        {it.cta.label}
+                        <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

@@ -46,23 +46,23 @@
       "try": "ऑनलाइन आज़माएँ"
     },
     "hero": {
-      "eyebrow": "ओपन सोर्स · एंड-टू-एंड एन्क्रिप्शन · 5 प्लैटफ़ॉर्म · खाते की ज़रूरत नहीं",
-      "title": "एक क्लिपबोर्ड।",
-      "titleLine2": "आपके सभी डिवाइस पर।",
+      "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",
+      "title": "Make every copy",
+      "titleLine2": "more useful.",
       "titleCopy": "{platform} पर कॉपी करें,",
       "titlePaste": "{platform} पर पेस्ट करें।",
       "titleA11y": "एक डिवाइस पर कॉपी करें, दूसरे पर पेस्ट करें — Mac, Windows, Linux, iPhone और Android पर।",
-      "description": "टेक्स्ट, तस्वीरें और फ़ाइलें सिर्फ़ आपके अपने डिवाइसों के बीच जाती हैं। न खाता, न कोई सर्वर चलाने का झंझट।",
-      "descriptionMobile": "टेक्स्ट, तस्वीरें और फ़ाइलें, एंड-टू-एंड एन्क्रिप्टेड। खाते की ज़रूरत नहीं।",
+      "description": "Native, local-first clipboard workspace and encrypted P2P sync. Ready without signing in.",
+      "descriptionMobile": "Native clipboard workspace & encrypted P2P sync. Ready without signing in.",
       "mobileBadge": "मेरे फ़ोन पर यह कैसे काम करता है? →",
       "mobileBadgeIOS": "App Store से डाउनलोड करें →",
       "mobileBadgeAndroid": "Android डाउनलोड करें",
       "secondaryCta": "तकनीकी श्वेतपत्र",
       "starsSuffix": "GitHub पर",
       "starsFallback": "GitHub",
-      "free": "मुफ़्त और ओपन सोर्स",
-      "e2e": "एंड-टू-एंड एन्क्रिप्टेड",
-      "videoLabel": "uniclipboard — demo.mp4",
+      "free": "Go Native · No Electron",
+      "e2e": "E2E Encrypted · No Sign-in",
+      "videoLabel": "unic — demo.mp4",
       "videoPlay": "डेमो चलाएँ",
       "videoPause": "रोकें",
       "videoDuration": "00:60",
@@ -72,7 +72,7 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "एम्बेड किया गया प्लेयर उपलब्ध नहीं है — स्थानीय कॉपी चलाई जा रही है।",
-      "tryCta": "अपने ब्राउज़र में आज़माएँ →",
+      "tryCta": "Try 6-digit Web Transfer →",
       "iosBanner": {
         "title": "iOS के लिए UniClipboard",
         "subtitle": "US App Store पर उपलब्ध",
@@ -83,151 +83,151 @@
       }
     },
     "features": {
-      "eyebrow": "सुविधाएँ",
-      "title": "आपका सिस्टम क्लिपबोर्ड — अब कई प्लैटफ़ॉर्म पर, खोज की सुविधा और एंड-टू-एंड एन्क्रिप्शन के साथ।",
-      "moreEyebrow": "और भी",
-      "moreTitle": "कुछ और सुविधाएँ जो आपके काम आ सकती हैं।",
+      "eyebrow": "UNIC WORKSPACE",
+      "title": "Everything you copy — searchable, organized, extensible, and everywhere.",
+      "moreEyebrow": "BUILT FOR DAILY FLOW",
+      "moreTitle": "Small details that make Unic feel native.",
       "h1": {
-        "eyebrow": "02 — निजता सबसे पहले",
-        "title": "रिले को केवल एन्क्रिप्ट किया हुआ डेटा दिखता है।",
-        "lede": "सामग्री आपके डिवाइस से निकलने से पहले एन्क्रिप्ट होती है और सिर्फ़ आपके डिवाइसों पर डिक्रिप्ट होती है। कुंजियाँ सिस्टम कीरिंग से कभी बाहर नहीं जातीं।",
-        "b1Title": "एंड-टू-एंड एन्क्रिप्टेड",
-        "b1Desc": "XChaCha20-Poly1305 AEAD — भेजते और सहेजते समय एन्क्रिप्शन।",
-        "b2Title": "क्लाउड खाते की ज़रूरत नहीं",
-        "b2Desc": "न ईमेल, न फ़ोन नंबर। डिवाइस एक सार्वजनिक कुंजी साझा करके पेयर होते हैं।",
-        "b3Title": "जाँचने योग्य कोड",
-        "b3Desc": "AGPL-3.0 के तहत ओपन सोर्स। एन्क्रिप्शन का कोड खुद पढ़ें और जाँचें।"
+        "eyebrow": "01 — QUICK PANEL & SMART WORKSPACE",
+        "title": "Recall anything in milliseconds.",
+        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by #tag, @device, or /type, and paste cleanly.",
+        "b1Title": "Structured filters",
+        "b1Desc": "Combine keywords with #tag, @device, /type, and favorites — even search links by page title and summary.",
+        "b2Title": "Auto-tags & link cards",
+        "b2Desc": "Automatically detects URLs, colors, semver versions, UUIDs, and IPs (with custom regex rules) and builds rich link previews.",
+        "b3Title": "Paste your way",
+        "b3Desc": "Hit Enter to paste with formatting, or Shift+Enter to paste as plain text."
       },
       "h2": {
-        "eyebrow": "01 — पाँच प्लैटफ़ॉर्म",
-        "title": "एक बार कॉपी करें, पाँचों पर पेस्ट करें।",
-        "lede": "डेस्कटॉप और मोबाइल एक ही सिंक इंजन पर चलते हैं, इसलिए आपका फ़ोन कभी दोयम दर्जे का डिवाइस नहीं होता।",
-        "b1Title": "तीन डेस्कटॉप प्लैटफ़ॉर्म",
-        "b1Desc": "Mac, Windows और Linux — तेज़ शुरुआत, कम संसाधन खपत, मेन्यू बार या सिस्टम ट्रे में मौजूद।",
-        "b2Title": "iOS और Android ऐप",
-        "b2Desc": "iOS अब US App Store पर उपलब्ध है (अन्य क्षेत्रों के लिए TestFlight विकल्प); Android सीधे APK डाउनलोड के रूप में।",
-        "b3Title": "जब चाहें, केवल LAN मोड",
-        "b3Desc": "एक स्विच से सारा ट्रैफ़िक आपके स्थानीय नेटवर्क पर रहता है और रिले बंद हो जाता है।"
+        "eyebrow": "02 — SYNC, FOLDERS & 6-DIGIT PICKUP",
+        "title": "Pair in seconds — or send without pairing.",
+        "lede": "Sync text, rich text, images, files, and entire folders with directory structure preserved across all 6 platforms.",
+        "b1Title": "6-digit pairing + fingerprint",
+        "b1Desc": "Enter a 6-digit code, verify matching fingerprints on both devices, and accept. Removed devices lose access immediately.",
+        "b2Title": "No-pairing 6-digit pickup",
+        "b2Desc": "Run unic send to print a transfer link and 6-digit pickup code. The receiver grabs it via CLI or browser — no device record kept.",
+        "b3Title": "Direct P2P + optional Hybrid Relay",
+        "b3Desc": "Zero-login encrypted P2P by default; optionally enable Unic Cloud Hybrid Relay so offline devices receive encrypted items when back online."
       },
       "h3": {
-        "eyebrow": "03 — उन्नत उपयोगकर्ताओं के लिए भी",
-        "title": "क्विक पैनल, पूरे टेक्स्ट में खोज और CLI — सब शामिल।",
-        "lede": "उनके लिए, जिनका काम क्लिपबोर्ड के बिना नहीं चलता।",
-        "b1Title": "क्विक पैनल",
-        "b1Desc": "शॉर्टकट से खुलने वाला पैनल, जिसमें टेक्स्ट, लिंक, चित्र, कोड और फ़ाइलों की झलक मिलती है।",
-        "b2Title": "स्थानीय पूर्ण-पाठ खोज",
-        "b2Desc": "दसियों हज़ार प्रविष्टियों में मिलीसेकंड में खोजें। इंडेक्स डिस्क पर एन्क्रिप्टेड रहता है।",
-        "b3Title": "uniclip CLI",
-        "b3Desc": "GUI जो कुछ करता है, वह सब कमांड लाइन से — टर्मिनल, SSH और स्क्रिप्ट के लिए।"
+        "eyebrow": "03 — ACTIONS, PLUGINS & UNIC CLI",
+        "title": "Extend every item with Actions, Go/Lua plugins, and CLI.",
+        "lede": "Go far beyond plain copy-paste without leaving your keyboard or terminal.",
+        "b1Title": "Non-destructive Actions",
+        "b1Desc": "Transform text, strip styling, or turn images and files into share links without altering the original history entry.",
+        "b2Title": "One-click Go & Lua plugins",
+        "b2Desc": "Install community or custom Go & Lua plugins straight from Settings — including optional Text Tools for email tagging.",
+        "b3Title": "Full unic CLI & headless unicd",
+        "b3Desc": "Send files or folders, receive with a 6-digit code, run Actions, and filter history from terminals, SSH, or scripts."
       },
       "more": {
-        "f1Title": "जाने-पहचाने शॉर्टकट",
-        "f1Desc": "कॉपी के लिए ⌘C / Ctrl-C और पेस्ट के लिए ⌘V / Ctrl-V — हमेशा की तरह। कुछ नया सीखने की ज़रूरत नहीं।",
-        "f4Title": "कनेक्शन अपने आप बहाल",
-        "f4Desc": "Wi-Fi बदलने, स्लीप से जागने या थोड़ी देर कनेक्शन टूटने के बाद अपने आप जुड़ता है। दोबारा पेयरिंग नहीं करनी पड़ती।",
-        "f6Title": "टेक्स्ट, चित्र और फ़ाइलें",
-        "f6Desc": "सिर्फ़ टेक्स्ट नहीं — तस्वीरें और फ़ाइलें भी सिंक होती हैं। बड़ी फ़ाइलें स्ट्रीम होती हैं, इसलिए उन्हें पूरी तरह मेमोरी में रखने की ज़रूरत नहीं।",
-        "f5Title": "हर डिवाइस की सिंक सेटिंग",
-        "f5Desc": "हर पेयर किए गए डिवाइस के लिए भेजने और पाने की दिशा तथा अनुमत सामग्री — टेक्स्ट, चित्र, फ़ाइलें — तय करें। डिवाइस खो गया? किसी दूसरे डिवाइस से उसकी पहुँच रद्द करें।",
-        "f7Title": "तुरंत सिंक",
-        "f7Desc": "कॉपी करते ही सामग्री आपके दूसरे डिवाइसों पर पहुँच जाती है। कुछ टैप नहीं करना।",
+        "f1Title": "Global Quick Panel",
+        "f1Desc": "⌘ ⌃ V on macOS, Ctrl Alt V on Windows & Linux — instant search and paste in any app.",
+        "f4Title": "Folders with structure",
+        "f4Desc": "Send entire directories across paired devices with full folder hierarchy preserved.",
+        "f6Title": "Go & Lua plugins",
+        "f6Desc": "One-click plugin install from Settings to add custom Actions and auto-taggers.",
+        "f5Title": "6-digit pickup code",
+        "f5Desc": "Share one-off text or files via link or 6-digit code — no pairing, no device record.",
+        "f7Title": "Go core, no Electron",
+        "f7Desc": "Native desktop UI backed by a lightweight Go daemon (unicd) that runs headless too.",
         "f9Title": "इतिहास रखने की अवधि चुनें",
         "f9Desc": "डिफ़ॉल्ट 30 दिन; 7 दिन या हमेशा के लिए भी चुन सकते हैं। डिवाइस या प्रकार के अनुसार हटाएँ, या कभी भी पूरा इतिहास साफ़ करें।",
-        "f10Title": "अलग-अलग नेटवर्कों में सिंक",
-        "f10Desc": "लैपटॉप दफ़्तर के Wi-Fi पर, फ़ोन मोबाइल डेटा पर — फिर भी सिंक में। पहले सीधा कनेक्शन, ज़रूरत पड़ने पर एन्क्रिप्टेड रिले।",
-        "f11Title": "फ़ॉर्मैट बना रहता है",
-        "f11Desc": "रिच टेक्स्ट और HTML सादे टेक्स्ट में बदले बिना अपने मूल फ़ॉर्मैट में पेस्ट होते हैं।",
-        "f12Title": "सिंक की स्थिति दिखाई देती है",
-        "f12Desc": "हर प्रविष्टि अपने स्रोत डिवाइस और हर जुड़े डिवाइस पर सिंक की स्थिति दिखाती है। जो सामग्री नहीं पहुँची, उसे एक टैप से फिर भेजें।",
-        "f13Title": "अपने हिसाब से ढालें",
-        "f13Desc": "हल्की और गहरी थीम अलग-अलग सेट करें, एक्सेंट, बैकग्राउंड और टेक्स्ट के रंग बदलें या सिस्टम की सेटिंग अपनाएँ।"
+        "f10Title": "Optional Hybrid Relay",
+        "f10Desc": "Local & P2P need zero login; opt in to Unic Cloud when you want encrypted offline delivery.",
+        "f11Title": "Plain-text paste",
+        "f11Desc": "Press Enter for rich formatting or Shift+Enter to strip styling cleanly on paste.",
+        "f12Title": "Zero-log privacy",
+        "f12Desc": "Clipboard content, file paths, and device addresses are never written to logs.",
+        "f13Title": "Smooth v1 migration",
+        "f13Desc": "Import your full UniClipboard v1 history — text, images, files, and tags — in one click."
       }
     },
     "comparison": {
-      "eyebrow": "तुलना",
-      "title": "iCloud या सेल्फ़-होस्टिंग क्यों नहीं?",
-      "subtitle": "अगर इनमें से कोई भी बात मायने रखती है, तो iCloud और सेल्फ़-होस्टेड टूल कम पड़ते हैं।",
+      "eyebrow": "COMPARE",
+      "title": "How Unic compares.",
+      "subtitle": "A native local-first workspace that also syncs across all 6 platforms — without Electron bloat or vendor lock-in.",
       "tools": {
-        "uc": "UniClipboard",
-        "icloud": "iCloud यूनिवर्सल क्लिपबोर्ड",
-        "selfhost": "सेल्फ़-होस्टेड, जैसे ClipCascade",
-        "manager": "Paste"
+        "uc": "Unic",
+        "icloud": "iCloud Universal",
+        "selfhost": "Self-hosted Sync",
+        "manager": "Paid Mac Managers"
       },
       "toolsShort": {
-        "uc": "UC",
+        "uc": "Unic",
         "icloud": "iCloud",
-        "selfhost": "सेल्फ़-होस्टिंग",
+        "selfhost": "Self-host",
         "manager": "Paste"
       },
       "rows": {
         "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android",
-          "labelMobile": "कई प्लैटफ़ॉर्म पर",
-          "uc": "डेस्कटॉप और मोबाइल, सभी 5",
-          "icloud": "केवल Apple",
-          "selfhost": "टूल पर निर्भर",
-          "manager": "केवल Apple"
+          "label": "macOS / Windows / Linux / iOS / Android / CLI",
+          "labelMobile": "6 Platforms",
+          "uc": "All 6 + Web transfer",
+          "icloud": "Apple only",
+          "selfhost": "Varies",
+          "manager": "Apple only"
         },
         "e2e": {
-          "label": "जाँचने योग्य E2E एन्क्रिप्शन",
-          "labelMobile": "E2E और ऑडिट",
-          "uc": "ओपन सोर्स",
-          "icloud": "बंद सोर्स वाला E2E",
-          "selfhost": "टूल पर निर्भर",
-          "manager": "बंद सोर्स"
+          "label": "Native Go core (no Electron) + AGPL-3.0",
+          "labelMobile": "Native & OSS",
+          "uc": "Go + Native UI · OSS",
+          "icloud": "Closed source",
+          "selfhost": "Often Electron/Web",
+          "manager": "Closed source"
         },
         "infra": {
-          "label": "सर्वर चलाने की ज़रूरत नहीं",
-          "labelMobile": "इंफ़्रास्ट्रक्चर नहीं",
-          "uc": "तुरंत इस्तेमाल योग्य",
-          "icloud": "तुरंत इस्तेमाल योग्य",
-          "selfhost": "सेल्फ़-होस्टेड",
-          "manager": "तुरंत इस्तेमाल योग्य"
+          "label": "Quick Panel, auto-tags & Go/Lua plugins",
+          "labelMobile": "Workspace",
+          "uc": "Built-in + 1-click plugins",
+          "icloud": "No history or UI",
+          "selfhost": "Basic sync only",
+          "manager": "No plugins or CLI"
         },
         "history": {
-          "label": "खोजने योग्य इतिहास",
-          "labelMobile": "खोज उपलब्ध",
-          "uc": "एन्क्रिप्टेड स्थानीय इंडेक्स",
-          "icloud": "इतिहास नहीं",
-          "selfhost": "टूल पर निर्भर",
-          "manager": "खोज उपलब्ध"
+          "label": "Text, images, files & folders + 6-digit pickup",
+          "labelMobile": "Files & 6-digit",
+          "uc": "Folders + no-pair code",
+          "icloud": "No folders or codes",
+          "selfhost": "Partial",
+          "manager": "No 6-digit pickup"
         },
         "noAccount": {
-          "label": "खाते या ईमेल की ज़रूरत नहीं",
-          "labelMobile": "खाते की ज़रूरत नहीं",
-          "uc": "सार्वजनिक कुंजी से पेयरिंग",
-          "icloud": "Apple ID ज़रूरी",
-          "selfhost": "टूल पर निर्भर",
-          "manager": "Apple ID ज़रूरी"
+          "label": "No sign-in required for local & P2P",
+          "labelMobile": "No Sign-in",
+          "uc": "6-digit + fingerprint",
+          "icloud": "Requires Apple ID",
+          "selfhost": "Server login",
+          "manager": "Requires Apple ID"
         },
         "transport": {
-          "label": "अलग-अलग नेटवर्कों में काम करता है",
-          "labelMobile": "नेटवर्कों के पार",
-          "uc": "P2P और रिले · केवल LAN विकल्प",
-          "icloud": "केवल पास होने पर",
-          "selfhost": "आमतौर पर केवल सर्वर के ज़रिए",
-          "manager": "iCloud क्लाउड"
+          "label": "P2P direct + optional encrypted offline relay",
+          "labelMobile": "P2P + Offline",
+          "uc": "Direct + Unic Cloud opt-in",
+          "icloud": "Nearby only",
+          "selfhost": "Server required",
+          "manager": "iCloud only"
         },
         "price": {
-          "label": "कीमत",
-          "labelMobile": "कीमत",
-          "uc": "मुफ़्त · ओपन सोर्स",
-          "icloud": "मुफ़्त",
-          "selfhost": "मुफ़्त + सर्वर का खर्च",
-          "manager": "30 अमेरिकी डॉलर/वर्ष"
+          "label": "Price",
+          "labelMobile": "Price",
+          "uc": "Free · AGPL-3.0",
+          "icloud": "Free",
+          "selfhost": "Server cost",
+          "manager": "$30/yr"
         }
       },
-      "footnote": "तुलना मई 2026 तक की सार्वजनिक जानकारी पर आधारित है। कोई गलती मिली? GitHub पर इश्यू खोलें।"
+      "footnote": "Based on Unic architecture and public docs. Spot an inaccuracy? Open an issue on GitHub."
     },
     "howItWorks": {
-      "eyebrow": "यह कैसे काम करता है",
-      "title": "एक बार पेयर करें। फिर बस कॉपी और पेस्ट करें।",
-      "step1Title": "स्थानीय पेयरिंग",
-      "step1Desc": "डिवाइस एक बार स्थानीय रूप से सार्वजनिक कुंजी साझा करते हैं — बिना क्लाउड खाते या ईमेल के। एक डिवाइस पर थोड़े समय के लिए वैध आमंत्रण कोड बनाएँ; नया डिवाइस उस कोड और स्पेस के पासफ़्रेज़ से जुड़ता है।",
-      "step2Title": "एन्क्रिप्टेड ट्रांसफ़र",
-      "step2Desc": "सामग्री स्रोत पर एन्क्रिप्ट होती है। एन्क्रिप्टेड डेटा एक ही Wi-Fi या NAT होल पंचिंग के ज़रिए सीधे P2P कनेक्शन से जाता है। सीधा कनेक्शन न बने तो एन्क्रिप्टेड रिले इस्तेमाल होता है। दुर्भावनापूर्ण रिले को भी केवल एन्क्रिप्टेड डेटा दिखता है।",
-      "step3Title": "स्थानीय डिक्रिप्शन और संग्रह",
-      "step3Desc": "डिक्रिप्शन केवल आपके डिवाइसों पर होता है। स्थानीय इतिहास और खोज इंडेक्स संग्रहित होने पर भी एन्क्रिप्टेड रहते हैं। Wi-Fi बदलने, स्लीप से जागने या थोड़े समय के व्यवधान के बाद कनेक्शन अपने आप बहाल होता है।"
+      "eyebrow": "QUICK START",
+      "title": "Up and running in 3 steps.",
+      "step1Title": "Download & install",
+      "step1Desc": "Grab the native installer for macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK, or CLI via npm i -g @uniclipboard/cli.",
+      "step2Title": "Use it right away",
+      "step2Desc": "Copy as usual, then press ⌘ ⌃ V (Ctrl Alt V on Windows/Linux) in any app to search history, preview items, and paste.",
+      "step3Title": "Pair a second device (optional)",
+      "step3Desc": "Open Devices → Add device for a 6-digit code, enter it on the second device, verify the matching fingerprint, and click Accept."
     },
     "download": {
       "eyebrow": "नवीनतम संस्करण डाउनलोड करें",
@@ -275,55 +275,55 @@
       "androidExtLabel": ".apk"
     },
     "faq": {
-      "eyebrow": "अक्सर पूछे जाने वाले सवाल",
-      "title": "वे बातें जो आप जानना चाहेंगे।",
-      "docsHelpLede": "अपना जवाब नहीं मिला?",
-      "docsHelpCta": "दस्तावेज़ पढ़ें →",
+      "eyebrow": "FAQ",
+      "title": "Common questions about Unic.",
+      "docsHelpLede": "Looking for CLI commands or plugin guides?",
+      "docsHelpCta": "Read the docs",
       "item1": {
-        "q": "iCloud यूनिवर्सल क्लिपबोर्ड ही क्यों न इस्तेमाल करूँ?",
-        "a": "अगर आप केवल Apple डिवाइस इस्तेमाल करते हैं, इतिहास नहीं चाहिए और Apple के बंद सोर्स वाले एंड-टू-एंड एन्क्रिप्शन पर पूरा भरोसा है, तो iCloud ठीक है। Windows या Linux जोड़ने, खोजने योग्य इतिहास पाने या एन्क्रिप्शन खुद जाँचने के लिए आपको दूसरा विकल्प चाहिए।"
+        "q": "Is Unic really native — no Electron?",
+        "a": "Yes. Unic is built on a lightweight Go core (unicd) with a native desktop UI. Closing the main window exits its process cleanly, and unicd can also run standalone on headless Linux servers."
       },
       "item2": {
-        "q": "ClipCascade जैसी सेल्फ़-होस्टेड क्लिपबोर्ड सिंक सेवा क्यों नहीं?",
-        "a": "सेल्फ़-होस्टिंग का मतलब है सर्वर चलाना। UniClipboard तुरंत काम करता है — कोई इंफ़्रास्ट्रक्चर संभालना नहीं पड़ता।"
+        "q": "Do I need an account to use Unic?",
+        "a": "No. Local clipboard history, Quick Panel, plugins, and end-to-end encrypted P2P sync between paired devices work completely without signing in. You can optionally sign in to Unic Cloud to enable official Hybrid Relay for offline delivery."
       },
       "item3": {
-        "q": "क्या यह पूरी तरह ऑफ़लाइन या केवल LAN पर काम करता है?",
-        "a": "हाँ। एक ही Wi-Fi पर डिवाइस सीधे जुड़ते हैं। नेटवर्क सेटिंग में केवल LAN मोड चालू करें, तो रिले और बाकी सभी सार्वजनिक सेवाएँ बंद हो जाती हैं।"
+        "q": "How does no-pairing 6-digit transfer work?",
+        "a": "Run `unic send \"temporary\"` (or send a file/folder). Unic prints a transfer link and, when available, a 6-digit pickup code. The receiver grabs it with `unic recv <code>` or via the browser — leaving zero device record."
       },
       "item4": {
-        "q": "मेरा क्लिपबोर्ड इतिहास वास्तव में कहाँ रहता है?",
-        "a": "केवल आपके डिवाइसों पर। स्थानीय संग्रह ऐसी कुंजी से एन्क्रिप्ट होता है जो सिस्टम कीरिंग से बाहर नहीं जाती। कोई UniClipboard सर्वर आपके क्लिपबोर्ड की सामग्री प्राप्त या संग्रहित नहीं करता।"
+        "q": "What can Actions and Go / Lua plugins do?",
+        "a": "Actions operate non-destructively on any history item (transform text, strip styling, turn images or files into share links). You can install Go or Lua plugins in one click from Settings, or write your own."
       },
       "item5": {
-        "q": "क्या iOS और Android का समर्थन है?",
-        "a": "हाँ — डेस्कटॉप जैसा ही सिंक इंजन इस्तेमाल करने वाले नेटिव iOS और Android ऐप उपलब्ध हैं, जिनमें क्रॉस-नेटवर्क सिंक भी शामिल है। iOS ऐप US App Store पर उपलब्ध है (अन्य क्षेत्रों के लिए TestFlight विकल्प के साथ) और Android सीधे APK डाउनलोड के रूप में मिलता है। अगर आप ऐप इंस्टॉल नहीं करना चाहते, तो SyncClipboard प्रोटोकॉल वाले क्लाइंट भी काम करते हैं।",
-        "downloadCta": "डाउनलोड पेज से iOS ऐप और Android APK प्राप्त करें →"
+        "q": "How do I install Unic on iOS and Android?",
+        "a": "iOS is available on the US App Store (and globally via TestFlight). Android is distributed as a direct APK from GitHub Releases. Desktop installers cover macOS, Windows, and Linux, and CLI installs via `npm install -g @uniclipboard/cli`.",
+        "downloadCta": "Open Downloads page"
       },
       "item6": {
-        "q": "क्या AGPL-3.0 कंपनी के भीतर इस्तेमाल को प्रभावित करता है?",
-        "a": "नहीं। AGPL तब लागू होता है जब आप सोर्स कोड बदलकर उसे नेटवर्क सेवा के रूप में फिर वितरित करते हैं। निजी या टीम के इस्तेमाल के लिए इंस्टॉल करना किसी अन्य मुफ़्त ऐप जैसा ही है — कंपनी का कोड सार्वजनिक करने की ज़रूरत नहीं।"
+        "q": "Can I migrate my history from UniClipboard v1?",
+        "a": "Yes. Unic imports your full v1 history — text, images, files, and tags — on first launch or anytime from Settings › Storage › Migrate from v1."
       },
       "item7": {
-        "q": "यह KDE Connect या Mouse Without Borders से कैसे अलग है?",
-        "a": "ये KVM जैसे टूल हैं: ये माउस, कीबोर्ड, फ़ाइलें और सूचनाएँ साझा करते हैं और आमतौर पर एक ही LAN या VPN चाहते हैं। UniClipboard सिर्फ़ क्लिपबोर्ड का काम करता है, बिना VPN के इंटरनेट पर चलता है और खोजने योग्य इतिहास रखता है।"
+        "q": "How is my privacy protected?",
+        "a": "Content is end-to-end encrypted between devices, and every new device requires fingerprint verification. Clipboard content, file paths, and device addresses are never written to logs. Anonymous diagnostics can be turned off anytime in Settings."
       },
       "item8": {
-        "q": "क्या मैं इसे अपने सर्वर या रिले पर चला सकता हूँ?",
-        "a": "इसकी ज़रूरत नहीं — यह पीयर-टू-पीयर है और सीधा कनेक्शन विफल होने पर ही एन्क्रिप्टेड रिले लेता है। नियंत्रण चाहिए तो इसे अपने रिले से जोड़ें या हेडलेस सर्वर नोड चलाएँ। सेटअप का तरीका डॉक्स में है।"
+        "q": "Can I use Unic in terminals, SSH, and shell scripts?",
+        "a": "Yes. The `unic` CLI lets you send text, files, or folders (`unic send --to all -f ./photos`), receive by 6-digit code (`unic recv 482913`), run Actions, and filter history directly from your terminal."
       }
     },
     "finalCta": {
-      "title": "कोड लिखें, रचनाएँ बनाएँ — कहीं भी पेस्ट करें।",
-      "subtitle": "हर डिवाइस पर एक बार इंस्टॉल करें। उसके बाद आपका क्लिपबोर्ड आपके साथ चलता है।",
-      "primary": "UniClipboard डाउनलोड करें",
-      "secondary": "GitHub पर सोर्स देखें",
-      "platformsLine": "macOS · Windows · Linux · iOS · Android",
-      "versionPrefix": "नवीनतम"
+      "title": "Make every copy more useful.",
+      "subtitle": "Native, local-first, and ready across all 6 platforms — no sign-in required.",
+      "primary": "Download Unic",
+      "secondary": "View on GitHub",
+      "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
+      "versionPrefix": "Latest"
     },
     "footer": {
       "thanksTitle": "धन्यवाद",
-      "thanksDesc": "आपके अपने डिवाइसों के बीच क्लिपबोर्ड सिंक। खुले तौर पर विकसित।",
+      "thanksDesc": "Native, local-first clipboard workspace & encrypted P2P sync. Open source under AGPL-3.0.",
       "linksTitle": "लिंक",
       "repo": "रिपॉज़िटरी",
       "issues": "इश्यू",
@@ -336,7 +336,7 @@
       "bilibili": "Bilibili · @mkdir700",
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
-      "rustNote": "Rust से बना 🦀 · AGPL-3.0",
+      "rustNote": "Built with Go · Native UI · AGPL-3.0",
       "sponsor": "सहयोग करें"
     },
     "sponsor": {
@@ -411,6 +411,18 @@
         "claimMailSubject": "मुझे UniClipboard की सहयोगी सूची में जोड़ें",
         "claimMailBody": "नमस्ते, मैंने UniClipboard को सहयोग दिया है और सहयोगी सूची के लिए अपना प्रोफ़ाइल लिंक पाना चाहता/चाहती हूँ। /  / सहयोग का प्लैटफ़ॉर्म: / सहयोगी का नाम या ऑर्डर जानकारी: /  / धन्यवाद!"
       }
+    },
+    "why": {
+      "eyebrow": "WHY UNIC",
+      "title": "Great on one machine. Seamless across all.",
+      "c1Title": "Local-first workspace, 6-platform sync",
+      "c1Desc": "Fast history search, Quick Panel, auto-tags, and link previews out of the box — plus encrypted sync for text, images, files, and folders when you add more devices.",
+      "c2Title": "Truly native, no Electron",
+      "c2Desc": "Built with a Go core (unicd) and native desktop UI. Closing the main window exits its process, and unicd also runs standalone on headless servers.",
+      "c3Title": "No sign-in required",
+      "c3Desc": "Use local history and E2E encrypted P2P sync without an account. Optionally sign in to Unic Cloud for official Hybrid Relay offline delivery.",
+      "c4Title": "Extensible beyond copy-paste",
+      "c4Desc": "Run non-destructive Actions, install Go or Lua plugins in one click, and automate workflows with the unic CLI over terminals, SSH, and scripts."
     }
   },
   "downloadPage": {

@@ -3,6 +3,8 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getTryHref } from "@/lib/try-site";
 
+import { PixelArrowRight, PixelDownload } from "./PixelArt";
+
 export type HeroDownloadCtaLabels = {
   primary: string;
   secondaryHow: string;
@@ -19,32 +21,34 @@ type Props = {
 export function HeroDownloadCta({ labels, fullWidth = false }: Props) {
   const locale = useLocale();
   const buttonClass = fullWidth
-    ? "bg-primary text-primary-foreground flex w-full items-center justify-center rounded-[10px] px-5 py-3.5 text-[15px] font-medium"
-    : "bg-primary text-primary-foreground inline-flex items-center rounded-[8px] px-[18px] py-[10px] text-[13.5px] font-medium transition-transform hover:-translate-y-[1px]";
+    ? "pixel-btn-primary flex w-full items-center justify-center gap-2 px-5 py-3.5 text-[15px] font-semibold"
+    : "pixel-btn-primary inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold";
 
   return (
     <div
       className={
         fullWidth
           ? "flex w-full flex-col items-stretch gap-3.5"
-          : "flex flex-col items-center gap-3.5"
+          : "flex flex-col items-center gap-4"
       }
     >
       <div
         className={
           fullWidth
-            ? "flex w-full flex-col items-stretch gap-2.5"
-            : "flex flex-wrap items-center justify-center gap-2.5"
+            ? "flex w-full flex-col items-stretch gap-3"
+            : "flex flex-wrap items-center justify-center gap-3.5"
         }
       >
         <Link href="/download" className={buttonClass}>
+          <PixelDownload size={14} />
           <span>{labels.primary}</span>
+          <PixelArrowRight size={13} />
         </Link>
         {labels.tryOnline && (
           <Link
             href={getTryHref(locale)}
             prefetch={false}
-            className="border-border text-foreground hover:bg-foreground/5 inline-flex items-center justify-center rounded-[8px] border px-[18px] py-[9px] text-[13.5px] font-medium transition-colors"
+            className="pixel-btn-secondary inline-flex items-center justify-center px-6 py-3 text-[14px] font-semibold"
           >
             {labels.tryOnline}
           </Link>
@@ -65,9 +69,7 @@ export function HeroDownloadCta({ labels, fullWidth = false }: Props) {
         >
           {labels.otherPlatforms}
         </Link>
-        <span className="text-muted2" aria-hidden>
-          ·
-        </span>
+        <span className="bg-muted2 inline-block size-1 shrink-0" aria-hidden />
         <Link
           href="/blog/whitepaper"
           className="hover:text-foreground underline-offset-4 transition-colors hover:underline"

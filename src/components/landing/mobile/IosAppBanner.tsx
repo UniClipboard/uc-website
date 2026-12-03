@@ -60,20 +60,14 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
       aria-label={labels.title}
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-[460px]"
     >
-      <div
-        className="border-border bg-card/95 flex flex-col gap-2.5 rounded-[18px] border p-3.5 backdrop-blur-md"
-        style={{
-          boxShadow:
-            "0 16px 40px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--hair2)",
-        }}
-      >
+      <div className="pixel-card bg-card/95 flex flex-col gap-2.5 p-3.5 backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <Image
             src="/favicon/apple-touch-icon.png"
             alt=""
             width={40}
             height={40}
-            className="border-border size-10 shrink-0 rounded-[10px] border"
+            className="border-border size-10 shrink-0 border"
           />
 
           <div className="min-w-0 flex-1">
@@ -92,7 +86,7 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
             href={appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-foreground text-background hover:bg-foreground/90 inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors"
+            className="pixel-btn-primary inline-flex shrink-0 items-center gap-1 px-3.5 py-2 text-sm font-medium"
           >
             <span>{labels.cta}</span>
             <ArrowUpRight size={14} strokeWidth={2} />
@@ -102,9 +96,9 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
             type="button"
             onClick={onDismiss}
             aria-label={labels.dismiss}
-            className="text-muted-foreground hover:text-foreground hover:bg-bg2 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
+            className="pixel-box-soft bg-background text-muted-foreground hover:bg-bg2 hover:text-foreground inline-flex size-7 shrink-0 cursor-pointer items-center justify-center transition-none"
           >
-            <X size={15} />
+            <X size={14} />
           </button>
         </div>
 

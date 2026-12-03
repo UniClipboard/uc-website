@@ -9,12 +9,21 @@ import {
 import { getTryHref } from "@/lib/try-site";
 
 import { HeroDownloadCta } from "./HeroDownloadCta";
-import { HeroPlatformTitle } from "./HeroPlatformTitle";
 import { HeroTrustBar } from "./HeroTrustBar";
 import { HeroVideo } from "./HeroVideo";
 import type { HeroVideoSource } from "./HeroVideoModal";
 import { HeroMobileCta } from "./mobile/HeroMobileCta";
 import { HeroVideoMobile } from "./mobile/HeroVideoMobile";
+import { PixelCatScene } from "./PixelCatScene";
+
+const PLATFORM_PILLS = [
+  "macOS",
+  "Windows",
+  "Linux",
+  "iOS",
+  "Android",
+  "CLI",
+] as const;
 
 type Props = {
   stars: number | null;
@@ -37,13 +46,6 @@ export async function HeroSection({ stars }: Props) {
     tryOnline: t("tryCta"),
   };
 
-  // Raw: the `{platform}` placeholder is filled client-side by the rotator.
-  const titleProps = {
-    copyTemplate: t.raw("titleCopy") as string,
-    pasteTemplate: t.raw("titlePaste") as string,
-    a11yLabel: t("titleA11y"),
-  };
-
   const trustLabels = {
     starsSuffix: t("starsSuffix"),
     starsFallback: t("starsFallback"),
@@ -52,50 +54,83 @@ export async function HeroSection({ stars }: Props) {
   };
 
   return (
-    <section id="top" className="relative isolate overflow-hidden">
+    <section
+      id="top"
+      className="border-border relative isolate overflow-hidden border-b border-dashed"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: "var(--hero-spotlight)" }}
       />
+      <div
+        aria-hidden
+        className="pixel-grid-bg pointer-events-none absolute inset-0 -z-10"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 85% 65% at 50% 22%, black 25%, transparent 82%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 85% 65% at 50% 22%, black 25%, transparent 82%)",
+        }}
+      />
 
       {/* Desktop / tablet */}
-      <div className="hidden pt-[152px] pb-[128px] md:block lg:pt-[168px] lg:pb-[144px]">
+      <div className="hidden pt-[116px] pb-[112px] md:block lg:pt-[132px] lg:pb-[128px]">
         <div className="landing-shell">
-          <div className="mx-auto mb-16 flex max-w-[820px] flex-col items-center text-center">
+          <div className="mx-auto mb-14 flex max-w-[840px] flex-col items-center text-center">
+            {/* Playdate-style pixel-cat sync mini scene */}
+            <div className="mb-6">
+              <PixelCatScene />
+            </div>
+
+            <p className="landing-kicker mb-5">{t("eyebrow")}</p>
+
             <h1
-              className="text-foreground my-5"
+              className="text-foreground mb-5"
               style={{
-                fontSize: "clamp(2.5rem, 7vw, 4.5rem)",
-                lineHeight: 1.0,
-                fontWeight: 600,
-                letterSpacing: "-0.035em",
+                fontSize: "clamp(2.5rem, 6.2vw, 4.25rem)",
+                lineHeight: 1.15,
+                fontWeight: 400,
+                letterSpacing: "-0.01em",
                 textWrap: "balance",
               }}
             >
-              <HeroPlatformTitle {...titleProps} />
+              {t("title")}
+              <span style={{ color: "var(--muted2)" }}> {t("titleLine2")}</span>
             </h1>
 
+            {/* 6-platform pixel strip */}
+            <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
+              {PLATFORM_PILLS.map((p) => (
+                <span
+                  key={p}
+                  className="pixel-box-soft bg-card text-foreground font-pixel px-2.5 py-1 text-[10px] tracking-[0.06em]"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
+
             <p
-              className="text-muted-foreground mx-auto mb-7"
+              className="text-muted-foreground mx-auto mb-8"
               style={{
-                fontSize: "clamp(1rem, 1.6vw, 1.125rem)",
-                lineHeight: 1.55,
-                maxWidth: 620,
+                fontSize: "clamp(0.95rem, 1.4vw, 1.075rem)",
+                lineHeight: 1.75,
+                maxWidth: 660,
                 textWrap: "pretty",
               }}
             >
               {t("description")}
             </p>
 
-            <div className="mb-6">
+            <div className="mb-7">
               <HeroDownloadCta labels={downloadLabels} />
             </div>
 
             <HeroTrustBar stars={stars} labels={trustLabels} />
           </div>
 
-          <div className="relative mx-auto" style={{ maxWidth: 1080 }}>
+          <div className="relative mx-auto" style={{ maxWidth: 1060 }}>
             <HeroVideo
               playLabel={t("videoPlay")}
               videoLabel={t("videoLabel")}
@@ -111,16 +146,20 @@ export async function HeroSection({ stars }: Props) {
       </div>
 
       {/* Mobile */}
-      <div className="pt-[108px] pb-[80px] md:hidden">
+      <div className="pt-[92px] pb-[76px] md:hidden">
         <div className="landing-shell">
           <div className="flex flex-col items-center text-center">
+            <div className="mb-5">
+              <PixelCatScene />
+            </div>
+
             <h1
-              className="text-foreground mt-3 mb-5"
+              className="text-foreground mb-5"
               style={{
-                fontSize: "clamp(2rem, 9vw, 2.6rem)",
-                lineHeight: 1.05,
-                fontWeight: 600,
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(1.85rem, 8.2vw, 2.5rem)",
+                lineHeight: 1.2,
+                fontWeight: 400,
+                letterSpacing: "-0.01em",
                 textWrap: "balance",
               }}
             >
@@ -131,8 +170,8 @@ export async function HeroSection({ stars }: Props) {
             <p
               className="text-muted-foreground mx-auto mb-7"
               style={{
-                fontSize: 15,
-                lineHeight: 1.55,
+                fontSize: 14.5,
+                lineHeight: 1.75,
                 maxWidth: 480,
                 textWrap: "pretty",
               }}
@@ -165,7 +204,7 @@ export async function HeroSection({ stars }: Props) {
             <Link
               href={getTryHref(locale)}
               prefetch={false}
-              className="border-border text-foreground hover:bg-foreground/5 mb-5 flex w-full items-center justify-center rounded-[10px] border px-5 py-3 text-[15px] font-medium transition-colors"
+              className="pixel-btn-secondary mb-6 flex w-full items-center justify-center px-5 py-3 text-[14.5px]"
             >
               {t("tryCta")}
             </Link>

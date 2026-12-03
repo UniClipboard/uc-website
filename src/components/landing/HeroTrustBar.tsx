@@ -1,5 +1,7 @@
-import { Github, Lock, Sparkles } from "lucide-react";
+import { Github } from "lucide-react";
 import { useLocale } from "next-intl";
+
+import { PixelLock, PixelSpark, PixelStar } from "./PixelArt";
 
 type Props = {
   stars: number | null;
@@ -15,40 +17,41 @@ export function HeroTrustBar({ stars, labels }: Props) {
   const locale = useLocale();
   return (
     <div
-      className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+      className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5"
       style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 11,
-        letterSpacing: "0.04em",
+        fontSize: 12,
+        letterSpacing: "0.02em",
       }}
     >
       <a
         href="https://github.com/UniClipboard/UniClipboard"
         target="_blank"
         rel="noopener noreferrer"
-        className="border-border bg-foreground/5 hover:bg-foreground/10 text-foreground inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-colors"
+        className="pixel-box-soft bg-card hover:bg-bg2 text-foreground inline-flex items-center gap-1.5 px-2.5 py-1 transition-none"
       >
-        <Github className="size-[12px]" strokeWidth={1.6} />
-        <span className="font-semibold">
+        <Github className="size-[12px]" strokeWidth={1.8} />
+        <PixelStar size={10} />
+        <span className="font-pixel text-[10.5px]">
           {stars !== null
-            ? `${new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(stars)} ★`
+            ? new Intl.NumberFormat(locale, {
+                notation: "compact",
+                maximumFractionDigits: 1,
+              }).format(stars)
             : labels.starsFallback}
         </span>
         <span className="text-muted2">{labels.starsSuffix}</span>
       </a>
 
       <span className="inline-flex items-center gap-1.5">
-        <Sparkles className="size-[12px]" strokeWidth={1.6} />
-        {labels.free}
+        <PixelSpark size={11} />
+        <span>{labels.free}</span>
       </span>
 
-      <span className="text-muted2" aria-hidden>
-        ·
-      </span>
+      <span className="bg-muted2 inline-block size-1 shrink-0" aria-hidden />
 
       <span className="inline-flex items-center gap-1.5">
-        <Lock className="size-[12px]" strokeWidth={1.6} />
-        {labels.e2e}
+        <PixelLock size={11} />
+        <span>{labels.e2e}</span>
       </span>
     </div>
   );

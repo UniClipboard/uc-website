@@ -131,7 +131,7 @@ export function HeroVideoModal({
   if (typeof window === "undefined") return null;
 
   const tabBase =
-    "cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors";
+    "cursor-pointer px-3 py-1 text-xs font-medium transition-colors";
   const tabActive = "bg-white text-black";
   const tabIdle = "text-white/80 hover:text-white";
 
@@ -166,8 +166,7 @@ export function HeroVideoModal({
               <div
                 role="tablist"
                 aria-label={videoLabel}
-                className="inline-flex items-center gap-1 rounded-full bg-white/10 p-1 backdrop-blur-md"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.18)" }}
+                className="inline-flex items-center gap-1 border border-white/25 bg-black/80 p-1"
               >
                 <button
                   type="button"
@@ -193,18 +192,16 @@ export function HeroVideoModal({
                 type="button"
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:h-10 sm:w-10"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.18)" }}
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-white/25 bg-black/80 text-white transition-colors hover:bg-white hover:text-black sm:h-10 sm:w-10"
               >
                 <X size={16} />
               </button>
             </div>
 
             <div
-              className="overflow-hidden rounded-[14px] bg-black sm:rounded-[20px]"
+              className="overflow-hidden border-2 border-white/80 bg-black"
               style={{
-                boxShadow:
-                  "0 60px 120px -28px rgba(0,0,0,0.6), 0 24px 48px -22px rgba(0,0,0,0.4)",
+                boxShadow: "6px 6px 0 0 rgba(255,255,255,0.22)",
               }}
             >
               {usedFallback ? (

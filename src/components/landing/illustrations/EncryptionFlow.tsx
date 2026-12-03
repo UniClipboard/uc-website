@@ -79,13 +79,13 @@ function DeviceCard({
   reduce: boolean;
 }) {
   return (
-    <div className="border-border bg-background relative flex flex-1 flex-col overflow-hidden rounded-lg border shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+    <div className="border-border bg-background relative flex flex-1 flex-col overflow-hidden border shadow-[2px_2px_0_var(--pixel-shadow)]">
       {/* Window chrome */}
       <div className="border-border/70 flex items-center justify-between border-b px-2 py-1">
         <div className="flex gap-[3px]">
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
+          <span className="bg-foreground/40 size-1.5" />
+          <span className="bg-foreground/20 size-1.5" />
+          <span className="bg-hair2 size-1.5" />
         </div>
         <span
           className="text-muted2 text-[7.5px] tracking-[0.12em] uppercase"
@@ -136,7 +136,7 @@ function ItemRow({
 
   const content = (
     <>
-      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center rounded-md border">
+      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center border">
         <Icon className="text-muted size-3" strokeWidth={1.6} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -188,7 +188,7 @@ function Wire({ wireHex, reduce }: { wireHex: string; reduce: boolean }) {
         </span>
       </div>
 
-      <div className="border-border/80 bg-bg2 relative h-9 w-full overflow-hidden rounded-md border border-dashed">
+      <div className="border-border/80 bg-bg2 relative h-9 w-full overflow-hidden border border-dashed">
         {/* Cipher text — always present */}
         <div
           className="text-muted absolute inset-0 flex items-center justify-center text-[9px] tracking-[0.04em]"
@@ -210,13 +210,13 @@ function Wire({ wireHex, reduce }: { wireHex: string; reduce: boolean }) {
           />
         )}
 
-        {/* Travelling particles */}
+        {/* Travelling pixel packets */}
         {!reduce &&
           [0, 0.55, 1.1].map((delay, i) => (
             <motion.span
               key={i}
               aria-hidden
-              className="bg-foreground/65 absolute top-1/2 size-1 -translate-y-1/2 rounded-full"
+              className="bg-foreground/75 absolute top-1/2 size-1.5 -translate-y-1/2"
               style={{ left: 0 }}
               animate={{
                 left: ["-6%", "106%"],
@@ -242,8 +242,8 @@ function Wire({ wireHex, reduce }: { wireHex: string; reduce: boolean }) {
 
 function StorageRow({ hex }: { hex: string }) {
   return (
-    <div className="border-border bg-background flex items-center gap-2.5 rounded-md border border-dashed px-2.5 py-1.5">
-      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center rounded-md border">
+    <div className="border-border bg-background flex items-center gap-2.5 border border-dashed px-2.5 py-1.5">
+      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center border">
         <Database className="text-muted size-3" strokeWidth={1.6} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

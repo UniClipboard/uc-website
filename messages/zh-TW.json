@@ -46,23 +46,23 @@
       "try": "線上試用"
     },
     "hero": {
-      "eyebrow": "開源 · 端到端加密 · 五端同步 · 無需帳號",
-      "title": "多臺裝置",
-      "titleLine2": "一個剪貼簿",
+      "eyebrow": "UNIC · 真正原生 · GO 核心 · 非 ELECTRON",
+      "title": "让每一次复制",
+      "titleLine2": "更有用。",
       "titleCopy": "在 {platform} 上複製，",
       "titlePaste": "在 {platform} 上貼上。",
       "titleA11y": "在一臺裝置上複製，在另一臺上貼上——Mac、Windows、Linux、iPhone、Android 通用。",
-      "description": "文字、圖片、檔案，只在你自己的裝置之間流轉。不需帳號，開箱即用。",
-      "descriptionMobile": "文字、圖片、檔案，端到端加密同步，不需帳號。",
+      "description": "原生、本地优先的剪贴板工作台与跨设备加密同步。免登录，开箱即用。",
+      "descriptionMobile": "原生剪贴板工作台与跨设备加密同步，免登录开箱即用。",
       "mobileBadge": "瞭解手機如何接入 →",
       "mobileBadgeIOS": "前往 App Store 下載 →",
       "mobileBadgeAndroid": "下載 Android",
       "secondaryCta": "技術白皮書",
       "starsSuffix": "GitHub 星星",
       "starsFallback": "GitHub",
-      "free": "免費 & 開源",
-      "e2e": "端到端加密",
-      "videoLabel": "uniclipboard — demo.mp4",
+      "free": "Go 原生 · 非 Electron",
+      "e2e": "端到端加密 · 免登录",
+      "videoLabel": "unic — demo.mp4",
       "videoPlay": "播放示範",
       "videoPause": "暫停",
       "videoDuration": "00:60",
@@ -72,7 +72,7 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "嗶哩嗶哩",
       "videoFallbackHint": "線上播放源不可用，已切換到本機影片。",
-      "tryCta": "在瀏覽器裡試試 →",
+      "tryCta": "试试 6 位码网页快传 →",
       "iosBanner": {
         "title": "UniClipboard iOS 版",
         "subtitle": "已上架美區 App Store",
@@ -83,151 +83,151 @@
       }
     },
     "features": {
-      "eyebrow": "核心功能",
-      "title": "你的系統剪貼簿，現在跨平台、可搜尋、端到端加密。",
-      "moreEyebrow": "更多功能",
-      "moreTitle": "你可能還想要這些。",
+      "eyebrow": "核心能力",
+      "title": "你复制的一切——毫秒可搜、自动整理、随手扩展、跨端直达。",
+      "moreEyebrow": "为日常高频使用打磨",
+      "moreTitle": "每一处细节，都像系统原生工具一样顺手。",
       "h1": {
-        "eyebrow": "02 — 隱私優先",
-        "title": "中繼看到的，只有密文。",
-        "lede": "內容離開裝置前就已加密，只在你的裝置上解密；金鑰始終留在系統鑰匙圈裡。",
-        "b1Title": "端到端加密",
-        "b1Desc": "XChaCha20-Poly1305 AEAD——傳輸和本機儲存均加密。",
-        "b2Title": "無需雲帳號",
-        "b2Desc": "不綁信箱、不綁手機號碼，裝置之間交換公鑰即可配對。",
-        "b3Title": "程式碼可審計",
-        "b3Desc": "AGPL-3.0 開源。加密實現你可以自己讀、自己驗證。"
+        "eyebrow": "01 — 快捷面板与智能工作台",
+        "title": "几个月前复制的内容，毫秒找回。",
+        "lede": "在任意应用按 ⌘ ⌃ V（Windows / Linux 为 Ctrl Alt V）呼出快捷面板，用 #标签、@设备、/类型 精准筛选并直接粘贴。",
+        "b1Title": "结构化快速查找",
+        "b1Desc": "关键词搭配 #标签、@设备、/类型 与收藏筛选，复制的链接还支持按网页标题与简介检索。",
+        "b2Title": "自动分类与智能预览",
+        "b2Desc": "自动识别链接、颜色值、版本号、UUID 与 IP 地址（支持自定义正则规则），自动生成链接预览卡片。",
+        "b3Title": "顺手的粘贴方式",
+        "b3Desc": "按 Enter 保留原格式粘贴，按 Shift+Enter 一键以纯文本粘贴。"
       },
       "h2": {
-        "eyebrow": "01 — 五端覆蓋",
-        "title": "一處複製，五端可粘。",
-        "lede": "桌面端和手機共用同一套同步核心，手機不是二等公民。",
-        "b1Title": "桌面三端",
-        "b1Desc": "Mac、Windows、Linux 全支援，啟動快、佔用低，常駐選單列或系統匣。",
-        "b2Title": "iOS & Android App",
-        "b2Desc": "iOS 已上架美區 App Store（其他地區支援 TestFlight），Android 可直接下載 APK。",
-        "b3Title": "需要時只走區域網路",
-        "b3Desc": "開啟 LAN-only 模式，所有流量只在區域網路內，中繼徹底關閉。"
+        "eyebrow": "02 — 跨端同步、文件夹与 6 位码快传",
+        "title": "6 位码秒配对，不配对也能传。",
+        "lede": "在已配对设备间同步文字、富文本、图片、文件，以及完整保留目录结构的文件夹——支持发给全部或指定单台设备。",
+        "b1Title": "6 位配对码 + 指纹核对",
+        "b1Desc": "输入 6 位码并核对双方指纹点击接受即可自动同步；移除设备后访问权限立即失效。",
+        "b2Title": "免配对 6 位取件码",
+        "b2Desc": "执行 unic send 输出传输链接与 6 位取件码，接收方在命令行或浏览器即可收取，不留设备记录。",
+        "b3Title": "直连优先 + 可选离线中转",
+        "b3Desc": "默认免登录端到端直连；按需登录 Unic Cloud 启用官方混合中转，离线设备上线后也能收到加密内容。"
       },
       "h3": {
-        "eyebrow": "03 — 重度使用者友好",
-        "title": "Quick Panel、本機全文搜尋、CLI——一個都不少。",
-        "lede": "為離不開剪貼簿的人打造。",
-        "b1Title": "快速面板",
-        "b1Desc": "快捷鍵喚起的懸浮面板，文字、連結、圖片、程式碼、檔案都有內聯預覽。",
-        "b2Title": "本機全文搜尋",
-        "b2Desc": "上萬筆記錄毫秒級搜尋，索引在磁碟上同樣加密。",
-        "b3Title": "uniclip CLI",
-        "b3Desc": "圖形介面能做的，命令列都能做，終端機、SSH、指令碼裡隨手用。"
+        "eyebrow": "03 — Action、Go/Lua 插件与 unic 命令行",
+        "title": "不止复制粘贴，用插件与 CLI 按需扩展。",
+        "lede": "在键盘与终端里直接把剪贴板变成你的效率工作流。",
+        "b1Title": "非破坏性 Action",
+        "b1Desc": "对任意历史条目执行文本转换、去除格式、将图片或文件转为分享链接，不会破坏原始记录。",
+        "b2Title": "一键安装 Go / Lua 插件",
+        "b2Desc": "在设置中一键安装社区或自定义 Go / Lua 插件（例如启用 Text Tools 为邮箱自动打标签）。",
+        "b3Title": "完整 unic CLI 与无头服务",
+        "b3Desc": "在终端、SSH 与脚本中发送文件/文件夹、6 位码接收、执行 Action 或筛选历史，unicd 支持无界面运行。"
       },
       "more": {
-        "f1Title": "熟悉的快捷鍵",
-        "f1Desc": "⌘C / Ctrl-C 複製，⌘V / Ctrl-V 貼上，照舊就行，不用學新操作。",
-        "f4Title": "自動恢復",
-        "f4Desc": "Wi-Fi 切換、休眠喚醒、短暫掉線後自動重連，無需重新配對。",
-        "f6Title": "文字、圖片與檔案",
-        "f6Desc": "不只文字，圖片和檔案也能同步。大檔案串流傳輸，不會佔滿記憶體。",
-        "f5Title": "按裝置控制同步",
-        "f5Desc": "每臺配對裝置可單獨設定收發方向與內容型別（文字 / 圖片 / 檔案）。裝置丟了？任意裝置一鍵吊銷。",
-        "f7Title": "即時同步",
-        "f7Desc": "複製完，其他裝置上就已經有了。",
+        "f1Title": "全局快捷面板",
+        "f1Desc": "macOS 按 ⌘ ⌃ V，Windows / Linux 按 Ctrl Alt V，任意应用内毫秒搜贴。",
+        "f4Title": "整文件夹同步",
+        "f4Desc": "不仅支持单文件，还能跨设备同步完整目录结构的文件夹。",
+        "f6Title": "Go / Lua 插件生态",
+        "f6Desc": "设置页一键安装插件，按需扩展自定义 Action 与自动分类规则。",
+        "f5Title": "免配对 6 位取件码",
+        "f5Desc": "临时给同事或另一台电脑传内容，发链接或 6 位码即取即走，不留配对记录。",
+        "f7Title": "Go 核心，非 Electron",
+        "f7Desc": "原生桌面界面配轻量 Go 后台 unicd，关闭主窗口即退出，低占用启动快。",
         "f9Title": "可控的歷史保留",
         "f9Desc": "預設保留 30 天，可調整為 7 天 / 永久；可按裝置/型別清理；任何時候隨手清空。",
-        "f10Title": "跨網路也能同步",
-        "f10Desc": "電腦連公司 Wi-Fi、手機用行動數據，照樣同步。能直連就直連，不行再走加密中繼。",
-        "f11Title": "格式不降級",
-        "f11Desc": "富文字和 HTML 按原格式還原，不會被壓成純文字。",
-        "f12Title": "同步狀態一目瞭然",
-        "f12Desc": "每條記錄顯示來源裝置和各端同步狀態，未送達的可一鍵重發。",
-        "f13Title": "可定製的外觀",
-        "f13Desc": "淺色、深色主題可分別配色，強調色、背景、前景都能自訂，也可跟隨系統。"
+        "f10Title": "可选混合离线中转",
+        "f10Desc": "本地与直连完全免登录；按需登录 Unic Cloud 开启加密暂存，离线也能送达。",
+        "f11Title": "纯文本粘贴",
+        "f11Desc": "Enter 保留富文本格式，Shift+Enter 瞬间去除样式纯文本粘贴。",
+        "f12Title": "零日志隐私承诺",
+        "f12Desc": "剪贴板内容、文件路径与设备地址绝不写入日志，匿名诊断可随时关闭。",
+        "f13Title": "一键从 v1 无损迁移",
+        "f13Desc": "首次打开或设置页一键导入 UniClipboard v1 全部文字、图片、文件与标签历史。"
       }
     },
     "comparison": {
-      "eyebrow": "對比",
-      "title": "為什麼不是 iCloud？為什麼不是自託管？",
-      "subtitle": "只要以下任一項對你重要，iCloud 和自架方案就不夠用。",
+      "eyebrow": "横向对比",
+      "title": "为什么选择 Unic？",
+      "subtitle": "既是真正原生的本地剪贴板工作台，也是覆盖 6 端的加密同步工具——告别 Electron 臃肿与生态锁定。",
       "tools": {
-        "uc": "UniClipboard",
-        "icloud": "iCloud 通用剪貼簿",
-        "selfhost": "自託管 (ClipCascade 等)",
-        "manager": "Paste"
+        "uc": "Unic",
+        "icloud": "iCloud 通用剪贴板",
+        "selfhost": "自托管同步方案",
+        "manager": "付费 Mac 剪贴板"
       },
       "toolsShort": {
-        "uc": "UC",
+        "uc": "Unic",
         "icloud": "iCloud",
-        "selfhost": "自託管",
+        "selfhost": "自托管",
         "manager": "Paste"
       },
       "rows": {
         "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android",
-          "labelMobile": "跨平台",
-          "uc": "桌面 + 移動 5 端",
-          "icloud": "僅 Apple",
-          "selfhost": "看實現",
-          "manager": "僅 Apple"
+          "label": "macOS / Windows / Linux / iOS / Android / CLI",
+          "labelMobile": "全平台 6 端",
+          "uc": "6 端全覆盖 + 网页快传",
+          "icloud": "仅 Apple 生态",
+          "selfhost": "视实现而定",
+          "manager": "仅 Apple 生态"
         },
         "e2e": {
-          "label": "端到端加密 + 可審計",
-          "labelMobile": "E2E + 開源",
-          "uc": "開源可讀",
-          "icloud": "閉源 E2E",
-          "selfhost": "看實現",
-          "manager": "閉源"
+          "label": "Go 原生架构（非 Electron）+ AGPL-3.0 开源",
+          "labelMobile": "原生开源",
+          "uc": "Go 核心 + 原生 UI",
+          "icloud": "闭源",
+          "selfhost": "多为 Web/Electron",
+          "manager": "闭源"
         },
         "infra": {
-          "label": "無需自己運維伺服器",
-          "labelMobile": "免運維",
-          "uc": "開箱即用",
-          "icloud": "開箱即用",
-          "selfhost": "需自託管",
-          "manager": "開箱即用"
+          "label": "快捷面板、自动分类、Go/Lua 插件扩展",
+          "labelMobile": "智能工作台",
+          "uc": "内置 + 一键装插件",
+          "icloud": "无历史与管理界面",
+          "selfhost": "仅基础同步",
+          "manager": "无插件与 CLI"
         },
         "history": {
-          "label": "可搜尋的歷史記錄",
-          "labelMobile": "可搜歷史",
-          "uc": "本機加密索引",
-          "icloud": "無歷史",
-          "selfhost": "看實現",
-          "manager": "可搜尋歷史"
+          "label": "文字 / 图片 / 文件 / 文件夹 + 6 位码免配对快传",
+          "labelMobile": "文件夹与快传",
+          "uc": "支持整文件夹与 6 位码",
+          "icloud": "不支持文件夹/快传",
+          "selfhost": "部分支持",
+          "manager": "无 6 位码快传"
         },
         "noAccount": {
-          "label": "無需註冊 / 郵箱",
-          "labelMobile": "免帳號",
-          "uc": "公鑰配對",
-          "icloud": "需要 Apple ID",
-          "selfhost": "看實現",
+          "label": "本地与直连同步免登录使用",
+          "labelMobile": "免登录",
+          "uc": "6 位码 + 指纹核对",
+          "icloud": "需 Apple ID",
+          "selfhost": "需服务器账号",
           "manager": "需 Apple ID"
         },
         "transport": {
-          "label": "跨網路可用",
-          "labelMobile": "跨網路",
-          "uc": "P2P + 中繼 · 可切 LAN-only",
-          "icloud": "僅近場",
-          "selfhost": "通常僅伺服器",
-          "manager": "iCloud 雲同步"
+          "label": "端到端直连 + 可选加密离线中转",
+          "labelMobile": "直连+离线",
+          "uc": "直连 + 可选混合中转",
+          "icloud": "仅近场蓝牙/Wi-Fi",
+          "selfhost": "强依赖自建服务器",
+          "manager": "仅 iCloud 同步"
         },
         "price": {
-          "label": "價格",
-          "labelMobile": "價格",
-          "uc": "免費 · 開源",
-          "icloud": "免費",
-          "selfhost": "免費 + 伺服器成本",
-          "manager": "$30/年訂閱"
+          "label": "价格",
+          "labelMobile": "价格",
+          "uc": "免费 · AGPL-3.0",
+          "icloud": "免费",
+          "selfhost": "自付服务器成本",
+          "manager": "$30/年订阅"
         }
       },
-      "footnote": "對比基於 2026-05 公開資訊，如有出入歡迎在 GitHub 上提 Issue。"
+      "footnote": "基于 Unic 公开文档整理，如有出入欢迎在 GitHub 提 Issue。"
     },
     "howItWorks": {
-      "eyebrow": "工作原理",
-      "title": "配對一次，之後只剩複製和貼上。",
-      "step1Title": "本機配對",
-      "step1Desc": "裝置本機交換一次公鑰，無需雲帳號或郵箱。已有裝置生成短期邀請碼，新裝置輸入邀請碼和 Space 口令即可加入。",
-      "step2Title": "加密傳輸",
-      "step2Desc": "內容在源裝置加密，密文走 P2P 直連（同 Wi-Fi 或跨網 NAT 打洞），連不通才回退加密中繼。即便中繼被攻陷，也只能看到密文。",
-      "step3Title": "本機解密、本機儲存",
-      "step3Desc": "解密只在你自己的裝置上完成。本機歷史與全文搜尋索引在磁碟上同樣加密。Wi-Fi 切換、休眠喚醒或短暫掉線後會自動恢復連線。"
+      "eyebrow": "三步开始",
+      "title": "一分钟上手 Unic。",
+      "step1Title": "下载并安装",
+      "step1Desc": "获取 macOS (.dmg)、Windows (.exe/.zip)、Linux (.deb/.rpm/.AppImage)、iOS、Android APK，或运行 npm i -g @uniclipboard/cli 安装命令行。",
+      "step2Title": "立刻开始使用",
+      "step2Desc": "照常复制，在任意应用按 ⌘ ⌃ V（Windows / Linux 按 Ctrl Alt V）呼出快捷面板搜索并粘贴。",
+      "step3Title": "连接更多设备（可选）",
+      "step3Desc": "打开「设备 → 添加设备」获取 6 位配对码，在另一台设备输入并核对指纹一致后点「接受」即可自动同步。"
     },
     "download": {
       "eyebrow": "下載最新版本",
@@ -275,55 +275,55 @@
       "androidExtLabel": ".apk"
     },
     "faq": {
-      "eyebrow": "常見問題",
-      "title": "你可能想問的幾件事。",
-      "docsHelpLede": "沒在這裡找到答案？",
-      "docsHelpCta": "檢視完整文件 →",
+      "eyebrow": "FAQ",
+      "title": "关于 Unic 的常见问题。",
+      "docsHelpLede": "想查命令行参数或插件开发文档？",
+      "docsHelpCta": "查看完整文档",
       "item1": {
-        "q": "為什麼不直接用 iCloud 通用剪貼簿？",
-        "a": "只用 Apple 裝置、不需要歷史、又完全信任 Apple 閉源加密的話，iCloud 夠用。但只要你多了一臺 Windows 或 Linux 機器、想要可搜尋的歷史，或想自己審計加密實現，就得換方案。"
+        "q": "Unic 真的是原生应用、不套壳 Electron 吗？",
+        "a": "是的。Unic 采用轻量 Go 核心（unicd）搭配原生桌面界面，关闭主窗口即退出界面进程，资源占用极低；unicd 也可以在无界面的 Linux 服务器上独立运行。"
       },
       "item2": {
-        "q": "為什麼不用自託管的剪貼簿同步（例如 ClipCascade）？",
-        "a": "自架就得自己維運伺服器。UniClipboard 開箱即用，不用維護任何基礎設施。"
+        "q": "使用 Unic 需要注册或登录账号吗？",
+        "a": "不需要。本地历史搜索、快捷面板、插件扩展以及已配对设备间的端到端加密直连同步全部免登录即可使用。只有当你想启用官方 Unic Cloud 混合中转（让离线设备上线后也能收到加密内容）时，才需要按需登录。"
       },
       "item3": {
-        "q": "可以純離線 / 只在區域網內工作嗎？",
-        "a": "可以。同一 Wi-Fi 下的裝置直接互連。在「網路」設定裡開啟 LAN-only 模式，中繼和其他公網服務都會關閉。"
+        "q": "「不配对也能传」的 6 位取件码是怎么工作的？",
+        "a": "运行 unic send \"临时内容\"（或加 -f 发送文件/文件夹），Unic 会输出一条传输链接，并在可用时生成 6 位取件码。接收方用 unic recv <取件码> 或在浏览器打开即可接收，不会留下任何设备配对记录。"
       },
       "item4": {
-        "q": "剪貼簿歷史到底存在哪裡？",
-        "a": "只在你自己的裝置上。本機資料加密儲存，金鑰放在系統鑰匙圈內、永不離開本機。UniClipboard 的伺服器不會接收或儲存任何剪貼簿內容。"
+        "q": "Action 和 Go / Lua 插件能做什么？",
+        "a": "Action 可以在不修改原始条目的前提下对内容进行文本转换、去除格式、将图片或文件转为分享链接等操作；你还可以在设置中一键安装社区或自定义的 Go / Lua 插件，按需扩展功能与自动分类规则。"
       },
       "item5": {
-        "q": "支援移動端（iOS / Android）嗎？",
-        "a": "支援。iOS 和 Android 都有原生 App，與桌面端共用同一套同步核心，跨網同步同樣可用。iOS 已正式上架美區 App Store（非美區帳號可透過 TestFlight 安裝），Android 直接下載 APK。不想裝 App，也可以用相容 SyncClipboard 協定的用戶端。",
-        "downloadCta": "前往下載頁取得 iOS 版與 Android APK →"
+        "q": "手机端（iOS / Android）和命令行怎么安装？",
+        "a": "iOS 已上架美区 App Store（其他地区可通过 TestFlight 安装），Android 可在 GitHub Releases 直接下载 APK；命令行工具可直接通过 npm install -g @uniclipboard/cli 安装。",
+        "downloadCta": "前往下载页获取全平台安装包"
       },
       "item6": {
-        "q": "AGPL-3.0 會影響我在公司裡用嗎？",
-        "a": "不會。AGPL 只約束「修改原始碼後再以網路服務形式分發」的場景。直接安裝、自用或團隊使用，跟普通免費軟體沒區別，不需要開源公司任何程式碼。"
+        "q": "UniClipboard v1 老用户的数据可以迁移吗？",
+        "a": "可以。Unic 支持完整导入 v1 的文字、图片、文件和标签历史——首次打开按引导操作，或随时在「设置 › 存储 › 从 v1 迁移」一键导入。"
       },
       "item7": {
-        "q": "和 KDE Connect、Mouse Without Borders 比有什麼不一樣？",
-        "a": "那兩個屬於 KVM 類工具，滑鼠、鍵盤、檔案、通知一起共享，通常還要求同一區域網路或疊一層 VPN。UniClipboard 只做剪貼簿，跨公網直接可用，還附可搜尋的歷史紀錄。"
+        "q": "隐私和数据安全如何保障？",
+        "a": "设备之间全程端到端加密，新设备必须核对指纹并手动批准，移除后立即失效。剪贴板内容、文件路径和设备地址绝不写入日志；匿名诊断数据不含任何隐私内容，且可在设置中随时关闭。"
       },
       "item8": {
-        "q": "可以自託管嗎？能跑自己的伺服器或中繼嗎？",
-        "a": "不需要。預設 P2P 直連，連不通才走加密中繼。想自己掌控的話，可以接入自架中繼，或部署無介面的伺服器節點，詳見文件。"
+        "q": "如何在终端、SSH 或脚本中使用？",
+        "a": "安装 unic CLI 后即可在终端和 SSH 里收发剪贴板，例如 unic send --to all -f ./photos 发送整个文件夹、unic recv 482913 用取件码接收、unic history list 筛选历史，也能直接触发 Action。"
       }
     },
     "finalCta": {
-      "title": "複製在這邊，貼上在那邊。",
-      "subtitle": "每臺裝置裝一次，之後剪貼簿就跟著你走。",
-      "primary": "下載 UniClipboard",
-      "secondary": "在 GitHub 上看原始碼",
-      "platformsLine": "macOS · Windows · Linux · iOS · Android",
-      "versionPrefix": "最新版"
+      "title": "让每一次复制更有用。",
+      "subtitle": "真正原生、本地优先，覆盖 6 大平台——免登录，现在就开始。",
+      "primary": "下载 Unic",
+      "secondary": "在 GitHub 查看源码",
+      "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
+      "versionPrefix": "最新版本"
     },
     "footer": {
       "thanksTitle": "致謝",
-      "thanksDesc": "在你自己的裝置之間同步剪貼簿，開源開發。",
+      "thanksDesc": "原生、本地优先的剪贴板工作台与跨设备端到端同步工具，AGPL-3.0 开源。",
       "linksTitle": "連結",
       "repo": "倉庫",
       "issues": "問題回報",
@@ -336,7 +336,7 @@
       "bilibili": "B站 · @mkdir700",
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
-      "rustNote": "以 Rust 打造 🦀 · AGPL-3.0",
+      "rustNote": "Built with Go · Native UI · AGPL-3.0",
       "sponsor": "贊助支援"
     },
     "sponsor": {
@@ -411,6 +411,18 @@
         "claimMailSubject": "領取 UniClipboard 贊助牆填寫連結",
         "claimMailBody": "你好，我已經贊助 UniClipboard，想領取贊助牆資料填寫連結。\n\n贊助平台：\n贊助暱稱 / 訂單資訊：\n\n謝謝！"
       }
+    },
+    "why": {
+      "eyebrow": "为什么选择 UNIC",
+      "title": "单机好用，多机无缝。",
+      "c1Title": "本地工作台 + 全平台同步",
+      "c1Desc": "单机自带历史搜索、快捷面板、自动分类与链接预览；连上更多设备即可在 6 端同步文字、图片、文件与文件夹。",
+      "c2Title": "真正原生，不套壳 Electron",
+      "c2Desc": "Go 核心（unicd）搭配原生桌面界面，主窗口关闭即退出进程；unicd 也可在无界面服务器上独立运行。",
+      "c3Title": "免登录开箱即用",
+      "c3Desc": "本地历史与已配对设备的端到端直连同步均无需登录；也可按需登录 Unic Cloud 开启官方混合中转实现离线送达。",
+      "c4Title": "不止复制粘贴，还可按需扩展",
+      "c4Desc": "内置非破坏性 Action 与一键安装 Go / Lua 插件，搭配 unic 命令行覆盖终端、SSH 与免配对 6 位码传输。"
     }
   },
   "downloadPage": {

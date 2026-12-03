@@ -41,12 +41,12 @@ function DeviceCard({
   net: string;
 }) {
   return (
-    <div className="border-border bg-background relative flex w-[26%] shrink-0 flex-col overflow-hidden rounded-lg border shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+    <div className="border-border bg-background relative flex w-[26%] shrink-0 flex-col overflow-hidden border shadow-[2px_2px_0_var(--pixel-shadow)]">
       <div className="border-border/70 flex items-center justify-between gap-1 border-b px-2 py-1">
         <div className="flex shrink-0 gap-[3px]">
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
+          <span className="bg-foreground/40 size-1.5" />
+          <span className="bg-foreground/20 size-1.5" />
+          <span className="bg-hair2 size-1.5" />
         </div>
         <span
           className="text-muted2 truncate text-[7.5px] tracking-[0.12em] uppercase"
@@ -65,7 +65,7 @@ function DeviceCard({
         <div className="flex items-center gap-1">
           <motion.span
             aria-hidden
-            className="bg-foreground/80 size-[5px] rounded-full"
+            className="bg-foreground/80 size-[5px]"
             animate={{ opacity: [0.55, 1, 0.55] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -145,7 +145,7 @@ function PathRow({
         />
         {hasServer && (
           <div
-            className="bg-background border-border absolute top-1/2 left-1/2 z-10 flex size-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border"
+            className="bg-background border-border absolute top-1/2 left-1/2 z-10 flex size-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center border"
             aria-hidden
           >
             <Server className="text-muted size-2" strokeWidth={1.8} />
@@ -157,7 +157,7 @@ function PathRow({
               <motion.span
                 key={i}
                 aria-hidden
-                className="bg-foreground/70 absolute top-1/2 z-20 size-1 -translate-y-1/2 rounded-full"
+                className="bg-foreground/80 absolute top-1/2 z-20 size-1.5 -translate-y-1/2"
                 style={{ left: 0 }}
                 animate={{ left: ["-8%", "108%"], opacity: [0, 1, 1, 0] }}
                 transition={{
@@ -177,8 +177,8 @@ function PathRow({
 
 function TransportRow() {
   return (
-    <div className="border-border bg-background flex items-center gap-2.5 rounded-md border border-dashed px-2.5 py-1.5">
-      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center rounded-md border">
+    <div className="border-border bg-background flex items-center gap-2.5 border border-dashed px-2.5 py-1.5">
+      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center border">
         <Network className="text-muted size-3" strokeWidth={1.6} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

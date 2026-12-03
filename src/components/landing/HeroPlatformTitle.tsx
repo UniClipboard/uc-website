@@ -127,20 +127,20 @@ function Slot({
 
   return (
     <motion.span
-      className="relative mx-[0.06em] inline-flex h-[1.1em] items-center justify-center overflow-hidden align-[0.05em] whitespace-nowrap"
+      className="pixel-box-soft bg-card relative mx-[0.14em] inline-flex h-[1.16em] items-center justify-center overflow-hidden align-[-0.14em] whitespace-nowrap"
       style={{ color: "var(--foreground)" }}
       initial={false}
       animate={widths ? { width: widths[platform.os] } : undefined}
-      transition={{ duration: 0.45, ease: EASE, delay }}
+      transition={{ duration: 0.34, ease: EASE, delay }}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={platform.os}
           className="inline-flex items-center"
-          initial={{ y: "70%", opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-70%", opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.45, ease: EASE, delay }}
+          initial={{ y: "95%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: "-95%", opacity: 0 }}
+          transition={{ duration: 0.32, ease: EASE, delay }}
         >
           <SlotContent platform={platform} />
         </motion.span>
@@ -163,7 +163,7 @@ function Slot({
 
 function SlotContent({ platform }: { platform: (typeof PLATFORMS)[number] }) {
   return (
-    <span className="inline-flex items-center gap-[0.14em] px-[0.04em] [&_svg]:h-[0.62em] [&_svg]:w-[0.62em]">
+    <span className="inline-flex items-center gap-[0.16em] px-[0.22em] [&_svg]:h-[0.58em] [&_svg]:w-[0.58em]">
       <PlatformGlyph os={platform.os} />
       {platform.name}
     </span>

@@ -46,23 +46,23 @@
       "try": "Essayer en ligne"
     },
     "hero": {
-      "eyebrow": "Open source · Chiffrement de bout en bout · 5 plateformes · Sans compte",
-      "title": "Un seul presse-papiers.",
-      "titleLine2": "Tous vos appareils.",
+      "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",
+      "title": "Make every copy",
+      "titleLine2": "more useful.",
       "titleCopy": "Copiez sur {platform}",
       "titlePaste": "collez sur {platform}",
       "titleA11y": "Copiez sur un appareil, collez sur un autre : Mac, Windows, Linux, iPhone et Android.",
-      "description": "Textes, images et fichiers circulent uniquement entre vos propres appareils. Sans compte, sans serveur à gérer.",
-      "descriptionMobile": "Textes, images et fichiers, chiffrés de bout en bout. Aucun compte requis.",
+      "description": "Native, local-first clipboard workspace and encrypted P2P sync. Ready without signing in.",
+      "descriptionMobile": "Native clipboard workspace & encrypted P2P sync. Ready without signing in.",
       "mobileBadge": "Comment ça marche sur mon téléphone ? →",
       "mobileBadgeIOS": "Télécharger dans l’App Store →",
       "mobileBadgeAndroid": "Télécharger pour Android",
       "secondaryCta": "Livre blanc technique",
       "starsSuffix": "sur GitHub",
       "starsFallback": "GitHub",
-      "free": "Gratuit et open source",
-      "e2e": "Chiffré de bout en bout",
-      "videoLabel": "uniclipboard — demo.mp4",
+      "free": "Go Native · No Electron",
+      "e2e": "E2E Encrypted · No Sign-in",
+      "videoLabel": "unic — demo.mp4",
       "videoPlay": "Lire la démo",
       "videoPause": "Pause",
       "videoDuration": "00:60",
@@ -72,7 +72,7 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "Lecteur intégré indisponible — lecture de la copie locale.",
-      "tryCta": "Essayer dans le navigateur →",
+      "tryCta": "Try 6-digit Web Transfer →",
       "iosBanner": {
         "title": "UniClipboard pour iOS",
         "subtitle": "Disponible sur l’App Store US",
@@ -83,151 +83,151 @@
       }
     },
     "features": {
-      "eyebrow": "Fonctionnalités",
-      "title": "Votre presse-papiers système — désormais multiplateforme, avec recherche et chiffrement de bout en bout.",
-      "moreEyebrow": "Et aussi",
-      "moreTitle": "D’autres fonctions qui pourraient vous être utiles.",
+      "eyebrow": "UNIC WORKSPACE",
+      "title": "Everything you copy — searchable, organized, extensible, and everywhere.",
+      "moreEyebrow": "BUILT FOR DAILY FLOW",
+      "moreTitle": "Small details that make Unic feel native.",
       "h1": {
-        "eyebrow": "02 — La confidentialité d’abord",
-        "title": "Le relais ne voit que des données chiffrées.",
-        "lede": "Le contenu est chiffré avant de quitter votre appareil et déchiffré uniquement sur les vôtres. Les clés ne quittent jamais le trousseau système.",
-        "b1Title": "Chiffré de bout en bout",
-        "b1Desc": "XChaCha20-Poly1305 AEAD : chiffrement en transit et au repos.",
-        "b2Title": "Sans compte cloud",
-        "b2Desc": "Ni e-mail ni numéro de téléphone. Les appareils s’appairent en échangeant une clé publique.",
-        "b3Title": "Code vérifiable",
-        "b3Desc": "Open source sous AGPL-3.0. Lisez et vérifiez vous-même le chiffrement."
+        "eyebrow": "01 — QUICK PANEL & SMART WORKSPACE",
+        "title": "Recall anything in milliseconds.",
+        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by #tag, @device, or /type, and paste cleanly.",
+        "b1Title": "Structured filters",
+        "b1Desc": "Combine keywords with #tag, @device, /type, and favorites — even search links by page title and summary.",
+        "b2Title": "Auto-tags & link cards",
+        "b2Desc": "Automatically detects URLs, colors, semver versions, UUIDs, and IPs (with custom regex rules) and builds rich link previews.",
+        "b3Title": "Paste your way",
+        "b3Desc": "Hit Enter to paste with formatting, or Shift+Enter to paste as plain text."
       },
       "h2": {
-        "eyebrow": "01 — Cinq plateformes",
-        "title": "Copiez une fois, collez sur les cinq.",
-        "lede": "Bureau et mobile utilisent le même moteur de synchronisation : votre téléphone n’est jamais un appareil de second rang.",
-        "b1Title": "Trois plateformes de bureau",
-        "b1Desc": "Mac, Windows et Linux — démarrage rapide, faible consommation, dans la barre de menus ou la zone de notification.",
-        "b2Title": "Applications iOS et Android",
-        "b2Desc": "iOS sur l’App Store US (avec TestFlight en alternative) ; Android en téléchargement APK direct.",
-        "b3Title": "Réseau local uniquement, si vous le souhaitez",
-        "b3Desc": "Un seul interrupteur garde tout le trafic sur votre réseau local et désactive le relais."
+        "eyebrow": "02 — SYNC, FOLDERS & 6-DIGIT PICKUP",
+        "title": "Pair in seconds — or send without pairing.",
+        "lede": "Sync text, rich text, images, files, and entire folders with directory structure preserved across all 6 platforms.",
+        "b1Title": "6-digit pairing + fingerprint",
+        "b1Desc": "Enter a 6-digit code, verify matching fingerprints on both devices, and accept. Removed devices lose access immediately.",
+        "b2Title": "No-pairing 6-digit pickup",
+        "b2Desc": "Run unic send to print a transfer link and 6-digit pickup code. The receiver grabs it via CLI or browser — no device record kept.",
+        "b3Title": "Direct P2P + optional Hybrid Relay",
+        "b3Desc": "Zero-login encrypted P2P by default; optionally enable Unic Cloud Hybrid Relay so offline devices receive encrypted items when back online."
       },
       "h3": {
-        "eyebrow": "03 — Pour les utilisateurs avancés",
-        "title": "Panneau rapide, recherche plein texte, CLI — tout est inclus.",
-        "lede": "Conçu pour celles et ceux qui vivent dans leur presse-papiers.",
-        "b1Title": "Panneau rapide",
-        "b1Desc": "Un panneau accessible par raccourci avec aperçu du texte, des liens, images, code et fichiers.",
-        "b2Title": "Recherche plein texte locale",
-        "b2Desc": "Recherchez parmi des dizaines de milliers d’entrées en quelques millisecondes. L’index reste chiffré sur le disque.",
-        "b3Title": "CLI uniclip",
-        "b3Desc": "Tout ce que fait l’interface, en ligne de commande — pour les terminaux, SSH et les scripts."
+        "eyebrow": "03 — ACTIONS, PLUGINS & UNIC CLI",
+        "title": "Extend every item with Actions, Go/Lua plugins, and CLI.",
+        "lede": "Go far beyond plain copy-paste without leaving your keyboard or terminal.",
+        "b1Title": "Non-destructive Actions",
+        "b1Desc": "Transform text, strip styling, or turn images and files into share links without altering the original history entry.",
+        "b2Title": "One-click Go & Lua plugins",
+        "b2Desc": "Install community or custom Go & Lua plugins straight from Settings — including optional Text Tools for email tagging.",
+        "b3Title": "Full unic CLI & headless unicd",
+        "b3Desc": "Send files or folders, receive with a 6-digit code, run Actions, and filter history from terminals, SSH, or scripts."
       },
       "more": {
-        "f1Title": "Vos raccourcis habituels",
-        "f1Desc": "⌘C / Ctrl-C pour copier, ⌘V / Ctrl-V pour coller — comme toujours. Rien de nouveau à apprendre.",
-        "f4Title": "Reconnexion automatique",
-        "f4Desc": "La connexion se rétablit après un changement de Wi-Fi, une mise en veille ou une brève coupure. Aucun nouvel appairage nécessaire.",
-        "f6Title": "Texte, images et fichiers",
-        "f6Desc": "Pas seulement du texte — images et fichiers se synchronisent aussi. Les gros fichiers sont transférés en flux, sans jamais devoir tenir en mémoire.",
-        "f5Title": "Contrôle par appareil",
-        "f5Desc": "Définissez le sens d’envoi et de réception ainsi que les contenus autorisés — texte, images, fichiers — pour chaque appareil appairé. Appareil perdu ? Révoquez-le depuis un autre.",
-        "f7Title": "Synchronisation en temps réel",
-        "f7Desc": "Copiez, et c’est déjà sur vos autres appareils. Rien à toucher.",
+        "f1Title": "Global Quick Panel",
+        "f1Desc": "⌘ ⌃ V on macOS, Ctrl Alt V on Windows & Linux — instant search and paste in any app.",
+        "f4Title": "Folders with structure",
+        "f4Desc": "Send entire directories across paired devices with full folder hierarchy preserved.",
+        "f6Title": "Go & Lua plugins",
+        "f6Desc": "One-click plugin install from Settings to add custom Actions and auto-taggers.",
+        "f5Title": "6-digit pickup code",
+        "f5Desc": "Share one-off text or files via link or 6-digit code — no pairing, no device record.",
+        "f7Title": "Go core, no Electron",
+        "f7Desc": "Native desktop UI backed by a lightweight Go daemon (unicd) that runs headless too.",
         "f9Title": "Conservation de l’historique réglable",
         "f9Desc": "30 jours par défaut ; choisissez 7 jours ou une durée illimitée ; supprimez par appareil ou par type, ou effacez tout à tout moment.",
-        "f10Title": "Synchronisation entre réseaux",
-        "f10Desc": "Ordinateur sur le Wi-Fi du bureau, téléphone en données mobiles — toujours synchronisés. Connexion directe d’abord, relais chiffré si nécessaire.",
-        "f11Title": "Mise en forme préservée",
-        "f11Desc": "Le texte enrichi et le HTML se collent dans leur format d’origine, sans être réduits à du texte brut.",
-        "f12Title": "État de synchronisation visible",
-        "f12Desc": "Chaque entrée affiche son appareil source et son état de synchronisation sur chaque appareil associé. Un élément manquant se renvoie d’un geste.",
-        "f13Title": "À votre image",
-        "f13Desc": "Réglez séparément les thèmes clair et sombre, personnalisez les couleurs d’accentuation, d’arrière-plan et de premier plan, ou suivez simplement le système."
+        "f10Title": "Optional Hybrid Relay",
+        "f10Desc": "Local & P2P need zero login; opt in to Unic Cloud when you want encrypted offline delivery.",
+        "f11Title": "Plain-text paste",
+        "f11Desc": "Press Enter for rich formatting or Shift+Enter to strip styling cleanly on paste.",
+        "f12Title": "Zero-log privacy",
+        "f12Desc": "Clipboard content, file paths, and device addresses are never written to logs.",
+        "f13Title": "Smooth v1 migration",
+        "f13Desc": "Import your full UniClipboard v1 history — text, images, files, and tags — in one click."
       }
     },
     "comparison": {
-      "eyebrow": "Comparatifs",
-      "title": "Pourquoi pas iCloud ? Pourquoi pas l’auto-hébergement ?",
-      "subtitle": "Si l’un de ces points compte pour vous, iCloud et les outils auto-hébergés ne suffisent pas.",
+      "eyebrow": "COMPARE",
+      "title": "How Unic compares.",
+      "subtitle": "A native local-first workspace that also syncs across all 6 platforms — without Electron bloat or vendor lock-in.",
       "tools": {
-        "uc": "UniClipboard",
-        "icloud": "Presse-papiers universel iCloud",
-        "selfhost": "Auto-hébergé (ex. ClipCascade)",
-        "manager": "Paste"
+        "uc": "Unic",
+        "icloud": "iCloud Universal",
+        "selfhost": "Self-hosted Sync",
+        "manager": "Paid Mac Managers"
       },
       "toolsShort": {
-        "uc": "UC",
+        "uc": "Unic",
         "icloud": "iCloud",
-        "selfhost": "Auto-hébergement",
+        "selfhost": "Self-host",
         "manager": "Paste"
       },
       "rows": {
         "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android",
-          "labelMobile": "Multiplateforme",
-          "uc": "Bureau et mobile, les 5 plateformes",
-          "icloud": "Apple uniquement",
-          "selfhost": "Cela dépend",
-          "manager": "Apple uniquement"
+          "label": "macOS / Windows / Linux / iOS / Android / CLI",
+          "labelMobile": "6 Platforms",
+          "uc": "All 6 + Web transfer",
+          "icloud": "Apple only",
+          "selfhost": "Varies",
+          "manager": "Apple only"
         },
         "e2e": {
-          "label": "Chiffrement de bout en bout et vérifiable",
-          "labelMobile": "Chiffrement et audit",
-          "uc": "Open source",
-          "icloud": "Chiffrement de bout en bout propriétaire",
-          "selfhost": "Cela dépend",
-          "manager": "Code fermé"
+          "label": "Native Go core (no Electron) + AGPL-3.0",
+          "labelMobile": "Native & OSS",
+          "uc": "Go + Native UI · OSS",
+          "icloud": "Closed source",
+          "selfhost": "Often Electron/Web",
+          "manager": "Closed source"
         },
         "infra": {
-          "label": "Aucun serveur à gérer",
-          "labelMobile": "Sans infrastructure",
-          "uc": "Prêt à l’emploi",
-          "icloud": "Prêt à l’emploi",
-          "selfhost": "Auto-hébergé",
-          "manager": "Prêt à l’emploi"
+          "label": "Quick Panel, auto-tags & Go/Lua plugins",
+          "labelMobile": "Workspace",
+          "uc": "Built-in + 1-click plugins",
+          "icloud": "No history or UI",
+          "selfhost": "Basic sync only",
+          "manager": "No plugins or CLI"
         },
         "history": {
-          "label": "Historique avec recherche",
-          "labelMobile": "Avec recherche",
-          "uc": "Index local chiffré",
-          "icloud": "Sans historique",
-          "selfhost": "Cela dépend",
-          "manager": "Avec recherche"
+          "label": "Text, images, files & folders + 6-digit pickup",
+          "labelMobile": "Files & 6-digit",
+          "uc": "Folders + no-pair code",
+          "icloud": "No folders or codes",
+          "selfhost": "Partial",
+          "manager": "No 6-digit pickup"
         },
         "noAccount": {
-          "label": "Sans compte ni e-mail",
-          "labelMobile": "Sans compte",
-          "uc": "Appairage par clé publique",
-          "icloud": "Identifiant Apple requis",
-          "selfhost": "Cela dépend",
-          "manager": "Identifiant Apple requis"
+          "label": "No sign-in required for local & P2P",
+          "labelMobile": "No Sign-in",
+          "uc": "6-digit + fingerprint",
+          "icloud": "Requires Apple ID",
+          "selfhost": "Server login",
+          "manager": "Requires Apple ID"
         },
         "transport": {
-          "label": "Fonctionne entre réseaux",
-          "labelMobile": "Entre réseaux",
-          "uc": "P2P et relais · Option réseau local seul",
-          "icloud": "À proximité uniquement",
-          "selfhost": "Généralement via serveur uniquement",
-          "manager": "Cloud iCloud"
+          "label": "P2P direct + optional encrypted offline relay",
+          "labelMobile": "P2P + Offline",
+          "uc": "Direct + Unic Cloud opt-in",
+          "icloud": "Nearby only",
+          "selfhost": "Server required",
+          "manager": "iCloud only"
         },
         "price": {
-          "label": "Prix",
-          "labelMobile": "Prix",
-          "uc": "Gratuit · Open source",
-          "icloud": "Gratuit",
-          "selfhost": "Gratuit + coût du serveur",
-          "manager": "30 $/an"
+          "label": "Price",
+          "labelMobile": "Price",
+          "uc": "Free · AGPL-3.0",
+          "icloud": "Free",
+          "selfhost": "Server cost",
+          "manager": "$30/yr"
         }
       },
-      "footnote": "Comparatif basé sur les informations publiques de mai 2026. Une erreur ? Ouvrez un ticket sur GitHub."
+      "footnote": "Based on Unic architecture and public docs. Spot an inaccuracy? Open an issue on GitHub."
     },
     "howItWorks": {
-      "eyebrow": "Fonctionnement",
-      "title": "Appairez une fois. Ensuite, copiez-collez simplement.",
-      "step1Title": "Appairage local",
-      "step1Desc": "Les appareils échangent une clé publique une seule fois, localement — sans compte cloud ni e-mail. Générez un code d’invitation temporaire sur un appareil ; le nouvel appareil rejoint l’espace avec ce code et la phrase secrète de l’espace.",
-      "step2Title": "Transport chiffré",
-      "step2Desc": "Le contenu est chiffré à la source. Les données chiffrées circulent en P2P direct, sur le même Wi-Fi ou par traversée NAT. Si la connexion directe échoue, un relais chiffré prend le relais. Même un relais malveillant ne voit que des données chiffrées.",
-      "step3Title": "Déchiffrement et stockage locaux",
-      "step3Desc": "Le déchiffrement a lieu uniquement sur vos appareils. L’historique local et l’index de recherche sont chiffrés au repos. Les connexions se rétablissent automatiquement après un changement de Wi-Fi, une veille ou une brève coupure."
+      "eyebrow": "QUICK START",
+      "title": "Up and running in 3 steps.",
+      "step1Title": "Download & install",
+      "step1Desc": "Grab the native installer for macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK, or CLI via npm i -g @uniclipboard/cli.",
+      "step2Title": "Use it right away",
+      "step2Desc": "Copy as usual, then press ⌘ ⌃ V (Ctrl Alt V on Windows/Linux) in any app to search history, preview items, and paste.",
+      "step3Title": "Pair a second device (optional)",
+      "step3Desc": "Open Devices → Add device for a 6-digit code, enter it on the second device, verify the matching fingerprint, and click Accept."
     },
     "download": {
       "eyebrow": "Télécharger la dernière version",
@@ -276,54 +276,54 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Les questions que vous vous posez sans doute.",
-      "docsHelpLede": "Vous n’avez pas trouvé votre réponse ?",
-      "docsHelpCta": "Lire la documentation →",
+      "title": "Common questions about Unic.",
+      "docsHelpLede": "Looking for CLI commands or plugin guides?",
+      "docsHelpCta": "Read the docs",
       "item1": {
-        "q": "Pourquoi ne pas simplement utiliser le presse-papiers universel iCloud ?",
-        "a": "Si vous utilisez uniquement des appareils Apple, n’avez pas besoin d’historique et faites entièrement confiance au chiffrement de bout en bout propriétaire d’Apple, iCloud convient. Dès que vous ajoutez Windows ou Linux, souhaitez un historique consultable ou voulez vérifier le chiffrement vous-même, il vous faut autre chose."
+        "q": "Is Unic really native — no Electron?",
+        "a": "Yes. Unic is built on a lightweight Go core (unicd) with a native desktop UI. Closing the main window exits its process cleanly, and unicd can also run standalone on headless Linux servers."
       },
       "item2": {
-        "q": "Pourquoi pas une synchronisation auto-hébergée, comme ClipCascade ?",
-        "a": "L’auto-hébergement implique de gérer un serveur. UniClipboard fonctionne immédiatement — aucune infrastructure à exploiter."
+        "q": "Do I need an account to use Unic?",
+        "a": "No. Local clipboard history, Quick Panel, plugins, and end-to-end encrypted P2P sync between paired devices work completely without signing in. You can optionally sign in to Unic Cloud to enable official Hybrid Relay for offline delivery."
       },
       "item3": {
-        "q": "Peut-il fonctionner entièrement hors ligne ou sur le réseau local uniquement ?",
-        "a": "Oui. Les appareils sur le même Wi-Fi se connectent directement. Activez le mode réseau local uniquement dans les paramètres réseau : le relais et tous les autres services publics sont alors désactivés."
+        "q": "How does no-pairing 6-digit transfer work?",
+        "a": "Run `unic send \"temporary\"` (or send a file/folder). Unic prints a transfer link and, when available, a 6-digit pickup code. The receiver grabs it with `unic recv <code>` or via the browser — leaving zero device record."
       },
       "item4": {
-        "q": "Où se trouve réellement l’historique de mon presse-papiers ?",
-        "a": "Uniquement sur vos appareils. Le stockage local est chiffré au repos avec une clé qui ne quitte jamais le trousseau système. Aucun serveur UniClipboard ne reçoit ni ne stocke le contenu de votre presse-papiers."
+        "q": "What can Actions and Go / Lua plugins do?",
+        "a": "Actions operate non-destructively on any history item (transform text, strip styling, turn images or files into share links). You can install Go or Lua plugins in one click from Settings, or write your own."
       },
       "item5": {
-        "q": "Les appareils mobiles iOS et Android sont-ils pris en charge ?",
-        "a": "Oui — des applications natives iOS et Android qui utilisent le même moteur de synchronisation que le bureau, synchronisation entre réseaux comprise. iOS est disponible sur l’App Store US (avec TestFlight en solution de repli pour les autres régions) ; Android se télécharge directement en APK. Vous préférez ne pas installer d’application ? Les clients compatibles avec le protocole SyncClipboard fonctionnent aussi.",
-        "downloadCta": "Obtenir l’app iOS et l’APK Android sur la page de téléchargement →"
+        "q": "How do I install Unic on iOS and Android?",
+        "a": "iOS is available on the US App Store (and globally via TestFlight). Android is distributed as a direct APK from GitHub Releases. Desktop installers cover macOS, Windows, and Linux, and CLI installs via `npm install -g @uniclipboard/cli`.",
+        "downloadCta": "Open Downloads page"
       },
       "item6": {
-        "q": "La licence AGPL-3.0 affecte-t-elle mon utilisation en entreprise ?",
-        "a": "Non. L’AGPL s’applique si vous modifiez le code source puis le redistribuez sous forme de service réseau. L’installation pour un usage personnel ou en équipe ne diffère pas de celle d’une autre application gratuite : vous n’avez pas à publier le code de votre entreprise."
+        "q": "Can I migrate my history from UniClipboard v1?",
+        "a": "Yes. Unic imports your full v1 history — text, images, files, and tags — on first launch or anytime from Settings › Storage › Migrate from v1."
       },
       "item7": {
-        "q": "Quelle différence avec KDE Connect ou Mouse Without Borders ?",
-        "a": "Ce sont des outils de type KVM : ils partagent souris, clavier, fichiers et notifications, et exigent généralement le même réseau local ou un VPN. UniClipboard se consacre au seul presse-papiers, fonctionne via Internet sans VPN et conserve un historique consultable."
+        "q": "How is my privacy protected?",
+        "a": "Content is end-to-end encrypted between devices, and every new device requires fingerprint verification. Clipboard content, file paths, and device addresses are never written to logs. Anonymous diagnostics can be turned off anytime in Settings."
       },
       "item8": {
-        "q": "Puis-je l’auto-héberger ou utiliser mon propre serveur ou relais ?",
-        "a": "Inutile — il fonctionne en pair à pair et ne passe par un relais chiffré que si la connexion directe échoue. Pour garder la main, utilisez votre propre relais ou exécutez un nœud serveur sans interface. La documentation explique la configuration."
+        "q": "Can I use Unic in terminals, SSH, and shell scripts?",
+        "a": "Yes. The `unic` CLI lets you send text, files, or folders (`unic send --to all -f ./photos`), receive by 6-digit code (`unic recv 482913`), run Actions, and filter history directly from your terminal."
       }
     },
     "finalCta": {
-      "title": "Codez, écrivez, créez — collez partout.",
-      "subtitle": "Installez-le une fois sur chaque appareil. Ensuite, votre presse-papiers vous suit.",
-      "primary": "Télécharger UniClipboard",
-      "secondary": "Voir le code sur GitHub",
-      "platformsLine": "macOS · Windows · Linux · iOS · Android",
-      "versionPrefix": "Dernière version"
+      "title": "Make every copy more useful.",
+      "subtitle": "Native, local-first, and ready across all 6 platforms — no sign-in required.",
+      "primary": "Download Unic",
+      "secondary": "View on GitHub",
+      "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
+      "versionPrefix": "Latest"
     },
     "footer": {
       "thanksTitle": "Merci",
-      "thanksDesc": "Synchronisation du presse-papiers entre vos propres appareils. Développé en toute transparence.",
+      "thanksDesc": "Native, local-first clipboard workspace & encrypted P2P sync. Open source under AGPL-3.0.",
       "linksTitle": "Liens",
       "repo": "Dépôt",
       "issues": "Tickets",
@@ -336,7 +336,7 @@
       "bilibili": "Bilibili · @mkdir700",
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
-      "rustNote": "créé avec Rust 🦀 · AGPL-3.0",
+      "rustNote": "Built with Go · Native UI · AGPL-3.0",
       "sponsor": "Soutenir"
     },
     "sponsor": {
@@ -411,6 +411,18 @@
         "claimMailSubject": "Ajoutez-moi au mur des mécènes UniClipboard",
         "claimMailBody": "Bonjour, j’ai soutenu UniClipboard et souhaite recevoir le lien de mon profil sur le mur des mécènes. /  / Plateforme de soutien : / Nom du mécène / informations de commande : /  / Merci !"
       }
+    },
+    "why": {
+      "eyebrow": "WHY UNIC",
+      "title": "Great on one machine. Seamless across all.",
+      "c1Title": "Local-first workspace, 6-platform sync",
+      "c1Desc": "Fast history search, Quick Panel, auto-tags, and link previews out of the box — plus encrypted sync for text, images, files, and folders when you add more devices.",
+      "c2Title": "Truly native, no Electron",
+      "c2Desc": "Built with a Go core (unicd) and native desktop UI. Closing the main window exits its process, and unicd also runs standalone on headless servers.",
+      "c3Title": "No sign-in required",
+      "c3Desc": "Use local history and E2E encrypted P2P sync without an account. Optionally sign in to Unic Cloud for official Hybrid Relay offline delivery.",
+      "c4Title": "Extensible beyond copy-paste",
+      "c4Desc": "Run non-destructive Actions, install Go or Lua plugins in one click, and automate workflows with the unic CLI over terminals, SSH, and scripts."
     }
   },
   "downloadPage": {

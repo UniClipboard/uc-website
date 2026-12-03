@@ -46,22 +46,22 @@
       "try": "جرّب عبر المتصفح"
     },
     "hero": {
-      "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",
-      "title": "Make every copy",
-      "titleLine2": "more useful.",
+      "eyebrow": "UNIC · أصلي بالكامل · نواة GO · بلا ELECTRON",
+      "title": "اجعل كل عملية نسخ",
+      "titleLine2": "أكثر فائدة.",
       "titleCopy": "انسخ على {platform}",
       "titlePaste": "والصق على {platform}",
       "titleA11y": "انسخ على جهاز والصق على آخر: Mac وWindows وLinux وiPhone وAndroid.",
-      "description": "Native, local-first clipboard workspace and encrypted P2P sync. Ready without signing in.",
-      "descriptionMobile": "Native clipboard workspace & encrypted P2P sync. Ready without signing in.",
+      "description": "مساحة عمل أصلية للحافظة تعمل محليًا أولًا مع مزامنة P2P مشفّرة. جاهزة للعمل دون تسجيل دخول.",
+      "descriptionMobile": "مساحة حافظة أصلية ومزامنة P2P مشفّرة، جاهزة دون تسجيل دخول.",
       "mobileBadge": "كيف يعمل على هاتفي؟ →",
       "mobileBadgeIOS": "التنزيل من App Store ←",
       "mobileBadgeAndroid": "تنزيل Android",
       "secondaryCta": "الورقة التقنية",
       "starsSuffix": "على GitHub",
       "starsFallback": "GitHub",
-      "free": "Go Native · No Electron",
-      "e2e": "E2E Encrypted · No Sign-in",
+      "free": "Go أصلي · بلا Electron",
+      "e2e": "تشفير E2E · بلا تسجيل دخول",
       "videoLabel": "unic — demo.mp4",
       "videoPlay": "تشغيل العرض",
       "videoPause": "إيقاف مؤقت",
@@ -72,7 +72,7 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "المشغّل المضمّن غير متاح — تُشغّل النسخة المحلية.",
-      "tryCta": "Try 6-digit Web Transfer →",
+      "tryCta": "جرّب النقل عبر الويب برمز من 6 أرقام ←",
       "iosBanner": {
         "title": "UniClipboard لنظام iOS",
         "subtitle": "متوفر في App Store الأمريكي",
@@ -83,151 +83,151 @@
       }
     },
     "features": {
-      "eyebrow": "UNIC WORKSPACE",
-      "title": "Everything you copy — searchable, organized, extensible, and everywhere.",
-      "moreEyebrow": "BUILT FOR DAILY FLOW",
-      "moreTitle": "Small details that make Unic feel native.",
+      "eyebrow": "مساحة عمل UNIC",
+      "title": "كل ما تنسخه — قابل للبحث، منظّم، قابل للتوسيع، ومعك في كل مكان.",
+      "moreEyebrow": "مصمّم لإيقاع العمل اليومي",
+      "moreTitle": "تفاصيل دقيقة تجعل Unic يبدو جزءًا أصيلًا من نظامك.",
       "h1": {
-        "eyebrow": "01 — QUICK PANEL & SMART WORKSPACE",
-        "title": "Recall anything in milliseconds.",
-        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by #tag, @device, or /type, and paste cleanly.",
-        "b1Title": "Structured filters",
-        "b1Desc": "Combine keywords with #tag, @device, /type, and favorites — even search links by page title and summary.",
-        "b2Title": "Auto-tags & link cards",
-        "b2Desc": "Automatically detects URLs, colors, semver versions, UUIDs, and IPs (with custom regex rules) and builds rich link previews.",
-        "b3Title": "Paste your way",
-        "b3Desc": "Hit Enter to paste with formatting, or Shift+Enter to paste as plain text."
+        "eyebrow": "01 — اللوحة السريعة ومساحة العمل الذكية",
+        "title": "استرجع أي عنصر خلال أجزاء من الثانية.",
+        "lede": "اضغط ⌘ ⌃ V (أو Ctrl Alt V على Windows / Linux) في أي تطبيق للبحث في سجل أشهر كاملة، والتصفية عبر #وسم أو @جهاز أو /نوع، واللصق بسلاسة.",
+        "b1Title": "فلاتر بحث منظّمة",
+        "b1Desc": "اجمع الكلمات المفتاحية مع #وسم و@جهاز و/نوع والمفضّلة — ويمكنك حتى البحث في الروابط بعنوان الصفحة وملخّصها.",
+        "b2Title": "وسوم تلقائية وبطاقات روابط",
+        "b2Desc": "يتعرف تلقائيًا على الروابط والألوان وإصدارات semver ومعرّفات UUID وعناوين IP (مع قواعد regex مخصّصة) وينشئ معاينات غنية للروابط.",
+        "b3Title": "الصق بالطريقة التي تناسبك",
+        "b3Desc": "اضغط Enter للصق مع التنسيق الأصلي، أو Shift+Enter للصق كنص عادي دون تنسيق."
       },
       "h2": {
-        "eyebrow": "02 — SYNC, FOLDERS & 6-DIGIT PICKUP",
-        "title": "Pair in seconds — or send without pairing.",
-        "lede": "Sync text, rich text, images, files, and entire folders with directory structure preserved across all 6 platforms.",
-        "b1Title": "6-digit pairing + fingerprint",
-        "b1Desc": "Enter a 6-digit code, verify matching fingerprints on both devices, and accept. Removed devices lose access immediately.",
-        "b2Title": "No-pairing 6-digit pickup",
-        "b2Desc": "Run unic send to print a transfer link and 6-digit pickup code. The receiver grabs it via CLI or browser — no device record kept.",
-        "b3Title": "Direct P2P + optional Hybrid Relay",
-        "b3Desc": "Zero-login encrypted P2P by default; optionally enable Unic Cloud Hybrid Relay so offline devices receive encrypted items when back online."
+        "eyebrow": "02 — المزامنة والمجلدات ورمز الاستلام السداسي",
+        "title": "اقرن أجهزتك في ثوانٍ — أو أرسل دون اقتران.",
+        "lede": "زامن النصوص والنصوص المنسّقة والصور والملفات والمجلدات الكاملة مع الحفاظ على بنية الأدلة عبر المنصات الست كلها.",
+        "b1Title": "اقتران برمز من 6 أرقام + بصمة التحقق",
+        "b1Desc": "أدخل الرمز المكوّن من 6 أرقام، وتحقّق من تطابق البصمة على الجهازين ثم اقبل. تفقد الأجهزة المُزالة صلاحية الوصول فورًا.",
+        "b2Title": "استلام برمز من 6 أرقام دون اقتران",
+        "b2Desc": "نفّذ unic send للحصول على رابط نقل ورمز استلام من 6 أرقام. يستلمه الطرف الآخر عبر CLI أو المتصفح دون ترك أي سجل للجهاز.",
+        "b3Title": "اتصال P2P مباشر + ترحيل هجين اختياري",
+        "b3Desc": "مزامنة P2P مشفّرة دون تسجيل دخول افتراضيًا؛ ويمكنك تفعيل Unic Cloud Hybrid Relay اختياريًا لتتلقى الأجهزة غير المتصلة العناصر المشفّرة فور عودتها للاتصال."
       },
       "h3": {
-        "eyebrow": "03 — ACTIONS, PLUGINS & UNIC CLI",
-        "title": "Extend every item with Actions, Go/Lua plugins, and CLI.",
-        "lede": "Go far beyond plain copy-paste without leaving your keyboard or terminal.",
-        "b1Title": "Non-destructive Actions",
-        "b1Desc": "Transform text, strip styling, or turn images and files into share links without altering the original history entry.",
-        "b2Title": "One-click Go & Lua plugins",
-        "b2Desc": "Install community or custom Go & Lua plugins straight from Settings — including optional Text Tools for email tagging.",
-        "b3Title": "Full unic CLI & headless unicd",
-        "b3Desc": "Send files or folders, receive with a 6-digit code, run Actions, and filter history from terminals, SSH, or scripts."
+        "eyebrow": "03 — الإجراءات وإضافات Go/Lua وواجهة UNIC CLI",
+        "title": "وسّع قدرات كل عنصر عبر Actions وإضافات Go/Lua وCLI.",
+        "lede": "تجاوز حدود النسخ واللصق التقليدي دون مغادرة لوحة المفاتيح أو الطرفية.",
+        "b1Title": "إجراءات Actions غير إتلافية",
+        "b1Desc": "حوّل النصوص، أو أزل التنسيق، أو حوّل الصور والملفات إلى روابط مشاركة دون تعديل العنصر الأصلي في السجل.",
+        "b2Title": "إضافات Go وLua بنقرة واحدة",
+        "b2Desc": "ثبّت إضافات المجتمع أو إضافاتك المخصّصة بلغة Go أو Lua مباشرة من الإعدادات — بما فيها إضافة Text Tools الاختيارية لوسم رسائل البريد الإلكتروني.",
+        "b3Title": "واجهة unic CLI كاملة وخدمة unicd بلا واجهة",
+        "b3Desc": "أرسل الملفات أو المجلدات، واستلم برمز من 6 أرقام، ونفّذ Actions وصفّ السجل من الطرفية أو SSH أو السكربتات."
       },
       "more": {
-        "f1Title": "Global Quick Panel",
-        "f1Desc": "⌘ ⌃ V on macOS, Ctrl Alt V on Windows & Linux — instant search and paste in any app.",
-        "f4Title": "Folders with structure",
-        "f4Desc": "Send entire directories across paired devices with full folder hierarchy preserved.",
-        "f6Title": "Go & Lua plugins",
-        "f6Desc": "One-click plugin install from Settings to add custom Actions and auto-taggers.",
-        "f5Title": "6-digit pickup code",
-        "f5Desc": "Share one-off text or files via link or 6-digit code — no pairing, no device record.",
-        "f7Title": "Go core, no Electron",
-        "f7Desc": "Native desktop UI backed by a lightweight Go daemon (unicd) that runs headless too.",
+        "f1Title": "لوحة سريعة شاملة",
+        "f1Desc": "⌘ ⌃ V على macOS وCtrl Alt V على Windows وLinux — بحث ولصق فوري في أي تطبيق.",
+        "f4Title": "مجلدات ببنيتها الكاملة",
+        "f4Desc": "أرسل أدلة كاملة بين الأجهزة المقترنة مع الحفاظ التام على تسلسل المجلدات.",
+        "f6Title": "إضافات Go وLua",
+        "f6Desc": "تثبيت بنقرة واحدة من الإعدادات لإضافة Actions مخصّصة وقواعد وسم تلقائي.",
+        "f5Title": "رمز استلام من 6 أرقام",
+        "f5Desc": "شارك نصًا أو ملفًا لمرة واحدة عبر رابط أو رمز من 6 أرقام — بلا اقتران وبلا سجل للجهاز.",
+        "f7Title": "نواة Go، بلا Electron",
+        "f7Desc": "واجهة سطح مكتب أصلية مدعومة بخدمة Go خفيفة (unicd) تعمل أيضًا دون واجهة رسومية.",
         "f9Title": "مدة حفظ سجل قابلة للتعديل",
         "f9Desc": "30 يومًا افتراضيًا؛ اختر 7 أيام أو الاحتفاظ الدائم. امسح حسب الجهاز أو النوع، أو امسح السجل كله في أي وقت.",
-        "f10Title": "Optional Hybrid Relay",
-        "f10Desc": "Local & P2P need zero login; opt in to Unic Cloud when you want encrypted offline delivery.",
-        "f11Title": "Plain-text paste",
-        "f11Desc": "Press Enter for rich formatting or Shift+Enter to strip styling cleanly on paste.",
-        "f12Title": "Zero-log privacy",
-        "f12Desc": "Clipboard content, file paths, and device addresses are never written to logs.",
-        "f13Title": "Smooth v1 migration",
-        "f13Desc": "Import your full UniClipboard v1 history — text, images, files, and tags — in one click."
+        "f10Title": "ترحيل هجين اختياري",
+        "f10Desc": "العمل المحلي وP2P لا يتطلبان أي حساب؛ فعّل Unic Cloud متى أردت التسليم المشفّر أثناء عدم الاتصال.",
+        "f11Title": "لصق كنص عادي",
+        "f11Desc": "اضغط Enter للصق بالتنسيق الغني، أو Shift+Enter لإزالة التنسيق بنظافة عند اللصق.",
+        "f12Title": "خصوصية بلا سجلات تتبع",
+        "f12Desc": "لا يُكتب محتوى الحافظة ولا مسارات الملفات ولا عناوين الأجهزة في ملفات السجل أبدًا.",
+        "f13Title": "ترحيل سلس من v1",
+        "f13Desc": "استورد سجل UniClipboard v1 بالكامل — نصوصًا وصورًا وملفاتٍ ووسومًا — بنقرة واحدة."
       }
     },
     "comparison": {
-      "eyebrow": "COMPARE",
-      "title": "How Unic compares.",
-      "subtitle": "A native local-first workspace that also syncs across all 6 platforms — without Electron bloat or vendor lock-in.",
+      "eyebrow": "مقارنة",
+      "title": "كيف يتفوّق Unic.",
+      "subtitle": "مساحة عمل أصلية تعمل محليًا أولًا وتزامن عبر جميع المنصات الست — بلا تضخّم Electron أو احتكار لمنظومة واحدة.",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud Universal",
-        "selfhost": "Self-hosted Sync",
-        "manager": "Paid Mac Managers"
+        "icloud": "حافظة iCloud الشاملة",
+        "selfhost": "مزامنة ذاتية الاستضافة",
+        "manager": "مديرو حافظة Mac المدفوعون"
       },
       "toolsShort": {
         "uc": "Unic",
         "icloud": "iCloud",
-        "selfhost": "Self-host",
+        "selfhost": "استضافة ذاتية",
         "manager": "Paste"
       },
       "rows": {
         "crossPlatform": {
           "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "6 Platforms",
-          "uc": "All 6 + Web transfer",
-          "icloud": "Apple only",
-          "selfhost": "Varies",
-          "manager": "Apple only"
+          "labelMobile": "6 منصات",
+          "uc": "الـ 6 كلها + نقل عبر الويب",
+          "icloud": "Apple فقط",
+          "selfhost": "يختلف حسب الحل",
+          "manager": "Apple فقط"
         },
         "e2e": {
-          "label": "Native Go core (no Electron) + AGPL-3.0",
-          "labelMobile": "Native & OSS",
-          "uc": "Go + Native UI · OSS",
-          "icloud": "Closed source",
-          "selfhost": "Often Electron/Web",
-          "manager": "Closed source"
+          "label": "نواة Go أصلية (بلا Electron) + رخصة AGPL-3.0",
+          "labelMobile": "أصلي ومفتوح",
+          "uc": "Go + واجهة أصلية · مفتوح المصدر",
+          "icloud": "مغلق المصدر",
+          "selfhost": "غالبًا Electron/ويب",
+          "manager": "مغلق المصدر"
         },
         "infra": {
-          "label": "Quick Panel, auto-tags & Go/Lua plugins",
-          "labelMobile": "Workspace",
-          "uc": "Built-in + 1-click plugins",
-          "icloud": "No history or UI",
-          "selfhost": "Basic sync only",
-          "manager": "No plugins or CLI"
+          "label": "اللوحة السريعة والوسوم التلقائية وإضافات Go/Lua",
+          "labelMobile": "مساحة العمل",
+          "uc": "مدمجة + إضافات بنقرة",
+          "icloud": "بلا سجل أو واجهة",
+          "selfhost": "مزامنة أساسية فقط",
+          "manager": "بلا إضافات أو CLI"
         },
         "history": {
-          "label": "Text, images, files & folders + 6-digit pickup",
-          "labelMobile": "Files & 6-digit",
-          "uc": "Folders + no-pair code",
-          "icloud": "No folders or codes",
-          "selfhost": "Partial",
-          "manager": "No 6-digit pickup"
+          "label": "نصوص وصور وملفات ومجلدات + رمز استلام من 6 أرقام",
+          "labelMobile": "ملفات و6 أرقام",
+          "uc": "مجلدات + رمز بلا اقتران",
+          "icloud": "بلا مجلدات أو رموز",
+          "selfhost": "جزئي",
+          "manager": "بلا رمز من 6 أرقام"
         },
         "noAccount": {
-          "label": "No sign-in required for local & P2P",
-          "labelMobile": "No Sign-in",
-          "uc": "6-digit + fingerprint",
-          "icloud": "Requires Apple ID",
-          "selfhost": "Server login",
-          "manager": "Requires Apple ID"
+          "label": "بلا تسجيل دخول للعمل المحلي وP2P",
+          "labelMobile": "بلا دخول",
+          "uc": "6 أرقام + بصمة",
+          "icloud": "يتطلب Apple ID",
+          "selfhost": "حساب خادم",
+          "manager": "يتطلب Apple ID"
         },
         "transport": {
-          "label": "P2P direct + optional encrypted offline relay",
-          "labelMobile": "P2P + Offline",
-          "uc": "Direct + Unic Cloud opt-in",
-          "icloud": "Nearby only",
-          "selfhost": "Server required",
-          "manager": "iCloud only"
+          "label": "P2P مباشر + ترحيل مشفّر اختياري عند عدم الاتصال",
+          "labelMobile": "P2P + أوفلاين",
+          "uc": "مباشر + Unic Cloud اختياري",
+          "icloud": "قريب المدى فقط",
+          "selfhost": "يتطلب خادمًا",
+          "manager": "iCloud فقط"
         },
         "price": {
-          "label": "Price",
-          "labelMobile": "Price",
-          "uc": "Free · AGPL-3.0",
-          "icloud": "Free",
-          "selfhost": "Server cost",
-          "manager": "$30/yr"
+          "label": "السعر",
+          "labelMobile": "السعر",
+          "uc": "مجاني · AGPL-3.0",
+          "icloud": "مجاني",
+          "selfhost": "تكلفة الخادم",
+          "manager": "30$/سنة"
         }
       },
-      "footnote": "Based on Unic architecture and public docs. Spot an inaccuracy? Open an issue on GitHub."
+      "footnote": "استنادًا إلى بنية Unic وتوثيقه العام. لاحظت عدم دقة؟ افتح بلاغًا على GitHub."
     },
     "howItWorks": {
-      "eyebrow": "QUICK START",
-      "title": "Up and running in 3 steps.",
-      "step1Title": "Download & install",
-      "step1Desc": "Grab the native installer for macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK, or CLI via npm i -g @uniclipboard/cli.",
-      "step2Title": "Use it right away",
-      "step2Desc": "Copy as usual, then press ⌘ ⌃ V (Ctrl Alt V on Windows/Linux) in any app to search history, preview items, and paste.",
-      "step3Title": "Pair a second device (optional)",
-      "step3Desc": "Open Devices → Add device for a 6-digit code, enter it on the second device, verify the matching fingerprint, and click Accept."
+      "eyebrow": "بداية سريعة",
+      "title": "جاهز للعمل في 3 خطوات.",
+      "step1Title": "نزّل وثبّت",
+      "step1Desc": "احصل على المثبّت الأصلي لأنظمة macOS (.dmg) أو Windows (.exe/.zip) أو Linux (.deb/.rpm/.AppImage) أو iOS أو ملف APK لأندرويد، أو ثبّت CLI عبر npm i -g @uniclipboard/cli.",
+      "step2Title": "ابدأ الاستخدام فورًا",
+      "step2Desc": "انسخ كالمعتاد، ثم اضغط ⌘ ⌃ V (أو Ctrl Alt V على Windows/Linux) في أي تطبيق للبحث في السجل ومعاينة العناصر ولصقها.",
+      "step3Title": "اقرن جهازًا ثانيًا (اختياري)",
+      "step3Desc": "افتح «الأجهزة ← إضافة جهاز» للحصول على رمز من 6 أرقام، وأدخله على الجهاز الثاني، وتحقّق من تطابق البصمة ثم انقر «قبول»."
     },
     "download": {
       "eyebrow": "تنزيل أحدث إصدار",
@@ -276,54 +276,54 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Common questions about Unic.",
-      "docsHelpLede": "Looking for CLI commands or plugin guides?",
-      "docsHelpCta": "Read the docs",
+      "title": "الأسئلة الشائعة حول Unic.",
+      "docsHelpLede": "تبحث عن أوامر CLI أو أدلة تطوير الإضافات؟",
+      "docsHelpCta": "قراءة التوثيق",
       "item1": {
-        "q": "Is Unic really native — no Electron?",
-        "a": "Yes. Unic is built on a lightweight Go core (unicd) with a native desktop UI. Closing the main window exits its process cleanly, and unicd can also run standalone on headless Linux servers."
+        "q": "هل Unic تطبيق أصلي حقًا دون Electron؟",
+        "a": "نعم. بُني Unic على نواة Go خفيفة (unicd) مع واجهة سطح مكتب أصلية. إغلاق النافذة الرئيسية يُنهي عمليتها بنظافة، ويمكن لـ unicd أيضًا العمل بشكل مستقل على خوادم Linux دون واجهة رسومية."
       },
       "item2": {
-        "q": "Do I need an account to use Unic?",
-        "a": "No. Local clipboard history, Quick Panel, plugins, and end-to-end encrypted P2P sync between paired devices work completely without signing in. You can optionally sign in to Unic Cloud to enable official Hybrid Relay for offline delivery."
+        "q": "هل أحتاج إلى حساب لاستخدام Unic؟",
+        "a": "لا. يعمل سجل الحافظة المحلي واللوحة السريعة والإضافات ومزامنة P2P المشفّرة من طرف إلى طرف بين الأجهزة المقترنة بالكامل دون تسجيل دخول. يمكنك اختياريًا تسجيل الدخول إلى Unic Cloud لتفعيل Hybrid Relay الرسمي للتسليم عند عدم الاتصال."
       },
       "item3": {
-        "q": "How does no-pairing 6-digit transfer work?",
-        "a": "Run `unic send \"temporary\"` (or send a file/folder). Unic prints a transfer link and, when available, a 6-digit pickup code. The receiver grabs it with `unic recv <code>` or via the browser — leaving zero device record."
+        "q": "كيف يعمل النقل برمز من 6 أرقام دون اقتران؟",
+        "a": "نفّذ `unic send \"temporary\"` (أو أرسل ملفًا/مجلدًا). يطبع Unic رابط نقل، وعند التوفر رمز استلام من 6 أرقام. يستلمه الطرف الآخر عبر `unic recv <code>` أو من المتصفح — دون حفظ أي سجل للجهاز."
       },
       "item4": {
-        "q": "What can Actions and Go / Lua plugins do?",
-        "a": "Actions operate non-destructively on any history item (transform text, strip styling, turn images or files into share links). You can install Go or Lua plugins in one click from Settings, or write your own."
+        "q": "ما الذي يمكن أن تفعله Actions وإضافات Go / Lua؟",
+        "a": "تعمل Actions بشكل غير إتلافي على أي عنصر في السجل (تحويل النص، إزالة التنسيق، تحويل الصور أو الملفات إلى روابط مشاركة). يمكنك تثبيت إضافات Go أو Lua بنقرة واحدة من الإعدادات أو كتابة إضافاتك الخاصة."
       },
       "item5": {
-        "q": "How do I install Unic on iOS and Android?",
-        "a": "iOS is available on the US App Store (and globally via TestFlight). Android is distributed as a direct APK from GitHub Releases. Desktop installers cover macOS, Windows, and Linux, and CLI installs via `npm install -g @uniclipboard/cli`.",
-        "downloadCta": "Open Downloads page"
+        "q": "كيف أثبّت Unic على iOS وAndroid؟",
+        "a": "تطبيق iOS متوفر في App Store الأمريكي (وعالميًا عبر TestFlight). ويُوزّع Android كملف APK مباشر من GitHub Releases. كما تتوفر مثبّتات سطح المكتب لأنظمة macOS وWindows وLinux، وتُثبّت CLI عبر `npm install -g @uniclipboard/cli`.",
+        "downloadCta": "فتح صفحة التنزيلات"
       },
       "item6": {
-        "q": "Can I migrate my history from UniClipboard v1?",
-        "a": "Yes. Unic imports your full v1 history — text, images, files, and tags — on first launch or anytime from Settings › Storage › Migrate from v1."
+        "q": "هل يمكنني ترحيل سجلي من UniClipboard v1؟",
+        "a": "نعم. يستورد Unic سجل v1 بالكامل — النصوص والصور والملفات والوسوم — عند التشغيل الأول أو في أي وقت من «الإعدادات › التخزين › الترحيل من v1»."
       },
       "item7": {
-        "q": "How is my privacy protected?",
-        "a": "Content is end-to-end encrypted between devices, and every new device requires fingerprint verification. Clipboard content, file paths, and device addresses are never written to logs. Anonymous diagnostics can be turned off anytime in Settings."
+        "q": "كيف تُحمى خصوصيتي؟",
+        "a": "يُشفّر المحتوى من طرف إلى طرف بين الأجهزة، ويتطلب كل جهاز جديد التحقق من البصمة. لا يُكتب محتوى الحافظة ولا مسارات الملفات ولا عناوين الأجهزة في ملفات السجل أبدًا. ويمكن إيقاف التشخيصات المجهولة في أي وقت من الإعدادات."
       },
       "item8": {
-        "q": "Can I use Unic in terminals, SSH, and shell scripts?",
-        "a": "Yes. The `unic` CLI lets you send text, files, or folders (`unic send --to all -f ./photos`), receive by 6-digit code (`unic recv 482913`), run Actions, and filter history directly from your terminal."
+        "q": "هل يمكنني استخدام Unic في الطرفية وSSH وسكربتات الصدفة؟",
+        "a": "نعم. تتيح لك أداة `unic` CLI إرسال النصوص أو الملفات أو المجلدات (`unic send --to all -f ./photos`)، والاستلام برمز من 6 أرقام (`unic recv 482913`)، وتشغيل Actions وتصفية السجل مباشرة من الطرفية."
       }
     },
     "finalCta": {
-      "title": "Make every copy more useful.",
-      "subtitle": "Native, local-first, and ready across all 6 platforms — no sign-in required.",
-      "primary": "Download Unic",
-      "secondary": "View on GitHub",
+      "title": "اجعل كل عملية نسخ أكثر فائدة.",
+      "subtitle": "أصلي، محلي أولًا، وجاهز عبر جميع المنصات الست — دون تسجيل دخول.",
+      "primary": "تنزيل Unic",
+      "secondary": "عرض على GitHub",
       "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
-      "versionPrefix": "Latest"
+      "versionPrefix": "الأحدث"
     },
     "footer": {
       "thanksTitle": "شكرًا",
-      "thanksDesc": "Native, local-first clipboard workspace & encrypted P2P sync. Open source under AGPL-3.0.",
+      "thanksDesc": "مساحة عمل أصلية للحافظة تعمل محليًا أولًا ومزامنة P2P مشفّرة. مفتوح المصدر برخصة AGPL-3.0.",
       "linksTitle": "روابط",
       "repo": "المستودع",
       "issues": "البلاغات",
@@ -413,16 +413,16 @@
       }
     },
     "why": {
-      "eyebrow": "WHY UNIC",
-      "title": "Great on one machine. Seamless across all.",
-      "c1Title": "Local-first workspace, 6-platform sync",
-      "c1Desc": "Fast history search, Quick Panel, auto-tags, and link previews out of the box — plus encrypted sync for text, images, files, and folders when you add more devices.",
-      "c2Title": "Truly native, no Electron",
-      "c2Desc": "Built with a Go core (unicd) and native desktop UI. Closing the main window exits its process, and unicd also runs standalone on headless servers.",
-      "c3Title": "No sign-in required",
-      "c3Desc": "Use local history and E2E encrypted P2P sync without an account. Optionally sign in to Unic Cloud for official Hybrid Relay offline delivery.",
-      "c4Title": "Extensible beyond copy-paste",
-      "c4Desc": "Run non-destructive Actions, install Go or Lua plugins in one click, and automate workflows with the unic CLI over terminals, SSH, and scripts."
+      "eyebrow": "لماذا UNIC",
+      "title": "رائع على جهاز واحد. وسلس عبر كل أجهزتك.",
+      "c1Title": "مساحة عمل محلية أولًا ومزامنة عبر 6 منصات",
+      "c1Desc": "بحث فوري في السجل ولوحة سريعة ووسوم تلقائية ومعاينات روابط جاهزة فورًا — بالإضافة إلى مزامنة مشفّرة للنصوص والصور والملفات والمجلدات عند إضافة أجهزة أخرى.",
+      "c2Title": "أصلي بالكامل، بلا Electron",
+      "c2Desc": "مبني بنواة Go (unicd) وواجهة سطح مكتب أصلية. إغلاق النافذة الرئيسية يُنهي عمليتها، كما يعمل unicd بشكل مستقل على الخوادم دون واجهة رسومية.",
+      "c3Title": "لا يتطلب تسجيل دخول",
+      "c3Desc": "استخدم السجل المحلي ومزامنة P2P المشفّرة من طرف إلى طرف دون حساب. ويمكنك اختياريًا تسجيل الدخول إلى Unic Cloud لتفعيل Hybrid Relay الرسمي للتسليم عند عدم الاتصال.",
+      "c4Title": "قابل للتوسيع إلى ما بعد النسخ واللصق",
+      "c4Desc": "شغّل إجراءات Actions غير الإتلافية، وثبّت إضافات Go أو Lua بنقرة واحدة، وأتمت سير عملك باستخدام unic CLI عبر الطرفية وSSH والسكربتات."
     }
   },
   "downloadPage": {

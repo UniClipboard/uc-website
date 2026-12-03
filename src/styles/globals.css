@@ -37,8 +37,8 @@
     var(--font-mono), "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-serif: var(--font-serif), "Times New Roman", serif;
   --font-pixel:
-    var(--font-pixel), var(--font-pixel-cjk), var(--font-mono), ui-monospace,
-    monospace;
+    var(--font-pixel), var(--font-pixel-cjk, var(--font-sans)),
+    var(--font-sans), var(--font-mono), ui-monospace, monospace;
 }
 
 :root {
@@ -176,7 +176,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-pixel), var(--font-pixel-cjk), var(--font-mono), monospace;
+  font-family:
+    var(--font-pixel), var(--font-pixel-cjk, var(--font-sans)),
+    var(--font-sans), var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -207,7 +209,9 @@
 }
 
 @utility font-pixel {
-  font-family: var(--font-pixel), var(--font-pixel-cjk), var(--font-mono), monospace;
+  font-family:
+    var(--font-pixel), var(--font-pixel-cjk, var(--font-sans)),
+    var(--font-sans), var(--font-mono), monospace;
 }
 
 /* Crisp 1-bit pixel-dot field for hero and feature backdrops */
@@ -606,15 +610,8 @@
   background-color: var(--shiki-dark-bg);
 }
 
-/* Native glyph coverage for mono-styled prose, while executable strings keep
-   their original left-to-right direction. No extra scripts preload on Latin. */
-:lang(ar),
-:lang(hi),
-:lang(ja),
-:lang(ko),
-:lang(zh-TW) {
-  --font-mono: var(--font-sans), ui-monospace, monospace;
-}
+/* Native glyph coverage while executable strings keep their original
+   left-to-right direction. No extra scripts preload on Latin. */
 html[dir="rtl"] {
   letter-spacing: normal;
 }
@@ -636,7 +633,8 @@ pre {
 }
 
 /* Unified pixel screen fonts: Fusion Pixel 12px on CJK locales (zero bytes
-   loaded on Latin pages), Pixelify Sans on Latin/Cyrillic. */
+   loaded on Latin pages), Pixelify Sans on Latin/Cyrillic, and clean fallback
+   sans fonts on scripts that cannot be pixelated (Arabic, Devanagari). */
 html:lang(zh-CN) body {
   --font-sans:
     var(--font-pixel-cjk), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC",
@@ -659,13 +657,21 @@ html:lang(ko) body {
   --font-sans:
     var(--font-pixel-cjk), "Apple SD Gothic Neo", "Malgun Gothic",
     "Noto Sans CJK KR", sans-serif;
+  --font-mono: var(--font-pixel-cjk), ui-monospace, monospace;
 }
 html:lang(ar) body {
   --font-sans:
-    "Geeza Pro", "Segoe UI", "Noto Sans Arabic", "Tahoma", sans-serif;
+    var(--font-fallback-sans), "Geeza Pro", "Segoe UI", "Noto Sans Arabic",
+    "Tahoma", sans-serif;
+  --font-mono:
+    var(--font-fallback-sans), "Geeza Pro", "Noto Sans Arabic", ui-monospace,
+    monospace;
 }
 html:lang(hi) body {
   --font-sans:
-    "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", "Mangal",
-    sans-serif;
+    var(--font-fallback-sans), "Kohinoor Devanagari", "Nirmala UI",
+    "Noto Sans Devanagari", "Mangal", sans-serif;
+  --font-mono:
+    var(--font-fallback-sans), "Kohinoor Devanagari", "Noto Sans Devanagari",
+    ui-monospace, monospace;
 }

@@ -17,10 +17,6 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    outputs:
-      website: ${{ steps.website.outputs.digest }}
-      scheduler: ${{ steps.scheduler.outputs.digest }}
-      maintenance: ${{ steps.maintenance.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
       - name: Download the public build snapshot
@@ -217,11 +213,33 @@ jobs:
       deployments: write
     steps:
       - uses: actions/checkout@v4
+      - name: Download verified image receipt
+        uses: actions/download-artifact@v4
+        with:
+          name: website-image-receipt
+          path: .deployment/receipt
+      - name: Prepare immutable image manifest from receipt
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          receipt = json.loads(Path('.deployment/receipt/image-receipt.json').read_text())
+          assert receipt['source'] == os.environ['SOURCE_SHA'], 'receipt source SHA mismatch'
+          images = {
+            'website': receipt['website'],
+            'scheduler': receipt['scheduler'],
+            'maintenance': receipt['maintenance'],
+          }
+          Path('.deployment/images.json').write_text(json.dumps(images) + '\n')
+          PY
       - uses: ./.github/actions/deploy
         with:
           app: website
           source: ${{ github.sha }}
-          images: '{"website":"ghcr.io/uniclipboard/uc-website@${{ needs.build.outputs.website }}","scheduler":"ghcr.io/uniclipboard/uc-website-scheduler@${{ needs.build.outputs.scheduler }}","maintenance":"ghcr.io/uniclipboard/uc-website-maintenance@${{ needs.build.outputs.maintenance }}"}'
+          images-file: .deployment/images.json
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           target: ${{ secrets.DEPLOY_TARGET }}
           port: ${{ secrets.DEPLOY_PORT }}

@@ -53,17 +53,11 @@ export function IosTestFlightCta({
         href={appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-foreground text-background inline-flex w-full items-center justify-between gap-3 rounded-[12px] px-4 py-3.5 transition-opacity hover:opacity-90 md:w-fit md:min-w-[320px]"
-        style={{ letterSpacing: "-0.005em" }}
+        className="bg-foreground text-background hover:bg-foreground/90 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors md:w-fit"
       >
-        <span
-          className="inline-flex items-center gap-2.5"
-          style={{ fontSize: 14.5, fontWeight: 600 }}
-        >
-          <GlyphIos size={15} />
-          {labels.appStoreCta}
-        </span>
-        <ArrowUpRight size={16} strokeWidth={2} />
+        <GlyphIos size={15} />
+        <span>{labels.appStoreCta}</span>
+        <ArrowUpRight size={15} strokeWidth={2} />
       </a>
 
       <div className="flex flex-col gap-2">
@@ -71,7 +65,7 @@ export function IosTestFlightCta({
           className="text-muted2"
           style={{
             fontFamily: "var(--font-mono)",
-            fontSize: 10.5,
+            fontSize: 11,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -79,14 +73,14 @@ export function IosTestFlightCta({
           {labels.shareLabel}
         </span>
         <div
-          className="bg-bg2 flex items-center gap-2 rounded-[10px] px-3 py-2.5"
+          className="bg-bg2 flex items-center gap-2 rounded-[10px] px-3.5 py-2.5"
           style={{ border: "1px solid var(--hair2)" }}
         >
           <code
             className="text-foreground min-w-0 flex-1 overflow-x-auto whitespace-nowrap [-webkit-overflow-scrolling:touch]"
             style={{
               fontFamily: "var(--font-mono)",
-              fontSize: 12.5,
+              fontSize: 13,
               lineHeight: 1.55,
               letterSpacing: "-0.005em",
             }}
@@ -98,7 +92,7 @@ export function IosTestFlightCta({
             onClick={onCopy}
             aria-label={copied ? labels.copied : labels.copy}
             title={copied ? labels.copied : labels.copy}
-            className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] transition-colors"
+            className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
           >
             {copied ? (
               <Check size={14} className="text-emerald-500" />
@@ -110,13 +104,13 @@ export function IosTestFlightCta({
       </div>
 
       <div
-        className="bg-bg2/60 flex flex-col gap-2.5 rounded-[12px] p-4"
+        className="bg-bg2/60 flex flex-col gap-3 rounded-[14px] p-5"
         style={{ border: "1px solid var(--hair2)" }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span
-            className="text-foreground"
-            style={{ fontSize: 13.5, fontWeight: 600 }}
+            className="text-foreground text-[15px] font-semibold"
+            style={{ letterSpacing: "-0.005em" }}
           >
             {labels.fallbackTitle}
           </span>
@@ -124,21 +118,14 @@ export function IosTestFlightCta({
             href={testFlightUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-border bg-card text-foreground hover:bg-foreground/5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors"
-            style={{ fontSize: 12.5, fontWeight: 500 }}
+            className="border-border bg-background text-foreground hover:bg-bg2 inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors"
           >
             <TestFlightGlyph />
             <span>{labels.joinCta}</span>
-            <ArrowUpRight size={13} strokeWidth={2} />
+            <ArrowUpRight size={14} strokeWidth={2} />
           </a>
         </div>
-        <p
-          className="text-muted-foreground"
-          style={{
-            fontSize: 12.5,
-            lineHeight: 1.55,
-          }}
-        >
+        <p className="text-muted-foreground text-sm leading-[1.6]">
           {labels.joinHint}
         </p>
       </div>

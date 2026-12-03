@@ -60,8 +60,8 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
       aria-label={labels.title}
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-[460px]"
     >
-      <div className="pixel-card bg-card/95 flex flex-col gap-2 p-3 backdrop-blur-md">
-        <div className="flex items-center gap-3">
+      <div className="pixel-card bg-card/95 flex flex-col gap-2.5 p-3.5 backdrop-blur-md">
+        <div className="flex items-center gap-2.5">
           <Image
             src="/favicon/apple-touch-icon.png"
             alt=""
@@ -71,10 +71,13 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
           />
 
           <div className="min-w-0 flex-1">
-            <p className="text-foreground truncate text-[14px] leading-tight font-semibold">
+            <p
+              className="text-foreground truncate text-[14.5px] leading-snug font-semibold"
+              style={{ letterSpacing: "-0.005em" }}
+            >
               {labels.title}
             </p>
-            <p className="text-muted-foreground mt-0.5 truncate text-[12px] leading-tight">
+            <p className="text-muted-foreground mt-0.5 truncate text-[13px] leading-snug">
               {labels.subtitle}
             </p>
           </div>
@@ -83,24 +86,24 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
             href={appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pixel-btn-primary inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-[12px] font-semibold"
+            className="pixel-btn-primary inline-flex shrink-0 items-center gap-1 px-3.5 py-2 text-sm font-medium"
           >
             <span>{labels.cta}</span>
-            <ArrowUpRight size={13} strokeWidth={2.2} />
+            <ArrowUpRight size={14} strokeWidth={2} />
           </a>
 
           <button
             type="button"
             onClick={onDismiss}
             aria-label={labels.dismiss}
-            className="border-border text-muted-foreground hover:border-foreground hover:text-foreground inline-flex size-7 shrink-0 cursor-pointer items-center justify-center border transition-colors"
+            className="pixel-box-soft bg-background text-muted-foreground hover:bg-bg2 hover:text-foreground inline-flex size-7 shrink-0 cursor-pointer items-center justify-center transition-none"
           >
             <X size={14} />
           </button>
         </div>
 
         <div
-          className="text-muted-foreground flex items-center justify-between gap-2 pt-2 text-[11.5px]"
+          className="text-muted-foreground flex items-center justify-between gap-2 pt-2.5 text-[13px]"
           style={{ borderTop: "1px solid var(--hair2)" }}
         >
           <span>{labels.fallbackPrefix}</span>
@@ -108,10 +111,10 @@ export function IosAppBanner({ appStoreUrl, testFlightUrl, labels }: Props) {
             href={testFlightUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground inline-flex shrink-0 items-center gap-1 font-medium underline decoration-[var(--muted2)] underline-offset-4 transition-colors hover:decoration-current"
+            className="text-foreground decoration-foreground/30 hover:decoration-foreground inline-flex shrink-0 items-center gap-1 font-medium underline underline-offset-4 transition-colors"
           >
             <span>{labels.fallbackCta}</span>
-            <ArrowUpRight size={11} />
+            <ArrowUpRight size={12} />
           </a>
         </div>
       </div>

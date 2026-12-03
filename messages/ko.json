@@ -46,22 +46,22 @@
       "try": "온라인 체험"
     },
     "hero": {
-      "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",
-      "title": "Make every copy",
-      "titleLine2": "more useful.",
+      "eyebrow": "UNIC · 네이티브 · GO 코어 · 비 ELECTRON",
+      "title": "모든 복사를",
+      "titleLine2": "더 유용하게.",
       "titleCopy": "{platform}에서 복사하고,",
       "titlePaste": "{platform}에서 붙여넣기.",
       "titleA11y": "한 기기에서 복사하고 다른 기기에서 붙여넣으세요. Mac, Windows, Linux, iPhone, Android를 지원합니다.",
-      "description": "Native, local-first clipboard workspace and encrypted P2P sync. Ready without signing in.",
-      "descriptionMobile": "Native clipboard workspace & encrypted P2P sync. Ready without signing in.",
+      "description": "네이티브, 로컬 우선 클립보드 워크스페이스와 암호화 P2P 동기화. 로그인 없이 바로 시작하세요.",
+      "descriptionMobile": "네이티브 클립보드 워크스페이스 및 암호화 P2P 동기화. 로그인 없이 바로 사용.",
       "mobileBadge": "휴대폰에서는 어떻게 사용하나요? →",
       "mobileBadgeIOS": "App Store에서 다운로드 →",
       "mobileBadgeAndroid": "Android 다운로드",
       "secondaryCta": "기술 백서",
       "starsSuffix": "GitHub에서",
       "starsFallback": "GitHub",
-      "free": "Go Native · No Electron",
-      "e2e": "E2E Encrypted · No Sign-in",
+      "free": "Go 네이티브 · 비 Electron",
+      "e2e": "E2E 암호화 · 로그인 불필요",
       "videoLabel": "unic — demo.mp4",
       "videoPlay": "데모 재생",
       "videoPause": "일시 정지",
@@ -70,11 +70,11 @@
       "videoOpen": "데모 보기",
       "videoClose": "동영상 닫기",
       "videoSourceYoutube": "YouTube",
-      "videoSourceBilibili": "Bilibili",
+      "videoSourceBilibili": "빌리빌리",
       "videoFallbackHint": "내장 플레이어를 사용할 수 없어 로컬 사본을 재생합니다.",
-      "tryCta": "Try 6-digit Web Transfer →",
+      "tryCta": "6자리 코드 웹 전송 체험하기 →",
       "iosBanner": {
-        "title": "UniClipboard for iOS",
+        "title": "iOS용 UniClipboard",
         "subtitle": "미국 App Store 출시",
         "cta": "설치",
         "fallbackPrefix": "미국 외 Apple 계정이신가요?",
@@ -83,151 +83,151 @@
       }
     },
     "features": {
-      "eyebrow": "UNIC WORKSPACE",
-      "title": "Everything you copy — searchable, organized, extensible, and everywhere.",
-      "moreEyebrow": "BUILT FOR DAILY FLOW",
-      "moreTitle": "Small details that make Unic feel native.",
+      "eyebrow": "UNIC 워크스페이스",
+      "title": "복사한 모든 것을 — 빠르게 검색하고, 자동으로 정리하며, 유연하게 확장하고 어디서나 동기화.",
+      "moreEyebrow": "매일의 흐름에 맞춘 설계",
+      "moreTitle": "네이티브 도구처럼 자연스러운 디테일.",
       "h1": {
-        "eyebrow": "01 — QUICK PANEL & SMART WORKSPACE",
-        "title": "Recall anything in milliseconds.",
-        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by #tag, @device, or /type, and paste cleanly.",
-        "b1Title": "Structured filters",
-        "b1Desc": "Combine keywords with #tag, @device, /type, and favorites — even search links by page title and summary.",
-        "b2Title": "Auto-tags & link cards",
-        "b2Desc": "Automatically detects URLs, colors, semver versions, UUIDs, and IPs (with custom regex rules) and builds rich link previews.",
-        "b3Title": "Paste your way",
-        "b3Desc": "Hit Enter to paste with formatting, or Shift+Enter to paste as plain text."
+        "eyebrow": "01 — 퀵 패널 및 스마트 워크스페이스",
+        "title": "몇 달 전 복사한 내용도 밀리초 만에 찾기.",
+        "lede": "어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 몇 달 치 기록을 검색하고 #태그, @기기, /유형으로 필터링해 깔끔하게 붙여넣으세요.",
+        "b1Title": "구조화된 필터",
+        "b1Desc": "키워드에 #태그, @기기, /유형, 즐겨찾기를 조합해 검색하세요. 복사한 링크는 페이지 제목과 요약으로도 찾을 수 있습니다.",
+        "b2Title": "자동 태그 및 링크 카드",
+        "b2Desc": "URL, 색상 코드, 시맨틱 버전, UUID, IP 주소를 자동으로 감지하고(사용자 지정 정규식 지원) 풍부한 링크 미리보기를 생성합니다.",
+        "b3Title": "원하는 방식으로 붙여넣기",
+        "b3Desc": "Enter를 누르면 서식을 유지해 붙여넣고, Shift+Enter를 누르면 서식을 제거한 일반 텍스트로 붙여넣습니다."
       },
       "h2": {
-        "eyebrow": "02 — SYNC, FOLDERS & 6-DIGIT PICKUP",
-        "title": "Pair in seconds — or send without pairing.",
-        "lede": "Sync text, rich text, images, files, and entire folders with directory structure preserved across all 6 platforms.",
-        "b1Title": "6-digit pairing + fingerprint",
-        "b1Desc": "Enter a 6-digit code, verify matching fingerprints on both devices, and accept. Removed devices lose access immediately.",
-        "b2Title": "No-pairing 6-digit pickup",
-        "b2Desc": "Run unic send to print a transfer link and 6-digit pickup code. The receiver grabs it via CLI or browser — no device record kept.",
-        "b3Title": "Direct P2P + optional Hybrid Relay",
-        "b3Desc": "Zero-login encrypted P2P by default; optionally enable Unic Cloud Hybrid Relay so offline devices receive encrypted items when back online."
+        "eyebrow": "02 — 동기화, 폴더 및 6자리 픽업 코드",
+        "title": "몇 초 만에 페어링 — 페어링 없이도 전송.",
+        "lede": "텍스트, 서식 있는 텍스트, 이미지, 파일은 물론 디렉터리 구조를 그대로 유지한 폴더 전체를 6개 플랫폼 전반에서 동기화합니다.",
+        "b1Title": "6자리 페어링 + 지문 확인",
+        "b1Desc": "6자리 코드를 입력하고 양쪽 기기에서 지문이 일치하는지 확인한 뒤 수락하세요. 제거된 기기는 즉시 접근 권한을 잃습니다.",
+        "b2Title": "페어링 없는 6자리 픽업 코드",
+        "b2Desc": "unic send를 실행하면 전송 링크와 6자리 픽업 코드가 출력됩니다. 받는 사람은 CLI나 브라우저로 바로 받을 수 있으며 기기 기록이 남지 않습니다.",
+        "b3Title": "직접 P2P + 선택형 하이브리드 릴레이",
+        "b3Desc": "기본은 로그인 없는 암호화 P2P 직접 동기화입니다. 필요시 Unic Cloud 하이브리드 릴레이를 켜면 오프라인 기기도 다시 연결될 때 암호화된 항목을 받을 수 있습니다."
       },
       "h3": {
-        "eyebrow": "03 — ACTIONS, PLUGINS & UNIC CLI",
-        "title": "Extend every item with Actions, Go/Lua plugins, and CLI.",
-        "lede": "Go far beyond plain copy-paste without leaving your keyboard or terminal.",
-        "b1Title": "Non-destructive Actions",
-        "b1Desc": "Transform text, strip styling, or turn images and files into share links without altering the original history entry.",
-        "b2Title": "One-click Go & Lua plugins",
-        "b2Desc": "Install community or custom Go & Lua plugins straight from Settings — including optional Text Tools for email tagging.",
-        "b3Title": "Full unic CLI & headless unicd",
-        "b3Desc": "Send files or folders, receive with a 6-digit code, run Actions, and filter history from terminals, SSH, or scripts."
+        "eyebrow": "03 — 액션, 플러그인 및 UNIC CLI",
+        "title": "액션, Go/Lua 플러그인, CLI로 모든 항목을 확장하세요.",
+        "lede": "키보드와 터미널을 벗어나지 않고 단순 복사·붙여넣기를 넘어선 워크플로를 만드세요.",
+        "b1Title": "비파괴 액션",
+        "b1Desc": "원본 기록 항목을 변경하지 않고 텍스트 변환, 서식 제거, 이미지·파일의 공유 링크 생성 등을 실행할 수 있습니다.",
+        "b2Title": "원클릭 Go / Lua 플러그인",
+        "b2Desc": "설정에서 커뮤니티 또는 사용자 지정 Go / Lua 플러그인을 원클릭으로 설치하세요. 이메일 자동 태깅을 위한 선택형 Text Tools도 제공합니다.",
+        "b3Title": "완전한 unic CLI 및 헤드리스 unicd",
+        "b3Desc": "터미널, SSH, 스크립트에서 파일·폴더 전송, 6자리 코드 수신, 액션 실행, 기록 필터링을 수행하고, unicd를 헤드리스로 실행할 수 있습니다."
       },
       "more": {
-        "f1Title": "Global Quick Panel",
-        "f1Desc": "⌘ ⌃ V on macOS, Ctrl Alt V on Windows & Linux — instant search and paste in any app.",
-        "f4Title": "Folders with structure",
-        "f4Desc": "Send entire directories across paired devices with full folder hierarchy preserved.",
-        "f6Title": "Go & Lua plugins",
-        "f6Desc": "One-click plugin install from Settings to add custom Actions and auto-taggers.",
-        "f5Title": "6-digit pickup code",
-        "f5Desc": "Share one-off text or files via link or 6-digit code — no pairing, no device record.",
-        "f7Title": "Go core, no Electron",
-        "f7Desc": "Native desktop UI backed by a lightweight Go daemon (unicd) that runs headless too.",
+        "f1Title": "전역 퀵 패널",
+        "f1Desc": "macOS는 ⌘ ⌃ V, Windows / Linux는 Ctrl Alt V — 어떤 앱에서든 즉시 검색하고 붙여넣기.",
+        "f4Title": "구조를 유지한 폴더 전송",
+        "f4Desc": "폴더 계층 구조를 그대로 보존해 페어링된 기기 간에 디렉터리 전체를 전송합니다.",
+        "f6Title": "Go / Lua 플러그인",
+        "f6Desc": "설정에서 원클릭으로 플러그인을 설치해 사용자 지정 액션과 자동 태거를 추가하세요.",
+        "f5Title": "6자리 픽업 코드",
+        "f5Desc": "일회성 텍스트나 파일을 링크나 6자리 코드로 공유하세요. 페어링도, 기기 기록도 남지 않습니다.",
+        "f7Title": "Go 코어, 비 Electron",
+        "f7Desc": "헤드리스로도 실행되는 가벼운 Go 데몬(unicd)과 네이티브 데스크톱 UI로 빠르고 가볍습니다.",
         "f9Title": "기록 보관 기간 설정",
         "f9Desc": "기본 30일이며 7일 또는 무기한으로 바꿀 수 있습니다. 기기나 종류별로 삭제하거나 언제든 전체 기록을 지울 수 있습니다.",
-        "f10Title": "Optional Hybrid Relay",
-        "f10Desc": "Local & P2P need zero login; opt in to Unic Cloud when you want encrypted offline delivery.",
-        "f11Title": "Plain-text paste",
-        "f11Desc": "Press Enter for rich formatting or Shift+Enter to strip styling cleanly on paste.",
-        "f12Title": "Zero-log privacy",
-        "f12Desc": "Clipboard content, file paths, and device addresses are never written to logs.",
-        "f13Title": "Smooth v1 migration",
-        "f13Desc": "Import your full UniClipboard v1 history — text, images, files, and tags — in one click."
+        "f10Title": "선택형 하이브리드 릴레이",
+        "f10Desc": "로컬과 P2P는 로그인 없이 사용하며, 암호화 오프라인 전달이 필요할 때만 Unic Cloud를 선택적으로 켤 수 있습니다.",
+        "f11Title": "일반 텍스트 붙여넣기",
+        "f11Desc": "Enter로 서식을 유지해 붙여넣거나 Shift+Enter로 스타일을 깔끔하게 제거해 붙여넣으세요.",
+        "f12Title": "제로 로그 프라이버시",
+        "f12Desc": "클립보드 내용, 파일 경로, 기기 주소는 로그에 절대 기록되지 않습니다.",
+        "f13Title": "매끄러운 v1 마이그레이션",
+        "f13Desc": "텍스트, 이미지, 파일, 태그까지 UniClipboard v1의 전체 기록을 원클릭으로 가져오세요."
       }
     },
     "comparison": {
-      "eyebrow": "COMPARE",
-      "title": "How Unic compares.",
-      "subtitle": "A native local-first workspace that also syncs across all 6 platforms — without Electron bloat or vendor lock-in.",
+      "eyebrow": "비교",
+      "title": "Unic과 다른 도구 비교.",
+      "subtitle": "6개 플랫폼 전체를 동기화하는 네이티브 로컬 우선 워크스페이스 — Electron의 무거움도, 생태계 종속도 없습니다.",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud Universal",
-        "selfhost": "Self-hosted Sync",
-        "manager": "Paid Mac Managers"
+        "icloud": "iCloud 범용 클립보드",
+        "selfhost": "자체 호스팅 동기화",
+        "manager": "유료 Mac 클립보드"
       },
       "toolsShort": {
         "uc": "Unic",
         "icloud": "iCloud",
-        "selfhost": "Self-host",
+        "selfhost": "자체 호스팅",
         "manager": "Paste"
       },
       "rows": {
         "crossPlatform": {
           "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "6 Platforms",
-          "uc": "All 6 + Web transfer",
-          "icloud": "Apple only",
-          "selfhost": "Varies",
-          "manager": "Apple only"
+          "labelMobile": "6개 플랫폼",
+          "uc": "6개 플랫폼 + 웹 전송",
+          "icloud": "Apple 전용",
+          "selfhost": "구현에 따라 다름",
+          "manager": "Apple 전용"
         },
         "e2e": {
-          "label": "Native Go core (no Electron) + AGPL-3.0",
-          "labelMobile": "Native & OSS",
-          "uc": "Go + Native UI · OSS",
-          "icloud": "Closed source",
-          "selfhost": "Often Electron/Web",
-          "manager": "Closed source"
+          "label": "네이티브 Go 코어(비 Electron) + AGPL-3.0",
+          "labelMobile": "네이티브 & 오픈 소스",
+          "uc": "Go + 네이티브 UI · OSS",
+          "icloud": "비공개 소스",
+          "selfhost": "주로 Electron/웹",
+          "manager": "비공개 소스"
         },
         "infra": {
-          "label": "Quick Panel, auto-tags & Go/Lua plugins",
-          "labelMobile": "Workspace",
-          "uc": "Built-in + 1-click plugins",
-          "icloud": "No history or UI",
-          "selfhost": "Basic sync only",
-          "manager": "No plugins or CLI"
+          "label": "퀵 패널, 자동 태그 및 Go/Lua 플러그인",
+          "labelMobile": "워크스페이스",
+          "uc": "내장 + 원클릭 플러그인",
+          "icloud": "기록·UI 없음",
+          "selfhost": "기본 동기화만",
+          "manager": "플러그인·CLI 없음"
         },
         "history": {
-          "label": "Text, images, files & folders + 6-digit pickup",
-          "labelMobile": "Files & 6-digit",
-          "uc": "Folders + no-pair code",
-          "icloud": "No folders or codes",
-          "selfhost": "Partial",
-          "manager": "No 6-digit pickup"
+          "label": "텍스트·이미지·파일·폴더 + 6자리 픽업 코드",
+          "labelMobile": "폴더 & 6자리 코드",
+          "uc": "폴더 + 무페어링 코드",
+          "icloud": "폴더·코드 미지원",
+          "selfhost": "부분 지원",
+          "manager": "6자리 픽업 코드 없음"
         },
         "noAccount": {
-          "label": "No sign-in required for local & P2P",
-          "labelMobile": "No Sign-in",
-          "uc": "6-digit + fingerprint",
-          "icloud": "Requires Apple ID",
-          "selfhost": "Server login",
-          "manager": "Requires Apple ID"
+          "label": "로컬 및 P2P 동기화 로그인 불필요",
+          "labelMobile": "로그인 불필요",
+          "uc": "6자리 코드 + 지문 확인",
+          "icloud": "Apple ID 필요",
+          "selfhost": "서버 로그인 필요",
+          "manager": "Apple ID 필요"
         },
         "transport": {
-          "label": "P2P direct + optional encrypted offline relay",
-          "labelMobile": "P2P + Offline",
-          "uc": "Direct + Unic Cloud opt-in",
-          "icloud": "Nearby only",
-          "selfhost": "Server required",
-          "manager": "iCloud only"
+          "label": "P2P 직접 연결 + 선택형 암호화 오프라인 릴레이",
+          "labelMobile": "P2P + 오프라인",
+          "uc": "직접 연결 + Unic Cloud 선택",
+          "icloud": "근거리만 지원",
+          "selfhost": "서버 필수",
+          "manager": "iCloud 전용"
         },
         "price": {
-          "label": "Price",
-          "labelMobile": "Price",
-          "uc": "Free · AGPL-3.0",
-          "icloud": "Free",
-          "selfhost": "Server cost",
-          "manager": "$30/yr"
+          "label": "가격",
+          "labelMobile": "가격",
+          "uc": "무료 · AGPL-3.0",
+          "icloud": "무료",
+          "selfhost": "서버 비용 발생",
+          "manager": "연 $30"
         }
       },
-      "footnote": "Based on Unic architecture and public docs. Spot an inaccuracy? Open an issue on GitHub."
+      "footnote": "Unic 아키텍처와 공개 문서를 바탕으로 정리했습니다. 정확하지 않은 내용이 있다면 GitHub에 이슈를 남겨 주세요."
     },
     "howItWorks": {
-      "eyebrow": "QUICK START",
-      "title": "Up and running in 3 steps.",
-      "step1Title": "Download & install",
-      "step1Desc": "Grab the native installer for macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK, or CLI via npm i -g @uniclipboard/cli.",
-      "step2Title": "Use it right away",
-      "step2Desc": "Copy as usual, then press ⌘ ⌃ V (Ctrl Alt V on Windows/Linux) in any app to search history, preview items, and paste.",
-      "step3Title": "Pair a second device (optional)",
-      "step3Desc": "Open Devices → Add device for a 6-digit code, enter it on the second device, verify the matching fingerprint, and click Accept."
+      "eyebrow": "빠른 시작",
+      "title": "3단계로 바로 시작하기.",
+      "step1Title": "다운로드 및 설치",
+      "step1Desc": "macOS(.dmg), Windows(.exe/.zip), Linux(.deb/.rpm/.AppImage), iOS, Android APK 네이티브 설치 파일을 받거나 npm i -g @uniclipboard/cli로 CLI를 설치하세요.",
+      "step2Title": "바로 사용하기",
+      "step2Desc": "평소처럼 복사한 뒤 어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 기록을 검색하고 미리 보고 붙여넣으세요.",
+      "step3Title": "두 번째 기기 페어링(선택)",
+      "step3Desc": "「기기 → 기기 추가」에서 6자리 코드를 받아 다른 기기에 입력하고, 지문이 일치하는지 확인한 뒤 「수락」을 클릭하세요."
     },
     "download": {
       "eyebrow": "최신 버전 다운로드",
@@ -276,54 +276,54 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Common questions about Unic.",
-      "docsHelpLede": "Looking for CLI commands or plugin guides?",
-      "docsHelpCta": "Read the docs",
+      "title": "Unic에 대해 자주 묻는 질문.",
+      "docsHelpLede": "CLI 명령어나 플러그인 가이드를 찾고 계신가요?",
+      "docsHelpCta": "문서 읽기",
       "item1": {
-        "q": "Is Unic really native — no Electron?",
-        "a": "Yes. Unic is built on a lightweight Go core (unicd) with a native desktop UI. Closing the main window exits its process cleanly, and unicd can also run standalone on headless Linux servers."
+        "q": "Unic은 정말 Electron 없는 네이티브 앱인가요?",
+        "a": "네. Unic은 가벼운 Go 코어(unicd)와 네이티브 데스크톱 UI로 제작되었습니다. 메인 창을 닫으면 UI 프로세스가 깔끔하게 종료되며, unicd는 헤드리스 Linux 서버에서도 단독으로 실행할 수 있습니다."
       },
       "item2": {
-        "q": "Do I need an account to use Unic?",
-        "a": "No. Local clipboard history, Quick Panel, plugins, and end-to-end encrypted P2P sync between paired devices work completely without signing in. You can optionally sign in to Unic Cloud to enable official Hybrid Relay for offline delivery."
+        "q": "Unic을 사용하려면 계정이 필요한가요?",
+        "a": "아니요. 로컬 클립보드 기록, 퀵 패널, 플러그인, 페어링된 기기 간 종단간 암호화 P2P 동기화는 모두 로그인 없이 사용할 수 있습니다. 오프라인 전달을 위한 공식 하이브리드 릴레이를 쓰고 싶을 때만 선택적으로 Unic Cloud에 로그인하면 됩니다."
       },
       "item3": {
-        "q": "How does no-pairing 6-digit transfer work?",
-        "a": "Run `unic send \"temporary\"` (or send a file/folder). Unic prints a transfer link and, when available, a 6-digit pickup code. The receiver grabs it with `unic recv <code>` or via the browser — leaving zero device record."
+        "q": "페어링 없는 6자리 코드 전송은 어떻게 작동하나요?",
+        "a": "`unic send \"temporary\"`를 실행하거나 파일·폴더를 전송하면 Unic이 전송 링크와(가능한 경우) 6자리 픽업 코드를 출력합니다. 받는 사람은 `unic recv <code>` 또는 브라우저로 바로 받을 수 있으며 기기 기록이 남지 않습니다."
       },
       "item4": {
-        "q": "What can Actions and Go / Lua plugins do?",
-        "a": "Actions operate non-destructively on any history item (transform text, strip styling, turn images or files into share links). You can install Go or Lua plugins in one click from Settings, or write your own."
+        "q": "액션과 Go / Lua 플러그인으로 무엇을 할 수 있나요?",
+        "a": "액션은 원본 기록을 바꾸지 않고 텍스트 변환, 서식 제거, 이미지·파일의 공유 링크 생성 등을 비파괴적으로 수행합니다. 설정에서 Go 또는 Lua 플러그인을 원클릭으로 설치하거나 직접 작성할 수도 있습니다."
       },
       "item5": {
-        "q": "How do I install Unic on iOS and Android?",
-        "a": "iOS is available on the US App Store (and globally via TestFlight). Android is distributed as a direct APK from GitHub Releases. Desktop installers cover macOS, Windows, and Linux, and CLI installs via `npm install -g @uniclipboard/cli`.",
-        "downloadCta": "Open Downloads page"
+        "q": "iOS와 Android에는 어떻게 설치하나요?",
+        "a": "iOS는 미국 App Store(전 세계에서는 TestFlight)에서 이용할 수 있습니다. Android는 GitHub Releases에서 APK를 직접 배포합니다. 데스크톱 설치 파일은 macOS, Windows, Linux를 지원하며 CLI는 `npm install -g @uniclipboard/cli`로 설치합니다.",
+        "downloadCta": "다운로드 페이지 열기"
       },
       "item6": {
-        "q": "Can I migrate my history from UniClipboard v1?",
-        "a": "Yes. Unic imports your full v1 history — text, images, files, and tags — on first launch or anytime from Settings › Storage › Migrate from v1."
+        "q": "UniClipboard v1의 기록을 이전할 수 있나요?",
+        "a": "네. 첫 실행 시 또는 언제든 「설정 › 저장소 › v1에서 마이그레이션」에서 텍스트, 이미지, 파일, 태그를 포함한 v1 전체 기록을 가져올 수 있습니다."
       },
       "item7": {
-        "q": "How is my privacy protected?",
-        "a": "Content is end-to-end encrypted between devices, and every new device requires fingerprint verification. Clipboard content, file paths, and device addresses are never written to logs. Anonymous diagnostics can be turned off anytime in Settings."
+        "q": "개인정보와 보안은 어떻게 보호되나요?",
+        "a": "기기 간 콘텐츠는 종단간 암호화되며, 새 기기를 추가할 때마다 지문 확인이 필요합니다. 클립보드 내용, 파일 경로, 기기 주소는 로그에 절대 기록되지 않습니다. 익명 진단 데이터도 설정에서 언제든 끌 수 있습니다."
       },
       "item8": {
-        "q": "Can I use Unic in terminals, SSH, and shell scripts?",
-        "a": "Yes. The `unic` CLI lets you send text, files, or folders (`unic send --to all -f ./photos`), receive by 6-digit code (`unic recv 482913`), run Actions, and filter history directly from your terminal."
+        "q": "터미널, SSH, 셸 스크립트에서도 사용할 수 있나요?",
+        "a": "네. `unic` CLI를 통해 터미널에서 바로 텍스트·파일·폴더 전송(`unic send --to all -f ./photos`), 6자리 코드 수신(`unic recv 482913`), 액션 실행, 기록 필터링을 수행할 수 있습니다."
       }
     },
     "finalCta": {
-      "title": "Make every copy more useful.",
-      "subtitle": "Native, local-first, and ready across all 6 platforms — no sign-in required.",
-      "primary": "Download Unic",
-      "secondary": "View on GitHub",
+      "title": "모든 복사를 더 유용하게.",
+      "subtitle": "네이티브, 로컬 우선, 6개 플랫폼 지원 — 로그인 없이 바로 시작하세요.",
+      "primary": "Unic 다운로드",
+      "secondary": "GitHub에서 보기",
       "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
-      "versionPrefix": "Latest"
+      "versionPrefix": "최신"
     },
     "footer": {
       "thanksTitle": "감사합니다",
-      "thanksDesc": "Native, local-first clipboard workspace & encrypted P2P sync. Open source under AGPL-3.0.",
+      "thanksDesc": "네이티브, 로컬 우선 클립보드 워크스페이스 및 암호화 P2P 동기화. AGPL-3.0 오픈 소스.",
       "linksTitle": "링크",
       "repo": "저장소",
       "issues": "이슈",
@@ -333,7 +333,7 @@
       "contactTitle": "문의",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
-      "bilibili": "Bilibili · @mkdir700",
+      "bilibili": "빌리빌리 · @mkdir700",
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
@@ -413,16 +413,16 @@
       }
     },
     "why": {
-      "eyebrow": "WHY UNIC",
-      "title": "Great on one machine. Seamless across all.",
-      "c1Title": "Local-first workspace, 6-platform sync",
-      "c1Desc": "Fast history search, Quick Panel, auto-tags, and link previews out of the box — plus encrypted sync for text, images, files, and folders when you add more devices.",
-      "c2Title": "Truly native, no Electron",
-      "c2Desc": "Built with a Go core (unicd) and native desktop UI. Closing the main window exits its process, and unicd also runs standalone on headless servers.",
-      "c3Title": "No sign-in required",
-      "c3Desc": "Use local history and E2E encrypted P2P sync without an account. Optionally sign in to Unic Cloud for official Hybrid Relay offline delivery.",
-      "c4Title": "Extensible beyond copy-paste",
-      "c4Desc": "Run non-destructive Actions, install Go or Lua plugins in one click, and automate workflows with the unic CLI over terminals, SSH, and scripts."
+      "eyebrow": "왜 UNIC인가요",
+      "title": "한 대에서도 뛰어나고, 여러 대에선 매끄럽게.",
+      "c1Title": "로컬 우선 워크스페이스 + 6개 플랫폼 동기화",
+      "c1Desc": "빠른 기록 검색, 퀵 패널, 자동 태그, 링크 미리보기를 기본 제공하며, 기기를 추가하면 텍스트·이미지·파일·폴더를 암호화 동기화합니다.",
+      "c2Title": "진짜 네이티브, 비 Electron",
+      "c2Desc": "Go 코어(unicd)와 네이티브 데스크톱 UI로 제작되었습니다. 메인 창을 닫으면 프로세스가 종료되며, unicd는 헤드리스 서버에서도 단독 실행됩니다.",
+      "c3Title": "로그인 불필요",
+      "c3Desc": "계정 없이 로컬 기록과 E2E 암호화 P2P 동기화를 사용하세요. 오프라인 전달이 필요할 때만 선택적으로 Unic Cloud 공식 하이브리드 릴레이를 이용할 수 있습니다.",
+      "c4Title": "복사·붙여넣기를 넘어선 확장성",
+      "c4Desc": "비파괴 액션을 실행하고 Go / Lua 플러그인을 원클릭으로 설치하며, unic CLI로 터미널·SSH·스크립트 워크플로를 자동화하세요."
     }
   },
   "downloadPage": {

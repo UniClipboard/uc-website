@@ -1,10 +1,10 @@
 "use client";
 
-import { Play } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
 import { HeroVideoModal, type HeroVideoSource } from "../HeroVideoModal";
+import { PixelPlay } from "../PixelArt";
 
 type Props = {
   playLabel: string;
@@ -47,11 +47,9 @@ export function HeroVideoMobile({
             openModal();
           }
         }}
-        className="relative w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#0A0A0A]"
+        className="pixel-card relative w-full cursor-pointer overflow-hidden bg-[#0A0A0A]"
         style={{
           aspectRatio: "16 / 9",
-          boxShadow:
-            "0 18px 38px -18px rgba(10,10,10,0.28), 0 0 0 1px rgba(10,10,10,0.08)",
         }}
       >
         <Image
@@ -69,7 +67,7 @@ export function HeroVideoMobile({
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
           style={{
             background:
-              "radial-gradient(60% 70% at 50% 50%, rgba(0,0,0,0.18), rgba(0,0,0,0.36))",
+              "radial-gradient(60% 70% at 50% 50%, rgba(0,0,0,0.16), rgba(0,0,0,0.34))",
           }}
         >
           <button
@@ -79,23 +77,13 @@ export function HeroVideoMobile({
               openModal();
             }}
             aria-label={playLabel}
-            className="pointer-events-auto inline-flex items-center justify-center rounded-full"
+            className="pixel-btn-light pointer-events-auto inline-flex items-center justify-center"
             style={{
-              width: 56,
-              height: 56,
-              background: "rgba(255,255,255,0.96)",
-              color: "#0A0A0A",
-              boxShadow:
-                "0 10px 28px -8px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.6) inset",
-              backdropFilter: "blur(8px)",
+              width: 52,
+              height: 52,
             }}
           >
-            <Play
-              size={18}
-              fill="#0A0A0A"
-              stroke="#0A0A0A"
-              style={{ marginLeft: 2 }}
-            />
+            <PixelPlay size={16} />
           </button>
         </div>
       </div>

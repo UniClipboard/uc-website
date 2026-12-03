@@ -94,13 +94,13 @@ function QuickPanel({
   reduce: boolean;
 }) {
   return (
-    <div className="border-border bg-background relative flex flex-col overflow-hidden rounded-lg border shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+    <div className="border-border bg-background relative flex flex-col overflow-hidden border shadow-[2px_2px_0_var(--pixel-shadow)]">
       {/* Window chrome */}
       <div className="border-border/70 flex items-center justify-between border-b px-2.5 py-1">
         <div className="flex shrink-0 gap-[3px]">
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
-          <span className="bg-hair2 size-1 rounded-full" />
+          <span className="bg-foreground/40 size-1.5" />
+          <span className="bg-foreground/20 size-1.5" />
+          <span className="bg-hair2 size-1.5" />
         </div>
         <span
           className="text-muted2 text-[7.5px] tracking-[0.12em] uppercase"
@@ -159,7 +159,7 @@ function QuickPanel({
 function Kbd({ children }: { children: string }) {
   return (
     <span
-      className="border-border bg-bg2 text-muted shrink-0 rounded-[3px] border px-1 py-px text-[8px] tracking-wide"
+      className="border-border bg-bg2 text-muted shrink-0 border px-1 py-px text-[8px] tracking-wide shadow-[0_2px_0_var(--border)]"
       style={monoStyle}
     >
       {children}
@@ -171,12 +171,12 @@ function ResultRow({ item, active }: { item: Item; active: boolean }) {
   const { Icon, title, time } = item;
 
   return (
-    <div className="relative flex items-center gap-2 rounded px-2 py-1">
+    <div className="relative flex items-center gap-2 px-2 py-1">
       {active && (
         <motion.span
           aria-hidden
           layoutId="qp-bg"
-          className="bg-bg2 absolute inset-0 rounded"
+          className="bg-bg2 absolute inset-0"
           transition={{ type: "spring", stiffness: 420, damping: 32 }}
         />
       )}
@@ -184,7 +184,7 @@ function ResultRow({ item, active }: { item: Item; active: boolean }) {
         <motion.span
           aria-hidden
           layoutId="qp-bar"
-          className="bg-foreground/85 absolute top-1.5 bottom-1.5 left-0 w-[2px] rounded-full"
+          className="bg-foreground/85 absolute top-1 bottom-1 left-0 w-[3px]"
           transition={{ type: "spring", stiffness: 420, damping: 32 }}
         />
       )}
@@ -207,7 +207,7 @@ function ResultRow({ item, active }: { item: Item; active: boolean }) {
       {active && (
         <motion.span
           layoutId="qp-enter"
-          className="border-border/70 bg-background text-muted2 relative shrink-0 rounded-[3px] border px-1 py-px text-[8px]"
+          className="border-border/70 bg-background text-muted2 relative shrink-0 border px-1 py-px text-[8px]"
           style={monoStyle}
           transition={{ type: "spring", stiffness: 420, damping: 32 }}
         >
@@ -220,8 +220,8 @@ function ResultRow({ item, active }: { item: Item; active: boolean }) {
 
 function CliRow({ reduce }: { reduce: boolean }) {
   return (
-    <div className="border-border bg-background flex items-center gap-2.5 rounded-md border border-dashed px-2.5 py-1.5">
-      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center rounded-md border">
+    <div className="border-border bg-background flex items-center gap-2.5 border border-dashed px-2.5 py-1.5">
+      <div className="bg-bg2 border-border/60 flex size-6 shrink-0 items-center justify-center border">
         <Terminal className="text-muted size-3" strokeWidth={1.6} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

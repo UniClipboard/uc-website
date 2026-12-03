@@ -1,8 +1,9 @@
-import { Check, Minus, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { AnimateIn } from "./AnimateIn";
+import { BrandLogo } from "./BrandLogo";
+import { PixelCheck, PixelCross, PixelMinus } from "./PixelArt";
 
 type Verdict = "yes" | "no" | "partial" | "neutral";
 
@@ -76,37 +77,37 @@ function VerdictGlyph({ verdict }: { verdict: Verdict }) {
     return (
       <span
         aria-hidden
-        className="inline-flex size-[18px] items-center justify-center rounded-full"
+        className="border-foreground inline-flex size-[20px] items-center justify-center border-2"
         style={{
           background: "var(--foreground)",
           color: "var(--background)",
         }}
       >
-        <Check size={11} strokeWidth={2.5} />
+        <PixelCheck size={11} />
       </span>
     );
   if (verdict === "no")
     return (
       <span
         aria-hidden
-        className="border-border bg-bg2 text-muted2 inline-flex size-[18px] items-center justify-center rounded-full border"
+        className="border-foreground/40 bg-bg2 text-muted2 inline-flex size-[20px] items-center justify-center border-2"
       >
-        <X size={11} strokeWidth={2.2} />
+        <PixelCross size={10} />
       </span>
     );
   if (verdict === "partial")
     return (
       <span
         aria-hidden
-        className="border-border bg-bg2 text-muted inline-flex size-[18px] items-center justify-center rounded-full border"
+        className="border-foreground/50 bg-bg2 text-foreground/70 inline-flex size-[20px] items-center justify-center border-2"
       >
-        <Minus size={11} strokeWidth={2.2} />
+        <PixelMinus size={10} />
       </span>
     );
   return (
     <span
       aria-hidden
-      className="text-muted2 inline-flex size-[18px] items-center justify-center"
+      className="text-muted2 inline-flex size-[20px] items-center justify-center"
     >
       ·
     </span>
@@ -159,7 +160,7 @@ export async function ComparisonSection() {
   return (
     <section
       id="compare"
-      className="border-border bg-background border-b py-[72px] md:py-[100px]"
+      className="border-border bg-background border-b border-dashed py-[72px] md:py-[100px]"
     >
       <div className="landing-shell">
         <AnimateIn variant="fade-in" duration={0.5}>
@@ -196,7 +197,7 @@ export async function ComparisonSection() {
 
         {/* Desktop table */}
         <AnimateIn delay={0.14} duration={0.6}>
-          <div className="border-border bg-card hidden overflow-hidden rounded-[18px] border md:block">
+          <div className="pixel-card bg-card hidden overflow-hidden md:block">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-border bg-bg2 border-b">
@@ -245,11 +246,11 @@ export async function ComparisonSection() {
                     {tools.map((tool) => (
                       <td
                         key={tool}
-                        className="px-5 py-4"
-                        style={{
-                          background:
-                            tool === "uc" ? "var(--bg2)" : "transparent",
-                        }}
+                        className={
+                          tool === "uc"
+                            ? "pixel-checker-subtle border-foreground/20 border-x px-5 py-4"
+                            : "px-5 py-4"
+                        }
                       >
                         <Cell
                           verdict={row.verdicts[tool]}
@@ -267,7 +268,7 @@ export async function ComparisonSection() {
 
         {/* Mobile: compact verdict matrix */}
         <AnimateIn variant="fade-up" duration={0.5} className="md:hidden">
-          <div className="border-border bg-card overflow-hidden rounded-[14px] border">
+          <div className="pixel-card bg-card overflow-hidden">
             <div
               className="grid"
               style={{
@@ -379,7 +380,10 @@ function ToolHeader({
         width: "18%",
       }}
     >
-      {label}
+      <span className="inline-flex items-center gap-2">
+        {highlight && <BrandLogo size={16} variant="glyph" blink />}
+        <span>{label}</span>
+      </span>
     </th>
   );
 }

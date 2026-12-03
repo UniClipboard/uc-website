@@ -19,7 +19,8 @@ function detectTarget(): DetectedTarget {
   if (typeof navigator === "undefined") return "default";
   const ua = (navigator.userAgent || "").toLowerCase();
   const plat = (navigator.platform || "").toLowerCase();
-  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat))
+  const isIPadOS = plat === "macintel" && (navigator.maxTouchPoints ?? 0) > 1;
+  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat) || isIPadOS)
     return "ios";
   if (/android/.test(ua)) return "android";
   return "default";

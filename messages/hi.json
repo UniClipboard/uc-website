@@ -55,7 +55,7 @@
       "description": "टेक्स्ट, तस्वीरें और फ़ाइलें सिर्फ़ आपके अपने डिवाइसों के बीच जाती हैं। न खाता, न कोई सर्वर चलाने का झंझट।",
       "descriptionMobile": "टेक्स्ट, तस्वीरें और फ़ाइलें, एंड-टू-एंड एन्क्रिप्टेड। खाते की ज़रूरत नहीं।",
       "mobileBadge": "मेरे फ़ोन पर यह कैसे काम करता है? →",
-      "mobileBadgeIOS": "TestFlight पर iOS बीटा से जुड़ें →",
+      "mobileBadgeIOS": "App Store से डाउनलोड करें →",
       "mobileBadgeAndroid": "Android डाउनलोड करें",
       "secondaryCta": "तकनीकी श्वेतपत्र",
       "starsSuffix": "GitHub पर",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "एम्बेड किया गया प्लेयर उपलब्ध नहीं है — स्थानीय कॉपी चलाई जा रही है।",
-      "tryCta": "अपने ब्राउज़र में आज़माएँ →"
+      "tryCta": "अपने ब्राउज़र में आज़माएँ →",
+      "iosBanner": {
+        "title": "iOS के लिए UniClipboard",
+        "subtitle": "US App Store पर उपलब्ध",
+        "cta": "इंस्टॉल करें",
+        "fallbackPrefix": "US के बाहर का Apple Account है?",
+        "fallbackCta": "TestFlight का उपयोग करें",
+        "dismiss": "iOS ऐप बैनर बंद करें"
+      }
     },
     "features": {
       "eyebrow": "सुविधाएँ",
@@ -97,7 +105,7 @@
         "b1Title": "तीन डेस्कटॉप प्लैटफ़ॉर्म",
         "b1Desc": "Mac, Windows और Linux — तेज़ शुरुआत, कम संसाधन खपत, मेन्यू बार या सिस्टम ट्रे में मौजूद।",
         "b2Title": "iOS और Android ऐप",
-        "b2Desc": "iOS का सार्वजनिक बीटा TestFlight पर; Android सीधे डाउनलोड करें।",
+        "b2Desc": "iOS अब US App Store पर उपलब्ध है (अन्य क्षेत्रों के लिए TestFlight विकल्प); Android सीधे APK डाउनलोड के रूप में।",
         "b3Title": "जब चाहें, केवल LAN मोड",
         "b3Desc": "एक स्विच से सारा ट्रैफ़िक आपके स्थानीय नेटवर्क पर रहता है और रिले बंद हो जाता है।"
       },
@@ -225,7 +233,7 @@
       "eyebrow": "नवीनतम संस्करण डाउनलोड करें",
       "title": "अपना प्लैटफ़ॉर्म चुनें।",
       "description": "हमने आपका प्लैटफ़ॉर्म पहचान लिया है। ज़रूरत हो तो नीचे दूसरा चुनें। हर इंस्टॉलर में आवश्यक OS पहले ही बताया गया है।",
-      "descriptionMobile": "iPhone पर TestFlight इस्तेमाल करें, Android पर APK सीधे लगाएँ, और Mac, Windows व Linux के लिए साइन किए गए इंस्टॉलर पाएँ।",
+      "descriptionMobile": "iPhone पर US App Store से (या अन्य क्षेत्रों में TestFlight से) इंस्टॉल करें, Android पर APK सीधे लगाएँ, और Mac, Windows व Linux के लिए साइन किए गए इंस्टॉलर पाएँ।",
       "mobileAndroidAllArchs": "सभी आर्किटेक्चर देखें",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "डेस्कटॉप इंस्टॉलर कंप्यूटर पर चलते हैं। लिंक अपने कंप्यूटर को भेजें और वहाँ आगे बढ़ें।",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "सार्वजनिक बीटा · TestFlight",
+      "iosBetaBadge": "US App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "क्या iOS और Android का समर्थन है?",
-        "a": "हाँ — iOS और Android के नेटिव ऐप डेस्कटॉप वाले उसी सिंक इंजन पर चलते हैं, अलग-अलग नेटवर्कों में सिंक समेत। iOS का सार्वजनिक बीटा TestFlight पर है; Android का APK सीधे डाउनलोड करें। ऐप नहीं लगाना चाहते? SyncClipboard प्रोटोकॉल वाले क्लाइंट भी काम करते हैं।",
-        "downloadCta": "डाउनलोड पेज पर iOS बीटा और Android APK पाएँ →"
+        "a": "हाँ — डेस्कटॉप जैसा ही सिंक इंजन इस्तेमाल करने वाले नेटिव iOS और Android ऐप उपलब्ध हैं, जिनमें क्रॉस-नेटवर्क सिंक भी शामिल है। iOS ऐप US App Store पर उपलब्ध है (अन्य क्षेत्रों के लिए TestFlight विकल्प के साथ) और Android सीधे APK डाउनलोड के रूप में मिलता है। अगर आप ऐप इंस्टॉल नहीं करना चाहते, तो SyncClipboard प्रोटोकॉल वाले क्लाइंट भी काम करते हैं।",
+        "downloadCta": "डाउनलोड पेज से iOS ऐप और Android APK प्राप्त करें →"
       },
       "item6": {
         "q": "क्या AGPL-3.0 कंपनी के भीतर इस्तेमाल को प्रभावित करता है?",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "सार्वजनिक बीटा · TestFlight",
+      "iosBetaBadge": "US App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "आधुनिक 64-बिट Android फ़ोन — सबसे अच्छा प्रदर्शन और सबसे छोटा आकार। संदेह हो तो यही चुनें।",
@@ -461,13 +469,15 @@
       "blockMacDescription": "macOS 12 Monterey और बाद के संस्करणों के लिए साइन किया गया और नोटराइज़्ड।",
       "blockWinDescription": "Windows 10 और 11 के लिए Authenticode-साइन किया गया इंस्टॉलर, साथ में बिना इंस्टॉल चलने वाली पोर्टेबल .zip फ़ाइल।",
       "blockLinuxDescription": "अपने Linux वितरण और प्रोसेसर आर्किटेक्चर के लिए पैकेज चुनें।",
-      "blockIosDescription": "iOS ऐप TestFlight पर सार्वजनिक बीटा में है। नीचे का आमंत्रण लिंक अपने iPhone या iPad पर खोलें।",
+      "blockIosDescription": "iPhone और iPad के लिए US App Store पर उपलब्ध है। यदि आपका Apple Account किसी अन्य क्षेत्र का है, तो आप नीचे TestFlight के माध्यम से इंस्टॉल कर सकते हैं।",
       "blockAndroidDescription": "साइन किया गया APK। आधुनिक Android फ़ोन पर सीधे इंस्टॉल करें।",
       "detectedBadge": "पहचाना गया",
       "iosTestFlight": {
-        "joinCta": "TestFlight बीटा से जुड़ें",
-        "joinHint": "अगर TestFlight नहीं है, तो पहले App Store से Apple का TestFlight ऐप इंस्टॉल करें।",
-        "shareLabel": "कंप्यूटर पर हैं? फ़ोन के लिए लिंक कॉपी करें",
+        "appStoreCta": "US App Store से डाउनलोड करें",
+        "fallbackTitle": "US Apple Account नहीं है?",
+        "joinCta": "TestFlight से इंस्टॉल करें",
+        "joinHint": "यदि आपके क्षेत्र में US App Store उपलब्ध नहीं है, तो हमारे पब्लिक TestFlight आमंत्रण का उपयोग करें। यदि आपके पास TestFlight नहीं है, तो पहले App Store से Apple का TestFlight ऐप इंस्टॉल करें।",
+        "shareLabel": "डेस्कटॉप पर हैं? App Store लिंक अपने फ़ोन पर कॉपी करें",
         "copy": "लिंक कॉपी करें",
         "copied": "कॉपी हुआ"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 या नया (TestFlight सार्वजनिक बीटा)",
+          "minOS": "iOS 16 या नया (US App Store / TestFlight)",
           "arch": "iPhone / iPad (Apple Silicon)",
           "memory": "—",
           "disk": "≈ 30 MB"

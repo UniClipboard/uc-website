@@ -55,7 +55,7 @@
       "description": "تنتقل النصوص والصور والملفات بين أجهزتك أنت فقط. بلا حساب، وبلا خادم عليك تشغيله.",
       "descriptionMobile": "نصوص وصور وملفات، مشفّرة من طرف إلى طرف. لا حاجة إلى حساب.",
       "mobileBadge": "كيف يعمل على هاتفي؟ →",
-      "mobileBadgeIOS": "انضم إلى نسخة iOS التجريبية على TestFlight →",
+      "mobileBadgeIOS": "التنزيل من App Store ←",
       "mobileBadgeAndroid": "تنزيل Android",
       "secondaryCta": "الورقة التقنية",
       "starsSuffix": "على GitHub",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "المشغّل المضمّن غير متاح — تُشغّل النسخة المحلية.",
-      "tryCta": "جرّبه في متصفحك →"
+      "tryCta": "جرّبه في متصفحك →",
+      "iosBanner": {
+        "title": "UniClipboard لنظام iOS",
+        "subtitle": "متوفر في App Store الأمريكي",
+        "cta": "تثبيت",
+        "fallbackPrefix": "حساب Apple الخاص بك من منطقة أخرى؟",
+        "fallbackCta": "استخدم TestFlight",
+        "dismiss": "إغلاق شريط تطبيق iOS"
+      }
     },
     "features": {
       "eyebrow": "المزايا",
@@ -97,7 +105,7 @@
         "b1Title": "ثلاث منصات مكتبية",
         "b1Desc": "Mac وWindows وLinux — تشغيل سريع واستهلاك خفيف للموارد، من شريط القوائم أو علبة النظام.",
         "b2Title": "تطبيقات iOS وAndroid",
-        "b2Desc": "iOS في نسخة تجريبية عامة على TestFlight، وAndroid للتنزيل المباشر.",
+        "b2Desc": "تطبيق iOS على App Store الأمريكي (مع بديل TestFlight للمناطق الأخرى)؛ وتطبيق Android بتنزيل مباشر لملف APK.",
         "b3Title": "الشبكة المحلية فقط متى أردت",
         "b3Desc": "زر واحد يُبقي كل حركة البيانات على شبكتك المحلية ويوقف الترحيل."
       },
@@ -225,7 +233,7 @@
       "eyebrow": "تنزيل أحدث إصدار",
       "title": "اختر منصتك.",
       "description": "اكتشفنا منصتك؛ يمكنك اختيار غيرها أدناه عند الحاجة. يوضح كل ملف تثبيت متطلبات نظام التشغيل مسبقًا.",
-      "descriptionMobile": "يستخدم iPhone خدمة TestFlight، ويُثبّت Android ملف APK مباشرة، وتتوفر ملفات تثبيت موقّعة لأنظمة Mac وWindows وLinux.",
+      "descriptionMobile": "على iPhone يُثبّت من App Store الأمريكي (أو عبر TestFlight في المناطق الأخرى)، وعلى Android يُثبّت APK مباشرة، ولـ Mac وWindows وLinux تتوفر مثبّتات موقّعة.",
       "mobileAndroidAllArchs": "عرض كل المعماريات",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "ملفات التثبيت المكتبية تعمل على الحاسوب. أرسل الرابط إلى حاسوبك وتابع هناك.",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "نسخة تجريبية عامة · TestFlight",
+      "iosBetaBadge": "App Store الأمريكي",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "هل تدعمون الهواتف بنظامي iOS وAndroid؟",
-        "a": "نعم — تطبيقات أصلية لـ iOS وAndroid تعمل بمحرك المزامنة نفسه الذي يعمل به تطبيق الحاسوب، بما في ذلك المزامنة عبر الشبكات. iOS في نسخة تجريبية عامة على TestFlight، وAndroid ملف APK للتنزيل المباشر. لا تريد تثبيت تطبيق؟ تعمل عملاء بروتوكول SyncClipboard أيضًا.",
-        "downloadCta": "احصل على نسخة iOS التجريبية وAPK Android من صفحة التنزيل →"
+        "a": "نعم — تتوفر تطبيقات أصلية لنظامي iOS وAndroid تعمل بنفس محرك المزامنة في سطح المكتب بما في ذلك المزامنة عبر الشبكات المختلفة. تطبيق iOS متاح في App Store الأمريكي (مع TestFlight كبديل للمناطق الأخرى)، وتطبيق Android متاح كتنزيل مباشر لملف APK. وإن كنت لا تفضل تثبيت تطبيق، فيمكنك استخدام أي عميل متوافق مع بروتوكول SyncClipboard.",
+        "downloadCta": "احصل على تطبيق iOS وملف APK لـ Android من صفحة التنزيل ←"
       },
       "item6": {
         "q": "هل يؤثر ترخيص AGPL-3.0 على استخدامه داخل شركة؟",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "نسخة تجريبية عامة · TestFlight",
+      "iosBetaBadge": "App Store الأمريكي",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "لهواتف Android الحديثة بمعمارية 64 بت — أفضل أداء وأصغر حجم. اختر هذا إن لم تكن متأكدًا.",
@@ -461,13 +469,15 @@
       "blockMacDescription": "موقّع وموثّق من Apple لنظام macOS 12 Monterey وما بعده.",
       "blockWinDescription": "ملف تثبيت موقّع بـ Authenticode لنظامي Windows 10 و11، مع ملف .zip محمول يعمل دون تثبيت.",
       "blockLinuxDescription": "اختر الحزمة التي تناسب توزيعة Linux ومعمارية المعالج.",
-      "blockIosDescription": "تطبيق iOS في نسخة تجريبية عامة على TestFlight. افتح رابط الدعوة أدناه على iPhone أو iPad.",
+      "blockIosDescription": "متوفر في App Store الأمريكي لأجهزة iPhone وiPad. إذا كان حساب Apple الخاص بك في منطقة أخرى، يمكنك التثبيت عبر TestFlight أدناه.",
       "blockAndroidDescription": "ملف APK موقّع. ثبّته مباشرة على هاتف Android حديث.",
       "detectedBadge": "مكتشف",
       "iosTestFlight": {
-        "joinCta": "انضم إلى نسخة TestFlight التجريبية",
-        "joinHint": "ثبّت تطبيق TestFlight من Apple عبر App Store أولًا إذا لم يكن لديك.",
-        "shareLabel": "تستخدم حاسوبًا؟ انسخ الرابط لهاتفك",
+        "appStoreCta": "التنزيل من App Store الأمريكي",
+        "fallbackTitle": "لا تستخدم حساب Apple أمريكيًا؟",
+        "joinCta": "التثبيت عبر TestFlight",
+        "joinHint": "إذا لم يكن App Store الأمريكي متاحًا في منطقتك، استخدم رابط دعوة TestFlight العام بدلًا من ذلك. ثبّت تطبيق TestFlight من Apple أولًا إن لم يكن لديك.",
+        "shareLabel": "تتصفح من حاسوب؟ انسخ رابط App Store إلى هاتفك",
         "copy": "نسخ الرابط",
         "copied": "نُسخ"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 أو أحدث (نسخة TestFlight تجريبية عامة)",
+          "minOS": "iOS 16 أو أحدث (App Store الأمريكي / TestFlight)",
           "arch": "iPhone / iPad (Apple Silicon)",
           "memory": "—",
           "disk": "≈ 30 MB"

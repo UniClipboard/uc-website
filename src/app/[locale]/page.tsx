@@ -6,9 +6,11 @@ import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { FinalDownloadCta } from "@/components/landing/FinalDownloadCta";
 import { Footer } from "@/components/landing/Footer";
 import { HeroSection } from "@/components/landing/HeroSection";
+import { IosAppBanner } from "@/components/landing/mobile/IosAppBanner";
 import { Navigation } from "@/components/landing/Navigation";
 import { localePathPrefix, metaFor } from "@/i18n/locale-meta";
 import { fetchGitHubStars } from "@/lib/github-stars";
+import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
 import {
   FALLBACK_RELEASE_URL,
   fetchStableRelease,
@@ -60,6 +62,10 @@ const LandingPage = async ({ params }: LandingPageProps) => {
   const tHow = await getTranslations({
     locale,
     namespace: "landing.howItWorks",
+  });
+  const tIosBanner = await getTranslations({
+    locale,
+    namespace: "landing.hero.iosBanner",
   });
   const tSeo = await getTranslations({ locale, namespace: "seo" });
 
@@ -172,6 +178,18 @@ const LandingPage = async ({ params }: LandingPageProps) => {
         <FinalDownloadCta release={stableRelease} />
       </main>
       <Footer />
+      <IosAppBanner
+        appStoreUrl={IOS_APP_STORE_URL}
+        testFlightUrl={IOS_TESTFLIGHT_URL}
+        labels={{
+          title: tIosBanner("title"),
+          subtitle: tIosBanner("subtitle"),
+          cta: tIosBanner("cta"),
+          fallbackPrefix: tIosBanner("fallbackPrefix"),
+          fallbackCta: tIosBanner("fallbackCta"),
+          dismiss: tIosBanner("dismiss"),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

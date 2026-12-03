@@ -55,7 +55,7 @@
       "description": "Textos, imagens e arquivos circulam apenas entre os seus próprios dispositivos. Sem conta e sem servidor para manter.",
       "descriptionMobile": "Textos, imagens e arquivos com criptografia de ponta a ponta. Sem conta.",
       "mobileBadge": "Como funciona no meu celular? →",
-      "mobileBadgeIOS": "Participar do beta para iOS no TestFlight →",
+      "mobileBadgeIOS": "Baixar na App Store →",
       "mobileBadgeAndroid": "Baixar para Android",
       "secondaryCta": "Documento técnico",
       "starsSuffix": "no GitHub",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "Player incorporado indisponível — reproduzindo cópia local.",
-      "tryCta": "Experimentar no navegador →"
+      "tryCta": "Experimentar no navegador →",
+      "iosBanner": {
+        "title": "UniClipboard para iOS",
+        "subtitle": "Na App Store dos EUA",
+        "cta": "Instalar",
+        "fallbackPrefix": "Sua Conta Apple é de outra região?",
+        "fallbackCta": "Usar TestFlight",
+        "dismiss": "Fechar banner do app iOS"
+      }
     },
     "features": {
       "eyebrow": "Recursos",
@@ -97,7 +105,7 @@
         "b1Title": "Três plataformas de desktop",
         "b1Desc": "Mac, Windows e Linux — abre rápido, consome pouco e fica na barra de menus ou na bandeja do sistema.",
         "b2Title": "Apps para iOS e Android",
-        "b2Desc": "iOS em beta público no TestFlight; Android para download direto.",
+        "b2Desc": "iOS na App Store dos EUA (com TestFlight para outras regiões); Android em download direto de APK.",
         "b3Title": "Somente LAN quando você quiser",
         "b3Desc": "Um único botão mantém todo o tráfego na sua rede local e desliga a retransmissão."
       },
@@ -225,7 +233,7 @@
       "eyebrow": "Baixar a versão mais recente",
       "title": "Escolha sua plataforma.",
       "description": "Detectamos sua plataforma. Se precisar, escolha outra abaixo. Cada instalador informa desde o início o sistema operacional exigido.",
-      "descriptionMobile": "No iPhone, use o TestFlight; no Android, instale o APK diretamente. Mac, Windows e Linux têm instaladores assinados.",
+      "descriptionMobile": "No iPhone, instale pela App Store dos EUA (ou TestFlight em outras regiões); no Android, instale o APK diretamente. Para Mac, Windows e Linux há instaladores assinados.",
       "mobileAndroidAllArchs": "Ver todas as arquiteturas",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "Instaladores de desktop são executados em um computador. Envie o link para seu computador e continue por lá.",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "Beta público · TestFlight",
+      "iosBetaBadge": "App Store EUA",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "Há suporte para iOS e Android?",
-        "a": "Sim — apps nativos para iOS e Android que rodam o mesmo mecanismo de sincronização do desktop, inclusive a sincronização entre redes. O iOS está em beta público no TestFlight; o Android é um APK para download direto. Prefere não instalar um app? Clientes do protocolo SyncClipboard também funcionam.",
-        "downloadCta": "Obter o beta do iOS e o APK Android na página de downloads →"
+        "a": "Sim — apps nativos para iOS e Android com o mesmo motor de sincronização do desktop, incluindo sincronização entre redes. O iOS está disponível na App Store dos EUA (com TestFlight como alternativa para outras regiões) e o Android é baixado diretamente em APK. Prefere não instalar um app? Clientes compatíveis com o protocolo SyncClipboard também funcionam.",
+        "downloadCta": "Baixar o app iOS e o APK Android na página de downloads →"
       },
       "item6": {
         "q": "A AGPL-3.0 afeta o uso dentro de uma empresa?",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "Beta público · TestFlight",
+      "iosBetaBadge": "App Store EUA",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "Celulares Android modernos de 64 bits — melhor desempenho e menor tamanho. Escolha esta versão em caso de dúvida.",
@@ -461,13 +469,15 @@
       "blockMacDescription": "Assinado e reconhecido pela Apple para macOS 12 Monterey ou posterior.",
       "blockWinDescription": "Instalador assinado com Authenticode para Windows 10 e 11, além de um .zip portátil que dispensa instalação.",
       "blockLinuxDescription": "Escolha o pacote para sua distribuição Linux e a arquitetura do processador.",
-      "blockIosDescription": "O app iOS está em beta público no TestFlight. Abra o convite abaixo no seu iPhone ou iPad.",
+      "blockIosDescription": "Disponível na App Store dos EUA para iPhone e iPad. Se a sua Conta Apple for de outra região, você pode instalar via TestFlight abaixo.",
       "blockAndroidDescription": "APK assinado. Instale diretamente em um celular Android moderno.",
       "detectedBadge": "Detectado",
       "iosTestFlight": {
-        "joinCta": "Participar do beta no TestFlight",
-        "joinHint": "Se ainda não tiver, instale primeiro o app TestFlight da Apple pela App Store.",
-        "shareLabel": "No computador? Copie o link para o celular",
+        "appStoreCta": "Baixar na App Store dos EUA",
+        "fallbackTitle": "Não usa uma Conta Apple dos EUA?",
+        "joinCta": "Instalar via TestFlight",
+        "joinHint": "Se a App Store dos EUA não estiver disponível na sua região, use nosso convite público do TestFlight. Instale primeiro o app TestFlight da Apple, se ainda não tiver.",
+        "shareLabel": "No computador? Copie o link da App Store para o celular",
         "copy": "Copiar link",
         "copied": "Copiado"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 ou posterior (beta público no TestFlight)",
+          "minOS": "iOS 16 ou posterior (App Store dos EUA / TestFlight)",
           "arch": "iPhone / iPad (Apple Silicon)",
           "memory": "—",
           "disk": "≈ 30 MB"

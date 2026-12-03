@@ -55,7 +55,7 @@
       "description": "文字、圖片、檔案，只在你自己的裝置之間流轉。不需帳號，開箱即用。",
       "descriptionMobile": "文字、圖片、檔案，端到端加密同步，不需帳號。",
       "mobileBadge": "瞭解手機如何接入 →",
-      "mobileBadgeIOS": "在 TestFlight 加入 iOS 公開測試 →",
+      "mobileBadgeIOS": "前往 App Store 下載 →",
       "mobileBadgeAndroid": "下載 Android",
       "secondaryCta": "技術白皮書",
       "starsSuffix": "GitHub 星星",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "嗶哩嗶哩",
       "videoFallbackHint": "線上播放源不可用，已切換到本機影片。",
-      "tryCta": "在瀏覽器裡試試 →"
+      "tryCta": "在瀏覽器裡試試 →",
+      "iosBanner": {
+        "title": "UniClipboard iOS 版",
+        "subtitle": "已上架美區 App Store",
+        "cta": "前往安裝",
+        "fallbackPrefix": "非美區 Apple 帳號？",
+        "fallbackCta": "用 TestFlight 安裝",
+        "dismiss": "關閉 iOS App 提示橫幅"
+      }
     },
     "features": {
       "eyebrow": "核心功能",
@@ -97,7 +105,7 @@
         "b1Title": "桌面三端",
         "b1Desc": "Mac、Windows、Linux 全支援，啟動快、佔用低，常駐選單列或系統匣。",
         "b2Title": "iOS & Android App",
-        "b2Desc": "iOS 正在 TestFlight 公開測試，Android 可直接下載安裝。",
+        "b2Desc": "iOS 已上架美區 App Store（其他地區支援 TestFlight），Android 可直接下載 APK。",
         "b3Title": "需要時只走區域網路",
         "b3Desc": "開啟 LAN-only 模式，所有流量只在區域網路內，中繼徹底關閉。"
       },
@@ -225,7 +233,7 @@
       "eyebrow": "下載最新版本",
       "title": "選擇你的平台。",
       "description": "已自動識別你的平台，不對可在下面切換。每個安裝檔都標註了系統要求。",
-      "descriptionMobile": "iPhone 走 TestFlight 公開測試，Android 直接裝 APK，桌面三端有完整簽名安裝檔。",
+      "descriptionMobile": "iPhone 可在美區 App Store 下載（其他地區走 TestFlight），Android 直接裝 APK，桌面三端有完整簽名安裝檔。",
       "mobileAndroidAllArchs": "檢視全部架構",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "桌面端要在電腦上裝。把連結發到桌面，到電腦前繼續。",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "公開測試版 · TestFlight",
+      "iosBetaBadge": "美區 App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "支援移動端（iOS / Android）嗎？",
-        "a": "支援。iOS 和 Android 都有原生 App，與桌面端共用同一套同步核心，跨網同步同樣可用。iOS 在 TestFlight 公開測試，Android 直接下載 APK。不想裝 App，也可以用相容 SyncClipboard 協定的用戶端。",
-        "downloadCta": "去下載頁拿 iOS Beta 和 Android APK →"
+        "a": "支援。iOS 和 Android 都有原生 App，與桌面端共用同一套同步核心，跨網同步同樣可用。iOS 已正式上架美區 App Store（非美區帳號可透過 TestFlight 安裝），Android 直接下載 APK。不想裝 App，也可以用相容 SyncClipboard 協定的用戶端。",
+        "downloadCta": "前往下載頁取得 iOS 版與 Android APK →"
       },
       "item6": {
         "q": "AGPL-3.0 會影響我在公司裡用嗎？",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "公開測試版 · TestFlight",
+      "iosBetaBadge": "美區 App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "現代 64 位安卓手機，效能最好、體積較小。不確定就選這個。",
@@ -461,13 +469,15 @@
       "blockMacDescription": "已簽名並經蘋果公證，支援 macOS 12 Monterey 及以上。",
       "blockWinDescription": "Authenticode 簽名安裝檔，支援 Windows 10 / 11；另提供免安裝的便攜版 .zip。",
       "blockLinuxDescription": "選擇適用於你的 Linux 發行版和 CPU 架構的安裝套件。",
-      "blockIosDescription": "iOS App 處於 TestFlight Public Beta，用 iPhone 或 iPad 開啟下方邀請連結即可加入。",
+      "blockIosDescription": "iOS 正式版已上架美區 App Store，支援 iPhone 與 iPad。若你的 Apple 帳號位於其他地區，可透過下方 TestFlight 安裝。",
       "blockAndroidDescription": "簽名 APK，可直接在任意現代安卓手機上側載安裝。",
       "detectedBadge": "已識別",
       "iosTestFlight": {
-        "joinCta": "在 TestFlight 中加入公開測試",
-        "joinHint": "如果沒裝過 TestFlight，請先在 App Store 安裝蘋果官方的 TestFlight。",
-        "shareLabel": "在電腦上看？複製連結發到手機",
+        "appStoreCta": "前往美區 App Store 下載",
+        "fallbackTitle": "其他地區無法開啟 App Store？",
+        "joinCta": "透過 TestFlight 安裝",
+        "joinHint": "若目前 Apple 帳號所在地區暫不支援，可使用公開 TestFlight 邀請連結安裝；尚未安裝 TestFlight 請先至 App Store 下載。",
+        "shareLabel": "在電腦上看？複製 App Store 連結傳到手機",
         "copy": "複製連結",
         "copied": "已複製"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 或更新（TestFlight Public Beta）",
+          "minOS": "iOS 16 或更新（美區 App Store / TestFlight）",
           "arch": "iPhone / iPad（Apple Silicon）",
           "memory": "—",
           "disk": "約 30 MB"

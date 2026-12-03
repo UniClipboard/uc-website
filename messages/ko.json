@@ -55,7 +55,7 @@
       "description": "텍스트, 이미지, 파일이 내 기기 사이에서만 오갑니다. 계정도, 운영할 서버도 필요 없습니다.",
       "descriptionMobile": "텍스트, 이미지, 파일을 종단 간 암호화로 동기화. 계정은 필요 없습니다.",
       "mobileBadge": "휴대폰에서는 어떻게 사용하나요? →",
-      "mobileBadgeIOS": "TestFlight에서 iOS 베타 참여하기 →",
+      "mobileBadgeIOS": "App Store에서 다운로드 →",
       "mobileBadgeAndroid": "Android 다운로드",
       "secondaryCta": "기술 백서",
       "starsSuffix": "GitHub에서",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "내장 플레이어를 사용할 수 없어 로컬 사본을 재생합니다.",
-      "tryCta": "브라우저에서 체험하기 →"
+      "tryCta": "브라우저에서 체험하기 →",
+      "iosBanner": {
+        "title": "UniClipboard for iOS",
+        "subtitle": "미국 App Store 출시",
+        "cta": "설치",
+        "fallbackPrefix": "미국 외 Apple 계정이신가요?",
+        "fallbackCta": "TestFlight 사용",
+        "dismiss": "iOS 앱 배너 닫기"
+      }
     },
     "features": {
       "eyebrow": "기능",
@@ -97,7 +105,7 @@
         "b1Title": "세 가지 데스크톱 플랫폼",
         "b1Desc": "Mac, Windows, Linux 지원. 빠르게 실행되고 가벼우며, 메뉴 막대나 트레이에 상주합니다.",
         "b2Title": "iOS 및 Android 앱",
-        "b2Desc": "iOS는 TestFlight 공개 베타로, Android는 직접 다운로드로 제공합니다.",
+        "b2Desc": "iOS는 미국 App Store에서 설치(기타 지역은 TestFlight 지원), Android는 APK 직접 다운로드.",
         "b3Title": "원할 땐 LAN으로만",
         "b3Desc": "스위치 하나로 모든 트래픽을 로컬 네트워크 안에 두고 릴레이를 끕니다."
       },
@@ -225,7 +233,7 @@
       "eyebrow": "최신 버전 다운로드",
       "title": "플랫폼을 선택하세요.",
       "description": "사용 중인 플랫폼을 감지했습니다. 필요하면 아래에서 다른 플랫폼을 선택하세요. 각 설치 파일에 필요한 OS 버전을 표시합니다.",
-      "descriptionMobile": "iPhone은 TestFlight, Android는 APK 직접 설치를 이용합니다. Mac, Windows, Linux에는 서명된 설치 파일을 제공합니다.",
+      "descriptionMobile": "iPhone은 미국 App Store(기타 지역은 TestFlight)에서 설치하고, Android는 APK를 직접 설치합니다. Mac, Windows, Linux용 서명된 설치 파일도 제공합니다.",
       "mobileAndroidAllArchs": "모든 아키텍처 보기",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "데스크톱 설치 파일은 컴퓨터에서 실행합니다. 링크를 컴퓨터로 보내 그곳에서 계속하세요.",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "공개 베타 · TestFlight",
+      "iosBetaBadge": "미국 App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "iOS와 Android도 지원하나요?",
-        "a": "네. iOS와 Android 모두 네이티브 앱이 있으며, 데스크톱과 같은 동기화 엔진으로 동작해 다른 네트워크 간 동기화도 지원합니다. iOS는 TestFlight 공개 베타, Android는 APK 직접 다운로드입니다. 앱을 설치하고 싶지 않다면 SyncClipboard 프로토콜 클라이언트도 사용할 수 있습니다.",
-        "downloadCta": "다운로드 페이지에서 iOS 베타와 Android APK 받기 →"
+        "a": "네. 데스크톱과 동일한 동기화 엔진을 쓰는 네이티브 iOS·Android 앱이 있으며 네트워크 간 동기화도 지원합니다. iOS는 미국 App Store에서 설치할 수 있고(기타 지역은 TestFlight로 설치 가능), Android는 APK를 직접 내려받으면 됩니다. 앱 설치를 원치 않으면 SyncClipboard 프로토콜 호환 클라이언트도 사용할 수 있습니다.",
+        "downloadCta": "다운로드 페이지에서 iOS 앱과 Android APK 받기 →"
       },
       "item6": {
         "q": "AGPL-3.0이 회사 내 사용에 영향을 주나요?",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "공개 베타 · TestFlight",
+      "iosBetaBadge": "미국 App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "최신 64비트 Android 휴대폰용. 성능이 가장 좋고 크기도 가장 작습니다. 잘 모르겠다면 이 버전을 선택하세요.",
@@ -461,13 +469,15 @@
       "blockMacDescription": "macOS 12 Monterey 이상용으로 서명 및 공증되었습니다.",
       "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
       "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
-      "blockIosDescription": "iOS 앱은 TestFlight 공개 베타입니다. iPhone이나 iPad에서 아래 초대 링크를 여세요.",
+      "blockIosDescription": "iPhone 및 iPad용 정식 버전이 미국 App Store에 출시되었습니다. 다른 지역의 Apple 계정을 사용 중이라면 아래 TestFlight로 설치할 수 있습니다.",
       "blockAndroidDescription": "서명된 APK입니다. 최신 Android 휴대폰에 직접 설치하세요.",
       "detectedBadge": "감지됨",
       "iosTestFlight": {
-        "joinCta": "TestFlight 베타 참여",
-        "joinHint": "TestFlight가 없다면 먼저 App Store에서 Apple의 TestFlight 앱을 설치하세요.",
-        "shareLabel": "컴퓨터에서 보고 있나요? 휴대폰용 링크 복사",
+        "appStoreCta": "미국 App Store에서 다운로드",
+        "fallbackTitle": "미국 외 지역 Apple 계정이신가요?",
+        "joinCta": "TestFlight로 설치",
+        "joinHint": "현재 지역에서 미국 App Store를 이용할 수 없다면 공개 TestFlight 초대를 이용해 주세요. TestFlight 앱이 없다면 먼저 App Store에서 설치하세요.",
+        "shareLabel": "PC에서 보고 계신가요? App Store 링크를 휴대폰으로 복사",
         "copy": "링크 복사",
         "copied": "복사됨"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 이상(TestFlight 공개 베타)",
+          "minOS": "iOS 16 이상 (미국 App Store / TestFlight)",
           "arch": "iPhone / iPad (Apple Silicon)",
           "memory": "—",
           "disk": "≈ 30 MB"

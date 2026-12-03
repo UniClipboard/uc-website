@@ -1,8 +1,10 @@
 import { z } from "zod";
 
-// iOS 公测走公开的 TestFlight 邀请链接，用户直接在 iPhone / iPad 上打开即可加入。
+// iOS 正式版已上架美区 App Store；其他地区账号可通过 TestFlight 公开邀请链接安装。
 // 历史邮箱申请数据仍由 /admin/ios-beta 管理。
 
+export const IOS_APP_STORE_ID = "6770294629";
+export const IOS_APP_STORE_URL = `https://apps.apple.com/us/app/uniclipboard/id${IOS_APP_STORE_ID}`;
 export const IOS_TESTFLIGHT_URL = "https://testflight.apple.com/join/nyNQ8dQe";
 
 export type MobileReleaseChannel = "beta" | "stable";
@@ -28,8 +30,7 @@ export type AndroidRelease = {
 };
 
 export const IOS_RELEASE: IosRelease = {
-  channel: "beta",
-  // TODO(mobile-release): 拿到正式 TF 构建版本号后替换。
+  channel: "stable",
   version: "1.0",
   minOS: "iOS 16+",
 };

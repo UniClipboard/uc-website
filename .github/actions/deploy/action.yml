@@ -8,8 +8,11 @@ inputs:
     required: true
     description: Source commit
   images:
-    required: true
+    required: false
     description: Immutable image map as JSON
+  images-file:
+    required: false
+    description: Path to a JSON file containing the immutable image map
   key:
     required: true
     description: App-specific environment SSH key
@@ -31,6 +34,7 @@ runs:
         DEPLOY_APP: ${{ inputs.app }}
         DEPLOY_SOURCE: ${{ inputs.source }}
         DEPLOY_IMAGES: ${{ inputs.images }}
+        DEPLOY_IMAGES_FILE: ${{ inputs.images-file }}
         DEPLOY_KEY: ${{ inputs.key }}
         DEPLOY_TARGET: ${{ inputs.target }}
         DEPLOY_PORT: ${{ inputs.port }}
@@ -43,10 +47,19 @@ runs:
         printf '%s\n' "$DEPLOY_HOSTS" > .deployment/known_hosts
         chmod 600 .deployment/key .deployment/known_hosts
         python3 - <<'PY'
-        import json,os
+        import json, os, re
         from pathlib import Path
         assert os.environ['GITHUB_REF'] == 'refs/heads/main'
-        payload={'version':1,'app':os.environ['DEPLOY_APP'],'source':os.environ['DEPLOY_SOURCE'],'ref':os.environ['GITHUB_REF'],'runNumber':int(os.environ['GITHUB_RUN_NUMBER']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'images':json.loads(os.environ['DEPLOY_IMAGES'])}
+        images_file = os.environ.get('DEPLOY_IMAGES_FILE', '').strip()
+        if images_file:
+            images = json.loads(Path(images_file).read_text())
+        else:
+            images = json.loads(os.environ['DEPLOY_IMAGES'])
+        assert isinstance(images, dict) and images, 'images map must be non-empty'
+        digest_re = re.compile(r'^[^@\s]+@sha256:[0-9a-f]{64}$')
+        for key, ref in images.items():
+            assert isinstance(ref, str) and digest_re.match(ref), f'invalid immutable image ref for {key}: {ref!r}'
+        payload={'version':1,'app':os.environ['DEPLOY_APP'],'source':os.environ['DEPLOY_SOURCE'],'ref':os.environ['GITHUB_REF'],'runNumber':int(os.environ['GITHUB_RUN_NUMBER']),'runAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'images':images}
         Path('.deployment/request.json').write_text(json.dumps(payload)+'\n')
         PY
         ssh -i .deployment/key -p "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.deployment/known_hosts "$DEPLOY_TARGET" deploy < .deployment/request.json > .deployment/result.json

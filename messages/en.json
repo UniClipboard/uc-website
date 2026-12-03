@@ -55,7 +55,7 @@
       "description": "Text, images, and files move only between your own devices. No account, no server to run.",
       "descriptionMobile": "Text, images, and files, end-to-end encrypted. No account needed.",
       "mobileBadge": "How does it work on my phone? →",
-      "mobileBadgeIOS": "Join the iOS Beta on TestFlight →",
+      "mobileBadgeIOS": "Download on the App Store →",
       "mobileBadgeAndroid": "Download Android",
       "secondaryCta": "Technical whitepaper",
       "starsSuffix": "on GitHub",
@@ -72,7 +72,15 @@
       "videoSourceYoutube": "YouTube",
       "videoSourceBilibili": "Bilibili",
       "videoFallbackHint": "Embedded player unavailable — playing local copy.",
-      "tryCta": "Try it in your browser →"
+      "tryCta": "Try it in your browser →",
+      "iosBanner": {
+        "title": "UniClipboard for iOS",
+        "subtitle": "Now on the US App Store",
+        "cta": "Install",
+        "fallbackPrefix": "Not using a US Apple Account?",
+        "fallbackCta": "Use TestFlight",
+        "dismiss": "Dismiss iOS app banner"
+      }
     },
     "features": {
       "eyebrow": "Features",
@@ -97,7 +105,7 @@
         "b1Title": "Three desktops",
         "b1Desc": "Mac, Windows, and Linux — fast to launch, light on resources, living in the menu bar or tray.",
         "b2Title": "iOS & Android apps",
-        "b2Desc": "iOS in public beta on TestFlight; Android as a direct download.",
+        "b2Desc": "iOS on the US App Store (with TestFlight fallback); Android as a direct APK download.",
         "b3Title": "LAN-only when you want it",
         "b3Desc": "One switch keeps all traffic on your local network and turns the relay off."
       },
@@ -225,7 +233,7 @@
       "eyebrow": "Download the latest release",
       "title": "Pick your platform.",
       "description": "We've detected your platform — pick a different one below if needed. Each installer lists its OS requirement up front.",
-      "descriptionMobile": "iPhone goes through TestFlight, Android installs the APK directly, and desktop has signed installers for Mac, Windows, and Linux.",
+      "descriptionMobile": "iPhone installs from the US App Store (or TestFlight in other regions), Android installs the APK directly, and desktop has signed installers for Mac, Windows, and Linux.",
       "mobileAndroidAllArchs": "See all architectures",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "Desktop installers run on a computer. Send the link to your desktop and continue there.",
@@ -262,7 +270,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "Public Beta · TestFlight",
+      "iosBetaBadge": "US App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk"
     },
@@ -289,8 +297,8 @@
       },
       "item5": {
         "q": "Do you support mobile (iOS / Android)?",
-        "a": "Yes — native iOS and Android apps that run the same sync engine as the desktop, cross-network sync included. iOS is in public beta on TestFlight; Android is a direct APK download. Rather not install an app? SyncClipboard-protocol clients work too.",
-        "downloadCta": "Get the iOS beta and Android APK on the download page →"
+        "a": "Yes — native iOS and Android apps that run the same sync engine as the desktop, cross-network sync included. iOS is available on the US App Store (with TestFlight as a fallback for other regions); Android is a direct APK download. Rather not install an app? SyncClipboard-protocol clients work too.",
+        "downloadCta": "Get the iOS app and Android APK on the download page →"
       },
       "item6": {
         "q": "Will AGPL-3.0 affect me using it inside a company?",
@@ -449,7 +457,7 @@
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
-      "iosBetaBadge": "Public Beta · TestFlight",
+      "iosBetaBadge": "US App Store",
       "androidMinOS": "Android 8+",
       "androidExtLabel": ".apk",
       "androidHintArm64": "Modern 64-bit Android phones — best performance, smallest size. Pick this one if you're unsure.",
@@ -461,13 +469,15 @@
       "blockMacDescription": "Signed and notarized for macOS 12 Monterey and later.",
       "blockWinDescription": "Authenticode-signed installer for Windows 10 and 11, plus a portable .zip that runs without installation.",
       "blockLinuxDescription": "Choose the package for your Linux distribution and CPU architecture.",
-      "blockIosDescription": "iOS app is in Public Beta on TestFlight — open the invite link below on your iPhone or iPad.",
+      "blockIosDescription": "Available on the US App Store for iPhone and iPad. If your Apple Account is in another region, you can install via TestFlight below.",
       "blockAndroidDescription": "Signed APK. Sideload directly on any modern Android phone.",
       "detectedBadge": "Detected",
       "iosTestFlight": {
-        "joinCta": "Join the TestFlight beta",
-        "joinHint": "Install Apple's TestFlight app from the App Store first if you don't have it.",
-        "shareLabel": "On a desktop? Copy the link to your phone",
+        "appStoreCta": "Download on the US App Store",
+        "fallbackTitle": "Not using a US Apple Account?",
+        "joinCta": "Install via TestFlight",
+        "joinHint": "If the US App Store isn’t available in your region, use our public TestFlight invite instead. Install Apple’s TestFlight app first if you don’t have it.",
+        "shareLabel": "On a desktop? Copy the App Store link to your phone",
         "copy": "Copy link",
         "copied": "Copied"
       }
@@ -509,7 +519,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 or newer (TestFlight Public Beta)",
+          "minOS": "iOS 16 or newer (US App Store / TestFlight)",
           "arch": "iPhone / iPad (Apple Silicon)",
           "memory": "—",
           "disk": "≈ 30 MB"

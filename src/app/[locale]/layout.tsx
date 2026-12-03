@@ -15,6 +15,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { localeAlternates, metaFor } from "@/i18n/locale-meta";
 import { routing } from "@/i18n/routing";
 import { fontsFor } from "@/lib/fonts";
+import { IOS_APP_STORE_ID } from "@/lib/mobile-releases";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +65,9 @@ export async function generateMetadata({
     description,
     keywords,
     robots: { index: true, follow: true },
+    itunes: {
+      appId: IOS_APP_STORE_ID,
+    },
     verification: {
       google: siteConfig.verification.google || undefined,
       ...(siteConfig.verification.yandex && {

@@ -56,7 +56,8 @@ export type PlatformBlocksProps = {
   fallbackUrl: string;
   iosTestFlight?: {
     labels: IosTestFlightLabels;
-    url: string;
+    appStoreUrl: string;
+    testFlightUrl: string;
   };
 };
 
@@ -64,7 +65,8 @@ function detectOS(): PlatformBlock["os"] | null {
   if (typeof navigator === "undefined") return null;
   const ua = (navigator.userAgent || "").toLowerCase();
   const plat = (navigator.platform || "").toLowerCase();
-  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat))
+  const isIPadOS = plat === "macintel" && (navigator.maxTouchPoints ?? 0) > 1;
+  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat) || isIPadOS)
     return "ios";
   if (/android/.test(ua)) return "android";
   if (/win/.test(plat) || /windows/.test(ua)) return "win";
@@ -281,8 +283,11 @@ function Panel({
                 aria-hidden
                 className="inline-block size-1.5 rounded-full"
                 style={{
-                  background: "#E0A23A",
-                  boxShadow: "0 0 0 2px rgba(224,162,58,0.22)",
+                  background: block.os === "ios" ? "#3DA47A" : "#E0A23A",
+                  boxShadow:
+                    block.os === "ios"
+                      ? "0 0 0 2px rgba(61,164,122,0.22)"
+                      : "0 0 0 2px rgba(224,162,58,0.22)",
                 }}
               />
               {block.betaLabel}
@@ -328,7 +333,8 @@ function Panel({
         {block.os === "ios" && iosTestFlight ? (
           <IosTestFlightCta
             labels={iosTestFlight.labels}
-            url={iosTestFlight.url}
+            appStoreUrl={iosTestFlight.appStoreUrl}
+            testFlightUrl={iosTestFlight.testFlightUrl}
           />
         ) : block.os === "linux" && block.installCommand ? (
           <LinuxBody block={block} labels={labels} />

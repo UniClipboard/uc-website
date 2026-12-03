@@ -16,6 +16,7 @@ import {
   isArticleLocale,
   type TemplateArticleContent,
 } from "@/lib/article-content";
+import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
 import { siteConfig } from "@/lib/site-config";
 
 export const revalidate = 1800;
@@ -295,7 +296,8 @@ export async function GET(_: Request, { params }: RouteContext) {
         t("hero.title"),
         [
           "- [Download latest release](https://github.com/UniClipboard/UniClipboard/releases/latest)",
-          "- [iOS public beta](https://testflight.apple.com/join/SGiHUSGq)",
+          `- [iOS on the US App Store](${IOS_APP_STORE_URL})`,
+          `- [iOS via TestFlight (other regions)](${IOS_TESTFLIGHT_URL})`,
           "- [Android releases](https://github.com/UniClipboard/UniClipboard/releases/latest)",
         ],
       ),

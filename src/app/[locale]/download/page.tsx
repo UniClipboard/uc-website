@@ -19,6 +19,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import {
   buildMobileGroups,
+  IOS_APP_STORE_URL,
   IOS_RELEASE,
   IOS_TESTFLIGHT_URL,
 } from "@/lib/mobile-releases";
@@ -209,7 +210,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
       betaLabel: iosMobileGroup?.betaLabel,
       items: [],
       footerVersion: IOS_RELEASE.version,
-      footerReleaseUrl: IOS_TESTFLIGHT_URL,
+      footerReleaseUrl: IOS_APP_STORE_URL,
     },
   ];
 
@@ -466,13 +467,16 @@ export default async function DownloadPage({ params }: LocaleParam) {
                 }}
                 iosTestFlight={{
                   labels: {
+                    appStoreCta: t("direct.iosTestFlight.appStoreCta"),
+                    fallbackTitle: t("direct.iosTestFlight.fallbackTitle"),
                     joinCta: t("direct.iosTestFlight.joinCta"),
                     joinHint: t("direct.iosTestFlight.joinHint"),
                     shareLabel: t("direct.iosTestFlight.shareLabel"),
                     copy: t("direct.iosTestFlight.copy"),
                     copied: t("direct.iosTestFlight.copied"),
                   },
-                  url: IOS_TESTFLIGHT_URL,
+                  appStoreUrl: IOS_APP_STORE_URL,
+                  testFlightUrl: IOS_TESTFLIGHT_URL,
                 }}
               />
             </AnimateIn>

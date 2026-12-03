@@ -3,7 +3,11 @@
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { GlyphIos } from "@/components/landing/PlatformGlyphs";
+
 export type IosTestFlightLabels = {
+  appStoreCta: string;
+  fallbackTitle: string;
   joinCta: string;
   joinHint: string;
   shareLabel: string;
@@ -13,10 +17,15 @@ export type IosTestFlightLabels = {
 
 type Props = {
   labels: IosTestFlightLabels;
-  url: string;
+  appStoreUrl: string;
+  testFlightUrl: string;
 };
 
-export function IosTestFlightCta({ labels, url }: Props) {
+export function IosTestFlightCta({
+  labels,
+  appStoreUrl,
+  testFlightUrl,
+}: Props) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,7 +38,7 @@ export function IosTestFlightCta({ labels, url }: Props) {
 
   const onCopy = async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(appStoreUrl);
       setCopied(true);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => setCopied(false), 1800);
@@ -39,9 +48,9 @@ export function IosTestFlightCta({ labels, url }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <a
-        href={url}
+        href={appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="bg-foreground text-background inline-flex w-full items-center justify-between gap-3 rounded-[12px] px-4 py-3.5 transition-opacity hover:opacity-90 md:w-fit md:min-w-[320px]"
@@ -51,8 +60,8 @@ export function IosTestFlightCta({ labels, url }: Props) {
           className="inline-flex items-center gap-2.5"
           style={{ fontSize: 14.5, fontWeight: 600 }}
         >
-          <TestFlightGlyph />
-          {labels.joinCta}
+          <GlyphIos size={15} />
+          {labels.appStoreCta}
         </span>
         <ArrowUpRight size={16} strokeWidth={2} />
       </a>
@@ -82,7 +91,7 @@ export function IosTestFlightCta({ labels, url }: Props) {
               letterSpacing: "-0.005em",
             }}
           >
-            {url}
+            {appStoreUrl}
           </code>
           <button
             type="button"
@@ -100,17 +109,39 @@ export function IosTestFlightCta({ labels, url }: Props) {
         </div>
       </div>
 
-      <p
-        className="text-muted2"
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 10.5,
-          letterSpacing: "0.04em",
-          lineHeight: 1.5,
-        }}
+      <div
+        className="bg-bg2/60 flex flex-col gap-2.5 rounded-[12px] p-4"
+        style={{ border: "1px solid var(--hair2)" }}
       >
-        {labels.joinHint}
-      </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span
+            className="text-foreground"
+            style={{ fontSize: 13.5, fontWeight: 600 }}
+          >
+            {labels.fallbackTitle}
+          </span>
+          <a
+            href={testFlightUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-border bg-card text-foreground hover:bg-foreground/5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors"
+            style={{ fontSize: 12.5, fontWeight: 500 }}
+          >
+            <TestFlightGlyph />
+            <span>{labels.joinCta}</span>
+            <ArrowUpRight size={13} strokeWidth={2} />
+          </a>
+        </div>
+        <p
+          className="text-muted-foreground"
+          style={{
+            fontSize: 12.5,
+            lineHeight: 1.55,
+          }}
+        >
+          {labels.joinHint}
+        </p>
+      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import {
   getAndroidPrimaryDownloadUrl,
   getAndroidRelease,
-  IOS_TESTFLIGHT_URL,
+  IOS_APP_STORE_URL,
 } from "@/lib/mobile-releases";
 import { getTryHref } from "@/lib/try-site";
 
@@ -157,7 +157,7 @@ export async function HeroSection({ stars }: Props) {
               defaultLabel={t("mobileBadge")}
               defaultHref="#faq-mobile"
               iosLabel={t("mobileBadgeIOS")}
-              iosHref={IOS_TESTFLIGHT_URL}
+              iosHref={IOS_APP_STORE_URL}
               androidLabel={t("mobileBadgeAndroid")}
               androidUrl={getAndroidPrimaryDownloadUrl(androidRelease)}
             />

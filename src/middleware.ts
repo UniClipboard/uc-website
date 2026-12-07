@@ -143,6 +143,8 @@ export const config = {
     // locale routing), and the root `apple-icon` metadata route, which intl
     // rewriting would turn into a 404 at `/en/apple-icon`.
     "/((?!api|_next|_vercel|docs|apple-icon|.*\\..*).*)",
+    // Version paths contain dots and still need the default locale rewrite.
+    "/changelog/:version",
     // Only admin APIs need Clerk auth in middleware. Other API routes
     // (v1, cron, sponsor-avatar, sponsor-invite) authenticate inside their
     // own handlers, so skip the middleware invocation entirely for them.

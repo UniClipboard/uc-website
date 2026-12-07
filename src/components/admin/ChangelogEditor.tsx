@@ -152,8 +152,7 @@ export function ChangelogEditor({
                 保护手动编辑
               </span>
               <span className="text-muted-foreground mt-0.5 block text-xs">
-                勾选后，sync 不会用 stable.json 重写 notes。任何 notes
-                修改在保存时会自动勾选此项。
+                勾选后，同步会保留手动编辑的发布说明。保存修改时会自动勾选此项。
               </span>
             </label>
           </div>

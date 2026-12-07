@@ -43,7 +43,11 @@
       "themeLight": "فاتح",
       "themeDark": "داكن",
       "sponsor": "ادعم المشروع",
-      "try": "جرّب عبر المتصفح"
+      "try": "جرّب عبر المتصفح",
+      "resources": "الموارد",
+      "blogDesc": "مقالات هندسية، بنية المزامنة، وقصص الإصدارات",
+      "compareDesc": "مقارنات مباشرة مع AirDrop وLocalSend وغيرها",
+      "useCasesDesc": "سير عمل للمطورين والمصممين والعمل عبر عدة أجهزة"
     },
     "hero": {
       "eyebrow": "UNIC · أصلي بالكامل · نواة GO · بلا ELECTRON",

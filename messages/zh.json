@@ -43,7 +43,11 @@
       "themeLight": "浅色",
       "themeDark": "深色",
       "sponsor": "赞助",
-      "try": "在线试用"
+      "try": "在线试用",
+      "resources": "资源",
+      "blogDesc": "工程实践、同步架构与版本幕后故事",
+      "compareDesc": "与 AirDrop、LocalSend、KDE Connect 等方案对比",
+      "useCasesDesc": "跨设备开发、设计素材流转与多机办公场景"
     },
     "hero": {
       "eyebrow": "UNIC · 真正原生 · GO 核心 · 非 ELECTRON",

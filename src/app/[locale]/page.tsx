@@ -170,7 +170,7 @@ const LandingPage = async ({ params }: LandingPageProps) => {
   };
 
   return (
-    <>
+    <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
       <Navigation />
       <main>
         <HeroSection stars={stars} />
@@ -206,7 +206,7 @@ const LandingPage = async ({ params }: LandingPageProps) => {
           ]),
         }}
       />
-    </>
+    </div>
   );
 };
 

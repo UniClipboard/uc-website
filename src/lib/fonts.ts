@@ -4,6 +4,7 @@ import {
   Noto_Sans_Arabic,
   Noto_Sans_Devanagari,
   Pixelify_Sans,
+  Plus_Jakarta_Sans,
   Silkscreen,
 } from "next/font/google";
 import localFont from "next/font/local";
@@ -81,11 +82,18 @@ const fontDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-const latinFonts = `${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable}`;
-const cyrillicFonts = `${fontSansCyrillic.variable} ${fontMonoCyrillic.variable} ${fontSerif.variable} ${fontPixel.variable}`;
-const cjkFonts = `${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontPixelCjk.variable}`;
-const arabicFonts = `${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontArabic.variable}`;
-const devanagariFonts = `${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontDevanagari.variable}`;
+const fontApple = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-apple",
+  display: "swap",
+});
+
+const latinFonts = `${fontSans.variable} ${fontApple.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable}`;
+const cyrillicFonts = `${fontSansCyrillic.variable} ${fontApple.variable} ${fontMonoCyrillic.variable} ${fontSerif.variable} ${fontPixel.variable}`;
+const cjkFonts = `${fontSans.variable} ${fontApple.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontPixelCjk.variable}`;
+const arabicFonts = `${fontSans.variable} ${fontApple.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontArabic.variable}`;
+const devanagariFonts = `${fontSans.variable} ${fontApple.variable} ${fontMono.variable} ${fontSerif.variable} ${fontPixel.variable} ${fontDevanagari.variable}`;
 
 export const fontsFor = (locale: string) => {
   const script = metaFor(locale).script;

@@ -1,9 +1,9 @@
+import { Check, Minus, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { AnimateIn } from "./AnimateIn";
 import { BrandLogo } from "./BrandLogo";
-import { PixelCheck, PixelCross, PixelMinus } from "./PixelArt";
 
 type Verdict = "yes" | "no" | "partial" | "neutral";
 
@@ -77,37 +77,33 @@ function VerdictGlyph({ verdict }: { verdict: Verdict }) {
     return (
       <span
         aria-hidden
-        className="border-foreground inline-flex size-[20px] items-center justify-center border-2"
-        style={{
-          background: "var(--foreground)",
-          color: "var(--background)",
-        }}
+        className="inline-flex size-5 items-center justify-center rounded-full bg-[#0071e3] text-white dark:bg-[#2997ff] dark:text-black"
       >
-        <PixelCheck size={11} />
+        <Check className="size-3" strokeWidth={2.75} />
       </span>
     );
   if (verdict === "no")
     return (
       <span
         aria-hidden
-        className="border-foreground/40 bg-bg2 text-muted2 inline-flex size-[20px] items-center justify-center border-2"
+        className="inline-flex size-5 items-center justify-center rounded-full bg-black/[0.05] text-[#86868b] dark:bg-white/[0.08] dark:text-[#6e6e73]"
       >
-        <PixelCross size={10} />
+        <X className="size-3" strokeWidth={2.25} />
       </span>
     );
   if (verdict === "partial")
     return (
       <span
         aria-hidden
-        className="border-foreground/50 bg-bg2 text-foreground/70 inline-flex size-[20px] items-center justify-center border-2"
+        className="inline-flex size-5 items-center justify-center rounded-full bg-black/[0.07] text-[#6e6e73] dark:bg-white/[0.1] dark:text-[#a1a1a6]"
       >
-        <PixelMinus size={10} />
+        <Minus className="size-3" strokeWidth={2.5} />
       </span>
     );
   return (
     <span
       aria-hidden
-      className="text-muted2 inline-flex size-[20px] items-center justify-center"
+      className="inline-flex size-5 items-center justify-center text-[#86868b]"
     >
       ·
     </span>
@@ -160,58 +156,46 @@ export async function ComparisonSection() {
   return (
     <section
       id="compare"
-      className="border-border bg-background border-b border-dashed py-[72px] md:py-[100px]"
+      className="relative isolate overflow-hidden bg-[var(--bento-canvas)] py-[64px] md:py-[96px]"
     >
       <div className="landing-shell">
-        <AnimateIn variant="fade-in" duration={0.5}>
-          <p className="landing-kicker">{t("eyebrow")}</p>
-        </AnimateIn>
-        <AnimateIn delay={0.06} duration={0.6}>
-          <h2
-            className="text-foreground mt-3.5 mb-4"
-            style={{
-              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-              fontWeight: 600,
-              letterSpacing: "-0.025em",
-              maxWidth: 760,
-              textWrap: "balance",
-              lineHeight: 1.15,
-            }}
-          >
-            {t("title")}
-          </h2>
-        </AnimateIn>
-        <AnimateIn delay={0.1} duration={0.5}>
-          <p
-            className="text-muted-foreground mb-8 md:mb-12"
-            style={{
-              fontSize: 15,
-              lineHeight: 1.6,
-              maxWidth: 640,
-              textWrap: "pretty",
-            }}
-          >
-            {t("subtitle")}
-          </p>
-        </AnimateIn>
+        <div className="mb-10 max-w-[740px] md:mb-12">
+          <AnimateIn variant="fade-in" duration={0.5}>
+            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+              {t("eyebrow")}
+            </p>
+          </AnimateIn>
+          <AnimateIn delay={0.06} duration={0.6}>
+            <h2
+              className="mt-2.5 mb-3.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
+              style={{
+                fontSize: "clamp(1.9rem, 4.2vw, 3.1rem)",
+                fontWeight: 600,
+                letterSpacing: "-0.035em",
+                textWrap: "balance",
+                lineHeight: 1.08,
+              }}
+            >
+              {t("title")}
+            </h2>
+          </AnimateIn>
+          <AnimateIn delay={0.1} duration={0.5}>
+            <p className="max-w-[620px] text-[16px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
+              {t("subtitle")}
+            </p>
+          </AnimateIn>
+        </div>
 
-        {/* Desktop table */}
+        {/* Desktop Bento Comparison Table */}
         <AnimateIn delay={0.14} duration={0.6}>
-          <div className="pixel-card bg-card hidden overflow-hidden md:block">
+          <div className="bento-tile hidden overflow-hidden md:block">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-border bg-bg2 border-b">
+                <tr className="border-b border-[var(--bento-border)]">
                   <th
                     scope="col"
-                    className="text-muted2 px-5 py-4 text-start"
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 10,
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                      width: "28%",
-                    }}
+                    className="px-6 py-5 text-start text-[12px] font-medium text-[#86868b]"
+                    style={{ width: "28%" }}
                   >
                     &nbsp;
                   </th>
@@ -229,17 +213,14 @@ export async function ComparisonSection() {
                   <tr
                     key={row.key}
                     className={
-                      i < rowData.length - 1 ? "border-border border-b" : ""
+                      i < rowData.length - 1
+                        ? "border-b border-[var(--bento-border)]"
+                        : ""
                     }
                   >
                     <th
                       scope="row"
-                      className="text-foreground px-5 py-4 text-start"
-                      style={{
-                        fontSize: 14,
-                        fontWeight: 500,
-                        letterSpacing: "-0.005em",
-                      }}
+                      className="px-6 py-4.5 text-start text-[14px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]"
                     >
                       {row.label}
                     </th>
@@ -248,8 +229,8 @@ export async function ComparisonSection() {
                         key={tool}
                         className={
                           tool === "uc"
-                            ? "pixel-checker-subtle border-foreground/20 border-x px-5 py-4"
-                            : "px-5 py-4"
+                            ? "bg-[#0071e3]/[0.05] px-5 py-4.5 dark:bg-[#2997ff]/[0.09]"
+                            : "px-5 py-4.5"
                         }
                       >
                         <Cell
@@ -268,35 +249,27 @@ export async function ComparisonSection() {
 
         {/* Mobile: compact verdict matrix */}
         <AnimateIn variant="fade-up" duration={0.5} className="md:hidden">
-          <div className="pixel-card bg-card overflow-hidden">
+          <div className="bento-tile overflow-hidden">
             <div
               className="grid"
               style={{
-                gridTemplateColumns: "minmax(0,1fr) repeat(4, 1fr)",
+                gridTemplateColumns: "minmax(0,1.2fr) repeat(4, 1fr)",
               }}
             >
               <div
-                className="border-border bg-bg2 border-b px-3 py-2.5"
+                className="border-b border-[var(--apple-hairline)] px-3 py-3"
                 aria-hidden
               />
-              {tools.map((tool, idx) => {
+              {tools.map((tool) => {
                 const isUC = tool === "uc";
                 return (
                   <div
                     key={tool}
-                    className="border-border flex items-center justify-center border-b px-1.5 py-2.5 text-center"
-                    style={{
-                      background: isUC ? "var(--foreground)" : "var(--bg2)",
-                      color: isUC
-                        ? "var(--background)"
-                        : "var(--muted-foreground)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 10.5,
-                      fontWeight: isUC ? 600 : 500,
-                      letterSpacing: "0.02em",
-                      borderInlineStart:
-                        idx === 0 ? "none" : "1px solid var(--hair2)",
-                    }}
+                    className={
+                      isUC
+                        ? "flex items-center justify-center border-b border-[var(--apple-hairline)] bg-[#0071e3]/10 px-1.5 py-3 text-center text-[11px] font-semibold text-[#0071e3] dark:bg-[#2997ff]/18 dark:text-[#2997ff]"
+                        : "flex items-center justify-center border-b border-[var(--apple-hairline)] px-1.5 py-3 text-center text-[11px] font-medium text-[#6e6e73] dark:text-[#a1a1a6]"
+                    }
                   >
                     {toolLabelsShort[tool]}
                   </div>
@@ -308,32 +281,24 @@ export async function ComparisonSection() {
                 key={row.key}
                 className="grid"
                 style={{
-                  gridTemplateColumns: "minmax(0,1fr) repeat(4, 1fr)",
-                  borderTop: rowIdx > 0 ? "1px solid var(--hair2)" : "none",
+                  gridTemplateColumns: "minmax(0,1.2fr) repeat(4, 1fr)",
+                  borderTop:
+                    rowIdx > 0 ? "1px solid var(--apple-hairline)" : "none",
                 }}
               >
-                <div
-                  className="text-foreground flex items-center px-3 py-2.5"
-                  style={{
-                    fontSize: 12.5,
-                    fontWeight: 500,
-                    letterSpacing: "-0.005em",
-                    lineHeight: 1.25,
-                  }}
-                >
+                <div className="flex items-center px-3 py-3 text-[12.5px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
                   {row.labelMobile}
                 </div>
-                {tools.map((tool, idx) => {
+                {tools.map((tool) => {
                   const isUC = tool === "uc";
                   return (
                     <div
                       key={tool}
-                      className="flex items-center justify-center py-2.5"
-                      style={{
-                        background: isUC ? "var(--bg2)" : "transparent",
-                        borderInlineStart:
-                          idx === 0 ? "none" : "1px solid var(--hair2)",
-                      }}
+                      className={
+                        isUC
+                          ? "flex items-center justify-center bg-[#0071e3]/[0.05] py-3 dark:bg-[#2997ff]/[0.08]"
+                          : "flex items-center justify-center py-3"
+                      }
                       aria-label={row.cells[tool]}
                     >
                       <VerdictGlyph verdict={row.verdicts[tool]} />
@@ -345,16 +310,7 @@ export async function ComparisonSection() {
           </div>
         </AnimateIn>
 
-        <p
-          className="text-muted2 mt-7"
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11,
-            letterSpacing: "0.04em",
-          }}
-        >
-          {t("footnote")}
-        </p>
+        <p className="mt-6 text-[12px] text-[#86868b]">{t("footnote")}</p>
       </div>
     </section>
   );
@@ -370,18 +326,19 @@ function ToolHeader({
   return (
     <th
       scope="col"
-      className="px-5 py-4 text-start"
-      style={{
-        background: highlight ? "var(--foreground)" : "transparent",
-        color: highlight ? "var(--background)" : "var(--foreground)",
-        fontSize: 13,
-        fontWeight: 600,
-        letterSpacing: "-0.005em",
-        width: "18%",
-      }}
+      className={
+        highlight
+          ? "bg-[#0071e3]/[0.08] px-5 py-5 text-start text-[13.5px] font-semibold text-[#0071e3] dark:bg-[#2997ff]/[0.14] dark:text-[#2997ff]"
+          : "px-5 py-5 text-start text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
+      }
+      style={{ width: "18%" }}
     >
       <span className="inline-flex items-center gap-2">
-        {highlight && <BrandLogo size={16} variant="glyph" blink />}
+        {highlight && (
+          <span className="inline-flex size-5 items-center justify-center rounded-[6px] bg-[#0071e3] text-white dark:bg-[#2997ff] dark:text-black">
+            <BrandLogo size={13} variant="glyph" />
+          </span>
+        )}
         <span>{label}</span>
       </span>
     </th>
@@ -398,18 +355,16 @@ function Cell({
   highlight: boolean;
 }): ReactNode {
   return (
-    <div className="flex items-start gap-2">
-      <span className="mt-px shrink-0">
+    <div className="flex items-start gap-2.5">
+      <span className="mt-0.5 shrink-0">
         <VerdictGlyph verdict={verdict} />
       </span>
       <span
-        className={highlight ? "text-foreground" : "text-muted-foreground"}
-        style={{
-          fontSize: 13,
-          lineHeight: 1.5,
-          fontWeight: highlight ? 500 : 400,
-          letterSpacing: "-0.005em",
-        }}
+        className={
+          highlight
+            ? "text-[13.5px] leading-[1.45] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]"
+            : "text-[13.5px] leading-[1.45] text-[#6e6e73] dark:text-[#a1a1a6]"
+        }
       >
         {text}
       </span>

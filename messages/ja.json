@@ -43,7 +43,11 @@
       "themeLight": "ライト",
       "themeDark": "ダーク",
       "sponsor": "支援する",
-      "try": "オンラインで試す"
+      "try": "オンラインで試す",
+      "resources": "リソース",
+      "blogDesc": "設計の舞台裏、同期アーキテクチャ、リリース記事",
+      "compareDesc": "AirDrop や LocalSend などとの詳細比較",
+      "useCasesDesc": "開発・デザイン・複数端末での実践的な活用法"
     },
     "hero": {
       "eyebrow": "UNIC · ネイティブ · GO コア · 非 ELECTRON",

@@ -43,7 +43,11 @@
       "themeLight": "Claro",
       "themeDark": "Oscuro",
       "sponsor": "Patrocinar",
-      "try": "Probar en línea"
+      "try": "Probar en línea",
+      "resources": "Recursos",
+      "blogDesc": "Notas de ingeniería, arquitectura de sincronización y lanzamientos",
+      "compareDesc": "Comparativas directas con AirDrop, LocalSend y más",
+      "useCasesDesc": "Flujos para desarrolladores, diseñadores y trabajo multidispositivo"
     },
     "hero": {
       "eyebrow": "UNIC · NATIVO · NÚCLEO GO · SIN ELECTRON",

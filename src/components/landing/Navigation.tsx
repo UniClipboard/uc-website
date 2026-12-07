@@ -1,10 +1,20 @@
 "use client";
 
-import { Github, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  FileText,
+  Github,
+  Menu,
+  Scale,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useLinkStatus } from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Icons } from "@/components/icons";
 import { BrandLogo } from "@/components/landing/BrandLogo";
@@ -12,6 +22,7 @@ import {
   LangSheetButton,
   LangSwitcher,
 } from "@/components/landing/LangSwitcher";
+import { GlassButton } from "@/components/liquid-glass";
 import { Link, usePathname } from "@/i18n/navigation";
 import { getDocsHref } from "@/lib/docs-href";
 import { getTryHref, trySiteUrl } from "@/lib/try-site";
@@ -33,11 +44,47 @@ export function Navigation() {
   const locale = useLocale();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const resourcesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setResourcesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!resourcesOpen) return;
+    const onMouseDown = (event: MouseEvent) => {
+      if (
+        resourcesRef.current &&
+        !resourcesRef.current.contains(event.target as Node)
+      ) {
+        setResourcesOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setResourcesOpen(false);
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [resourcesOpen]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -66,7 +113,31 @@ export function Navigation() {
     <Icons.sun className="size-[14px]" />
   );
 
-  const navItems: {
+  const resourceItems = [
+    {
+      href: "/blog",
+      label: t("blog"),
+      desc: t("blogDesc"),
+      matchPrefix: "/blog",
+      icon: FileText,
+    },
+    {
+      href: "/compare",
+      label: t("compare"),
+      desc: t("compareDesc"),
+      matchPrefix: "/compare",
+      icon: Scale,
+    },
+    {
+      href: "/use-cases",
+      label: t("useCases"),
+      desc: t("useCasesDesc"),
+      matchPrefix: "/use-cases",
+      icon: Sparkles,
+    },
+  ];
+
+  const primaryItems: {
     href: string;
     label: string;
     matchPrefix: string;
@@ -83,9 +154,6 @@ export function Navigation() {
       noPrefetch: true,
       external: !!trySiteUrl,
     },
-    { href: "/blog", label: t("blog"), matchPrefix: "/blog" },
-    { href: "/compare", label: t("compare"), matchPrefix: "/compare" },
-    { href: "/use-cases", label: t("useCases"), matchPrefix: "/use-cases" },
     {
       href: getDocsHref(locale),
       label: t("docs"),
@@ -96,55 +164,159 @@ export function Navigation() {
     { href: "/sponsor", label: t("sponsor"), matchPrefix: "/sponsor" },
   ];
 
+  const mobileNavItems: {
+    href: string;
+    label: string;
+    matchPrefix: string;
+    external?: boolean;
+    noPrefetch?: boolean;
+  }[] = [
+    primaryItems[0],
+    primaryItems[1],
+    ...resourceItems.map(({ href, label, matchPrefix }) => ({
+      href,
+      label,
+      matchPrefix,
+    })),
+    primaryItems[2],
+    primaryItems[3],
+  ];
+
   const isItemActive = (matchPrefix: string) =>
     pathname === matchPrefix || pathname.startsWith(`${matchPrefix}/`);
 
+  const resourcesActive = resourceItems.some((item) =>
+    isItemActive(item.matchPrefix),
+  );
+
+  const desktopPillClass = (active: boolean) =>
+    active
+      ? "inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-medium text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all dark:bg-white/[0.16] dark:text-white"
+      : "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white";
+
+  const renderDesktopLink = (item: (typeof primaryItems)[number]) => {
+    const active = isItemActive(item.matchPrefix);
+    if (item.external) {
+      return (
+        <a
+          key={item.href}
+          href={item.href}
+          className={desktopPillClass(active)}
+          aria-current={active ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      );
+    }
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        prefetch={item.noPrefetch ? false : undefined}
+        className={desktopPillClass(active)}
+        aria-current={active ? "page" : undefined}
+      >
+        {item.label}
+        <NavLinkPending />
+      </Link>
+    );
+  };
+
   return (
-    <header className="border-border bg-background/90 fixed inset-x-0 top-0 z-50 border-b border-dashed backdrop-blur-xs">
-      <nav className="landing-shell flex items-center justify-between py-4">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="pixel-box-soft bg-background inline-flex shrink-0 p-[2px] transition-transform duration-100 group-hover:-translate-y-[1px]">
-            <BrandLogo size={26} blink />
+    <header className="apple-surface pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <nav
+        className={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out ${
+          scrolled
+            ? "h-[52px] max-w-[1040px] border-black/[0.09] bg-white/82 px-2.5 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-180 dark:border-white/[0.14] dark:bg-[#111114]/82 dark:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.09)]"
+            : "h-[58px] max-w-[1160px] border-black/[0.07] bg-white/70 px-3 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.11] dark:bg-[#111114]/70 dark:shadow-[0_10px_34px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.07)]"
+        }`}
+      >
+        {/* Brand */}
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 rounded-full py-1 ps-1 pe-2.5"
+        >
+          <span className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1d1d1f] text-white shadow-[0_2px_6px_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover:scale-105 dark:bg-white dark:text-[#1d1d1f]">
+            <BrandLogo size={18} variant="glyph" blink />
           </span>
-          <span className="wordmark text-foreground text-[17px] sm:text-[19px]">
+          <span className="text-[16px] font-semibold tracking-[-0.025em] text-[#1d1d1f] dark:text-[#f5f5f7]">
             Unic
           </span>
         </Link>
 
-        <div className="text-muted-foreground hidden items-center gap-1.5 text-[13.5px] md:flex">
-          {navItems.map((item) => {
-            const active = isItemActive(item.matchPrefix);
-            const className = active
-              ? "bg-foreground text-background inline-flex items-center gap-1.5 px-2.5 py-1 transition-none"
-              : "hover:bg-bg2 hover:text-foreground inline-flex items-center gap-1.5 px-2.5 py-1 transition-none";
-            if (item.external) {
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={className}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              );
-            }
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={item.noPrefetch ? false : undefined}
-                className={className}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.label}
-                <NavLinkPending />
-              </Link>
-            );
-          })}
+        {/* Center Floating Pill */}
+        <div
+          ref={resourcesRef}
+          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] md:flex dark:bg-white/[0.06]"
+        >
+          {renderDesktopLink(primaryItems[0])}
+          {renderDesktopLink(primaryItems[1])}
+
+          <button
+            type="button"
+            data-testid="resources-trigger"
+            aria-haspopup="menu"
+            aria-expanded={resourcesOpen}
+            onClick={() => setResourcesOpen((v) => !v)}
+            className={`cursor-pointer ${desktopPillClass(resourcesActive || resourcesOpen)}`}
+          >
+            <span>{t("resources")}</span>
+            <ChevronDown
+              aria-hidden
+              className={`size-3 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {renderDesktopLink(primaryItems[2])}
+          {renderDesktopLink(primaryItems[3])}
+
+          {resourcesOpen && (
+            <div
+              role="menu"
+              className="absolute top-full left-1/2 z-50 mt-2.5 w-[310px] -translate-x-1/2 rounded-[22px] border border-black/[0.08] bg-white/92 p-2 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.22)] backdrop-blur-2xl dark:border-white/[0.12] dark:bg-[#18181b]/92"
+            >
+              {resourceItems.map((item) => {
+                const Icon = item.icon;
+                const active = isItemActive(item.matchPrefix);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setResourcesOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`group flex items-start gap-3 rounded-[14px] px-3 py-2.5 text-start transition-colors ${
+                      active
+                        ? "bg-black/[0.05] dark:bg-white/[0.08]"
+                        : "hover:bg-black/[0.045] dark:hover:bg-white/[0.07]"
+                    }`}
+                  >
+                    <span
+                      className={`mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-[10px] transition-colors ${
+                        active
+                          ? "bg-[#0071e3]/12 text-[#0071e3] dark:bg-[#2997ff]/18 dark:text-[#2997ff]"
+                          : "bg-black/[0.04] text-[#1d1d1f] group-hover:bg-[#0071e3]/12 group-hover:text-[#0071e3] dark:bg-white/[0.07] dark:text-[#f5f5f7] dark:group-hover:bg-[#2997ff]/18 dark:group-hover:text-[#2997ff]"
+                      }`}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="inline-flex items-center text-[13px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
+                        {item.label}
+                        <NavLinkPending />
+                      </span>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6e6e73] dark:text-[#a1a1a6]">
+                        {item.desc}
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        {/* Right Controls */}
+        <div className="flex items-center gap-1.5">
           <div className="hidden sm:block">
             <LangSwitcher />
           </div>
@@ -157,7 +329,7 @@ export function Navigation() {
             aria-label={themeLabels[currentTheme]}
             title={mounted ? themeLabels[currentTheme] : undefined}
             onClick={() => setTheme(nextTheme)}
-            className="pixel-box-soft bg-card text-muted-foreground hover:bg-bg2 hover:text-foreground hidden size-7 cursor-pointer items-center justify-center transition-none sm:inline-flex"
+            className="hidden size-8 cursor-pointer items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
             suppressHydrationWarning
           >
             {themeIcon}
@@ -169,17 +341,22 @@ export function Navigation() {
             rel="noopener noreferrer"
             aria-label={t("github")}
             title={t("github")}
-            className="pixel-box-soft bg-card text-foreground hover:bg-bg2 hidden size-7 items-center justify-center transition-none sm:inline-flex"
+            className="hidden size-8 items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
           >
             <Github className="size-3.5" />
           </a>
 
-          <Link
-            href="/download"
-            className="pixel-btn-primary hidden h-7 items-center justify-center px-3 text-[12px] font-medium md:inline-flex"
-          >
-            {t("download")}
-          </Link>
+          <div className="hidden md:block">
+            <GlassButton
+              asChild
+              material="tinted"
+              size="sm"
+              pull={false}
+              className="bg-[#0071e3] text-white"
+            >
+              <Link href="/download">{t("download")}</Link>
+            </GlassButton>
+          </div>
 
           <button
             type="button"
@@ -187,34 +364,30 @@ export function Navigation() {
             aria-label={menuOpen ? t("menuClose") : t("menu")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="pixel-box-soft bg-card text-foreground hover:bg-bg2 inline-flex size-7 items-center justify-center transition-none md:hidden"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] md:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </nav>
 
+      {/* Mobile Floating Glass Sheet */}
       {menuOpen && (
         <div
-          className="bg-background border-border fixed inset-x-0 top-[64px] bottom-0 z-40 border-t border-dashed md:hidden"
+          className="pointer-events-auto mx-auto mt-2.5 max-w-[1160px] rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl md:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
           role="dialog"
           aria-modal="true"
         >
-          <div className="landing-shell flex h-full flex-col gap-1 py-6">
-            {navItems.map((item) => {
+          <div className="grid gap-1">
+            {mobileNavItems.map((item) => {
               const active = isItemActive(item.matchPrefix);
-              const itemClass =
-                "text-foreground hover:bg-bg2 flex items-center justify-between border-b border-hair2 px-3 py-3.5 text-[16px] font-medium transition-colors";
+              const itemClass = `flex items-center justify-between rounded-[14px] px-3 py-2.5 text-[15px] font-medium transition-colors ${
+                active
+                  ? "bg-black/[0.05] text-[#0071e3] dark:bg-white/[0.08] dark:text-[#2997ff]"
+                  : "text-[#1d1d1f] hover:bg-black/[0.04] dark:text-[#f5f5f7] dark:hover:bg-white/[0.06]"
+              }`;
               const chevron = (
-                <span
-                  className="text-muted2 font-pixel"
-                  style={{
-                    fontSize: 11,
-                    letterSpacing: "0.05em",
-                  }}
-                >
-                  ↗
-                </span>
+                <ArrowUpRight className="size-4 text-[#86868b]" aria-hidden />
               );
               if (item.external) {
                 return (
@@ -249,29 +422,37 @@ export function Navigation() {
                 </Link>
               );
             })}
+          </div>
 
-            <div className="mt-5 flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                aria-label={themeLabels[currentTheme]}
-                title={mounted ? themeLabels[currentTheme] : undefined}
-                onClick={() => setTheme(nextTheme)}
-                className="border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex size-9 cursor-pointer items-center justify-center border transition-colors"
-                suppressHydrationWarning
-              >
-                {themeIcon}
-              </button>
-              <a
-                href="https://github.com/UniClipboard/UniClipboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("github")}
-                title={t("github")}
-                className="border-border bg-background text-foreground hover:border-foreground hover:bg-bg2 inline-flex size-9 items-center justify-center border transition-colors"
-              >
-                <Github className="size-4" />
-              </a>
-            </div>
+          <div className="mt-3 flex items-center gap-2 border-t border-black/[0.06] pt-3 dark:border-white/[0.08]">
+            <Link
+              href="/download"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#0071e3] text-[14px] font-semibold text-white transition-colors hover:bg-[#0077ed]"
+            >
+              <Download className="size-4" aria-hidden />
+              {t("download")}
+            </Link>
+            <button
+              type="button"
+              aria-label={themeLabels[currentTheme]}
+              title={mounted ? themeLabels[currentTheme] : undefined}
+              onClick={() => setTheme(nextTheme)}
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
+              suppressHydrationWarning
+            >
+              {themeIcon}
+            </button>
+            <a
+              href="https://github.com/UniClipboard/UniClipboard"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("github")}
+              title={t("github")}
+              className="inline-flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
+            >
+              <Github className="size-4" />
+            </a>
           </div>
         </div>
       )}

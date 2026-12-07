@@ -1,13 +1,14 @@
+"use client";
+
+import { ArrowRight, Download } from "lucide-react";
 import { useLocale } from "next-intl";
 
+import { GlassButton } from "@/components/liquid-glass";
 import { Link } from "@/i18n/navigation";
 import { getTryHref } from "@/lib/try-site";
 
-import { PixelArrowRight, PixelDownload } from "./PixelArt";
-
 export type HeroDownloadCtaLabels = {
   primary: string;
-  secondaryHow: string;
   otherPlatforms: string;
   /** Secondary button to the in-browser demo; omitted when absent. */
   tryOnline?: string;
@@ -16,19 +17,22 @@ export type HeroDownloadCtaLabels = {
 type Props = {
   labels: HeroDownloadCtaLabels;
   fullWidth?: boolean;
+  /** Render contrast tokens for an always-dark hero stage (e.g. Obsidian Keynote card). */
+  darkSurface?: boolean;
 };
 
-export function HeroDownloadCta({ labels, fullWidth = false }: Props) {
+export function HeroDownloadCta({
+  labels,
+  fullWidth = false,
+  darkSurface = false,
+}: Props) {
   const locale = useLocale();
-  const buttonClass = fullWidth
-    ? "pixel-btn-primary flex w-full items-center justify-center gap-2 px-5 py-3.5 text-[15px] font-semibold"
-    : "pixel-btn-primary inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold";
 
   return (
     <div
       className={
         fullWidth
-          ? "flex w-full flex-col items-stretch gap-3.5"
+          ? "flex w-full flex-col items-stretch gap-4"
           : "flex flex-col items-center gap-4"
       }
     >
@@ -39,42 +43,53 @@ export function HeroDownloadCta({ labels, fullWidth = false }: Props) {
             : "flex flex-wrap items-center justify-center gap-3.5"
         }
       >
-        <Link href="/download" className={buttonClass}>
-          <PixelDownload size={14} />
-          <span>{labels.primary}</span>
-          <PixelArrowRight size={13} />
-        </Link>
+        <GlassButton
+          asChild
+          material="tinted"
+          size="lg"
+          icon={<Download className="size-4" strokeWidth={2} />}
+          iconPosition="start"
+          className={
+            fullWidth
+              ? "w-full bg-[#0071e3] text-white"
+              : "bg-[#0071e3] text-white"
+          }
+        >
+          <Link href="/download">{labels.primary}</Link>
+        </GlassButton>
+
         {labels.tryOnline && (
-          <Link
-            href={getTryHref(locale)}
-            prefetch={false}
-            className="pixel-btn-secondary inline-flex items-center justify-center px-6 py-3 text-[14px] font-semibold"
+          <GlassButton
+            asChild
+            material="clear"
+            size="lg"
+            tint={darkSurface ? 0.14 : 0.2}
+            className={
+              [fullWidth ? "w-full" : "", darkSurface ? "text-white" : ""]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
           >
-            {labels.tryOnline}
-          </Link>
+            <Link href={getTryHref(locale)} prefetch={false}>
+              {labels.tryOnline}
+            </Link>
+          </GlassButton>
         )}
       </div>
 
       <div
         className={
-          fullWidth
-            ? "text-muted-foreground flex items-center justify-center gap-2.5"
-            : "text-muted-foreground flex items-center gap-2.5"
+          darkSurface
+            ? "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#2997ff]"
+            : "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#0071e3] dark:text-[#2997ff]"
         }
-        style={{ fontSize: fullWidth ? 13 : 12.5 }}
       >
         <Link
           href="/download"
-          className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+          className="group inline-flex items-center gap-1 transition-opacity hover:opacity-80"
         >
-          {labels.otherPlatforms}
-        </Link>
-        <span className="bg-muted2 inline-block size-1 shrink-0" aria-hidden />
-        <Link
-          href="/blog/whitepaper"
-          className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
-        >
-          {labels.secondaryHow}
+          <span>{labels.otherPlatforms}</span>
+          <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </div>
     </div>

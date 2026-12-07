@@ -43,7 +43,11 @@
       "themeLight": "Hell",
       "themeDark": "Dunkel",
       "sponsor": "Unterstützen",
-      "try": "Online testen"
+      "try": "Online testen",
+      "resources": "Ressourcen",
+      "blogDesc": "Technik-Einblicke, Sync-Architektur und Release-Stories",
+      "compareDesc": "Direkter Vergleich mit AirDrop, LocalSend und mehr",
+      "useCasesDesc": "Workflows für Entwickler, Designer und Multi-Device-Setups"
     },
     "hero": {
       "eyebrow": "UNIC · NATIV · GO-KERN · KEIN ELECTRON",

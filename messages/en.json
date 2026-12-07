@@ -43,7 +43,11 @@
       "themeLight": "Light",
       "themeDark": "Dark",
       "sponsor": "Sponsor",
-      "try": "Try online"
+      "try": "Try online",
+      "resources": "Resources",
+      "blogDesc": "Engineering notes, sync architecture, and release stories",
+      "compareDesc": "Side-by-side comparisons with AirDrop, LocalSend, and more",
+      "useCasesDesc": "Workflows for developers, designers, and multi-device teams"
     },
     "hero": {
       "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { localePathPrefix } from "@/i18n/locale-meta";
@@ -5,7 +6,6 @@ import { getDocsHref } from "@/lib/docs-href";
 
 import { BrandLogo } from "./BrandLogo";
 import { FaqAccordion, type FaqItem } from "./FaqAccordion";
-import { PixelArrowUpRight } from "./PixelArt";
 
 export async function FaqSection() {
   const t = await getTranslations("landing.faq");
@@ -27,39 +27,48 @@ export async function FaqSection() {
   });
 
   return (
-    <section id="faq" className="bg-background py-[100px]">
+    <section
+      id="faq"
+      className="relative isolate overflow-hidden bg-[var(--bento-canvas)] py-[64px] md:py-[96px]"
+    >
       <div className="landing-shell">
-        <div className="grid items-start gap-10 md:grid-cols-[1.1fr_1.7fr] md:gap-14">
-          <div>
-            <p className="landing-kicker">{t("eyebrow")}</p>
-            <h2
-              className="text-foreground mt-4 mb-6"
-              style={{
-                fontSize: "clamp(2rem, 3.6vw, 2.5rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.025em",
-                lineHeight: 1.12,
-              }}
-            >
-              {t("title")}
-            </h2>
-            <div className="pixel-box-soft bg-card mt-5 flex items-start gap-3.5 p-4">
-              <div className="pixel-box-soft bg-background shrink-0 p-[2px]">
-                <BrandLogo size={32} blink />
-              </div>
-              <p className="text-muted-foreground text-[13.5px] leading-relaxed">
-                {t("docsHelpLede")}{" "}
-                <a
-                  href={docsHref}
-                  className="text-foreground hover:bg-bg2 mt-1 inline-flex items-center gap-1 underline decoration-dashed underline-offset-4 transition-none"
-                >
-                  <span>{t("docsHelpCta")}</span>
-                  <PixelArrowUpRight size={12} />
-                </a>
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-6">
+          <div className="md:sticky md:top-24 md:col-span-5">
+            <div className="bento-tile p-7 md:p-8">
+              <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+                {t("eyebrow")}
               </p>
+              <h2
+                className="mt-2.5 mb-6 text-[#1d1d1f] dark:text-[#f5f5f7]"
+                style={{
+                  fontSize: "clamp(1.85rem, 3.6vw, 2.55rem)",
+                  fontWeight: 600,
+                  letterSpacing: "-0.032em",
+                  lineHeight: 1.1,
+                }}
+              >
+                {t("title")}
+              </h2>
+
+              <div className="flex items-start gap-4 rounded-[20px] border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-4.5">
+                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]">
+                  <BrandLogo size={24} variant="glyph" />
+                </div>
+                <div className="text-[14px] leading-[1.55] text-[#6e6e73] dark:text-[#a1a1a6]">
+                  <p>{t("docsHelpLede")}</p>
+                  <a
+                    href={docsHref}
+                    className="mt-2 inline-flex items-center gap-1 font-medium text-[#0071e3] transition-opacity hover:opacity-80 dark:text-[#2997ff]"
+                  >
+                    <span>{t("docsHelpCta")}</span>
+                    <ArrowUpRight className="size-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="relative">
+
+          <div className="relative md:col-span-7">
             <span
               id="faq-mobile"
               aria-hidden

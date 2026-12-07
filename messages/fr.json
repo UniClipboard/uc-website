@@ -43,7 +43,11 @@
       "themeLight": "Clair",
       "themeDark": "Sombre",
       "sponsor": "Soutenir",
-      "try": "Essayer en ligne"
+      "try": "Essayer en ligne",
+      "resources": "Ressources",
+      "blogDesc": "Notes techniques, architecture de synchro et coulisses",
+      "compareDesc": "Comparaisons avec AirDrop, LocalSend et autres outils",
+      "useCasesDesc": "Flux de travail pour développeurs, designers et multi-appareils"
     },
     "hero": {
       "eyebrow": "UNIC · NATIF · CŒUR GO · SANS ELECTRON",

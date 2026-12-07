@@ -361,18 +361,20 @@ export default async function ChangelogVersionPage({ params }: PageProps) {
                   >
                     {t("downloadLabel")}
                   </GlassLinkButton>
-                  <a
-                    href={githubReleaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.06] px-4 text-[13.5px] font-medium text-white/90 backdrop-blur-md transition-all hover:border-white/[0.28] hover:bg-white/[0.12] hover:text-white"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight
-                      className="size-4 text-white/70"
-                      aria-hidden
-                    />
-                  </a>
+                  {release.buildNumber === null && (
+                    <a
+                      href={githubReleaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.06] px-4 text-[13.5px] font-medium text-white/90 backdrop-blur-md transition-all hover:border-white/[0.28] hover:bg-white/[0.12] hover:text-white"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight
+                        className="size-4 text-white/70"
+                        aria-hidden
+                      />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

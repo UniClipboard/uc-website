@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AndroidRelease } from "@/lib/mobile-releases";
 
 const RELEASE_ORIGIN = "https://release.uniclipboard.app";
+export const DESKTOP_STABLE_FEED_URL = `${RELEASE_ORIGIN}/v1/desktop/stable.json`;
 const GITHUB_RELEASES_URL =
   "https://github.com/UniClipboard/UniClipboard/releases";
 
@@ -11,7 +12,7 @@ const buildSchema = z.object({
   buildNumber: z.string().regex(/^[1-9]\d{0,8}$/),
 });
 
-const desktopFeedSchema = buildSchema.extend({
+export const desktopFeedSchema = buildSchema.extend({
   product: z.literal("desktop"),
   pub_date: z.string().optional(),
 });
@@ -93,7 +94,7 @@ async function readReleaseJson<T>(url: string, schema: z.ZodType<T>) {
 
 export async function getDesktopDownloadRelease() {
   const feed = await readReleaseJson(
-    `${RELEASE_ORIGIN}/v1/desktop/stable.json`,
+    DESKTOP_STABLE_FEED_URL,
     desktopFeedSchema,
   );
   if (!feed) return null;

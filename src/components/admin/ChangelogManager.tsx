@@ -61,7 +61,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
   const remove = (row: Row) => {
     if (
       !confirm(
-        `确定删除 v${row.version}？\n下次 sync 时如果 stable.json 仍是这个版本，会被重新插入。`,
+        `确定删除 v${row.version}？\n如果它仍是 FlareRelease 的桌面端稳定版，下次同步会重新添加。`,
       )
     )
       return;
@@ -86,7 +86,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
   const resetOverride = (row: Row) => {
     if (
       !confirm(
-        `重置 v${row.version} 的手动编辑标记？\n下次 sync 会重新用 stable.json 的内容覆盖 notes。`,
+        `重置 v${row.version} 的手动编辑标记？\n如果它仍是 FlareRelease 的桌面端稳定版，下次同步会覆盖发布说明。`,
       )
     )
       return;
@@ -116,9 +116,8 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
         <div>
           <h1 className="text-foreground text-2xl font-semibold">Changelog</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            共 {initial.length} 个版本 · 从{" "}
-            <code className="font-mono text-xs">stable.json</code>{" "}
-            同步，可手动编辑 notes（标记为「已覆盖」后不会被 sync 重写）。
+            共 {initial.length} 个版本 · 从 FlareRelease 同步桌面端稳定版。
+            标记为「手动覆盖」的发布说明会保留。
           </p>
         </div>
         <button
@@ -145,7 +144,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
 
       {initial.length === 0 ? (
         <div className="border-border text-muted-foreground rounded-lg border p-12 text-center text-sm">
-          还没有同步任何版本。点击「立即同步」从 stable.json 拉取。
+          还没有同步任何版本。点击「立即同步」获取桌面端稳定版。
         </div>
       ) : (
         <div className="border-border overflow-x-auto rounded-lg border">
@@ -206,7 +205,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
                           onClick={() => resetOverride(row)}
                           disabled={pending}
                           className="text-muted-foreground hover:text-foreground disabled:opacity-50"
-                          title="清除手动覆盖标记，下次 sync 会重新拉取 notes"
+                          title="清除手动覆盖标记"
                         >
                           重置
                         </button>

@@ -9,6 +9,7 @@ import { releases } from "./schema";
 export type ReleaseRecord = {
   id: string;
   version: string;
+  buildNumber: string | null;
   pubDate: Date;
   notesEn: string;
   notesZh: string;
@@ -21,8 +22,14 @@ export type ReleaseRecord = {
 const PLATFORM_LABEL: Record<string, string> = {
   "darwin-aarch64": "macOS (Apple Silicon)",
   "darwin-x86_64": "macOS (Intel)",
+  "darwin-arm64": "macOS (Apple Silicon)",
+  "darwin-amd64": "macOS (Intel)",
   "windows-x86_64": "Windows",
+  "windows-amd64": "Windows (x64)",
+  "windows-arm64": "Windows (ARM64)",
   "linux-x86_64": "Linux (AppImage)",
+  "linux-amd64": "Linux (x64)",
+  "linux-arm64": "Linux (ARM64)",
 };
 
 export function platformLabel(key: string): string {
@@ -53,6 +60,8 @@ type ReleaseRecordWire = Omit<
 const toWire = (row: typeof releases.$inferSelect): ReleaseRecordWire => ({
   id: row.id,
   version: row.version,
+  buildNumber:
+    (row.rawPayload as { buildNumber?: string } | null)?.buildNumber ?? null,
   pubDate: row.pubDate.toISOString(),
   notesEn: row.notesEn,
   notesZh: row.notesZh,
@@ -77,7 +86,7 @@ const fetchAllReleasesCached = unstable_cache(
       .orderBy(desc(releases.pubDate));
     return rows.map(toWire);
   },
-  ["releases-all"],
+  ["releases-all-v2"],
   { tags: [RELEASES_CACHE_TAG] },
 );
 
@@ -92,7 +101,7 @@ const fetchReleaseByVersionCached = (version: string) =>
       const row = rows[0];
       return row ? toWire(row) : null;
     },
-    ["release-by-version", version],
+    ["release-by-version-v2", version],
     { tags: [RELEASES_CACHE_TAG] },
   )();
 

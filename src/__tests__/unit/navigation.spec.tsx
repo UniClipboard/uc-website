@@ -144,11 +144,14 @@ describe("Navigation", () => {
     mockUseLocale.mockReturnValue("ru");
     render(<Navigation />);
 
-    expect(screen.getByRole("link", { name: "blog" })).toHaveAttribute(
+    fireEvent.click(screen.getByTestId("resources-trigger"));
+
+    expect(screen.getByRole("link", { name: /blog/i })).toHaveAttribute(
       "href",
       "/blog",
     );
-    expect(screen.getByRole("link", { name: "compare" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /compare/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /useCases/i })).toBeInTheDocument();
   });
 
   it("advances the theme one step in the system → light → dark cycle", () => {
@@ -168,12 +171,25 @@ describe("Navigation", () => {
     );
   });
 
-  it("links to the blog hub", () => {
+  it("links to the blog hub from the resources menu", () => {
     render(<Navigation />);
 
-    expect(screen.getByRole("link", { name: "blog" })).toHaveAttribute(
+    fireEvent.click(screen.getByTestId("resources-trigger"));
+
+    expect(screen.getByRole("link", { name: /blog/i })).toHaveAttribute(
       "href",
       "/blog",
+    );
+  });
+
+  it("renders the download CTA inside the mobile menu", () => {
+    render(<Navigation />);
+
+    fireEvent.click(screen.getByTestId("menu-toggle"));
+    const dialog = screen.getByRole("dialog");
+
+    expect(dialog.querySelector('a[href="/download"]')).toHaveTextContent(
+      "download",
     );
   });
 });

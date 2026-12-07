@@ -43,7 +43,11 @@
       "themeLight": "فاتح",
       "themeDark": "داكن",
       "sponsor": "ادعم المشروع",
-      "try": "جرّب عبر المتصفح"
+      "try": "جرّب عبر المتصفح",
+      "resources": "الموارد",
+      "blogDesc": "مقالات هندسية، بنية المزامنة، وقصص الإصدارات",
+      "compareDesc": "مقارنات مباشرة مع AirDrop وLocalSend وغيرها",
+      "useCasesDesc": "سير عمل للمطورين والمصممين والعمل عبر عدة أجهزة"
     },
     "hero": {
       "eyebrow": "UNIC · أصلي بالكامل · نواة GO · بلا ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "تتصفح من حاسوب؟ انسخ رابط App Store إلى هاتفك",
         "copy": "نسخ الرابط",
         "copied": "نُسخ"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "أداة سطر الأوامر unic للطرفيات وخوادم SSH والأتمتة على macOS وWindows وLinux.",
+      "cliInstallLabel": "التثبيت العام عبر npm",
+      "cliExamplesLabel": "أوامر سريعة",
+      "cliSourceLabel": "عرض شيفرة CLI على GitHub"
     },
     "pkg": {
       "copy": "نسخ الأمر",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (الإصدار 19041 أو أحدث) أو Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64، ARM64",
           "memory": "نحو 70 MB أثناء الخمول",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31 أو أحدث (Ubuntu 20.04 أو Debian 11 أو Fedora 35 أو ما يعادلها)، مع دعم X11 وWayland",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64، ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "نحو 65 MB أثناء الخمول",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 أو أحدث (App Store الأمريكي / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 أو أحدث (متجر App Store الأمريكي / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "≈ 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) أو أحدث",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
+          "disk": "≈ 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS أو Windows أو Linux (Node.js 18+ للتثبيت عبر npm)",
+          "arch": "arm64، x64 (macOS / Linux / Windows)",
+          "memory": "≈ 25 MB",
           "disk": "≈ 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "تحقق من التنزيل",
-      "title": "ثق، ثم تحقق.",
-      "description": "يُوقّع كل إصدار قبل نشره. يمكنك التأكد من أصالته محليًا قبل التثبيت. بعد حصولك على الملف، لا تتطلب الخطوات التالية اتصالًا بالإنترنت.",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "ملفات التثبيت موثّقة من Apple. انقر بزر الفأرة الأيمن على .dmg واختر فتح، أو نفّذ الأمر أدناه لفحص توقيع المطور.",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": "ملف .exe موقّع بـ Authenticode. انقر بزر الفأرة الأيمن على الملف ← الخصائص ← التواقيع الرقمية لفحص سلسلة الشهادات.",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "يُنشر كل ملف .deb و.rpm و.AppImage على صفحة إصدارات GitHub مع ملف توقيع .sig مطابق. نزّل التوقيع مع ملف التثبيت وتحقق منه بالمفتاح العام المنشور في README للمستودع.",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
         }
       ]
     },

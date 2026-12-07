@@ -1,10 +1,12 @@
 "use client";
 
+import { Play } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
+import { GlassButton } from "@/components/liquid-glass";
+
 import { HeroVideoModal, type HeroVideoSource } from "../HeroVideoModal";
-import { PixelPlay } from "../PixelArt";
 
 type Props = {
   playLabel: string;
@@ -47,7 +49,7 @@ export function HeroVideoMobile({
             openModal();
           }
         }}
-        className="pixel-card relative w-full cursor-pointer overflow-hidden bg-[#0A0A0A]"
+        className="relative w-full cursor-pointer overflow-hidden rounded-[22px] border border-black/[0.08] bg-[#0a0a0c] shadow-[0_18px_48px_-16px_rgba(0,0,0,0.28)] dark:border-white/[0.14]"
         style={{
           aspectRatio: "16 / 9",
         }}
@@ -67,24 +69,26 @@ export function HeroVideoMobile({
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
           style={{
             background:
-              "radial-gradient(60% 70% at 50% 50%, rgba(0,0,0,0.16), rgba(0,0,0,0.34))",
+              "radial-gradient(60% 70% at 50% 50%, rgba(0,0,0,0.14), rgba(0,0,0,0.34))",
           }}
         >
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              openModal();
-            }}
-            aria-label={playLabel}
-            className="pixel-btn-light pointer-events-auto inline-flex items-center justify-center"
-            style={{
-              width: 52,
-              height: 52,
-            }}
-          >
-            <PixelPlay size={16} />
-          </button>
+          <div className="pointer-events-auto">
+            <GlassButton
+              material="clear"
+              size="lg"
+              tint={0.14}
+              icon={<Play className="size-4 fill-current" />}
+              iconPosition="start"
+              aria-label={playLabel}
+              onClick={(e) => {
+                e.stopPropagation();
+                openModal();
+              }}
+              className="text-white"
+            >
+              {playLabel}
+            </GlassButton>
+          </div>
         </div>
       </div>
 

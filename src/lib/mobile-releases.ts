@@ -31,8 +31,8 @@ export type AndroidRelease = {
 
 export const IOS_RELEASE: IosRelease = {
   channel: "stable",
-  version: "1.0",
-  minOS: "iOS 16+",
+  version: "3.2.0",
+  minOS: "iOS 16.4+",
 };
 
 // Every Android download goes through the release host (FlareRelease), the same

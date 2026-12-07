@@ -43,7 +43,11 @@
       "themeLight": "ライト",
       "themeDark": "ダーク",
       "sponsor": "支援する",
-      "try": "オンラインで試す"
+      "try": "オンラインで試す",
+      "resources": "リソース",
+      "blogDesc": "設計の舞台裏、同期アーキテクチャ、リリース記事",
+      "compareDesc": "AirDrop や LocalSend などとの詳細比較",
+      "useCasesDesc": "開発・デザイン・複数端末での実践的な活用法"
     },
     "hero": {
       "eyebrow": "UNIC · ネイティブ · GO コア · 非 ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "PC で閲覧中？App Store リンクをコピーしてスマホへ",
         "copy": "リンクをコピー",
         "copied": "コピーしました"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "ターミナル・SSH サーバー・スクリプト自動化向けの unic CLI。macOS / Windows / Linux に対応。",
+      "cliInstallLabel": "npm でグローバルインストール",
+      "cliExamplesLabel": "クイックコマンド",
+      "cliSourceLabel": "GitHub で CLI ソースを見る"
     },
     "pkg": {
       "copy": "コマンドをコピー",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10（ビルド 19041 以降）または Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64、ARM64",
           "memory": "待機中 約 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31 以降（Ubuntu 20.04、Debian 11、Fedora 35 相当）、X11・Wayland 対応",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64、ARM64（.deb / .rpm / .pkg.tar.zst / AppImage）",
           "memory": "待機中 約 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 以降（米国 App Store / TestFlight）",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 以降（米国 App Store / TestFlight）",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "約 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0（API 26）以降",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "ダウンロードを検証",
-      "title": "信頼したうえで、確かめる。",
-      "description": "すべてのリリースは公開前に署名されています。インストール前にローカルで真正性を確認できます。ファイルを入手した後は、以下の手順にインターネット接続は不要です。",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "インストーラーは Apple の公証済みです。.dmg を右クリックして「開く」を選ぶか、下のコマンドで開発者署名を確認してください。",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
+          "disk": "約 100 MB"
         },
         {
-          "platform": "Windows",
-          "body": ".exe は Authenticode 署名済みです。ファイルを右クリック → プロパティ → デジタル署名で証明書チェーンを確認できます。",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub リリースページの各 .deb、.rpm、.AppImage には対応する .sig 署名ファイルがあります。インストーラーと一緒にダウンロードし、リポジトリの README に掲載された公開鍵で検証してください。",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
+          "platform": "CLI",
+          "minOS": "macOS / Windows / Linux（npm インストールは Node.js 18+）",
+          "arch": "arm64、x64（macOS / Linux / Windows）",
+          "memory": "約 25 MB",
+          "disk": "約 35 MB"
         }
       ]
     },

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { GlassButton } from "@/components/liquid-glass";
 import { Link } from "@/i18n/navigation";
 
 type DetectedTarget = "ios" | "android" | "default";
@@ -54,28 +55,38 @@ export function HeroMobileCta({
     external = true;
   }
 
-  const baseClass =
-    "pixel-btn-primary mb-4 flex w-full items-center justify-center px-5 py-3.5 text-[15px] font-medium";
-
   const isInternalRoute = href.startsWith("/");
 
   if (isInternalRoute) {
     return (
-      <Link href={href} aria-label={label} className={baseClass}>
-        <span suppressHydrationWarning>{label}</span>
-      </Link>
+      <GlassButton
+        asChild
+        material="tinted"
+        size="lg"
+        className="mb-3.5 w-full bg-[#0071e3] text-white"
+      >
+        <Link href={href} aria-label={label}>
+          <span suppressHydrationWarning>{label}</span>
+        </Link>
+      </GlassButton>
     );
   }
 
   return (
-    <a
-      href={href}
-      aria-label={label}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className={baseClass}
+    <GlassButton
+      asChild
+      material="tinted"
+      size="lg"
+      className="mb-3.5 w-full bg-[#0071e3] text-white"
     >
-      <span suppressHydrationWarning>{label}</span>
-    </a>
+      <a
+        href={href}
+        aria-label={label}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+      >
+        <span suppressHydrationWarning>{label}</span>
+      </a>
+    </GlassButton>
   );
 }

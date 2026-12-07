@@ -43,7 +43,11 @@
       "themeLight": "Light",
       "themeDark": "Dark",
       "sponsor": "Sponsor",
-      "try": "Try online"
+      "try": "Try online",
+      "resources": "Resources",
+      "blogDesc": "Engineering notes, sync architecture, and release stories",
+      "compareDesc": "Side-by-side comparisons with AirDrop, LocalSend, and more",
+      "useCasesDesc": "Workflows for developers, designers, and multi-device teams"
     },
     "hero": {
       "eyebrow": "UNIC · NATIVE · GO CORE · NO ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "On a desktop? Copy the App Store link to your phone",
         "copy": "Copy link",
         "copied": "Copied"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "Headless unic CLI for terminals, SSH servers, and shell automation across macOS, Windows, and Linux.",
+      "cliInstallLabel": "Install globally via npm",
+      "cliExamplesLabel": "Quick commands",
+      "cliSourceLabel": "View CLI source on GitHub"
     },
     "pkg": {
       "copy": "Copy command",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (build 19041+) or Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "≈ 70 MB at idle",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+ (Ubuntu 20.04, Debian 11, Fedora 35, equivalent), X11 & Wayland supported",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "≈ 65 MB at idle",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 or newer (US App Store / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 or newer (US App Store / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "≈ 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) or newer",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
+          "disk": "≈ 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS, Windows, or Linux (Node.js 18+ for npm install)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "≈ 25 MB",
           "disk": "≈ 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "Verify the download",
-      "title": "Trust, but verify.",
-      "description": "Every release is signed before it ships. You can confirm authenticity locally before installing — none of the steps below need an internet connection after you have the file.",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "Installers are notarized by Apple. Right-click the .dmg and choose Open, or run the command below to inspect the developer signature.",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": "The .exe is Authenticode signed. Right-click the file → Properties → Digital Signatures to inspect the certificate chain.",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "Every .deb, .rpm, and .AppImage on the GitHub release page is published with a matching .sig signature file. Download the .sig alongside the installer and verify it with the public key published in the repository's README.",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
         }
       ]
     },

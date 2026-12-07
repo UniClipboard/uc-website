@@ -43,7 +43,11 @@
       "themeLight": "淺色",
       "themeDark": "深色",
       "sponsor": "贊助",
-      "try": "線上試用"
+      "try": "線上試用",
+      "resources": "資源",
+      "blogDesc": "工程實踐、同步架構與版本幕後故事",
+      "compareDesc": "與 AirDrop、LocalSend、KDE Connect 等方案比較",
+      "useCasesDesc": "跨裝置開發、設計素材流轉與多機辦公情境"
     },
     "hero": {
       "eyebrow": "UNIC · 真正原生 · GO 核心 · 非 ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "在電腦上看？複製 App Store 連結傳到手機",
         "copy": "複製連結",
         "copied": "已複製"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "面向終端機、SSH 伺服器與自動化腳本的 unic 命令列工具，支援 macOS、Windows 與 Linux。",
+      "cliInstallLabel": "透過 npm 全域安裝",
+      "cliExamplesLabel": "常用指令範例",
+      "cliSourceLabel": "在 GitHub 查看 CLI 原始碼"
     },
     "pkg": {
       "copy": "複製命令",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10（19041+）或 Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64、ARM64",
           "memory": "空閒約 70 MB",
           "disk": "約 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+（Ubuntu 20.04 / Debian 11 / Fedora 35 等），支援 X11 與 Wayland",
-          "arch": "x86_64、ARM64（.deb / .rpm / AppImage）",
+          "arch": "x86_64、ARM64（.deb / .rpm / .pkg.tar.zst / AppImage）",
           "memory": "空閒約 65 MB",
           "disk": "約 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 或更新（美區 App Store / TestFlight）",
-          "arch": "iPhone / iPad（Apple Silicon）",
+          "minOS": "iOS 16.4 或更新（美區 App Store / TestFlight）",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "約 30 MB"
+          "disk": "約 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0（API 26）或更新",
-          "arch": "arm64-v8a、armeabi-v7a、x86_64、universal",
+          "arch": "arm64-v8a",
           "memory": "—",
+          "disk": "約 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS、Windows 或 Linux（npm 安裝需 Node.js 18+）",
+          "arch": "arm64、x64（macOS / Linux / Windows）",
+          "memory": "約 25 MB",
           "disk": "約 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "校驗下載",
-      "title": "信任，但請驗證。",
-      "description": "每個版本在發布前都會簽名。你可以在本機確認安裝檔是否被篡改——下面的步驟拿到檔案之後就能離線完成。",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "安裝檔都經過 Apple 公證。可以右鍵 .dmg 選「開啟」，或執行下方命令檢查開發者簽名。",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": ".exe 走的是 Authenticode 簽名。右鍵檔案 → 屬性 → 數字簽名，可以檢視完整證書鏈。",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub release 頁裡每個 .deb / .rpm / .AppImage 都附了對應的 .sig 簽名檔案。把 .sig 一併下下來，用倉庫 README 公佈的公鑰驗證即可。",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # 公鑰見 README"
         }
       ]
     },

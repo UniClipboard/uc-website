@@ -26,16 +26,19 @@ const blocks: PlatformBlock[] = [
   },
 ];
 
+const labels = {
+  detected: "Detected",
+  downloadAction: "Download",
+  noDownloads: "No downloads",
+  downloadsUnavailable: "Installer links could not be loaded",
+  copy: "Copy",
+  copied: "Copied",
+  fallback: "All releases",
+  versionPrefix: "Version",
+};
+
 describe("PlatformBlocks", () => {
   beforeEach(() => {
-    Object.defineProperty(window, "matchMedia", {
-      configurable: true,
-      value: jest.fn().mockReturnValue({
-        matches: false,
-        addEventListener: jest.fn(),
-        removeEventListener: jest.fn(),
-      }),
-    });
     Object.defineProperty(window.navigator, "platform", {
       configurable: true,
       value: "Win32",
@@ -46,46 +49,29 @@ describe("PlatformBlocks", () => {
     });
   });
 
-  it("selects the detected platform automatically", async () => {
+  it("renders all platforms in the matrix and highlights the detected platform", async () => {
     render(
       <PlatformBlocks
         blocks={blocks}
-        labels={{
-          detected: "Detected",
-          downloadAction: "Download",
-          noDownloads: "No downloads",
-          downloadsUnavailable: "Installer links could not be loaded",
-          copy: "Copy",
-          copied: "Copied",
-          fallback: "All releases",
-          versionPrefix: "Version",
-        }}
+        labels={labels}
         version="1.0.0"
         fallbackUrl="https://example.com/releases"
       />,
     );
 
-    await waitFor(() =>
-      expect(screen.getByRole("tab", { name: /Windows/ })).toHaveAttribute(
-        "aria-selected",
-        "true",
-      ),
-    );
-    expect(screen.getByRole("tabpanel")).toHaveTextContent(
-      "Download for Windows",
-    );
-  });
+    expect(screen.getByText("Download for macOS")).toBeInTheDocument();
+    expect(screen.getByText("Download for Windows")).toBeInTheDocument();
+    expect(screen.getByText("Download for Linux")).toBeInTheDocument();
 
-  const labels = {
-    detected: "Detected",
-    downloadAction: "Download",
-    noDownloads: "No downloads",
-    downloadsUnavailable: "Installer links could not be loaded",
-    copy: "Copy",
-    copied: "Copied",
-    fallback: "All releases",
-    versionPrefix: "Version",
-  };
+    const winCard = document.querySelector('[data-platform="win"]');
+    const macCard = document.querySelector('[data-platform="mac"]');
+
+    await waitFor(() =>
+      expect(winCard).toHaveAttribute("data-detected", "true"),
+    );
+    expect(winCard).toHaveTextContent("Detected");
+    expect(macCard).not.toHaveAttribute("data-detected");
+  });
 
   it("points at the release page instead of claiming there is no release when the feed failed", async () => {
     render(
@@ -97,17 +83,19 @@ describe("PlatformBlocks", () => {
       />,
     );
 
-    const panel = await screen.findByRole("tabpanel");
-    expect(panel).toHaveTextContent("Installer links could not be loaded");
-    expect(panel).not.toHaveTextContent("No downloads");
-    expect(panel).not.toHaveTextContent(/Version v/);
-    expect(screen.getByRole("link", { name: /All releases/ })).toHaveAttribute(
+    const winCard = document.querySelector('[data-platform="win"]');
+    expect(winCard).toHaveTextContent("Installer links could not be loaded");
+    expect(winCard).not.toHaveTextContent("No downloads");
+    expect(winCard).not.toHaveTextContent(/Version v/);
+    const links = screen.getAllByRole("link", { name: /All releases/ });
+    expect(links.length).toBeGreaterThan(0);
+    expect(links[0]).toHaveAttribute(
       "href",
       "https://github.com/uniclipboard/uniclipboard/releases/latest",
     );
   });
 
-  it("lists the release installers with their version when the feed is available", async () => {
+  it("lists the release installers with their version when the feed is available", () => {
     render(
       <PlatformBlocks
         blocks={[
@@ -130,12 +118,49 @@ describe("PlatformBlocks", () => {
       />,
     );
 
-    const panel = await screen.findByRole("tabpanel");
-    expect(panel).toHaveTextContent("Version v0.19.4");
-    expect(panel).not.toHaveTextContent("Installer links could not be loaded");
+    const winCard = document.querySelector('[data-platform="win"]');
+    expect(winCard).toHaveTextContent("Version v0.19.4");
+    expect(winCard).not.toHaveTextContent(
+      "Installer links could not be loaded",
+    );
     expect(screen.getByRole("link", { name: /x64/ })).toHaveAttribute(
       "href",
       "https://release.uniclipboard.app/artifacts/v0.19.4/UniClipboard_0.19.4_x64-setup.exe",
+    );
+  });
+
+  it("renders the CLI install card with copyable commands", () => {
+    render(
+      <PlatformBlocks
+        blocks={[
+          {
+            os: "cli",
+            label: "CLI",
+            description: "Headless unic CLI",
+            items: [],
+            installLabel: "Install globally via npm",
+            installCommand: "npm install -g @uniclipboard/cli",
+            cliExamplesLabel: "Quick commands",
+            cliExamples: ["unic recv 482913"],
+            scriptSourceLabel: "View CLI source",
+            scriptSourceUrl:
+              "https://github.com/UniClipboard/UniClipboard/tree/main/app/service",
+          },
+        ]}
+        labels={labels}
+        version="0.19.4"
+        fallbackUrl="https://github.com/UniClipboard/UniClipboard/releases"
+      />,
+    );
+
+    const cliCard = document.querySelector('[data-platform="cli"]');
+    expect(cliCard).toHaveTextContent("npm install -g @uniclipboard/cli");
+    expect(cliCard).toHaveTextContent("unic recv 482913");
+    expect(
+      screen.getByRole("link", { name: /View CLI source/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/UniClipboard/UniClipboard/tree/main/app/service",
     );
   });
 });

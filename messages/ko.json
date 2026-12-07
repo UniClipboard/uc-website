@@ -43,7 +43,11 @@
       "themeLight": "라이트",
       "themeDark": "다크",
       "sponsor": "후원",
-      "try": "온라인 체험"
+      "try": "온라인 체험",
+      "resources": "리소스",
+      "blogDesc": "엔지니어링 노트, 동기화 아키텍처, 릴리스 이야기",
+      "compareDesc": "AirDrop, LocalSend 등과의 기능 비교",
+      "useCasesDesc": "개발자, 디자이너 및 멀티 디바이스 활용 워크플로우"
     },
     "hero": {
       "eyebrow": "UNIC · 네이티브 · GO 코어 · 비 ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "PC에서 보고 계신가요? App Store 링크를 휴대폰으로 복사",
         "copy": "링크 복사",
         "copied": "복사됨"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "터미널, SSH 서버, 스크립트 자동화를 위한 unic CLI. macOS, Windows, Linux를 지원합니다.",
+      "cliInstallLabel": "npm으로 전역 설치",
+      "cliExamplesLabel": "빠른 명령어",
+      "cliSourceLabel": "GitHub에서 CLI 소스 보기"
     },
     "pkg": {
       "copy": "명령어 복사",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10(빌드 19041 이상) 또는 Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "대기 중 약 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31 이상(Ubuntu 20.04, Debian 11, Fedora 35 또는 동급), X11 및 Wayland 지원",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "대기 중 약 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 이상 (미국 App Store / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 이상 (미국 App Store / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "약 108 MB"
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0(API 26) 이상",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "minOS": "Android 8.0 (API 26) 이상",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "다운로드 검증",
-      "title": "신뢰하되 확인하세요.",
-      "description": "모든 릴리스는 배포 전에 서명됩니다. 설치 전에 로컬에서 진위를 확인할 수 있습니다. 파일을 받은 뒤에는 아래 과정에 인터넷 연결이 필요 없습니다.",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "설치 파일은 Apple 공증을 받았습니다. .dmg를 오른쪽 클릭해 열기를 선택하거나 아래 명령어로 개발자 서명을 확인하세요.",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
+          "disk": "약 100 MB"
         },
         {
-          "platform": "Windows",
-          "body": ".exe는 Authenticode로 서명됩니다. 파일 오른쪽 클릭 → 속성 → 디지털 서명에서 인증서 체인을 확인하세요.",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub 릴리스 페이지의 모든 .deb, .rpm, .AppImage에는 대응하는 .sig 서명 파일이 있습니다. 설치 파일과 함께 내려받아 저장소 README에 공개된 공개 키로 검증하세요.",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
+          "platform": "CLI",
+          "minOS": "macOS, Windows, Linux (npm 설치 시 Node.js 18+)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "약 25 MB",
+          "disk": "약 35 MB"
         }
       ]
     },

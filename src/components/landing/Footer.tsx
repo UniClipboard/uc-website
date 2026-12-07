@@ -47,64 +47,30 @@ export async function Footer() {
   const sponsorHref = `${localePathPrefix(locale)}/sponsor`;
 
   return (
-    <footer
-      style={{
-        background: "var(--footer-bg)",
-        color: "var(--footer-fg)",
-        padding: "72px 0 56px",
-        borderTop: "1px dashed rgba(255, 255, 255, 0.16)",
-      }}
-    >
+    <footer className="apple-surface border-t border-white/[0.08] bg-[#09090b] py-[72px] pb-[56px] text-[#f5f5f7]">
       <div className="landing-shell">
         <div className="grid items-start gap-10 sm:grid-cols-2 md:grid-cols-[1.7fr_1fr_1fr_1.1fr]">
           {/* Wordmark + thanks blurb */}
           <div>
-            <div className="mb-[18px] flex items-center gap-3">
-              <div
-                className="flex size-8 items-center justify-center"
-                style={{
-                  background: "var(--footer-fg)",
-                  color: "var(--footer-bg)",
-                  boxShadow:
-                    "0 -2px 0 0 #fafafa, 0 2px 0 0 #fafafa, -2px 0 0 0 #fafafa, 2px 0 0 0 #fafafa",
-                }}
-              >
-                <BrandLogo size={22} variant="glyph" blink />
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex size-8 items-center justify-center rounded-[9px] bg-white text-[#09090b]">
+                <BrandLogo size={20} variant="glyph" />
               </div>
-              <span className="wordmark text-[18px]">Unic</span>
+              <span className="text-[18px] font-semibold tracking-[-0.025em] text-[#f5f5f7]">
+                Unic
+              </span>
             </div>
-            <p
-              style={{
-                fontSize: 13,
-                lineHeight: 1.6,
-                color: "var(--footer-fg-muted)",
-                maxWidth: 360,
-                margin: 0,
-              }}
-            >
+            <p className="m-0 max-w-[360px] text-[13.5px] leading-[1.6] text-[#a1a1a6]">
               {t("thanksDesc")}
             </p>
           </div>
 
           {/* Project links */}
           <div>
-            <div
-              className="font-pixel mb-[18px] flex items-center gap-2"
-              style={{
-                fontSize: 10.5,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--footer-fg-faint)",
-              }}
-            >
-              <span
-                aria-hidden
-                className="inline-block size-1.5"
-                style={{ background: "var(--footer-fg-faint)" }}
-              />
+            <div className="mb-4 text-[12px] font-semibold tracking-[0.04em] text-[#86868b] uppercase">
               {t("linksTitle")}
             </div>
-            <div className="flex flex-col gap-1 text-[13px]">
+            <div className="flex flex-col gap-1 text-[13.5px]">
               {[
                 {
                   href: "https://github.com/UniClipboard/UniClipboard",
@@ -138,12 +104,7 @@ export async function Footer() {
                   {...(l.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="inline-flex min-h-8 items-center"
-                  style={{
-                    color: "var(--footer-fg)",
-                    textDecoration: "none",
-                    opacity: 0.85,
-                  }}
+                  className="inline-flex min-h-8 items-center text-[#d2d2d7] transition-colors hover:text-white"
                 >
                   {l.label}
                 </a>
@@ -151,25 +112,12 @@ export async function Footer() {
             </div>
           </div>
 
-          {/* Tech stack — thanks to the open source projects we build on */}
+          {/* Tech stack */}
           <div>
-            <div
-              className="font-pixel mb-[18px] flex items-center gap-2"
-              style={{
-                fontSize: 10.5,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--footer-fg-faint)",
-              }}
-            >
-              <span
-                aria-hidden
-                className="inline-block size-1.5"
-                style={{ background: "var(--footer-fg-faint)" }}
-              />
+            <div className="mb-4 text-[12px] font-semibold tracking-[0.04em] text-[#86868b] uppercase">
               {t("stackTitle")}
             </div>
-            <div className="flex flex-col gap-1 text-[13px]">
+            <div className="flex flex-col gap-1 text-[13.5px]">
               {[
                 { href: "https://go.dev/", label: "Go (unicd core)" },
                 { href: "https://www.lua.org/", label: "Lua Plugins" },
@@ -187,12 +135,7 @@ export async function Footer() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center"
-                  style={{
-                    color: "var(--footer-fg)",
-                    textDecoration: "none",
-                    opacity: 0.85,
-                  }}
+                  className="inline-flex min-h-8 items-center text-[#d2d2d7] transition-colors hover:text-white"
                 >
                   {l.label}
                 </a>
@@ -202,42 +145,17 @@ export async function Footer() {
 
           {/* Contact */}
           <div>
-            <div
-              className="font-pixel mb-[18px] flex items-center gap-2"
-              style={{
-                fontSize: 10.5,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "var(--footer-fg-faint)",
-              }}
-            >
-              <span
-                aria-hidden
-                className="inline-block size-1.5"
-                style={{ background: "var(--footer-fg-faint)" }}
-              />
+            <div className="mb-4 text-[12px] font-semibold tracking-[0.04em] text-[#86868b] uppercase">
               {t("contactTitle")}
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1.5">
               <a
                 href="https://x.com/uniclipboard"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-8 items-center gap-2.5"
-                style={{
-                  color: "var(--footer-fg)",
-                  textDecoration: "none",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
+                className="group inline-flex min-h-8 items-center gap-2.5 text-[13.5px] font-medium text-[#d2d2d7] transition-colors hover:text-white"
               >
-                <span
-                  className="inline-flex size-[26px] items-center justify-center transition-colors group-hover:bg-white group-hover:text-black"
-                  style={{
-                    border: "1px solid var(--footer-hair)",
-                    color: "var(--footer-fg)",
-                  }}
-                >
+                <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#f5f5f7] transition-colors group-hover:bg-white group-hover:text-black">
                   <XGlyph size={12} />
                 </span>
                 <span>{t("twitter")}</span>
@@ -246,21 +164,9 @@ export async function Footer() {
                 href="https://x.com/mkdir700"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-8 items-center gap-2.5"
-                style={{
-                  color: "var(--footer-fg)",
-                  textDecoration: "none",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
+                className="group inline-flex min-h-8 items-center gap-2.5 text-[13.5px] font-medium text-[#d2d2d7] transition-colors hover:text-white"
               >
-                <span
-                  className="inline-flex size-[26px] items-center justify-center transition-colors group-hover:bg-white group-hover:text-black"
-                  style={{
-                    border: "1px solid var(--footer-hair)",
-                    color: "var(--footer-fg)",
-                  }}
-                >
+                <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#f5f5f7] transition-colors group-hover:bg-white group-hover:text-black">
                   <XGlyph size={12} />
                 </span>
                 <span>{t("authorTwitter")}</span>
@@ -269,42 +175,18 @@ export async function Footer() {
                 href="https://space.bilibili.com/473609649"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-8 items-center gap-2.5"
-                style={{
-                  color: "var(--footer-fg)",
-                  textDecoration: "none",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
+                className="group inline-flex min-h-8 items-center gap-2.5 text-[13.5px] font-medium text-[#d2d2d7] transition-colors hover:text-white"
               >
-                <span
-                  className="inline-flex size-[26px] items-center justify-center transition-colors group-hover:bg-white group-hover:text-black"
-                  style={{
-                    border: "1px solid var(--footer-hair)",
-                    color: "var(--footer-fg)",
-                  }}
-                >
+                <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#f5f5f7] transition-colors group-hover:bg-white group-hover:text-black">
                   <BilibiliGlyph size={13} />
                 </span>
                 <span>{t("bilibili")}</span>
               </a>
               <a
                 href="mailto:hello@uniclipboard.app"
-                className="group inline-flex min-h-8 items-center gap-2.5"
-                style={{
-                  color: "var(--footer-fg)",
-                  textDecoration: "none",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
+                className="group inline-flex min-h-8 items-center gap-2.5 text-[13.5px] font-medium text-[#d2d2d7] transition-colors hover:text-white"
               >
-                <span
-                  className="inline-flex size-[26px] items-center justify-center transition-colors group-hover:bg-white group-hover:text-black"
-                  style={{
-                    border: "1px solid var(--footer-hair)",
-                    color: "var(--footer-fg)",
-                  }}
-                >
+                <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#f5f5f7] transition-colors group-hover:bg-white group-hover:text-black">
                   <Mail size={13} strokeWidth={1.6} />
                 </span>
                 <span>{t("email")}</span>
@@ -314,19 +196,10 @@ export async function Footer() {
         </div>
 
         {!["en", "zh", "ru"].includes(locale) && (
-          <p className="mt-10 text-sm opacity-75">{language("draft")}</p>
+          <p className="mt-10 text-sm text-[#86868b]">{language("draft")}</p>
         )}
-        {/* Rule */}
-        <div
-          className="mt-14 flex flex-wrap items-center justify-between gap-4 pt-[22px]"
-          style={{
-            borderTop: "1px solid var(--footer-hair)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 11,
-            color: "var(--footer-fg-faint)",
-            letterSpacing: "0.05em",
-          }}
-        >
+
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-[12px] text-[#86868b]">
           <span>{t("copyright")}</span>
           <span>{t("rustNote")}</span>
         </div>

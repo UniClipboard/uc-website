@@ -43,7 +43,11 @@
       "themeLight": "हल्की",
       "themeDark": "गहरी",
       "sponsor": "सहयोग करें",
-      "try": "ऑनलाइन आज़माएँ"
+      "try": "ऑनलाइन आज़माएँ",
+      "resources": "संसाधन",
+      "blogDesc": "इंजीनियरिंग नोट्स, सिंक आर्किटेक्चर और रिलीज़ कहानियाँ",
+      "compareDesc": "AirDrop, LocalSend और अन्य टूल के साथ तुलना",
+      "useCasesDesc": "डेवलपर्स, डिज़ाइनरों और मल्टी-डिवाइस वर्कफ़्लो के लिए उपयोग"
     },
     "hero": {
       "eyebrow": "UNIC · नेटिव · GO कोर · बिना ELECTRON",
@@ -492,7 +496,12 @@
         "shareLabel": "डेस्कटॉप पर हैं? App Store लिंक अपने फ़ोन पर कॉपी करें",
         "copy": "लिंक कॉपी करें",
         "copied": "कॉपी हुआ"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "टर्मिनल, SSH सर्वर और शेल ऑटोमेशन के लिए unic CLI — macOS, Windows और Linux पर उपलब्ध।",
+      "cliInstallLabel": "npm के ज़रिए ग्लोबली इंस्टॉल करें",
+      "cliExamplesLabel": "त्वरित कमांड",
+      "cliSourceLabel": "GitHub पर CLI सोर्स देखें"
     },
     "pkg": {
       "copy": "कमांड कॉपी करें",
@@ -518,52 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (बिल्ड 19041+) या Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "खाली रहने पर लगभग 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+ (Ubuntu 20.04, Debian 11, Fedora 35 या समकक्ष), X11 और Wayland समर्थित",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "खाली रहने पर लगभग 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 या नया (US App Store / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 या नया (US App Store / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "लगभग 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) या नया",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
-        }
-      ]
-    },
-    "verify": {
-      "eyebrow": "डाउनलोड सत्यापित करें",
-      "title": "भरोसा करें, लेकिन जाँचें भी।",
-      "description": "हर रिलीज़ प्रकाशन से पहले साइन की जाती है। इंस्टॉल करने से पहले स्थानीय रूप से उसकी प्रामाणिकता जाँच सकते हैं। फ़ाइल मिलने के बाद नीचे की किसी प्रक्रिया के लिए इंटरनेट नहीं चाहिए।",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "इंस्टॉलर Apple द्वारा नोटराइज़्ड हैं। .dmg पर राइट-क्लिक करके Open चुनें या डेवलपर के हस्ताक्षर जाँचने के लिए नीचे का कमांड चलाएँ।",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
+          "disk": "लगभग 100 MB"
         },
         {
-          "platform": "Windows",
-          "body": ".exe को Authenticode से साइन किया गया है। प्रमाणपत्र शृंखला देखने के लिए फ़ाइल पर राइट-क्लिक → Properties → Digital Signatures खोलें।",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub रिलीज़ पेज पर हर .deb, .rpm और .AppImage के साथ संबंधित .sig हस्ताक्षर फ़ाइल मिलती है। उसे इंस्टॉलर के साथ डाउनलोड करें और रिपॉज़िटरी के README में दी गई सार्वजनिक कुंजी से सत्यापित करें।",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
+          "platform": "CLI",
+          "minOS": "macOS, Windows या Linux (npm के लिए Node.js 18+)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "लगभग 25 MB",
+          "disk": "लगभग 35 MB"
         }
       ]
     },

@@ -7,302 +7,197 @@ import {
   FolderSync,
   Hash,
   Puzzle,
-  Search,
   ShieldCheck,
-  Terminal,
   Type,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import type { ReactElement } from "react";
+import type { ReactNode } from "react";
+
+import { GlassCard } from "@/components/liquid-glass";
 
 import { AnimateIn, StaggerChild, StaggerIn } from "./AnimateIn";
 import { ExtendCliShowcase } from "./illustrations/ExtendCliShowcase";
 import { QuickPanelShowcase } from "./illustrations/QuickPanelShowcase";
 import { SyncTransferShowcase } from "./illustrations/SyncTransferShowcase";
 
-type Hero = {
-  ns: "h1" | "h2" | "h3";
-  windowTitle: string;
-  Illustration: () => ReactElement;
-  Icon: LucideIcon;
-  animated?: boolean;
+type DetailTile = {
+  icon: LucideIcon;
+  key: string;
+  span: string;
+  variant?: "light" | "dark" | "accent";
+  badge?: ReactNode;
 };
 
-const heroes: Hero[] = [
+function Keycap({ children }: { children: string }) {
+  return (
+    <kbd className="inline-flex h-6 min-w-6 items-center justify-center rounded-[7px] border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] px-1.5 font-mono text-[11px] font-medium text-[#6e6e73] dark:text-[#a1a1a6]">
+      {children}
+    </kbd>
+  );
+}
+
+const moreItems: DetailTile[] = [
   {
-    ns: "h1",
-    windowTitle: "QUICK_PANEL.APP",
-    Illustration: QuickPanelShowcase,
-    Icon: Search,
-    animated: true,
+    icon: Command,
+    key: "f1",
+    span: "lg:col-span-5",
+    variant: "light",
+    badge: (
+      <div className="flex items-center gap-1" aria-hidden>
+        <Keycap>⌘</Keycap>
+        <Keycap>⌃</Keycap>
+        <Keycap>V</Keycap>
+      </div>
+    ),
   },
   {
-    ns: "h2",
-    windowTitle: "SYNC_6DIGIT.NET",
-    Illustration: SyncTransferShowcase,
-    Icon: FolderSync,
-    animated: true,
+    icon: FolderSync,
+    key: "f4",
+    span: "lg:col-span-4",
+    variant: "light",
   },
   {
-    ns: "h3",
-    windowTitle: "PLUGINS_CLI.SH",
-    Illustration: ExtendCliShowcase,
-    Icon: Terminal,
-    animated: true,
+    icon: Hash,
+    key: "f5",
+    span: "lg:col-span-3",
+    variant: "dark",
+    badge: (
+      <span className="rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.08em] text-[#2997ff] tabular-nums">
+        482 913
+      </span>
+    ),
+  },
+  {
+    icon: Puzzle,
+    key: "f6",
+    span: "lg:col-span-4",
+    variant: "light",
+  },
+  {
+    icon: Cpu,
+    key: "f7",
+    span: "lg:col-span-5",
+    variant: "accent",
+    badge: (
+      <span className="rounded-full border border-[#0071e3]/20 bg-[#0071e3]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0071e3] dark:border-[#2997ff]/25 dark:bg-[#2997ff]/15 dark:text-[#2997ff]">
+        Go · unicd
+      </span>
+    ),
+  },
+  {
+    icon: Cloud,
+    key: "f10",
+    span: "lg:col-span-3",
+    variant: "light",
+  },
+  {
+    icon: Type,
+    key: "f11",
+    span: "lg:col-span-3",
+    variant: "light",
+    badge: (
+      <div className="flex items-center gap-1" aria-hidden>
+        <Keycap>⇧</Keycap>
+        <Keycap>↵</Keycap>
+      </div>
+    ),
+  },
+  {
+    icon: ShieldCheck,
+    key: "f12",
+    span: "lg:col-span-5",
+    variant: "dark",
+    badge: (
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
+        <span aria-hidden className="size-1.5 rounded-full bg-emerald-400" />0
+        logs
+      </span>
+    ),
+  },
+  {
+    icon: ArrowRightLeft,
+    key: "f13",
+    span: "lg:col-span-4",
+    variant: "light",
   },
 ];
 
-type More = { icon: LucideIcon; key: string };
-const moreItems: More[] = [
-  { icon: Command, key: "f1" },
-  { icon: FolderSync, key: "f4" },
-  { icon: Hash, key: "f5" },
-  { icon: Puzzle, key: "f6" },
-  { icon: Cpu, key: "f7" },
-  { icon: Cloud, key: "f10" },
-  { icon: Type, key: "f11" },
-  { icon: ShieldCheck, key: "f12" },
-  { icon: ArrowRightLeft, key: "f13" },
-];
-
-function HeroBlock({
-  t,
-  ns,
+function ShowcaseFrame({
   windowTitle,
-  Illustration,
-  animated,
-  flip,
-  isLast,
+  backdropClass,
+  children,
+  aspectClass = "min-h-[300px] sm:min-h-[330px]",
 }: {
-  t: (k: string) => string;
-  ns: Hero["ns"];
   windowTitle: string;
-  Illustration: () => ReactElement;
-  animated?: boolean;
-  flip: boolean;
-  isLast: boolean;
+  backdropClass: string;
+  children: ReactNode;
+  aspectClass?: string;
 }) {
-  const media = (
-    <AnimateIn delay={0.08} duration={0.6}>
-      <div className="pixel-card bg-card relative flex flex-col">
-        {/* Playdate pixel window bar */}
-        <div className="border-border bg-card text-foreground flex h-8 shrink-0 items-center gap-2.5 border-b-2 px-2.5">
-          <span
-            aria-hidden
-            className="bg-foreground/70 inline-block size-2 shrink-0"
-          />
-          <div
-            className="pixel-pinstripe h-2.5 flex-1 opacity-75"
-            aria-hidden
-          />
-          <span className="font-pixel text-muted-foreground shrink-0 px-1.5 text-[9.5px] tracking-[0.12em] uppercase">
+  return (
+    <div className="relative isolate flex h-full w-full items-center justify-center">
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -inset-2 -z-10 rounded-[28px] bg-gradient-to-br ${backdropClass} blur-xl`}
+      />
+      <GlassCard
+        tint={0.76}
+        blur={6}
+        className="relative flex h-full w-full flex-col overflow-hidden rounded-[22px]"
+      >
+        <div className="flex h-9 shrink-0 items-center justify-between border-b border-black/[0.06] px-3.5 dark:border-white/[0.08]">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            <span className="size-2.5 rounded-full bg-[#ff5f57]/85" />
+            <span className="size-2.5 rounded-full bg-[#febc2e]/85" />
+            <span className="size-2.5 rounded-full bg-[#28c840]/85" />
+          </div>
+          <span className="text-[11px] font-medium text-[#6e6e73] dark:text-[#a1a1a6]">
             {windowTitle}
           </span>
-          <div
-            className="pixel-pinstripe h-2.5 flex-1 opacity-75"
-            aria-hidden
-          />
+          <span className="w-[38px]" aria-hidden />
         </div>
-        <div
-          className="pixel-surface-dots bg-bg2 relative w-full overflow-hidden"
-          style={{
-            aspectRatio: "16 / 10",
-          }}
-        >
-          <div
-            className={
-              animated
-                ? "text-foreground absolute inset-0 flex items-center justify-center"
-                : "text-foreground pointer-events-none absolute inset-0 flex items-center justify-center opacity-40"
-            }
-          >
-            <Illustration />
-          </div>
+        <div className={`relative flex w-full flex-1 flex-col ${aspectClass}`}>
+          {children}
         </div>
-      </div>
-    </AnimateIn>
-  );
-
-  const text = (
-    <div>
-      <AnimateIn variant="fade-in" duration={0.5}>
-        <p className="landing-kicker">{t(`${ns}.eyebrow`)}</p>
-      </AnimateIn>
-      <AnimateIn delay={0.05} duration={0.5}>
-        <h3
-          className="text-foreground mt-3.5 mb-[18px]"
-          style={{
-            fontSize: "clamp(1.75rem, 3.2vw, 2.25rem)",
-            fontWeight: 600,
-            letterSpacing: "-0.025em",
-            lineHeight: 1.15,
-            textWrap: "balance",
-          }}
-        >
-          {t(`${ns}.title`)}
-        </h3>
-      </AnimateIn>
-      <AnimateIn delay={0.1} duration={0.5}>
-        <p
-          className="text-muted-foreground mb-7"
-          style={{ fontSize: 17, lineHeight: 1.55, maxWidth: 460 }}
-        >
-          {t(`${ns}.lede`)}
-        </p>
-      </AnimateIn>
-      <AnimateIn delay={0.15} duration={0.5}>
-        <ul className="border-border flex list-none flex-col gap-3.5 border-t border-dashed p-0 pt-[18px]">
-          {[1, 2, 3].map((i) => (
-            <li
-              key={i}
-              className="grid items-baseline gap-3.5"
-              style={{ gridTemplateColumns: "30px 1fr" }}
-            >
-              <span
-                className="pixel-box-soft bg-bg2 text-foreground font-pixel inline-flex items-center justify-center px-1 py-0.5 text-center"
-                style={{
-                  fontSize: 9.5,
-                  letterSpacing: "0.04em",
-                  lineHeight: 1.2,
-                }}
-              >
-                {String(i).padStart(2, "0")}
-              </span>
-              <span>
-                <span
-                  className="text-foreground"
-                  style={{
-                    fontSize: 15,
-                    fontWeight: 600,
-                    letterSpacing: "-0.005em",
-                  }}
-                >
-                  {t(`${ns}.b${i}Title`)}
-                </span>
-                <span
-                  className="text-muted-foreground ms-2.5"
-                  style={{ fontSize: 14, lineHeight: 1.55 }}
-                >
-                  {t(`${ns}.b${i}Desc`)}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </AnimateIn>
-    </div>
-  );
-
-  return (
-    <div
-      className="grid items-center gap-10 py-12 md:grid-cols-2 md:gap-16 md:py-16"
-      style={{
-        borderBottom: isLast ? "none" : "1px solid var(--border)",
-      }}
-    >
-      {flip ? (
-        <>
-          {media}
-          {text}
-        </>
-      ) : (
-        <>
-          {text}
-          {media}
-        </>
-      )}
+      </GlassCard>
     </div>
   );
 }
 
-function FeatureBlockMobile({
+function FeatureBullets({
   t,
   ns,
-  Icon,
-  isLast,
+  compact = false,
 }: {
   t: (k: string) => string;
-  ns: Hero["ns"];
-  Icon: LucideIcon;
-  isLast: boolean;
+  ns: "h1" | "h2" | "h3";
+  compact?: boolean;
 }) {
   return (
-    <div
-      className="py-9"
-      style={{ borderBottom: isLast ? "none" : "1px solid var(--border)" }}
+    <ul
+      className={`flex list-none flex-col border-t border-[var(--bento-border)] p-0 ${
+        compact ? "gap-3 pt-5" : "gap-3.5 pt-6"
+      }`}
     >
-      <AnimateIn variant="fade-in" duration={0.5}>
-        <div className="pixel-box-soft bg-card mb-4 flex size-10 items-center justify-center">
-          <Icon className="text-foreground size-[18px]" strokeWidth={1.6} />
-        </div>
-      </AnimateIn>
-      <AnimateIn variant="fade-in" duration={0.5}>
-        <p className="landing-kicker">{t(`${ns}.eyebrow`)}</p>
-      </AnimateIn>
-      <AnimateIn delay={0.05} duration={0.5}>
-        <h3
-          className="text-foreground mt-2.5 mb-3"
-          style={{
-            fontSize: "clamp(1.5rem, 6vw, 1.75rem)",
-            fontWeight: 600,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.15,
-            textWrap: "balance",
-          }}
+      {[1, 2, 3].map((i) => (
+        <li
+          key={i}
+          className="grid items-baseline gap-3"
+          style={{ gridTemplateColumns: "24px 1fr" }}
         >
-          {t(`${ns}.title`)}
-        </h3>
-      </AnimateIn>
-      <AnimateIn delay={0.08} duration={0.5}>
-        <p
-          className="text-muted-foreground mb-5"
-          style={{ fontSize: 14.5, lineHeight: 1.6 }}
-        >
-          {t(`${ns}.lede`)}
-        </p>
-      </AnimateIn>
-      <AnimateIn delay={0.12} duration={0.5}>
-        <ul className="border-border flex list-none flex-col gap-3 border-t p-0 pt-4">
-          {[1, 2, 3].map((i) => (
-            <li
-              key={i}
-              className="grid items-baseline gap-3"
-              style={{ gridTemplateColumns: "18px 1fr" }}
-            >
-              <span
-                className="text-muted2"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  letterSpacing: "0.04em",
-                  paddingTop: 2,
-                }}
-              >
-                {String(i).padStart(2, "0")}
-              </span>
-              <span>
-                <span
-                  className="text-foreground"
-                  style={{
-                    fontSize: 14,
-                    fontWeight: 600,
-                    letterSpacing: "-0.005em",
-                  }}
-                >
-                  {t(`${ns}.b${i}Title`)}
-                </span>
-                <span
-                  className="text-muted-foreground ms-2"
-                  style={{ fontSize: 13, lineHeight: 1.55 }}
-                >
-                  {t(`${ns}.b${i}Desc`)}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </AnimateIn>
-    </div>
+          <span className="inline-flex size-5 items-center justify-center rounded-full bg-black/[0.05] text-[10.5px] font-semibold text-[#6e6e73] tabular-nums dark:bg-white/[0.08] dark:text-[#a1a1a6]">
+            {i}
+          </span>
+          <span className="leading-[1.52]">
+            <span className="text-[14.5px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
+              {t(`${ns}.b${i}Title`)}
+            </span>
+            <span className="ms-1.5 text-[14px] text-[#6e6e73] dark:text-[#a1a1a6]">
+              {t(`${ns}.b${i}Desc`)}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -313,106 +208,225 @@ export async function FeaturesSection() {
   return (
     <section
       id="features"
-      className="border-border bg-background border-b border-dashed py-[72px] md:py-[100px]"
+      className="bg-[var(--bento-canvas)] py-[64px] md:py-[96px]"
     >
       <div className="landing-shell">
-        <AnimateIn variant="fade-in" duration={0.5}>
-          <p className="landing-kicker">{t("eyebrow")}</p>
-        </AnimateIn>
-        <AnimateIn delay={0.06} duration={0.6}>
-          <h2
-            className="text-foreground mt-3.5 mb-8 md:mb-14"
-            style={{
-              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-              fontWeight: 600,
-              letterSpacing: "-0.025em",
-              maxWidth: 720,
-              textWrap: "balance",
-              lineHeight: 1.15,
-            }}
-          >
-            {t("title")}
-          </h2>
-        </AnimateIn>
-
-        {/* Desktop hero blocks */}
-        <div className="hidden md:block">
-          {heroes.map((h, i) => (
-            <HeroBlock
-              key={h.ns}
-              t={t}
-              ns={h.ns}
-              windowTitle={h.windowTitle}
-              Illustration={h.Illustration}
-              animated={h.animated}
-              flip={i % 2 === 1}
-              isLast={i === heroes.length - 1}
-            />
-          ))}
-        </div>
-
-        {/* Mobile hero blocks */}
-        <div className="md:hidden">
-          {heroes.map((h, i) => (
-            <FeatureBlockMobile
-              key={h.ns}
-              t={t}
-              ns={h.ns}
-              Icon={h.Icon}
-              isLast={i === heroes.length - 1}
-            />
-          ))}
-        </div>
-
-        <div className="mt-14 md:mt-24">
+        <div className="mb-10 max-w-[780px] md:mb-12">
           <AnimateIn variant="fade-in" duration={0.5}>
-            <p className="landing-kicker" style={{ color: "var(--muted2)" }}>
-              {t("moreEyebrow")}
+            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+              {t("eyebrow")}
             </p>
           </AnimateIn>
-          <AnimateIn delay={0.06} duration={0.5}>
-            <h3
-              className="text-foreground mt-3 mb-7 md:mb-9"
+          <AnimateIn delay={0.06} duration={0.6}>
+            <h2
+              className="mt-2.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
               style={{
-                fontSize: "clamp(1.375rem, 2.4vw, 1.75rem)",
+                fontSize: "clamp(1.9rem, 4.2vw, 3.1rem)",
                 fontWeight: 600,
-                letterSpacing: "-0.02em",
-                lineHeight: 1.2,
+                letterSpacing: "-0.035em",
+                textWrap: "balance",
+                lineHeight: 1.08,
               }}
             >
-              {t("moreTitle")}
-            </h3>
+              {t("title")}
+            </h2>
+          </AnimateIn>
+        </div>
+
+        {/* Sculpted 12-Col Bento Feature Wall: Full-width split tile + Paired 7/5 tall tiles */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+          {/* Bento Showcase 1: Full-width Split Tile (h1 — Quick Panel) */}
+          <AnimateIn duration={0.55} className="lg:col-span-12">
+            <div className="bento-tile grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+              <div className="flex flex-col justify-between p-7 md:p-9 lg:col-span-5 lg:p-10">
+                <div>
+                  <p className="text-[12px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+                    {t("h1.eyebrow")}
+                  </p>
+                  <h3
+                    className="mt-2.5 mb-3.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
+                    style={{
+                      fontSize: "clamp(1.55rem, 2.8vw, 2.15rem)",
+                      fontWeight: 600,
+                      letterSpacing: "-0.03em",
+                      lineHeight: 1.12,
+                      textWrap: "balance",
+                    }}
+                  >
+                    {t("h1.title")}
+                  </h3>
+                  <p className="mb-6 text-[15.5px] leading-[1.58] text-[#6e6e73] dark:text-[#a1a1a6]">
+                    {t("h1.lede")}
+                  </p>
+                </div>
+                <FeatureBullets t={t} ns="h1" />
+              </div>
+
+              <div className="flex items-center border-t border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-5 md:p-7 lg:col-span-7 lg:border-s lg:border-t-0">
+                <ShowcaseFrame
+                  windowTitle="Quick Panel"
+                  backdropClass="from-sky-400/20 via-blue-500/10 to-indigo-400/20 dark:from-sky-500/25 dark:via-blue-600/15 dark:to-indigo-500/25"
+                  aspectClass="min-h-[340px] md:min-h-[380px]"
+                >
+                  <QuickPanelShowcase />
+                </ShowcaseFrame>
+              </div>
+            </div>
           </AnimateIn>
 
+          {/* Bento Showcase 2: Left Tall Tile (h2 — Sync & 6-Digit Pickup, 7 cols) */}
+          <AnimateIn delay={0.05} duration={0.55} className="lg:col-span-7">
+            <div className="bento-tile flex h-full flex-col overflow-hidden">
+              <div className="border-b border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-5 md:p-6">
+                <ShowcaseFrame
+                  windowTitle="Sync & 6-Digit Pickup"
+                  backdropClass="from-emerald-400/18 via-teal-400/10 to-sky-400/20 dark:from-emerald-500/20 dark:via-teal-500/15 dark:to-sky-500/25"
+                  aspectClass="min-h-[290px] sm:min-h-[310px]"
+                >
+                  <SyncTransferShowcase />
+                </ShowcaseFrame>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-7 md:p-9">
+                <div>
+                  <p className="text-[12px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+                    {t("h2.eyebrow")}
+                  </p>
+                  <h3
+                    className="mt-2.5 mb-3 text-[#1d1d1f] dark:text-[#f5f5f7]"
+                    style={{
+                      fontSize: "clamp(1.45rem, 2.4vw, 1.9rem)",
+                      fontWeight: 600,
+                      letterSpacing: "-0.028em",
+                      lineHeight: 1.15,
+                      textWrap: "balance",
+                    }}
+                  >
+                    {t("h2.title")}
+                  </h3>
+                  <p className="mb-6 text-[15px] leading-[1.58] text-[#6e6e73] dark:text-[#a1a1a6]">
+                    {t("h2.lede")}
+                  </p>
+                </div>
+                <FeatureBullets t={t} ns="h2" compact />
+              </div>
+            </div>
+          </AnimateIn>
+
+          {/* Bento Showcase 3: Right Tall Tile (h3 — Plugins & CLI, 5 cols) */}
+          <AnimateIn delay={0.1} duration={0.55} className="lg:col-span-5">
+            <div className="bento-tile flex h-full flex-col overflow-hidden">
+              <div className="border-b border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-5 md:p-6">
+                <ShowcaseFrame
+                  windowTitle="Plugins & unic CLI"
+                  backdropClass="from-violet-400/18 via-indigo-400/10 to-blue-400/20 dark:from-violet-500/22 dark:via-indigo-500/15 dark:to-blue-500/25"
+                  aspectClass="min-h-[290px] sm:min-h-[310px]"
+                >
+                  <ExtendCliShowcase />
+                </ShowcaseFrame>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-7 md:p-9">
+                <div>
+                  <p className="text-[12px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+                    {t("h3.eyebrow")}
+                  </p>
+                  <h3
+                    className="mt-2.5 mb-3 text-[#1d1d1f] dark:text-[#f5f5f7]"
+                    style={{
+                      fontSize: "clamp(1.45rem, 2.4vw, 1.9rem)",
+                      fontWeight: 600,
+                      letterSpacing: "-0.028em",
+                      lineHeight: 1.15,
+                      textWrap: "balance",
+                    }}
+                  >
+                    {t("h3.title")}
+                  </h3>
+                  <p className="mb-6 text-[15px] leading-[1.58] text-[#6e6e73] dark:text-[#a1a1a6]">
+                    {t("h3.lede")}
+                  </p>
+                </div>
+                <FeatureBullets t={t} ns="h3" compact />
+              </div>
+            </div>
+          </AnimateIn>
+        </div>
+
+        {/* More Details: Asymmetric 12-Col Bento Grid (5+4+3 / 4+5+3 / 3+5+4) */}
+        <div className="mt-16 md:mt-24">
+          <div className="mb-8 md:mb-10">
+            <AnimateIn variant="fade-in" duration={0.5}>
+              <p className="text-[12.5px] font-semibold tracking-[0.04em] text-[#86868b] uppercase">
+                {t("moreEyebrow")}
+              </p>
+            </AnimateIn>
+            <AnimateIn delay={0.06} duration={0.5}>
+              <h3
+                className="mt-2 text-[#1d1d1f] dark:text-[#f5f5f7]"
+                style={{
+                  fontSize: "clamp(1.5rem, 2.8vw, 2.15rem)",
+                  fontWeight: 600,
+                  letterSpacing: "-0.028em",
+                  lineHeight: 1.15,
+                }}
+              >
+                {t("moreTitle")}
+              </h3>
+            </AnimateIn>
+          </div>
+
           <StaggerIn
-            stagger={0.05}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-5"
+            stagger={0.04}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5"
           >
             {moreItems.map((it) => {
               const Icon = it.icon;
+              const isDark = it.variant === "dark";
+              const isAccent = it.variant === "accent";
+              const tileClass = isDark
+                ? "bento-tile-dark"
+                : isAccent
+                  ? "bento-tile-accent"
+                  : "bento-tile";
+
               return (
-                <StaggerChild key={it.key}>
-                  <div className="pixel-box-soft bg-card group relative flex h-full flex-col gap-2.5 p-5 transition-transform duration-100 md:p-6 md:hover:-translate-y-0.5 md:hover:bg-[var(--bg2)]">
-                    <div className="pixel-box-soft bg-bg2 md:group-hover:bg-foreground mb-1 flex size-8 items-center justify-center transition-none">
-                      <Icon
-                        className="text-foreground md:group-hover:text-background size-[15px]"
-                        strokeWidth={1.6}
-                      />
+                <StaggerChild key={it.key} className={it.span}>
+                  <div
+                    className={`${tileClass} flex h-full flex-col justify-between gap-5 p-6 md:p-7`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div
+                        className={
+                          isDark
+                            ? "inline-flex size-10 items-center justify-center rounded-2xl bg-white/10 text-[#2997ff]"
+                            : "inline-flex size-10 items-center justify-center rounded-2xl bg-[#0071e3]/10 text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#2997ff]"
+                        }
+                      >
+                        <Icon className="size-[18px]" strokeWidth={1.75} />
+                      </div>
+                      {it.badge}
                     </div>
-                    <div
-                      className="text-foreground"
-                      style={{
-                        fontSize: 15,
-                        lineHeight: 1.35,
-                      }}
-                    >
-                      {tMore(`${it.key}Title`)}
-                    </div>
-                    <div
-                      className="text-muted-foreground"
-                      style={{ fontSize: 13.5, lineHeight: 1.65 }}
-                    >
-                      {tMore(`${it.key}Desc`)}
+
+                    <div>
+                      <div
+                        className={
+                          isDark
+                            ? "mb-1.5 text-[16.5px] font-semibold tracking-[-0.018em] text-[#f5f5f7]"
+                            : "mb-1.5 text-[16.5px] font-semibold tracking-[-0.018em] text-[#1d1d1f] dark:text-[#f5f5f7]"
+                        }
+                      >
+                        {tMore(`${it.key}Title`)}
+                      </div>
+                      <div
+                        className={
+                          isDark
+                            ? "text-[14px] leading-[1.6] text-[#a1a1a6]"
+                            : "text-[14px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]"
+                        }
+                      >
+                        {tMore(`${it.key}Desc`)}
+                      </div>
                     </div>
                   </div>
                 </StaggerChild>

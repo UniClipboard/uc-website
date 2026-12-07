@@ -561,28 +561,6 @@
         }
       ]
     },
-    "verify": {
-      "eyebrow": "Download überprüfen",
-      "title": "Vertrauen und prüfen.",
-      "description": "Jede Version wird vor Veröffentlichung signiert. Du kannst ihre Echtheit vor der Installation lokal prüfen. Sobald die Datei vorliegt, benötigt keiner der folgenden Schritte eine Internetverbindung.",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "Die Installer sind von Apple notarisiert. Klicke mit der rechten Maustaste auf die .dmg-Datei und wähle Öffnen, oder prüfe die Entwicklersignatur mit dem folgenden Befehl.",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": "Die .exe-Datei ist Authenticode-signiert. Rechtsklick auf die Datei → Eigenschaften → Digitale Signaturen, um die Zertifikatskette zu prüfen.",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "Für jede .deb-, .rpm- und .AppImage-Datei auf GitHub gibt es eine passende .sig-Signaturdatei. Lade sie zusammen mit dem Installer herunter und prüfe sie mit dem öffentlichen Schlüssel aus der README des Repositorys.",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
-        }
-      ]
-    },
     "older": {
       "eyebrow": "Du suchst eine ältere Version?",
       "title": "Jede Version archiviert.",

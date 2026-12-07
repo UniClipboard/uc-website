@@ -561,28 +561,6 @@
         }
       ]
     },
-    "verify": {
-      "eyebrow": "校验下载",
-      "title": "信任，但请验证。",
-      "description": "每个版本在发布前都会签名。你可以在本地确认安装包是否被篡改——下面的步骤拿到文件之后就能离线完成。",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "安装包都经过 Apple 公证。可以右键 .dmg 选「打开」，或运行下方命令检查开发者签名。",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": ".exe 走的是 Authenticode 签名。右键文件 → 属性 → 数字签名，可以查看完整证书链。",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub release 页里每个 .deb / .rpm / .AppImage 都附了对应的 .sig 签名文件。把 .sig 一并下下来，用仓库 README 公布的公钥验证即可。",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # 公钥见 README"
-        }
-      ]
-    },
     "older": {
       "eyebrow": "想找老版本？",
       "title": "每个版本都留着。",

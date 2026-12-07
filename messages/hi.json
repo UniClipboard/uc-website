@@ -561,28 +561,6 @@
         }
       ]
     },
-    "verify": {
-      "eyebrow": "डाउनलोड सत्यापित करें",
-      "title": "भरोसा करें, लेकिन जाँचें भी।",
-      "description": "हर रिलीज़ प्रकाशन से पहले साइन की जाती है। इंस्टॉल करने से पहले स्थानीय रूप से उसकी प्रामाणिकता जाँच सकते हैं। फ़ाइल मिलने के बाद नीचे की किसी प्रक्रिया के लिए इंटरनेट नहीं चाहिए।",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "इंस्टॉलर Apple द्वारा नोटराइज़्ड हैं। .dmg पर राइट-क्लिक करके Open चुनें या डेवलपर के हस्ताक्षर जाँचने के लिए नीचे का कमांड चलाएँ।",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": ".exe को Authenticode से साइन किया गया है। प्रमाणपत्र शृंखला देखने के लिए फ़ाइल पर राइट-क्लिक → Properties → Digital Signatures खोलें।",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub रिलीज़ पेज पर हर .deb, .rpm और .AppImage के साथ संबंधित .sig हस्ताक्षर फ़ाइल मिलती है। उसे इंस्टॉलर के साथ डाउनलोड करें और रिपॉज़िटरी के README में दी गई सार्वजनिक कुंजी से सत्यापित करें।",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
-        }
-      ]
-    },
     "older": {
       "eyebrow": "पुराना संस्करण चाहिए?",
       "title": "हर रिलीज़ संग्रहित है।",

@@ -561,28 +561,6 @@
         }
       ]
     },
-    "verify": {
-      "eyebrow": "ダウンロードを検証",
-      "title": "信頼したうえで、確かめる。",
-      "description": "すべてのリリースは公開前に署名されています。インストール前にローカルで真正性を確認できます。ファイルを入手した後は、以下の手順にインターネット接続は不要です。",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "インストーラーは Apple の公証済みです。.dmg を右クリックして「開く」を選ぶか、下のコマンドで開発者署名を確認してください。",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": ".exe は Authenticode 署名済みです。ファイルを右クリック → プロパティ → デジタル署名で証明書チェーンを確認できます。",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "GitHub リリースページの各 .deb、.rpm、.AppImage には対応する .sig 署名ファイルがあります。インストーラーと一緒にダウンロードし、リポジトリの README に掲載された公開鍵で検証してください。",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
-        }
-      ]
-    },
     "older": {
       "eyebrow": "以前のバージョンをお探しですか？",
       "title": "すべてのリリースを保存。",

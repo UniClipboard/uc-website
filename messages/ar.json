@@ -561,28 +561,6 @@
         }
       ]
     },
-    "verify": {
-      "eyebrow": "تحقق من التنزيل",
-      "title": "ثق، ثم تحقق.",
-      "description": "يُوقّع كل إصدار قبل نشره. يمكنك التأكد من أصالته محليًا قبل التثبيت. بعد حصولك على الملف، لا تتطلب الخطوات التالية اتصالًا بالإنترنت.",
-      "items": [
-        {
-          "platform": "macOS",
-          "body": "ملفات التثبيت موثّقة من Apple. انقر بزر الفأرة الأيمن على .dmg واختر فتح، أو نفّذ الأمر أدناه لفحص توقيع المطور.",
-          "command": "spctl -a -vvv -t install ~/Downloads/UniClipboard.dmg"
-        },
-        {
-          "platform": "Windows",
-          "body": "ملف .exe موقّع بـ Authenticode. انقر بزر الفأرة الأيمن على الملف ← الخصائص ← التواقيع الرقمية لفحص سلسلة الشهادات.",
-          "command": "Get-AuthenticodeSignature .\\UniClipboard-Setup.exe"
-        },
-        {
-          "platform": "Linux",
-          "body": "يُنشر كل ملف .deb و.rpm و.AppImage على صفحة إصدارات GitHub مع ملف توقيع .sig مطابق. نزّل التوقيع مع ملف التثبيت وتحقق منه بالمفتاح العام المنشور في README للمستودع.",
-          "command": "minisign -Vm UniClipboard_amd64.deb -P RWQ... # see README for the public key"
-        }
-      ]
-    },
     "older": {
       "eyebrow": "تبحث عن نسخة أقدم؟",
       "title": "كل الإصدارات محفوظة.",

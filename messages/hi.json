@@ -496,7 +496,12 @@
         "shareLabel": "डेस्कटॉप पर हैं? App Store लिंक अपने फ़ोन पर कॉपी करें",
         "copy": "लिंक कॉपी करें",
         "copied": "कॉपी हुआ"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "टर्मिनल, SSH सर्वर और शेल ऑटोमेशन के लिए unic CLI — macOS, Windows और Linux पर उपलब्ध।",
+      "cliInstallLabel": "npm के ज़रिए ग्लोबली इंस्टॉल करें",
+      "cliExamplesLabel": "त्वरित कमांड",
+      "cliSourceLabel": "GitHub पर CLI सोर्स देखें"
     },
     "pkg": {
       "copy": "कमांड कॉपी करें",
@@ -522,30 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (बिल्ड 19041+) या Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "खाली रहने पर लगभग 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+ (Ubuntu 20.04, Debian 11, Fedora 35 या समकक्ष), X11 और Wayland समर्थित",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "खाली रहने पर लगभग 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 या नया (US App Store / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 या नया (US App Store / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "लगभग 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) या नया",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
+          "disk": "लगभग 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS, Windows या Linux (npm के लिए Node.js 18+)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "लगभग 25 MB",
+          "disk": "लगभग 35 MB"
         }
       ]
     },

@@ -496,7 +496,12 @@
         "shareLabel": "Sur ordinateur ? Copiez le lien App Store vers votre téléphone",
         "copy": "Copier le lien",
         "copied": "Copié"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "CLI unic sans interface pour terminaux, serveurs SSH et automatisation sous macOS, Windows et Linux.",
+      "cliInstallLabel": "Installer globalement via npm",
+      "cliExamplesLabel": "Commandes rapides",
+      "cliSourceLabel": "Voir le code source CLI sur GitHub"
     },
     "pkg": {
       "copy": "Copier la commande",
@@ -522,30 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (build 19041+) ou Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "≈ 70 Mo au repos",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+ (Ubuntu 20.04, Debian 11, Fedora 35 ou équivalent), prise en charge de X11 et Wayland",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "≈ 65 Mo au repos",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 ou ultérieur (App Store US / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 ou ultérieur (App Store US / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "≈ 108 Mo"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) ou ultérieur",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
+          "disk": "≈ 100 Mo"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS, Windows ou Linux (Node.js 18+ pour npm)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "≈ 25 Mo",
+          "disk": "≈ 35 Mo"
         }
       ]
     },

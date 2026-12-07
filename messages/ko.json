@@ -496,7 +496,12 @@
         "shareLabel": "PC에서 보고 계신가요? App Store 링크를 휴대폰으로 복사",
         "copy": "링크 복사",
         "copied": "복사됨"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "터미널, SSH 서버, 스크립트 자동화를 위한 unic CLI. macOS, Windows, Linux를 지원합니다.",
+      "cliInstallLabel": "npm으로 전역 설치",
+      "cliExamplesLabel": "빠른 명령어",
+      "cliSourceLabel": "GitHub에서 CLI 소스 보기"
     },
     "pkg": {
       "copy": "명령어 복사",
@@ -522,30 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10(빌드 19041 이상) 또는 Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "대기 중 약 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31 이상(Ubuntu 20.04, Debian 11, Fedora 35 또는 동급), X11 및 Wayland 지원",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "대기 중 약 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 이상 (미국 App Store / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 이상 (미국 App Store / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "약 108 MB"
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0(API 26) 이상",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "minOS": "Android 8.0 (API 26) 이상",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
+          "disk": "약 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS, Windows, Linux (npm 설치 시 Node.js 18+)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "약 25 MB",
+          "disk": "약 35 MB"
         }
       ]
     },

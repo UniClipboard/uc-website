@@ -83,92 +83,118 @@ export async function buildMarkdownArticleMetadata(
 }
 
 const proseClasses = [
-  "[&_h2]:mt-12",
-  "[&_h2]:mb-5",
-  "[&_h2]:text-[clamp(1.5rem,2.6vw,1.875rem)]",
+  "[&_h2]:mt-11",
+  "[&_h2:first-child]:mt-0",
+  "[&_h2]:mb-4",
+  "[&_h2]:scroll-mt-24",
+  "[&_h2]:text-[clamp(1.45rem,2.5vw,1.85rem)]",
   "[&_h2]:font-semibold",
-  "[&_h2]:tracking-[-0.02em]",
+  "[&_h2]:tracking-[-0.026em]",
   "[&_h2]:leading-[1.2]",
-  "[&_h2]:text-foreground",
-  "[&_h3]:mt-9",
-  "[&_h3]:mb-3.5",
-  "[&_h3]:text-[1.125rem]",
+  "[&_h2]:text-[#1d1d1f]",
+  "dark:[&_h2]:text-[#f5f5f7]",
+  "[&_h3]:mt-8",
+  "[&_h3]:mb-3",
+  "[&_h3]:scroll-mt-24",
+  "[&_h3]:text-[1.15rem]",
   "[&_h3]:font-semibold",
-  "[&_h3]:tracking-[-0.01em]",
-  "[&_h3]:text-foreground",
+  "[&_h3]:tracking-[-0.015em]",
+  "[&_h3]:text-[#1d1d1f]",
+  "dark:[&_h3]:text-[#f5f5f7]",
   "[&_p]:my-4",
   "[&_p]:text-[16px]",
-  "[&_p]:leading-[1.7]",
-  "[&_p]:text-foreground/90",
-  "[&_a]:text-foreground",
+  "[&_p]:leading-[1.75]",
+  "[&_p]:text-[#1d1d1f]/88",
+  "dark:[&_p]:text-[#f5f5f7]/88",
+  "[&_a]:text-[#0071e3]",
+  "dark:[&_a]:text-[#2997ff]",
   "[&_a]:underline",
   "[&_a]:underline-offset-4",
-  "[&_a]:decoration-foreground/30",
-  "hover:[&_a]:decoration-foreground",
-  "[&_strong]:text-foreground",
+  "[&_a]:decoration-[#0071e3]/35",
+  "dark:[&_a]:decoration-[#2997ff]/35",
+  "hover:[&_a]:decoration-[#0071e3]",
+  "dark:hover:[&_a]:decoration-[#2997ff]",
+  "[&_strong]:text-[#1d1d1f]",
+  "dark:[&_strong]:text-[#f5f5f7]",
   "[&_strong]:font-semibold",
   "[&_em]:italic",
   "[&_ul]:my-5",
   "[&_ul]:list-disc",
   "[&_ul]:ps-6",
-  "[&_ul]:text-foreground/90",
+  "[&_ul]:text-[#1d1d1f]/88",
+  "dark:[&_ul]:text-[#f5f5f7]/88",
   "[&_ol]:my-5",
   "[&_ol]:list-decimal",
   "[&_ol]:ps-6",
-  "[&_ol]:text-foreground/90",
+  "[&_ol]:text-[#1d1d1f]/88",
+  "dark:[&_ol]:text-[#f5f5f7]/88",
   "[&_li]:my-1.5",
-  "[&_li]:leading-[1.65]",
-  "[&_blockquote]:border-s-2",
-  "[&_blockquote]:border-border",
-  "[&_blockquote]:ps-5",
+  "[&_li]:leading-[1.7]",
   "[&_blockquote]:my-6",
-  "[&_blockquote]:text-muted-foreground",
+  "[&_blockquote]:rounded-e-[16px]",
+  "[&_blockquote]:border-s-[3px]",
+  "[&_blockquote]:border-[#0071e3]",
+  "dark:[&_blockquote]:border-[#2997ff]",
+  "[&_blockquote]:bg-[var(--bento-tile-muted)]",
+  "[&_blockquote]:py-3.5",
+  "[&_blockquote]:ps-5",
+  "[&_blockquote]:pe-5",
+  "[&_blockquote]:text-[#6e6e73]",
+  "dark:[&_blockquote]:text-[#a1a1a6]",
   "[&_blockquote]:italic",
-  "[&_code]:bg-bg2",
-  "[&_code]:rounded",
+  "[&_blockquote_p]:my-0",
+  "[&_code]:rounded-[6px]",
+  "[&_code]:bg-[var(--bento-tile-muted)]",
   "[&_code]:px-1.5",
   "[&_code]:py-0.5",
   "[&_code]:font-mono",
   "[&_code]:text-[13px]",
+  "[&_code]:text-[#1d1d1f]",
+  "dark:[&_code]:text-[#f5f5f7]",
   // Background + token colors come from `@shikijs/rehype` dual themes
   // (github-light / github-dark) via CSS vars in globals.css.
-  "[&_pre]:border",
-  "[&_pre]:border-border",
-  "[&_pre]:rounded-lg",
-  "[&_pre]:p-5",
   "[&_pre]:my-6",
   "[&_pre]:overflow-x-auto",
+  "[&_pre]:rounded-[18px]",
+  "[&_pre]:border",
+  "[&_pre]:border-[var(--bento-border)]",
+  "[&_pre]:p-5",
   "[&_pre]:text-[13px]",
-  "[&_pre]:leading-[1.6]",
+  "[&_pre]:leading-[1.65]",
   "[&_pre>code]:bg-transparent",
   "[&_pre>code]:p-0",
-  "[&_table]:my-6",
+  "[&_pre>code]:text-inherit",
+  "[&_table]:my-7",
   "[&_table]:w-full",
   "[&_table]:border-collapse",
-  "[&_table]:text-sm",
-  "[&_table]:border",
-  "[&_table]:border-border",
-  "[&_table]:rounded-lg",
   "[&_table]:overflow-hidden",
-  "[&_th]:text-start",
+  "[&_table]:rounded-[18px]",
+  "[&_table]:border",
+  "[&_table]:border-[var(--bento-border)]",
+  "[&_table]:text-sm",
+  "[&_th]:border-b",
+  "[&_th]:border-[var(--bento-border)]",
+  "[&_th]:bg-[var(--bento-tile-muted)]",
   "[&_th]:px-4",
   "[&_th]:py-3",
-  "[&_th]:bg-bg2",
+  "[&_th]:text-start",
   "[&_th]:font-semibold",
-  "[&_th]:text-foreground",
-  "[&_th]:border-b",
-  "[&_th]:border-border",
+  "[&_th]:text-[#1d1d1f]",
+  "dark:[&_th]:text-[#f5f5f7]",
+  "[&_td]:border-b",
+  "[&_td]:border-[var(--bento-border)]",
   "[&_td]:px-4",
   "[&_td]:py-3",
-  "[&_td]:border-b",
-  "[&_td]:border-border",
-  "[&_td]:text-foreground/90",
+  "[&_td]:text-[#1d1d1f]/88",
+  "dark:[&_td]:text-[#f5f5f7]/88",
   "[&_tr:last-child_td]:border-b-0",
   "[&_hr]:my-10",
-  "[&_hr]:border-border",
-  "[&_img]:rounded-lg",
+  "[&_hr]:border-[var(--bento-border)]",
   "[&_img]:my-6",
   "[&_img]:max-w-full",
+  "[&_img]:rounded-[18px]",
+  "[&_img]:border",
+  "[&_img]:border-[var(--bento-border)]",
 ].join(" ");
 
 export async function MarkdownArticleLayout({
@@ -256,90 +282,120 @@ export async function MarkdownArticleLayout({
   const hasToc = toc.length > 0;
 
   return (
-    <>
+    <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
       <Navigation />
       <Article>
-        <section className="border-border bg-background border-b pt-28 pb-14 md:pt-36 md:pb-20">
+        {/* Compact Obsidian Keynote Hero Frame (above-the-fold SSR-visible, no AnimateIn) */}
+        <section className="pt-[88px] pb-6 md:pt-[96px] md:pb-8">
           <div className="landing-shell">
-            <BreadcrumbBar
-              items={[
-                { label: breadcrumbHome, href: "/" },
-                { label: breadcrumbParent, href: parentPath },
-                { label: content.meta.breadcrumbCurrent },
-              ]}
-            />
-            <div>
-              <p
-                className="text-muted2 mb-3.5"
+            <div className="relative isolate overflow-hidden rounded-[32px] border border-white/[0.1] bg-[#07070a] px-6 pt-8 pb-8 text-[#f5f5f7] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.55)] md:px-12 md:pt-11 md:pb-11 lg:rounded-[40px] lg:px-14">
+              {/* Luminous sapphire radial aura */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-20"
                 style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  letterSpacing: "0.06em",
+                  background:
+                    "radial-gradient(62% 55% at 50% 0%, rgba(41, 151, 255, 0.28) 0%, rgba(99, 102, 241, 0.12) 44%, transparent 78%), radial-gradient(40% 42% at 88% 72%, rgba(56, 189, 248, 0.12) 0%, transparent 70%)",
                 }}
-              >
-                <span>{content.meta.lastUpdatedLabel}</span>
-                <span className="mx-1.5">·</span>
-                <time dateTime={content.meta.lastUpdatedDate}>
-                  {content.meta.lastUpdatedDate}
-                </time>
-              </p>
-            </div>
-            <div>
-              <h1
-                className="text-foreground mb-5"
+              />
+              {/* 44px Optical grid */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10"
                 style={{
-                  fontSize: "clamp(2rem, 5vw, 3.25rem)",
-                  fontWeight: 600,
-                  letterSpacing: "-0.025em",
-                  lineHeight: 1.1,
-                  maxWidth: 880,
-                  textWrap: "balance",
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                  backgroundSize: "44px 44px",
+                  maskImage:
+                    "radial-gradient(ellipse 75% 65% at 50% 28%, black 18%, transparent 82%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 75% 65% at 50% 28%, black 18%, transparent 82%)",
                 }}
-              >
-                {content.hero.title}
-              </h1>
-            </div>
-            {content.hero.subtitle && (
-              <div>
-                <p
-                  className="text-muted-foreground"
-                  style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 720 }}
-                >
-                  {content.hero.subtitle}
-                </p>
+              />
+
+              {/* Breadcrumb + Last Updated Pill */}
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <BreadcrumbBar
+                  items={[
+                    { label: breadcrumbHome, href: "/" },
+                    { label: breadcrumbParent, href: parentPath },
+                    { label: content.meta.breadcrumbCurrent },
+                  ]}
+                  variant="dark"
+                  className="mb-0"
+                />
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11.5px] text-white/80 backdrop-blur-md">
+                  <span className="text-white/60">
+                    {content.meta.lastUpdatedLabel}
+                  </span>
+                  <span aria-hidden className="text-white/35">
+                    ·
+                  </span>
+                  <time
+                    dateTime={content.meta.lastUpdatedDate}
+                    className="text-white"
+                  >
+                    {content.meta.lastUpdatedDate}
+                  </time>
+                </div>
               </div>
-            )}
+
+              <div className="max-w-[820px]">
+                <p className="mb-2.5 text-[12.5px] font-semibold tracking-[0.06em] text-[#2997ff] uppercase">
+                  {breadcrumbParent}
+                </p>
+                <h1
+                  className="text-white"
+                  style={{
+                    fontSize: "clamp(2rem, 4.6vw, 3.35rem)",
+                    fontWeight: 600,
+                    letterSpacing: "-0.036em",
+                    lineHeight: 1.08,
+                    textWrap: "balance",
+                  }}
+                >
+                  {content.hero.title}
+                </h1>
+                {content.hero.subtitle && (
+                  <p
+                    className="mt-4 text-white/75"
+                    style={{
+                      fontSize: "clamp(1rem, 1.5vw, 1.15rem)",
+                      lineHeight: 1.55,
+                      maxWidth: 680,
+                      textWrap: "pretty",
+                    }}
+                  >
+                    {content.hero.subtitle}
+                  </p>
+                )}
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="bg-background border-border border-b py-[64px] md:py-[88px]">
+        {/* Editorial Bento Reading Canvas */}
+        <section className="pt-2 pb-20 md:pt-4 md:pb-28">
           <div className="landing-shell">
             <div
               className={cn(
-                "grid gap-10",
+                "grid gap-6",
                 hasToc
-                  ? "lg:grid-cols-[minmax(0,760px)_220px] lg:items-start lg:justify-center xl:grid-cols-[minmax(0,760px)_260px]"
-                  : "mx-auto max-w-[760px]",
+                  ? "lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start xl:grid-cols-[minmax(0,1fr)_280px]"
+                  : "mx-auto max-w-[860px]",
               )}
             >
-              <div
-                className={cn("min-w-0", proseClasses)}
-                dangerouslySetInnerHTML={{ __html: renderedHtml }}
-              />
+              <div className="bento-tile min-w-0 p-6 sm:p-8 md:p-11 lg:p-12">
+                <div
+                  className={cn("mx-auto max-w-[740px] min-w-0", proseClasses)}
+                  dangerouslySetInnerHTML={{ __html: renderedHtml }}
+                />
+              </div>
+
               {hasToc && (
                 <aside className="order-first lg:sticky lg:top-24 lg:order-none">
-                  <nav
-                    aria-label={tocLabel}
-                    className="border-border bg-bg2/50 rounded-lg border p-4 lg:bg-transparent"
-                  >
-                    <p
-                      className="text-muted2 mb-3"
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 11,
-                        letterSpacing: "0.06em",
-                      }}
-                    >
+                  <nav aria-label={tocLabel} className="bento-tile p-5 md:p-6">
+                    <p className="mb-3.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#0071e3] uppercase dark:text-[#2997ff]">
                       {tocLabel}
                     </p>
                     <ol className="m-0 list-none space-y-2 p-0">
@@ -347,7 +403,7 @@ export async function MarkdownArticleLayout({
                         <li key={item.id} className="m-0">
                           <a
                             href={`#${item.id}`}
-                            className="text-muted-foreground hover:text-foreground block text-sm leading-5 transition-colors"
+                            className="block rounded-[10px] px-2.5 py-1.5 text-[13.5px] leading-[1.45] text-[#6e6e73] transition-colors hover:bg-[var(--bento-tile-muted)] hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-[#f5f5f7]"
                           >
                             {item.title}
                           </a>
@@ -363,6 +419,6 @@ export async function MarkdownArticleLayout({
       </Article>
       <Footer />
       <JsonLd data={[blogPostingSchema, breadcrumbSchema]} />
-    </>
+    </div>
   );
 }

@@ -496,7 +496,12 @@
         "shareLabel": "¿En el ordenador? Copia el enlace del App Store a tu teléfono",
         "copy": "Copiar enlace",
         "copied": "Copiado"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "CLI unic sin interfaz gráfica para terminales, servidores SSH y automatización en macOS, Windows y Linux.",
+      "cliInstallLabel": "Instalar globalmente con npm",
+      "cliExamplesLabel": "Comandos rápidos",
+      "cliSourceLabel": "Ver código fuente de la CLI en GitHub"
     },
     "pkg": {
       "copy": "Copiar comando",
@@ -522,29 +527,36 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10 (compilación 19041+) o Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64, ARM64",
           "memory": "≈ 70 MB en reposo",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31+ (Ubuntu 20.04, Debian 11, Fedora 35 o equivalente), compatible con X11 y Wayland",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64, ARM64 (.deb / .rpm / .pkg.tar.zst / AppImage)",
           "memory": "≈ 65 MB en reposo",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 o posterior (App Store de EE. UU. / TestFlight)",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 o posterior (App Store de EE. UU. / TestFlight)",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "≈ 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0 (API 26) o posterior",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
+          "disk": "≈ 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS, Windows o Linux (Node.js 18+ para npm)",
+          "arch": "arm64, x64 (macOS / Linux / Windows)",
+          "memory": "≈ 25 MB",
           "disk": "≈ 35 MB"
         }
       ]

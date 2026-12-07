@@ -40,12 +40,31 @@ export function GlyphAndroid({ size = 14 }: GlyphProps) {
   );
 }
 
-export type PlatformOS = "mac" | "win" | "linux" | "ios" | "android";
+export function GlyphCli({ size = 14 }: GlyphProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" y1="19" x2="20" y2="19" />
+    </svg>
+  );
+}
+
+export type PlatformOS = "mac" | "win" | "linux" | "ios" | "android" | "cli";
 
 export function PlatformGlyph({ os, size }: { os: PlatformOS; size?: number }) {
   if (os === "mac") return <GlyphMac size={size} />;
   if (os === "win") return <GlyphWin size={size} />;
   if (os === "linux") return <GlyphLinux size={size} />;
   if (os === "ios") return <GlyphIos size={size} />;
+  if (os === "cli") return <GlyphCli size={size} />;
   return <GlyphAndroid size={size} />;
 }

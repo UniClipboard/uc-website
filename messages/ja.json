@@ -496,7 +496,12 @@
         "shareLabel": "PC で閲覧中？App Store リンクをコピーしてスマホへ",
         "copy": "リンクをコピー",
         "copied": "コピーしました"
-      }
+      },
+      "platformCli": "CLI",
+      "blockCliDescription": "ターミナル・SSH サーバー・スクリプト自動化向けの unic CLI。macOS / Windows / Linux に対応。",
+      "cliInstallLabel": "npm でグローバルインストール",
+      "cliExamplesLabel": "クイックコマンド",
+      "cliSourceLabel": "GitHub で CLI ソースを見る"
     },
     "pkg": {
       "copy": "コマンドをコピー",
@@ -522,30 +527,37 @@
         {
           "platform": "Windows",
           "minOS": "Windows 10（ビルド 19041 以降）または Windows 11",
-          "arch": "x86_64",
+          "arch": "x86_64、ARM64",
           "memory": "待機中 約 70 MB",
           "disk": "≈ 90 MB"
         },
         {
           "platform": "Linux",
           "minOS": "glibc 2.31 以降（Ubuntu 20.04、Debian 11、Fedora 35 相当）、X11・Wayland 対応",
-          "arch": "x86_64, ARM64 (.deb / .rpm / AppImage)",
+          "arch": "x86_64、ARM64（.deb / .rpm / .pkg.tar.zst / AppImage）",
           "memory": "待機中 約 65 MB",
           "disk": "≈ 85 MB"
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16 以降（米国 App Store / TestFlight）",
-          "arch": "iPhone / iPad (Apple Silicon)",
+          "minOS": "iOS 16.4 以降（米国 App Store / TestFlight）",
+          "arch": "iPhone / iPad (arm64)",
           "memory": "—",
-          "disk": "≈ 30 MB"
+          "disk": "約 108 MB"
         },
         {
           "platform": "Android",
           "minOS": "Android 8.0（API 26）以降",
-          "arch": "arm64-v8a, armeabi-v7a, x86_64, universal",
+          "arch": "arm64-v8a",
           "memory": "—",
-          "disk": "≈ 35 MB"
+          "disk": "約 100 MB"
+        },
+        {
+          "platform": "CLI",
+          "minOS": "macOS / Windows / Linux（npm インストールは Node.js 18+）",
+          "arch": "arm64、x64（macOS / Linux / Windows）",
+          "memory": "約 25 MB",
+          "disk": "約 35 MB"
         }
       ]
     },

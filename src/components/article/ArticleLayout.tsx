@@ -222,7 +222,7 @@ export async function ArticleLayout({
   ];
 
   return (
-    <>
+    <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
       <Navigation />
       <Article>
         <ArticleHero
@@ -281,6 +281,6 @@ export async function ArticleLayout({
       </Article>
       <Footer />
       <JsonLd data={jsonLdData} />
-    </>
+    </div>
   );
 }

@@ -88,7 +88,7 @@ export default async function SponsorPage({ params }: LocaleParam) {
   };
 
   return (
-    <>
+    <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
       <Navigation />
       <main>
         <SponsorHero />
@@ -101,6 +101,6 @@ export default async function SponsorPage({ params }: LocaleParam) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-    </>
+    </div>
   );
 }

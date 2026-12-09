@@ -238,7 +238,7 @@
       "title": "플랫폼을 선택하세요.",
       "description": "사용 중인 플랫폼을 감지했습니다. 필요하면 아래에서 다른 플랫폼을 선택하세요. 각 설치 파일에 필요한 OS 버전을 표시합니다.",
       "descriptionMobile": "iPhone은 미국 App Store(기타 지역은 TestFlight)에서 설치하고, Android는 APK를 직접 설치합니다. Mac, Windows, Linux용 서명된 설치 파일도 제공합니다.",
-      "mobileAndroidAllArchs": "모든 아키텍처 보기",
+      "mobileAndroidAllArchs": "Android 다운로드 세부 정보",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "데스크톱 설치 파일은 컴퓨터에서 실행합니다. 링크를 컴퓨터로 보내 그곳에서 계속하세요.",
       "versionLabel": "버전",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "미국 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "미국 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "최신 64비트 Android 휴대폰용. 성능이 가장 좋고 크기도 가장 작습니다. 잘 모르겠다면 이 버전을 선택하세요.",
+      "androidHintArm64": "arm64-v8a를 지원하는 Android 시스템용입니다.",
       "androidHintArmV7": "오래된 32비트 Android 휴대폰 전용입니다.",
       "androidHintX64": "Android 에뮬레이터나 드문 Intel 기반 기기용입니다.",
       "androidHintUniversal": "모든 아키텍처를 포함합니다. 파일은 가장 크지만 어느 구성에나 설치할 수 있습니다.",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
       "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
       "blockIosDescription": "iPhone 및 iPad용 정식 버전이 미국 App Store에 출시되었습니다. 다른 지역의 Apple 계정을 사용 중이라면 아래 TestFlight로 설치할 수 있습니다.",
-      "blockAndroidDescription": "서명된 APK입니다. 최신 Android 휴대폰에 직접 설치하세요.",
+      "blockAndroidDescription": "서명된 APK입니다. Android 11(API 30) 이상과 64비트 ARM을 지원하는 Android 시스템이 필요합니다.",
       "detectedBadge": "감지됨",
       "iosTestFlight": {
         "appStoreCta": "미국 App Store에서 다운로드",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) 이상",
+          "minOS": "Android 11 (API 30) 이상",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "약 100 MB"

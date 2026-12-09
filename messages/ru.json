@@ -238,7 +238,7 @@
       "title": "Выберите платформу.",
       "description": "Мы определили вашу платформу — при необходимости выберите другую ниже. У каждого установщика сразу указаны требования к ОС.",
       "descriptionMobile": "На iPhone установка из App Store США (или через TestFlight в других регионах), на Android — прямой APK, а для Mac, Windows и Linux есть подписанные установщики.",
-      "mobileAndroidAllArchs": "Все архитектуры",
+      "mobileAndroidAllArchs": "Сведения о скачивании для Android",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "Десктопные установщики работают на компьютере. Отправьте ссылку на десктоп и продолжите там.",
       "versionLabel": "Версия",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "App Store США",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "App Store США",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "Современные 64-битные телефоны на Android — лучшая производительность и наименьший размер. Выберите этот вариант, если не уверены.",
+      "androidHintArm64": "Для систем Android с поддержкой arm64-v8a.",
       "androidHintArmV7": "Только для старых 32-битных телефонов на Android.",
       "androidHintX64": "Эмуляторы Android или редкие устройства на Intel.",
       "androidHintUniversal": "Содержит все архитектуры — самый большой файл, но ставится куда угодно.",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Установщик с подписью Authenticode для Windows 10 и 11, а также портативный .zip, работающий без установки.",
       "blockLinuxDescription": "Выберите пакет для своего дистрибутива Linux и архитектуры процессора.",
       "blockIosDescription": "Доступно в App Store США для iPhone и iPad. Если ваш Аккаунт Apple относится к другому региону, установите приложение через TestFlight ниже.",
-      "blockAndroidDescription": "Подписанный APK. Устанавливается напрямую на любой современный телефон с Android.",
+      "blockAndroidDescription": "Подписанный APK. Требуется Android 11 (API 30) или новее и система Android с поддержкой 64-битной архитектуры ARM.",
       "detectedBadge": "Определено",
       "iosTestFlight": {
         "appStoreCta": "Скачать в App Store США",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) или новее",
+          "minOS": "Android 11 (API 30) или новее",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "≈ 100 МБ"

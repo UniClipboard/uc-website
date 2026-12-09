@@ -238,7 +238,7 @@
       "title": "プラットフォームを選択。",
       "description": "お使いのプラットフォームを検出しました。必要なら下で別のものを選べます。各インストーラーには必要な OS を明記しています。",
       "descriptionMobile": "iPhone は米国 App Store（他地域は TestFlight）から、Android は APK を直接インストール。Mac・Windows・Linux には署名済みインストーラーを用意しています。",
-      "mobileAndroidAllArchs": "すべてのアーキテクチャを見る",
+      "mobileAndroidAllArchs": "Android のダウンロード詳細",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "デスクトップ用インストーラーはパソコンで実行します。リンクをパソコンに送り、そちらで続けてください。",
       "versionLabel": "バージョン",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "米国 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "米国 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "現在の 64 ビット Android スマートフォン向け。最も高性能でファイルサイズも最小です。迷ったらこちらを選んでください。",
+      "androidHintArm64": "arm64-v8a に対応した Android システム向けです。",
       "androidHintArmV7": "古い 32 ビット Android スマートフォン専用。",
       "androidHintX64": "Android エミュレーターや、一部の Intel 搭載端末向け。",
       "androidHintUniversal": "すべてのアーキテクチャを収録。ファイルは最大ですが、どの構成にもインストールできます。",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Windows 10・11 用の Authenticode 署名済みインストーラーと、インストール不要のポータブル .zip を提供。",
       "blockLinuxDescription": "Linux ディストリビューションと CPU アーキテクチャに合ったパッケージを選択してください。",
       "blockIosDescription": "iPhone・iPad 向けに米国 App Store で配信中です。米国以外の地域の Apple Account をお使いの場合は、下の TestFlight からインストールできます。",
-      "blockAndroidDescription": "署名済み APK。現在の Android スマートフォンに直接インストールできます。",
+      "blockAndroidDescription": "署名済み APK。Android 11（API 30）以降で、64 ビット ARM に対応した Android システムが必要です。",
       "detectedBadge": "検出済み",
       "iosTestFlight": {
         "appStoreCta": "米国 App Store でダウンロード",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0（API 26）以降",
+          "minOS": "Android 11（API 30）以降",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "約 100 MB"

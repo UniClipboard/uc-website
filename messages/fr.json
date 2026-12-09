@@ -238,7 +238,7 @@
       "title": "Choisissez votre plateforme.",
       "description": "Nous avons détecté votre plateforme ; vous pouvez en choisir une autre ci-dessous. Chaque installateur indique d’emblée le système requis.",
       "descriptionMobile": "Sur iPhone via l’App Store US (ou TestFlight dans les autres régions), sur Android directement via l’APK, et des installateurs signés pour Mac, Windows et Linux.",
-      "mobileAndroidAllArchs": "Voir toutes les architectures",
+      "mobileAndroidAllArchs": "Détails du téléchargement Android",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "Les installateurs de bureau s’exécutent sur un ordinateur. Envoyez le lien à votre ordinateur pour y poursuivre l’installation.",
       "versionLabel": "Version",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "App Store US",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "App Store US",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "Téléphones Android 64 bits récents : meilleures performances et taille minimale. Choisissez cette version en cas de doute.",
+      "androidHintArm64": "Pour les systèmes Android compatibles avec arm64-v8a.",
       "androidHintArmV7": "Uniquement pour les anciens téléphones Android 32 bits.",
       "androidHintX64": "Émulateurs Android ou rares appareils à processeur Intel.",
       "androidHintUniversal": "Toutes les architectures réunies : fichier plus volumineux, mais compatible partout.",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Installateur signé Authenticode pour Windows 10 et 11, plus une archive .zip portable qui fonctionne sans installation.",
       "blockLinuxDescription": "Choisissez le paquet adapté à votre distribution Linux et à l’architecture de votre processeur.",
       "blockIosDescription": "Disponible sur l’App Store US pour iPhone et iPad. Si votre compte Apple est dans une autre région, vous pouvez l’installer via TestFlight ci-dessous.",
-      "blockAndroidDescription": "APK signé. Installez-le directement sur un téléphone Android récent.",
+      "blockAndroidDescription": "APK signé. Requiert Android 11 (API 30) ou ultérieur et un système Android ARM 64 bits.",
       "detectedBadge": "Détecté",
       "iosTestFlight": {
         "appStoreCta": "Télécharger sur l’App Store US",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) ou ultérieur",
+          "minOS": "Android 11 (API 30) ou ultérieur",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "≈ 100 Mo"

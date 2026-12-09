@@ -238,7 +238,7 @@
       "title": "अपना प्लैटफ़ॉर्म चुनें।",
       "description": "हमने आपका प्लैटफ़ॉर्म पहचान लिया है। ज़रूरत हो तो नीचे दूसरा चुनें। हर इंस्टॉलर में आवश्यक OS पहले ही बताया गया है।",
       "descriptionMobile": "iPhone पर US App Store से (या अन्य क्षेत्रों में TestFlight से) इंस्टॉल करें, Android पर APK सीधे लगाएँ, और Mac, Windows व Linux के लिए साइन किए गए इंस्टॉलर पाएँ।",
-      "mobileAndroidAllArchs": "सभी आर्किटेक्चर देखें",
+      "mobileAndroidAllArchs": "Android डाउनलोड की जानकारी",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "डेस्कटॉप इंस्टॉलर कंप्यूटर पर चलते हैं। लिंक अपने कंप्यूटर को भेजें और वहाँ आगे बढ़ें।",
       "versionLabel": "संस्करण",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "US App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "US App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "आधुनिक 64-बिट Android फ़ोन — सबसे अच्छा प्रदर्शन और सबसे छोटा आकार। संदेह हो तो यही चुनें।",
+      "androidHintArm64": "arm64-v8a का समर्थन करने वाले Android सिस्टम के लिए।",
       "androidHintArmV7": "केवल पुराने 32-बिट Android फ़ोन के लिए।",
       "androidHintX64": "Android एमुलेटर या कम मिलने वाले Intel आधारित डिवाइसों के लिए।",
       "androidHintUniversal": "सभी आर्किटेक्चर शामिल — फ़ाइल बड़ी है, लेकिन किसी भी समर्थित आर्किटेक्चर पर लगती है।",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Windows 10 और 11 के लिए Authenticode-साइन किया गया इंस्टॉलर, साथ में बिना इंस्टॉल चलने वाली पोर्टेबल .zip फ़ाइल।",
       "blockLinuxDescription": "अपने Linux वितरण और प्रोसेसर आर्किटेक्चर के लिए पैकेज चुनें।",
       "blockIosDescription": "iPhone और iPad के लिए US App Store पर उपलब्ध है। यदि आपका Apple Account किसी अन्य क्षेत्र का है, तो आप नीचे TestFlight के माध्यम से इंस्टॉल कर सकते हैं।",
-      "blockAndroidDescription": "साइन किया गया APK। आधुनिक Android फ़ोन पर सीधे इंस्टॉल करें।",
+      "blockAndroidDescription": "साइन किया गया APK। इसके लिए Android 11 (API 30) या नया और 64-बिट ARM वाला Android सिस्टम चाहिए।",
       "detectedBadge": "पहचाना गया",
       "iosTestFlight": {
         "appStoreCta": "US App Store से डाउनलोड करें",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) या नया",
+          "minOS": "Android 11 (API 30) या नया",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "लगभग 100 MB"

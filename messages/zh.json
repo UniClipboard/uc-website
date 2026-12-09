@@ -238,7 +238,7 @@
       "title": "选择你的平台。",
       "description": "已自动识别你的平台，不对可在下面切换。每个安装包都标注了系统要求。",
       "descriptionMobile": "iPhone 可在美区 App Store 下载（其他地区走 TestFlight），Android 直接装 APK，桌面三端有完整签名安装包。",
-      "mobileAndroidAllArchs": "查看全部架构",
+      "mobileAndroidAllArchs": "Android 下载说明",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "桌面端要在电脑上装。把链接发到桌面，到电脑前继续。",
       "versionLabel": "版本",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "美区 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "美区 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "现代 64 位安卓手机，性能最好、体积较小。不确定就选这个。",
+      "androidHintArm64": "适用于支持 arm64-v8a 的 Android 系统。",
       "androidHintArmV7": "仅老式 32 位安卓手机需要。",
       "androidHintX64": "安卓模拟器或少数 Intel 架构设备。",
       "androidHintUniversal": "含全部架构，体积最大但兼容性最好。",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Authenticode 签名安装包，支持 Windows 10 / 11；另提供免安装的便携版 .zip。",
       "blockLinuxDescription": "选择适用于你的 Linux 发行版和 CPU 架构的安装包。",
       "blockIosDescription": "iOS 正式版已上架美区 App Store，支持 iPhone 和 iPad。如果你的 Apple 账号属于其他地区，可通过下方 TestFlight 安装。",
-      "blockAndroidDescription": "签名 APK，可直接在任意现代安卓手机上侧载安装。",
+      "blockAndroidDescription": "签名 APK。要求 Android 11（API 30）或更新版本，且系统支持 64 位 ARM。",
       "detectedBadge": "已识别",
       "iosTestFlight": {
         "appStoreCta": "前往美区 App Store 下载",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0（API 26）或更新",
+          "minOS": "Android 11（API 30）或更新",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "约 100 MB"

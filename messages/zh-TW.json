@@ -238,7 +238,7 @@
       "title": "選擇你的平台。",
       "description": "已自動識別你的平台，不對可在下面切換。每個安裝檔都標註了系統要求。",
       "descriptionMobile": "iPhone 可在美區 App Store 下載（其他地區走 TestFlight），Android 直接裝 APK，桌面三端有完整簽名安裝檔。",
-      "mobileAndroidAllArchs": "檢視全部架構",
+      "mobileAndroidAllArchs": "Android 下載說明",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "桌面端要在電腦上裝。把連結發到桌面，到電腦前繼續。",
       "versionLabel": "版本",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "美區 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "美區 App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "現代 64 位安卓手機，效能最好、體積較小。不確定就選這個。",
+      "androidHintArm64": "適用於支援 arm64-v8a 的 Android 系統。",
       "androidHintArmV7": "僅老式 32 位安卓手機需要。",
       "androidHintX64": "安卓模擬器或少數 Intel 架構裝置。",
       "androidHintUniversal": "含全部架構，體積最大但相容性最好。",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Authenticode 簽名安裝檔，支援 Windows 10 / 11；另提供免安裝的便攜版 .zip。",
       "blockLinuxDescription": "選擇適用於你的 Linux 發行版和 CPU 架構的安裝套件。",
       "blockIosDescription": "iOS 正式版已上架美區 App Store，支援 iPhone 與 iPad。若你的 Apple 帳號位於其他地區，可透過下方 TestFlight 安裝。",
-      "blockAndroidDescription": "簽名 APK，可直接在任意現代安卓手機上側載安裝。",
+      "blockAndroidDescription": "簽署的 APK。需要 Android 11（API 30）或更新版本，且系統支援 64 位元 ARM。",
       "detectedBadge": "已識別",
       "iosTestFlight": {
         "appStoreCta": "前往美區 App Store 下載",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0（API 26）或更新",
+          "minOS": "Android 11（API 30）或更新",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "約 100 MB"

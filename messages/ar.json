@@ -238,7 +238,7 @@
       "title": "اختر منصتك.",
       "description": "اكتشفنا منصتك؛ يمكنك اختيار غيرها أدناه عند الحاجة. يوضح كل ملف تثبيت متطلبات نظام التشغيل مسبقًا.",
       "descriptionMobile": "على iPhone يُثبّت من App Store الأمريكي (أو عبر TestFlight في المناطق الأخرى)، وعلى Android يُثبّت APK مباشرة، ولـ Mac وWindows وLinux تتوفر مثبّتات موقّعة.",
-      "mobileAndroidAllArchs": "عرض كل المعماريات",
+      "mobileAndroidAllArchs": "تفاصيل التنزيل لنظام Android",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "ملفات التثبيت المكتبية تعمل على الحاسوب. أرسل الرابط إلى حاسوبك وتابع هناك.",
       "versionLabel": "الإصدار",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "App Store الأمريكي",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "App Store الأمريكي",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "لهواتف Android الحديثة بمعمارية 64 بت — أفضل أداء وأصغر حجم. اختر هذا إن لم تكن متأكدًا.",
+      "androidHintArm64": "لأنظمة Android التي تدعم arm64-v8a.",
       "androidHintArmV7": "لهواتف Android القديمة بمعمارية 32 بت فقط.",
       "androidHintX64": "لمحاكيات Android أو الأجهزة النادرة بمعالجات Intel.",
       "androidHintUniversal": "يجمع كل المعماريات — أكبر حجمًا، لكنه قابل للتثبيت على أي منها.",
@@ -486,7 +486,7 @@
       "blockWinDescription": "ملف تثبيت موقّع بـ Authenticode لنظامي Windows 10 و11، مع ملف .zip محمول يعمل دون تثبيت.",
       "blockLinuxDescription": "اختر الحزمة التي تناسب توزيعة Linux ومعمارية المعالج.",
       "blockIosDescription": "متوفر في App Store الأمريكي لأجهزة iPhone وiPad. إذا كان حساب Apple الخاص بك في منطقة أخرى، يمكنك التثبيت عبر TestFlight أدناه.",
-      "blockAndroidDescription": "ملف APK موقّع. ثبّته مباشرة على هاتف Android حديث.",
+      "blockAndroidDescription": "ملف APK موقّع. يتطلب Android 11 (API 30) أو أحدث ونظام Android يدعم ARM بمعمارية 64 بت.",
       "detectedBadge": "مكتشف",
       "iosTestFlight": {
         "appStoreCta": "التنزيل من App Store الأمريكي",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) أو أحدث",
+          "minOS": "Android 11 (API 30) أو أحدث",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "≈ 100 MB"

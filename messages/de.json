@@ -238,7 +238,7 @@
       "title": "Wähle deine Plattform.",
       "description": "Wir haben deine Plattform erkannt. Bei Bedarf kannst du unten eine andere auswählen. Jedes Installationsprogramm zeigt die benötigte Betriebssystemversion direkt an.",
       "descriptionMobile": "Auf dem iPhone über den US App Store (oder TestFlight in anderen Regionen), auf Android direkt per APK, und für Mac, Windows und Linux gibt es signierte Installer.",
-      "mobileAndroidAllArchs": "Alle Architekturen anzeigen",
+      "mobileAndroidAllArchs": "Android-Download: Details",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
       "mobileDesktopHint": "Desktop-Installationsprogramme laufen auf einem Computer. Sende den Link an deinen Computer und fahre dort fort.",
       "versionLabel": "Version",
@@ -275,7 +275,7 @@
       "platformIOS": "iOS",
       "platformAndroid": "Android",
       "iosBetaBadge": "US App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
     "faq": {
@@ -474,9 +474,9 @@
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "US App Store",
-      "androidMinOS": "Android 8+",
+      "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "Moderne 64-Bit-Android-Handys — beste Leistung, kleinste Datei. Im Zweifel diese Version wählen.",
+      "androidHintArm64": "Für Android-Systeme mit Unterstützung für arm64-v8a.",
       "androidHintArmV7": "Nur für ältere 32-Bit-Android-Handys.",
       "androidHintX64": "Android-Emulatoren oder seltene Intel-Geräte.",
       "androidHintUniversal": "Alle Architekturen in einer Datei — größer, aber überall installierbar.",
@@ -486,7 +486,7 @@
       "blockWinDescription": "Authenticode-signierter Installer für Windows 10 und 11 sowie eine portable .zip-Datei ohne Installation.",
       "blockLinuxDescription": "Wähle das Paket für deine Linux-Distribution und Prozessorarchitektur.",
       "blockIosDescription": "Für iPhone und iPad im US App Store verfügbar. Falls dein Apple Account einer anderen Region zugeordnet ist, kannst du unten über TestFlight installieren.",
-      "blockAndroidDescription": "Signierte APK. Direkt auf einem modernen Android-Handy installieren.",
+      "blockAndroidDescription": "Signierte APK. Erfordert Android 11 (API 30) oder neuer und ein 64-Bit-ARM-Android-System.",
       "detectedBadge": "Erkannt",
       "iosTestFlight": {
         "appStoreCta": "Im US App Store laden",
@@ -547,7 +547,7 @@
         },
         {
           "platform": "Android",
-          "minOS": "Android 8.0 (API 26) oder neuer",
+          "minOS": "Android 11 (API 30) oder neuer",
           "arch": "arm64-v8a",
           "memory": "—",
           "disk": "≈ 100 MB"

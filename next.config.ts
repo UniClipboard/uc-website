@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const STATIC_ASSET_PATTERN =
-  "/:path*\\.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)";
+  "/((?!api/).*)\\.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)";
 
 // The /try page's tailcat wasm build. File names carry the pinned commit, so
 // the files never change in place (see scripts/build-tailcat-wasm.sh).

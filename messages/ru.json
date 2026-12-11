@@ -648,7 +648,18 @@
     "backToList": "Все релизы",
     "notFoundTitle": "Релиз не найден",
     "detailSeoTitle": "UniClipboard v{version} — описание релиза",
-    "detailSeoDescription": "Описание релиза UniClipboard v{version}, опубликовано {date}. Функции, исправления и несовместимые изменения."
+    "detailSeoDescription": "Описание релиза UniClipboard v{version}, опубликовано {date}. Функции, исправления и несовместимые изменения.",
+    "productDesktop": "Компьютер",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android — история изменений, функции и исправления",
+    "androidSeoDescription": "Примечания к стабильным выпускам UniClipboard для Android — новые функции, исправления и загрузка APK.",
+    "androidSeoKeywords": "uniclipboard android история изменений, обновления apk uniclipboard, список изменений android",
+    "androidOgAlt": "История изменений UniClipboard Android",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Стабильные выпуски Android, сборки APK и исправления — синхронизируются напрямую из ленты релизов.",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — примечания к выпуску",
+    "androidDetailSeoDescription": "Примечания к выпуску UniClipboard Android v{version}, опубликовано {date}. Функции, исправления и APK.",
+    "androidEmptyState": "Выпусков Android пока нет. Загляните позже."
   },
   "useCasesHub": {
     "seoTitle": "Сценарии использования UniClipboard — практические руководства по работе с буфером обмена между устройствами",

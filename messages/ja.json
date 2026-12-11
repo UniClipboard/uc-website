@@ -648,7 +648,18 @@
     "backToList": "すべてのリリース",
     "notFoundTitle": "リリースが見つかりません",
     "detailSeoTitle": "UniClipboard v{version} — リリースノート",
-    "detailSeoDescription": "UniClipboard v{version} のリリースノート（{date} 公開）。新機能、修正、互換性に影響する変更。"
+    "detailSeoDescription": "UniClipboard v{version} のリリースノート（{date} 公開）。新機能、修正、互換性に影響する変更。",
+    "productDesktop": "デスクトップ",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android 更新履歴 — 各安定版の新機能と修正",
+    "androidSeoDescription": "UniClipboard Android 各安定版のリリースノート。新機能、バグ修正、APK ダウンロード情報を自動同期します。",
+    "androidSeoKeywords": "uniclipboard android 更新履歴, uniclipboard apk リリースノート, android クリップボード同期",
+    "androidOgAlt": "UniClipboard Android 更新履歴 — 各バージョンのリリースノート",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android 安定版の変更・修正内容 — Android リリースフィードから直接同期されています。",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — リリースノート",
+    "androidDetailSeoDescription": "{date} 公開の UniClipboard Android v{version} のリリースノート。新機能、修正、APK ダウンロード。",
+    "androidEmptyState": "Android 版のリリースはまだありません。しばらくしてからご確認ください。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 活用ガイド — デバイス間クリップボードの実践ガイド",

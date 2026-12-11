@@ -648,7 +648,18 @@
     "backToList": "सभी रिलीज़",
     "notFoundTitle": "रिलीज़ नहीं मिली",
     "detailSeoTitle": "UniClipboard v{version} — रिलीज़ नोट्स",
-    "detailSeoDescription": "{date} को प्रकाशित UniClipboard v{version} के रिलीज़ नोट्स। सुविधाएँ, सुधार और असंगत बदलाव।"
+    "detailSeoDescription": "{date} को प्रकाशित UniClipboard v{version} के रिलीज़ नोट्स। सुविधाएँ, सुधार और असंगत बदलाव।",
+    "productDesktop": "डेस्कटॉप",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android बदलावों का इतिहास — हर रिलीज़ और सुधार",
+    "androidSeoDescription": "UniClipboard Android के हर स्थिर संस्करण के रिलीज़ नोट्स — नई सुविधाएँ, बग सुधार और APK डाउनलोड।",
+    "androidSeoKeywords": "uniclipboard android चेंजलॉग, uniclipboard apk अपडेट, android क्लिपबोर्ड सिंक",
+    "androidOgAlt": "UniClipboard Android बदलावों का इतिहास — हर संस्करण के रिलीज़ नोट्स",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android स्थिर रिलीज़, APK बिल्ड और सुधार — सीधे Android रिलीज़ फ़ीड से सिंक किए गए।",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — रिलीज़ नोट्स",
+    "androidDetailSeoDescription": "{date} को प्रकाशित UniClipboard Android v{version} के रिलीज़ नोट्स। नई सुविधाएँ, सुधार और APK डाउनलोड।",
+    "androidEmptyState": "अभी तक कोई Android रिलीज़ प्रकाशित नहीं हुई है। कृपया शीघ्र पुनः देखें।"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard उपयोग के उदाहरण — डिवाइसों के बीच क्लिपबोर्ड के व्यावहारिक गाइड",

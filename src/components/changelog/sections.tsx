@@ -1,6 +1,8 @@
-import { Apple, Download, Monitor, Terminal } from "lucide-react";
+import { Apple, Download, Monitor, Smartphone, Terminal } from "lucide-react";
 
 import { platformLabel } from "@/db/releases";
+import { type ReleaseProduct } from "@/db/schema";
+import { Link } from "@/i18n/navigation";
 import {
   classifySectionTone,
   type ReleaseSection,
@@ -174,7 +176,67 @@ const PLATFORM_ICON: Record<string, typeof Apple> = {
   "darwin-x86_64": Apple,
   "windows-x86_64": Monitor,
   "linux-x86_64": Terminal,
+  "android-arm64-v8a": Smartphone,
+  "android-armeabi-v7a": Smartphone,
+  "android-x86_64": Smartphone,
+  "android-universal": Smartphone,
 };
+
+export function ChangelogProductTabs({
+  active,
+  desktopLabel,
+  androidLabel,
+}: {
+  active: ReleaseProduct;
+  desktopLabel: string;
+  androidLabel: string;
+}) {
+  const tabs: Array<{
+    product: ReleaseProduct;
+    href: "/changelog" | "/changelog/android";
+    label: string;
+    icon: typeof Monitor;
+  }> = [
+    {
+      product: "desktop",
+      href: "/changelog",
+      label: desktopLabel,
+      icon: Monitor,
+    },
+    {
+      product: "android",
+      href: "/changelog/android",
+      label: androidLabel,
+      icon: Smartphone,
+    },
+  ];
+  return (
+    <nav
+      aria-label="Product"
+      className="inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.06] p-1 backdrop-blur-md"
+    >
+      {tabs.map(({ product, href, label, icon: Icon }) => {
+        const isActive = active === product;
+        return (
+          <Link
+            key={product}
+            href={href}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors",
+              isActive
+                ? "bg-white text-[#07070a] shadow-sm"
+                : "text-white/75 hover:bg-white/[0.08] hover:text-white",
+            )}
+          >
+            <Icon aria-hidden className="size-3.5" />
+            <span>{label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 export type DownloadEntry = { key: string; url: string };
 

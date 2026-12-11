@@ -648,7 +648,18 @@
     "backToList": "كل الإصدارات",
     "notFoundTitle": "الإصدار غير موجود",
     "detailSeoTitle": "UniClipboard v{version} — ملاحظات الإصدار",
-    "detailSeoDescription": "ملاحظات إصدار UniClipboard v{version} المنشور في {date}. الميزات والإصلاحات والتغييرات غير المتوافقة."
+    "detailSeoDescription": "ملاحظات إصدار UniClipboard v{version} المنشور في {date}. الميزات والإصلاحات والتغييرات غير المتوافقة.",
+    "productDesktop": "سطح المكتب",
+    "productAndroid": "Android",
+    "androidSeoTitle": "سجل تغييرات UniClipboard Android — كل إصدار وإصلاح وتحديث APK",
+    "androidSeoDescription": "ملاحظات الإصدار لكل نسخة مستقرة من UniClipboard على Android — الميزات الجديدة وإصلاحات الأخطاء وتنزيلات APK.",
+    "androidSeoKeywords": "سجل تغييرات uniclipboard android, تحديثات apk uniclipboard, ملاحظات إصدار أندرويد",
+    "androidOgAlt": "سجل تغييرات UniClipboard Android — ملاحظات كل إصدار",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "إصدارات Android المستقرة وحزم APK والإصلاحات — متزامنة مباشرةً من مصدر إصدارات Android.",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — ملاحظات الإصدار",
+    "androidDetailSeoDescription": "ملاحظات إصدار UniClipboard Android v{version} المنشور في {date}. الميزات والإصلاحات وتنزيلات APK.",
+    "androidEmptyState": "لا توجد إصدارات Android منشورة بعد. يُرجى التحقق قريبًا."
   },
   "useCasesHub": {
     "seoTitle": "حالات استخدام UniClipboard — أدلة عملية للحافظة بين الأجهزة",

@@ -648,7 +648,18 @@
     "backToList": "全部版本",
     "notFoundTitle": "版本不存在",
     "detailSeoTitle": "UniClipboard v{version} — 發布說明",
-    "detailSeoDescription": "UniClipboard v{version} 的完整發布說明，發布於 {date}，包含新功能、修復與破壞性變更。"
+    "detailSeoDescription": "UniClipboard v{version} 的完整發布說明，發布於 {date}，包含新功能、修復與破壞性變更。",
+    "productDesktop": "桌面版",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android 更新紀錄 — 每個穩定版的新功能與修復",
+    "androidSeoDescription": "UniClipboard Android 每次穩定版的發行說明，涵蓋新功能、問題修復與 APK 下載，每次發版自動同步。",
+    "androidSeoKeywords": "uniclipboard android 更新紀錄, uniclipboard android 發行說明, 剪貼簿同步 android 更新",
+    "androidOgAlt": "UniClipboard Android 更新紀錄 — 每個版本的發行說明",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android 穩定版的新功能、修復與變更 —— 直接來自 Android 發行來源。",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — 發行說明",
+    "androidDetailSeoDescription": "UniClipboard Android v{version} 的完整發行說明，發佈於 {date}，包含新功能、修復與 APK 下載。",
+    "androidEmptyState": "尚無 Android 發行版本，請稍後再查看。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 使用場景 — 跨裝置剪貼簿的實操指南",

@@ -4,33 +4,44 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
+import type { ReleaseProduct } from "@/db/schema";
+import type { ProductSyncResult, SyncResult } from "@/lib/changelog-sync";
+
 type Row = {
   id: string;
+  product: ReleaseProduct;
   version: string;
   pubDate: string;
   manualOverride: boolean;
   updatedAt: string;
 };
 
-type SyncResult =
-  | { status: "inserted"; version: string }
-  | { status: "updated"; version: string }
-  | { status: "unchanged"; version: string }
-  | { status: "skipped"; reason: string };
-
 const formatDate = (iso: string) => iso.slice(0, 10);
 
-const statusMessage = (r: SyncResult): string => {
+const productLabel = (product: ReleaseProduct) =>
+  product === "android" ? "Android" : "Desktop";
+
+const publicHref = (row: Pick<Row, "product" | "version">) =>
+  row.product === "android"
+    ? `/changelog/android/${row.version}`
+    : `/changelog/${row.version}`;
+
+const formatProductResult = (label: string, r: ProductSyncResult): string => {
   switch (r.status) {
     case "inserted":
-      return `已新增 v${r.version}`;
+      return `${label}: 已新增 v${r.version}`;
     case "updated":
-      return `已更新 v${r.version}`;
+      return `${label}: 已更新 v${r.version}`;
     case "unchanged":
-      return `v${r.version} 已是最新`;
+      return `${label}: v${r.version} 已是最新`;
     case "skipped":
-      return `同步失败：${r.reason}`;
+      return `${label}: 失败 (${r.reason})`;
   }
+};
+
+const statusMessage = (r: SyncResult): string => {
+  const details = `${formatProductResult("Desktop", r.desktop)}；${formatProductResult("Android", r.android)}`;
+  return r.status === "skipped" ? `同步部分或全部失败 — ${details}` : details;
 };
 
 export function ChangelogManager({ initial }: { initial: Row[] }) {
@@ -61,7 +72,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
   const remove = (row: Row) => {
     if (
       !confirm(
-        `确定删除 v${row.version}？\n如果它仍是 FlareRelease 的桌面端稳定版，下次同步会重新添加。`,
+        `确定删除 ${productLabel(row.product)} v${row.version}？\n如果它仍是 FlareRelease 的${productLabel(row.product)}稳定版，下次同步会重新添加。`,
       )
     )
       return;
@@ -86,7 +97,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
   const resetOverride = (row: Row) => {
     if (
       !confirm(
-        `重置 v${row.version} 的手动编辑标记？\n如果它仍是 FlareRelease 的桌面端稳定版，下次同步会覆盖发布说明。`,
+        `重置 ${productLabel(row.product)} v${row.version} 的手动编辑标记？\n如果它仍是 FlareRelease 的${productLabel(row.product)}稳定版，下次同步会覆盖发布说明。`,
       )
     )
       return;
@@ -116,8 +127,8 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
         <div>
           <h1 className="text-foreground text-2xl font-semibold">Changelog</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            共 {initial.length} 个版本 · 从 FlareRelease 同步桌面端稳定版。
-            标记为「手动覆盖」的发布说明会保留。
+            共 {initial.length} 个版本 · 从 FlareRelease 同步 Desktop 与 Android
+            稳定版。标记为「手动覆盖」的发布说明会保留。
           </p>
         </div>
         <button
@@ -144,13 +155,14 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
 
       {initial.length === 0 ? (
         <div className="border-border text-muted-foreground rounded-lg border p-12 text-center text-sm">
-          还没有同步任何版本。点击「立即同步」获取桌面端稳定版。
+          还没有同步任何版本。点击「立即同步」获取 Desktop 与 Android 稳定版。
         </div>
       ) : (
         <div className="border-border overflow-x-auto rounded-lg border">
           <table className="w-full text-left text-sm">
             <thead className="border-border bg-bg2 border-b">
               <tr>
+                <th className="px-4 py-3 font-medium">产品</th>
                 <th className="px-4 py-3 font-medium">版本</th>
                 <th className="px-4 py-3 font-medium">发布日期</th>
                 <th className="px-4 py-3 font-medium">状态</th>
@@ -164,6 +176,17 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
                   key={row.id}
                   className="border-border border-b last:border-b-0"
                 >
+                  <td className="px-4 py-3">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                        row.product === "android"
+                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                          : "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400"
+                      }`}
+                    >
+                      {productLabel(row.product)}
+                    </span>
+                  </td>
                   <td className="text-foreground px-4 py-3 font-mono text-sm font-medium">
                     v{row.version}
                   </td>
@@ -193,7 +216,7 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
                         编辑
                       </Link>
                       <Link
-                        href={`/changelog/${row.version}`}
+                        href={publicHref(row)}
                         target="_blank"
                         className="hover:text-foreground"
                       >

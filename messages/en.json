@@ -648,7 +648,18 @@
     "backToList": "All releases",
     "notFoundTitle": "Release not found",
     "detailSeoTitle": "UniClipboard v{version} — release notes",
-    "detailSeoDescription": "Release notes for UniClipboard v{version}, published {date}. Features, fixes, and breaking changes."
+    "detailSeoDescription": "Release notes for UniClipboard v{version}, published {date}. Features, fixes, and breaking changes.",
+    "productDesktop": "Desktop",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android Changelog — every release, fix, and APK update",
+    "androidSeoDescription": "Release notes for every UniClipboard Android stable build — new features, bug fixes, and APK downloads.",
+    "androidSeoKeywords": "uniclipboard android changelog, uniclipboard apk updates, android clipboard sync release notes",
+    "androidOgAlt": "UniClipboard Android changelog — release notes for every version",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android stable releases, APK builds, and fixes — synced directly from the Android release feed.",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — release notes",
+    "androidDetailSeoDescription": "Android release notes for UniClipboard v{version}, published {date}. Features, fixes, and APK downloads.",
+    "androidEmptyState": "No Android releases published yet. Check back shortly."
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard use cases — practical guides for cross-device clipboard workflows",

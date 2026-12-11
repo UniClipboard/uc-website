@@ -648,7 +648,18 @@
     "backToList": "Toutes les versions",
     "notFoundTitle": "Version introuvable",
     "detailSeoTitle": "UniClipboard v{version} — notes de version",
-    "detailSeoDescription": "Notes de UniClipboard v{version}, publié le {date}. Fonctionnalités, corrections et changements incompatibles."
+    "detailSeoDescription": "Notes de UniClipboard v{version}, publié le {date}. Fonctionnalités, corrections et changements incompatibles.",
+    "productDesktop": "Bureau",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android — historique des versions, nouveautés et correctifs",
+    "androidSeoDescription": "Notes de version de chaque édition stable UniClipboard pour Android — nouveautés, correctifs et téléchargements APK.",
+    "androidSeoKeywords": "uniclipboard android historique, mises à jour apk uniclipboard, notes de version android",
+    "androidOgAlt": "Historique des versions UniClipboard Android",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Versions stables Android, paquets APK et correctifs — synchronisés directement depuis le flux Android.",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — notes de version",
+    "androidDetailSeoDescription": "Notes de version de UniClipboard Android v{version}, publiée le {date}. Nouveautés, correctifs et APK.",
+    "androidEmptyState": "Aucune version Android publiée pour le moment. Revenez bientôt."
   },
   "useCasesHub": {
     "seoTitle": "Cas d’usage UniClipboard — guides pratiques du presse-papiers entre appareils",

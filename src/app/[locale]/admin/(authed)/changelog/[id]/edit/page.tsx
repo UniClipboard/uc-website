@@ -24,6 +24,7 @@ export default async function EditReleasePage({ params }: Params) {
   return (
     <ChangelogEditor
       id={row.id}
+      product={row.product}
       version={row.version}
       pubDate={row.pubDate.toISOString()}
       notesEn={row.notesEn}

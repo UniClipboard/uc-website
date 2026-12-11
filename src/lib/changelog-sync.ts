@@ -1,45 +1,77 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { db } from "@/db/client";
-import { releases } from "@/db/schema";
+import { type ReleaseProduct, releases } from "@/db/schema";
 
-import { type ParsedRelease, parseStableJson } from "./changelog-parser";
 import {
-  DESKTOP_STABLE_FEED_URL,
+  parseAndroidStableJson,
+  type ParsedRelease,
+  parseStableJson,
+} from "./changelog-parser";
+import {
+  androidFeedSchema,
   desktopFeedSchema,
+  getAndroidStableFeedUrl,
+  getDesktopStableFeedUrl,
 } from "./release-feed/flarerelease-downloads";
 
 export const RELEASES_CACHE_TAG = "changelog";
-const feedSchema = desktopFeedSchema.extend({ channel: z.literal("stable") });
 
-export type SyncResult =
+const desktopStableFeedSchema = desktopFeedSchema.extend({
+  channel: z.literal("stable"),
+});
+const androidStableFeedSchema = androidFeedSchema.extend({
+  channel: z.literal("stable"),
+});
+
+export type ProductSyncResult =
   | { status: "inserted"; version: string }
   | { status: "updated"; version: string }
   | { status: "unchanged"; version: string }
   | { status: "skipped"; reason: string };
 
-async function fetchStableJson(signal?: AbortSignal): Promise<unknown> {
+export type SyncResult =
+  | {
+      status: "inserted" | "updated" | "unchanged";
+      version: string;
+      desktop: ProductSyncResult;
+      android: ProductSyncResult;
+    }
+  | {
+      status: "skipped";
+      reason: string;
+      desktop: ProductSyncResult;
+      android: ProductSyncResult;
+    };
+
+async function fetchStableJson(
+  url: string,
+  label: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
   const timeout = AbortSignal.timeout(5000);
-  const res = await fetch(DESKTOP_STABLE_FEED_URL, {
+  const res = await fetch(url, {
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     cache: "no-store",
     headers: { accept: "application/json" },
   });
   if (!res.ok) {
-    throw new Error(`FlareRelease desktop stable feed HTTP ${res.status}`);
+    throw new Error(`FlareRelease ${label} stable feed HTTP ${res.status}`);
   }
   return res.json();
 }
 
 function upsertRelease(
+  product: ReleaseProduct,
   parsed: ParsedRelease,
-  feed: z.infer<typeof feedSchema>,
-): SyncResult {
+  feed: Record<string, unknown>,
+): ProductSyncResult {
   const fullPayload = {
+    product,
     version: parsed.version,
     pubDate: parsed.pubDate,
     notesEn: parsed.notesEn,
@@ -49,11 +81,16 @@ function upsertRelease(
   };
 
   return db.transaction(
-    (tx): SyncResult => {
+    (tx): ProductSyncResult => {
       const row = tx
         .select()
         .from(releases)
-        .where(eq(releases.version, parsed.version))
+        .where(
+          and(
+            eq(releases.product, product),
+            eq(releases.version, parsed.version),
+          ),
+        )
         .get();
 
       if (!row) {
@@ -89,24 +126,84 @@ function upsertRelease(
   );
 }
 
+async function syncProductRelease(
+  product: ReleaseProduct,
+  url: string,
+  schema: z.ZodType<Record<string, unknown>>,
+  parser: (input: unknown) => ParsedRelease,
+  signal?: AbortSignal,
+): Promise<ProductSyncResult> {
+  try {
+    const raw = await fetchStableJson(url, product, signal);
+    const feed = schema.parse(raw);
+    const parsed = parser(raw);
+    return upsertRelease(product, parsed, feed);
+  } catch (error) {
+    const reason =
+      error instanceof Error
+        ? error.message
+        : `FlareRelease ${product} sync failed`;
+    return { status: "skipped", reason };
+  }
+}
+
 export async function syncLatestRelease(
   signal?: AbortSignal,
 ): Promise<SyncResult> {
-  let parsed: ParsedRelease;
-  let feed: z.infer<typeof feedSchema>;
-  try {
-    const raw = await fetchStableJson(signal);
-    feed = feedSchema.parse(raw);
-    parsed = parseStableJson(raw);
-  } catch (error) {
-    const reason =
-      error instanceof Error ? error.message : "FlareRelease sync failed";
-    return { status: "skipped", reason };
-  }
+  const [desktop, android] = await Promise.all([
+    syncProductRelease(
+      "desktop",
+      getDesktopStableFeedUrl(),
+      desktopStableFeedSchema as unknown as z.ZodType<Record<string, unknown>>,
+      parseStableJson,
+      signal,
+    ),
+    syncProductRelease(
+      "android",
+      getAndroidStableFeedUrl(),
+      androidStableFeedSchema as unknown as z.ZodType<Record<string, unknown>>,
+      parseAndroidStableJson,
+      signal,
+    ),
+  ]);
 
-  const result = upsertRelease(parsed, feed);
-  if (result.status === "inserted" || result.status === "updated") {
+  if (
+    desktop.status === "inserted" ||
+    desktop.status === "updated" ||
+    android.status === "inserted" ||
+    android.status === "updated"
+  ) {
     revalidateTag(RELEASES_CACHE_TAG);
   }
-  return result;
+
+  const failures = [
+    ...(desktop.status === "skipped" ? [`desktop: ${desktop.reason}`] : []),
+    ...(android.status === "skipped" ? [`android: ${android.reason}`] : []),
+  ];
+  if (failures.length > 0) {
+    return {
+      status: "skipped",
+      reason: failures.join("; "),
+      desktop,
+      android,
+    };
+  }
+
+  const statuses = [desktop.status, android.status];
+  const status = statuses.includes("inserted")
+    ? "inserted"
+    : statuses.includes("updated")
+      ? "updated"
+      : "unchanged";
+  return {
+    status,
+    version:
+      desktop.status !== "skipped"
+        ? desktop.version
+        : android.status !== "skipped"
+          ? android.version
+          : "",
+    desktop,
+    android,
+  };
 }

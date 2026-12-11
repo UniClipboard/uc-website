@@ -18,6 +18,7 @@ export async function GET() {
   const rows = await db
     .select({
       id: releases.id,
+      product: releases.product,
       version: releases.version,
       pubDate: releases.pubDate,
       manualOverride: releases.manualOverride,
@@ -29,6 +30,7 @@ export async function GET() {
   return NextResponse.json({
     items: rows.map((r) => ({
       id: r.id,
+      product: r.product,
       version: r.version,
       pubDate: r.pubDate.toISOString(),
       manualOverride: r.manualOverride,

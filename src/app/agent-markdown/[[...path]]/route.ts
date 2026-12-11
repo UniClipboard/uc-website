@@ -5,7 +5,12 @@ import {
   getArticle,
   getPublishedArticlesByCategory,
 } from "@/db/articles";
-import { getAllReleaseVersions, getReleaseByVersion } from "@/db/releases";
+import {
+  getAllProductReleaseVersions,
+  getAllReleaseVersions,
+  getReleaseByVersion,
+} from "@/db/releases";
+import { type ReleaseProduct } from "@/db/schema";
 import { localePathPrefix } from "@/i18n/locale-meta";
 import { routing } from "@/i18n/routing";
 import {
@@ -20,7 +25,7 @@ import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
 import { siteConfig } from "@/lib/site-config";
 
 export const revalidate = 1800;
-export const dynamicParams = false;
+// Allow ISR on-demand rendering for releases synced after build; unknown paths return 404 from GET.
 
 const CATEGORY_PATHS: Record<ArticleCategoryValue, string> = {
   compare: "compare",
@@ -171,22 +176,33 @@ async function renderArticlePage(
   ].join("\n");
 }
 
-async function renderChangelog(locale: string, sourcePath: string[]) {
+async function renderChangelog(
+  locale: string,
+  sourcePath: string[],
+  product: ReleaseProduct = "desktop",
+) {
   const t = await getTranslations({ locale, namespace: "changelogHub" });
+  const isAndroid = product === "android";
+  const basePath = isAndroid ? "/changelog/android" : "/changelog";
   const releases = await Promise.all(
-    (await getAllReleaseVersions()).map(async (release) => ({
+    (await getAllReleaseVersions(product)).map(async (release) => ({
       release,
-      entry: await getReleaseByVersion(release.version),
+      entry: await getReleaseByVersion(release.version, product),
     })),
   );
-  const lines = [`# ${t("title")}`, "", t("subtitle"), ""];
+  const title = isAndroid
+    ? `${t("title")} — ${t("productAndroid")}`
+    : t("title");
+  const subtitle = isAndroid ? t("androidSubtitle") : t("subtitle");
+  const empty = isAndroid ? t("androidEmptyState") : t("emptyState");
+  const lines = [`# ${title}`, "", subtitle, ""];
   for (const { release, entry } of releases) {
     if (!entry) continue;
     const notes = locale === "zh" ? entry.notesZh : entry.notesEn;
-    const url = `${siteConfig.url.replace(/\/$/, "")}${localePathPrefix(locale)}/changelog/${release.version}`;
+    const url = `${siteConfig.url.replace(/\/$/, "")}${localePathPrefix(locale)}${basePath}/${release.version}`;
     lines.push(`## [v${release.version}](${url})`, "", notes.trim(), "");
   }
-  if (releases.length === 0) lines.push(t("emptyState"), "");
+  if (releases.length === 0) lines.push(empty, "");
   lines.push(`> Source: ${pageUrl(sourcePath)}`);
   return lines.join("\n");
 }
@@ -195,15 +211,20 @@ async function renderRelease(
   locale: string,
   version: string,
   sourcePath: string[],
+  product: ReleaseProduct = "desktop",
 ) {
-  const release = await getReleaseByVersion(version);
+  const release = await getReleaseByVersion(version, product);
   if (!release) return null;
   const notes = locale === "zh" ? release.notesZh : release.notesEn;
+  const heading =
+    product === "android"
+      ? `# Android release notes v${release.version}`
+      : `# Release notes v${release.version}`;
   return [
     `> Source: ${pageUrl(sourcePath)}`,
     `> Released: ${release.pubDate.toISOString().slice(0, 10)}`,
     "",
-    `# Release notes v${release.version}`,
+    heading,
     "",
     notes.replace(/^##\s+.+\s*\n+/m, "").trim(),
   ].join("\n");
@@ -232,7 +253,7 @@ async function renderInfoPage(
 
 export async function generateStaticParams() {
   const articles = await getAllPublishedSlugs();
-  const releases = await getAllReleaseVersions();
+  const releases = await getAllProductReleaseVersions();
   const localePaths = routing.locales.map((locale) =>
     locale === routing.defaultLocale ? [] : [locale],
   );
@@ -250,11 +271,11 @@ export async function generateStaticParams() {
     ]),
   );
   const changelogPaths = releases.flatMap((release) =>
-    localePaths.map((localePath) => [
-      ...localePath,
-      "changelog",
-      release.version,
-    ]),
+    localePaths.map((localePath) =>
+      release.product === "android"
+        ? [...localePath, "changelog", "android", release.version]
+        : [...localePath, "changelog", release.version],
+    ),
   );
 
   return [
@@ -263,6 +284,7 @@ export async function generateStaticParams() {
       [...localePath, "download"],
       [...localePath, "sponsor"],
       [...localePath, "changelog"],
+      [...localePath, "changelog", "android"],
     ]),
     ...hubPaths,
     ...articlePaths,
@@ -321,12 +343,16 @@ export async function GET(_: Request, { params }: RouteContext) {
   }
 
   if (section === "changelog") {
-    const body =
-      rest.length === 1
-        ? await renderChangelog(locale, sourcePath)
-        : rest.length === 2 && slug
-          ? await renderRelease(locale, slug, sourcePath)
-          : null;
+    let body: string | null = null;
+    if (rest.length === 1) {
+      body = await renderChangelog(locale, sourcePath, "desktop");
+    } else if (rest.length === 2 && slug === "android") {
+      body = await renderChangelog(locale, sourcePath, "android");
+    } else if (rest.length === 2 && slug) {
+      body = await renderRelease(locale, slug, sourcePath, "desktop");
+    } else if (rest.length === 3 && slug === "android" && rest[2]) {
+      body = await renderRelease(locale, rest[2], sourcePath, "android");
+    }
     return body ? markdownResponse(body) : notFound();
   }
 

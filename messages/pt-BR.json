@@ -648,7 +648,18 @@
     "backToList": "Todas as versões",
     "notFoundTitle": "Versão não encontrada",
     "detailSeoTitle": "UniClipboard v{version} — notas da versão",
-    "detailSeoDescription": "Notas do UniClipboard v{version}, publicado em {date}. Recursos, correções e alterações incompatíveis."
+    "detailSeoDescription": "Notas do UniClipboard v{version}, publicado em {date}. Recursos, correções e alterações incompatíveis.",
+    "productDesktop": "Desktop",
+    "productAndroid": "Android",
+    "androidSeoTitle": "UniClipboard Android — histórico de versões, novidades e correções",
+    "androidSeoDescription": "Notas de lançamento de cada versão estável do UniClipboard para Android: recursos, correções e downloads de APK.",
+    "androidSeoKeywords": "uniclipboard android histórico de versões, atualizações apk uniclipboard, notas de versão android",
+    "androidOgAlt": "Histórico de versões UniClipboard Android",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Versões estáveis do Android, APKs e correções — sincronizadas diretamente do feed oficial.",
+    "androidDetailSeoTitle": "UniClipboard Android v{version} — notas de lançamento",
+    "androidDetailSeoDescription": "Notas de lançamento do UniClipboard Android v{version}, publicado em {date}. Recursos, correções e downloads de APK.",
+    "androidEmptyState": "Nenhuma versão Android publicada ainda. Volte em breve."
   },
   "useCasesHub": {
     "seoTitle": "Casos de uso UniClipboard — guias práticos de área de transferência entre dispositivos",

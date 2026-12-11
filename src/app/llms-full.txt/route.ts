@@ -144,9 +144,10 @@ function renderArticleBody(content: ArticleContent): string {
 
 export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const [articles, releases] = await Promise.all([
+  const [articles, desktopReleases, androidReleases] = await Promise.all([
     listAllArticles(),
-    getAllReleases().catch(() => []),
+    getAllReleases("desktop").catch(() => []),
+    getAllReleases("android").catch(() => []),
   ]);
   const published = articles
     .filter((a) => a.status === "published")
@@ -187,13 +188,17 @@ export async function GET() {
     }
   }
 
-  if (releases.length > 0) {
-    lines.push(`# Changelog`, "");
-    for (const release of releases) {
+  for (const [heading, productPath, list] of [
+    ["# Changelog", "/changelog", desktopReleases],
+    ["# Android Changelog", "/changelog/android", androidReleases],
+  ] as const) {
+    if (list.length === 0) continue;
+    lines.push(heading, "");
+    for (const release of list) {
       for (const locale of ARTICLE_LOCALES) {
         const notes = locale === "zh" ? release.notesZh : release.notesEn;
         if (!notes) continue;
-        const url = `${baseUrl}${localePathPrefix(locale)}/changelog/${release.version}`;
+        const url = `${baseUrl}${localePathPrefix(locale)}${productPath}/${release.version}`;
         const pubDate = release.pubDate.toISOString().slice(0, 10);
         lines.push("---", "");
         lines.push(`> **Source**: ${url}`);

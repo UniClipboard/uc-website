@@ -19,7 +19,7 @@ export const articleLocaleEnum = ["en", "zh"] as const;
 
 export const sponsorTierEnum = ["gold", "regular"] as const;
 
-export const releaseProductEnum = ["desktop", "android"] as const;
+export const releaseProductEnum = ["desktop", "android", "ios"] as const;
 export type ReleaseProduct = (typeof releaseProductEnum)[number];
 
 /**
@@ -138,7 +138,7 @@ export const releases = sqliteTable(
     index("releases_product_pub_date_idx").on(table.product, table.pubDate),
     check(
       "releases_product_check",
-      sql`${table.product} in ('desktop', 'android')`,
+      sql`${table.product} in ('desktop', 'android', 'ios')`,
     ),
     check("releases_platforms_check", sql`json_valid(${table.platforms})`),
     check("releases_raw_payload_check", sql`json_valid(${table.rawPayload})`),

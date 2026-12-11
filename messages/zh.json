@@ -659,7 +659,17 @@
     "androidSubtitle": "Android 稳定版的新功能、修复与变更 —— 直接来自 Android 发布源。",
     "androidDetailSeoTitle": "Unic Android v{version} — 发布说明",
     "androidDetailSeoDescription": "Unic Android v{version} 的完整发布说明，发布于 {date}，包含新功能、修复与 APK 下载。",
-    "androidEmptyState": "暂无 Android 发布版本，请稍后再来。"
+    "androidEmptyState": "暂无 Android 发布版本，请稍后再来。",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS 更新日志 — 每个 App Store 正式版的新功能与修复",
+    "iosSeoDescription": "Unic iOS 每次 App Store 正式版的发布说明，涵盖新功能、问题修复与版本更新，每次发版自动同步。",
+    "iosSeoKeywords": "unic ios 更新日志, unic app store 发布说明, 剪贴板同步 ios 更新",
+    "iosOgAlt": "Unic iOS 更新日志 — 每个版本的发布说明",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "iOS App Store 正式版的新功能、修复与变更 —— 直接来自 iOS 发布源。",
+    "iosDetailSeoTitle": "Unic iOS v{version} — 发布说明",
+    "iosDetailSeoDescription": "Unic iOS v{version} 的完整发布说明，发布于 {date}，包含新功能、修复与 App Store 更新详情。",
+    "iosEmptyState": "暂无 iOS 发布版本，请稍后再来。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 使用场景 — 跨设备剪贴板的实操指南",

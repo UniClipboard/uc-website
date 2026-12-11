@@ -47,6 +47,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       changeFrequency: "weekly" as const,
     },
+    {
+      path: "changelog/ios",
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+    },
     ...(!trySiteUrl
       ? [{ path: "try", priority: 0.7, changeFrequency: "monthly" as const }]
       : []),
@@ -61,7 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       path:
         release.product === "android"
           ? `changelog/android/${release.version}`
-          : `changelog/${release.version}`,
+          : release.product === "ios"
+            ? `changelog/ios/${release.version}`
+            : `changelog/${release.version}`,
       priority: 0.7,
       changeFrequency: "monthly" as const,
       lastModified: release.updatedAt,

@@ -111,6 +111,9 @@ export async function GET() {
     lines.push(
       `- Android Changelog (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog/android`,
     );
+    lines.push(
+      `- iOS Changelog (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog/ios`,
+    );
   }
   lines.push(`- Full content dump for LLMs: ${baseUrl}/llms-full.txt`);
 
@@ -133,11 +136,15 @@ export async function GET() {
     const productPath =
       release.product === "android"
         ? `changelog/android/${release.version}`
-        : `changelog/${release.version}`;
+        : release.product === "ios"
+          ? `changelog/ios/${release.version}`
+          : `changelog/${release.version}`;
     const label =
       release.product === "android"
         ? `Android release notes v${release.version}`
-        : `Release notes v${release.version}`;
+        : release.product === "ios"
+          ? `iOS release notes v${release.version}`
+          : `Release notes v${release.version}`;
     for (const locale of routing.locales) {
       lines.push(
         `- ${label} (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/${productPath}`,

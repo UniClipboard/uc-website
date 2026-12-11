@@ -659,7 +659,17 @@
     "androidSubtitle": "Android 안정판 릴리스와 수정 내역 — Android 릴리스 피드에서 직접 동기화됩니다.",
     "androidDetailSeoTitle": "Unic Android v{version} — 릴리스 노트",
     "androidDetailSeoDescription": "{date}에 배포된 Unic Android v{version} 릴리스 노트. 새 기능, 수정 사항 및 APK 다운로드.",
-    "androidEmptyState": "아직 게시된 Android 릴리스가 없습니다. 잠시 후 다시 확인해 주세요."
+    "androidEmptyState": "아직 게시된 Android 릴리스가 없습니다. 잠시 후 다시 확인해 주세요.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS 변경 기록 — 모든 App Store 출시 기능 및 수정 사항",
+    "iosSeoDescription": "Unic iOS App Store 안정판 릴리스 노트 — 새 기능, 버그 수정 및 업데이트 정보를 자동으로 동기화합니다.",
+    "iosSeoKeywords": "unic ios 변경 기록, unic app store 업데이트, ios 클립보드 동기화",
+    "iosOgAlt": "Unic iOS 변경 기록 — 모든 버전의 릴리스 노트",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "iOS App Store 안정판 릴리스와 수정 내역 — iOS 릴리스 피드에서 직접 동기화됩니다.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — 릴리스 노트",
+    "iosDetailSeoDescription": "{date}에 배포된 Unic iOS v{version} 릴리스 노트. 새 기능, 수정 사항 및 App Store 정보.",
+    "iosEmptyState": "아직 게시된 iOS 릴리스가 없습니다. 잠시 후 다시 확인해 주세요."
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 활용 사례 — 기기 간 클립보드 실전 가이드",

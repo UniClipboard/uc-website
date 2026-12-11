@@ -17,8 +17,10 @@ import { drizzle } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 
 const revalidateTagMock = jest.fn();
+const revalidatePathMock = jest.fn();
 jest.mock("next/cache", () => ({
   revalidateTag: (...args: unknown[]) => revalidateTagMock(...args),
+  revalidatePath: (...args: unknown[]) => revalidatePathMock(...args),
   unstable_cache: (fn: (...args: unknown[]) => unknown) => fn,
 }));
 jest.mock("server-only", () => ({}));
@@ -32,6 +34,7 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
   beforeEach(() => {
     jest.resetModules();
     revalidateTagMock.mockClear();
+    revalidatePathMock.mockClear();
     tempDir = mkdtempSync(join(tmpdir(), "uc-sync-test-"));
     dbPath = join(tempDir, "test.sqlite");
     originalSqlitePath = process.env.SQLITE_PATH;
@@ -121,19 +124,33 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
       })
       .run();
 
-    const all = await db.select().from(releases);
-    expect(all).toHaveLength(2);
+    // Inserting ios 3.0.0 alongside desktop and android 3.0.0 must succeed
+    await db
+      .insert(releases)
+      .values({
+        product: "ios",
+        version: "3.0.0",
+        pubDate: new Date("2026-12-10T08:00:00Z"),
+        notesEn: "iOS 3.0.0 EN",
+        notesZh: "iOS 3.0.0 ZH",
+        platforms: {},
+        rawPayload: {},
+      })
+      .run();
 
-    // F16: DB CHECK must reject ios
+    const all = await db.select().from(releases);
+    expect(all).toHaveLength(3);
+
+    // DB CHECK must reject unsupported product values
     expect(() =>
       db
         .insert(releases)
         .values({
-          product: "ios" as "desktop",
+          product: "cli" as "desktop",
           version: "3.0.0",
           pubDate: new Date("2026-12-10T08:00:00Z"),
-          notesEn: "iOS",
-          notesZh: "iOS",
+          notesEn: "CLI",
+          notesZh: "CLI",
           platforms: {},
           rawPayload: {},
         })
@@ -199,12 +216,21 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
       if (url.endsWith("/v1/android/stable.json")) {
         return new Response(JSON.stringify(androidFeed), { status: 200 });
       }
-      throw new Error(`Unexpected fetch URL (must not fetch iOS): ${url}`);
+      if (url.endsWith("/v1/ios/stable.json")) {
+        return new Response(JSON.stringify({ error: "Build not found" }), {
+          status: 404,
+        });
+      }
+      throw new Error(`Unexpected fetch URL: ${url}`);
     });
 
     const first = await syncLatestRelease();
     expect(first.status).toBe("inserted");
+    expect(first.ios.status).toBe("not_published");
     expect(revalidateTagMock).toHaveBeenCalled();
+    expect(revalidatePathMock).toHaveBeenCalledWith("/llms-full.txt");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/llms.txt");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/sitemap.xml");
 
     // Mark desktop 2.4.0 as manualOverride = true with custom notes
     await db
@@ -217,10 +243,27 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
       .where(eq(releases.version, "2.4.0"))
       .run();
 
-    // Re-sync with updated desktop changelog & failing android feed (500)
+    // Re-sync with updated desktop changelog, failing android feed (500), and valid ios feed (200)
+    const iosFeed = {
+      product: "ios",
+      channel: "stable",
+      version: "3.5.0",
+      buildNumber: "238",
+      identity: "3.5.0-build.238",
+      testflightBuildId: "asc-build-238",
+      expired: false,
+      storeState: "registered",
+      publicAvailability: "unverified",
+      pub_date: "2026-12-10T08:00:00.000Z",
+      changelog: {
+        en: "## v3.5.0\n\n### Features\n\n- iOS aggregated EN (#2792, v3.4.0 build 234)",
+        zh: "## v3.5.0\n\n### 新功能\n\n- iOS 汇总 ZH (#2792, v3.4.0 build 234)",
+      },
+    };
     desktopFeed.changelog.en =
       "## v2.4.0\n\n### Features\n\n- Changed upstream";
     revalidateTagMock.mockClear();
+    revalidatePathMock.mockClear();
     jest.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = String(input);
       if (url.endsWith("/v1/desktop/stable.json")) {
@@ -229,11 +272,15 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
       if (url.endsWith("/v1/android/stable.json")) {
         return new Response("upstream error", { status: 500 });
       }
+      if (url.endsWith("/v1/ios/stable.json")) {
+        return new Response(JSON.stringify(iosFeed), { status: 200 });
+      }
       throw new Error(`Unexpected fetch: ${url}`);
     });
 
     const partial = await syncLatestRelease();
     expect(partial.status).toBe("skipped");
+    expect(partial.ios).toEqual({ status: "inserted", version: "3.5.0" });
     // Desktop metadata refreshed (rawPayload updated) while manual notes stayed protected, and cache invalidated
     const desktopRow = (
       await db.select().from(releases).where(eq(releases.version, "2.4.0"))
@@ -241,5 +288,28 @@ describe("changelog multi-product sync & migration (F13-F16)", () => {
     expect(desktopRow?.notesEn).toBe("Custom manual EN");
     expect(desktopRow?.notesZh).toBe("自定义中文");
     expect(revalidateTagMock).toHaveBeenCalled();
+    expect(revalidatePathMock).toHaveBeenCalledWith("/llms-full.txt");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/llms.txt");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/sitemap.xml");
+
+    // iOS feed missing changelog must fail closed without inserting a blank version
+    jest.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/v1/desktop/stable.json")) {
+        return new Response(JSON.stringify(desktopFeed), { status: 200 });
+      }
+      if (url.endsWith("/v1/android/stable.json")) {
+        return new Response(JSON.stringify(androidFeed), { status: 200 });
+      }
+      if (url.endsWith("/v1/ios/stable.json")) {
+        const noChangelog = { ...iosFeed } as Record<string, unknown>;
+        delete noChangelog.changelog;
+        return new Response(JSON.stringify(noChangelog), { status: 200 });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const missingIosChangelog = await syncLatestRelease();
+    expect(missingIosChangelog.status).toBe("skipped");
+    expect(missingIosChangelog.ios.status).toBe("skipped");
   });
 });

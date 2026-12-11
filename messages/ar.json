@@ -659,7 +659,17 @@
     "androidSubtitle": "إصدارات Android المستقرة وحزم APK والإصلاحات — متزامنة مباشرةً من مصدر إصدارات Android.",
     "androidDetailSeoTitle": "Unic Android v{version} — ملاحظات الإصدار",
     "androidDetailSeoDescription": "ملاحظات إصدار Unic Android v{version} المنشور في {date}. الميزات والإصلاحات وتنزيلات APK.",
-    "androidEmptyState": "لا توجد إصدارات Android منشورة بعد. يُرجى التحقق قريبًا."
+    "androidEmptyState": "لا توجد إصدارات Android منشورة بعد. يُرجى التحقق قريبًا.",
+    "productIos": "iOS",
+    "iosSeoTitle": "سجل تغييرات Unic iOS — كل إصدار وإصلاح على App Store",
+    "iosSeoDescription": "ملاحظات الإصدار لكل نسخة مستقرة من Unic على iOS عبر App Store — الميزات الجديدة وإصلاحات الأخطاء.",
+    "iosSeoKeywords": "سجل تغييرات unic ios, تحديثات app store unic, ملاحظات إصدار ios",
+    "iosOgAlt": "سجل تغييرات Unic iOS — ملاحظات كل إصدار",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "إصدارات iOS المستقرة على App Store والإصلاحات — متزامنة مباشرةً من مصدر إصدارات iOS.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — ملاحظات الإصدار",
+    "iosDetailSeoDescription": "ملاحظات إصدار Unic iOS v{version} المنشور في {date}. الميزات والإصلاحات وتفاصيل App Store.",
+    "iosEmptyState": "لا توجد إصدارات iOS منشورة بعد. يُرجى التحقق قريبًا."
   },
   "useCasesHub": {
     "seoTitle": "حالات استخدام UniClipboard — أدلة عملية للحافظة بين الأجهزة",

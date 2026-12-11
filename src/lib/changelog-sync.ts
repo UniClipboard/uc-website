@@ -1,7 +1,7 @@
 import "server-only";
 
 import { and, eq } from "drizzle-orm";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { db } from "@/db/client";
@@ -10,6 +10,7 @@ import { type ReleaseProduct, releases } from "@/db/schema";
 import {
   parseAndroidStableJson,
   type ParsedRelease,
+  parseIosStableJson,
   parseStableJson,
 } from "./changelog-parser";
 import {
@@ -17,6 +18,8 @@ import {
   desktopFeedSchema,
   getAndroidStableFeedUrl,
   getDesktopStableFeedUrl,
+  getIosStableFeedUrl,
+  iosFeedSchema,
 } from "./release-feed/flarerelease-downloads";
 
 export const RELEASES_CACHE_TAG = "changelog";
@@ -27,11 +30,15 @@ const desktopStableFeedSchema = desktopFeedSchema.extend({
 const androidStableFeedSchema = androidFeedSchema.extend({
   channel: z.literal("stable"),
 });
+const iosStableFeedSchema = iosFeedSchema.extend({
+  channel: z.literal("stable"),
+});
 
 export type ProductSyncResult =
   | { status: "inserted"; version: string }
   | { status: "updated"; version: string }
   | { status: "unchanged"; version: string }
+  | { status: "not_published"; reason: string }
   | { status: "skipped"; reason: string };
 
 export type SyncResult =
@@ -40,13 +47,21 @@ export type SyncResult =
       version: string;
       desktop: ProductSyncResult;
       android: ProductSyncResult;
+      ios: ProductSyncResult;
     }
   | {
       status: "skipped";
       reason: string;
       desktop: ProductSyncResult;
       android: ProductSyncResult;
+      ios: ProductSyncResult;
     };
+
+class FeedNotFoundError extends Error {
+  constructor(label: string) {
+    super(`FlareRelease ${label} stable feed HTTP 404`);
+  }
+}
 
 async function fetchStableJson(
   url: string,
@@ -59,6 +74,9 @@ async function fetchStableJson(
     cache: "no-store",
     headers: { accept: "application/json" },
   });
+  if (res.status === 404) {
+    throw new FeedNotFoundError(label);
+  }
   if (!res.ok) {
     throw new Error(`FlareRelease ${label} stable feed HTTP ${res.status}`);
   }
@@ -132,6 +150,7 @@ async function syncProductRelease(
   schema: z.ZodType<Record<string, unknown>>,
   parser: (input: unknown) => ParsedRelease,
   signal?: AbortSignal,
+  allowNotFound = false,
 ): Promise<ProductSyncResult> {
   try {
     const raw = await fetchStableJson(url, product, signal);
@@ -139,6 +158,12 @@ async function syncProductRelease(
     const parsed = parser(raw);
     return upsertRelease(product, parsed, feed);
   } catch (error) {
+    if (allowNotFound && error instanceof FeedNotFoundError) {
+      return {
+        status: "not_published",
+        reason: `No ${product} stable release published yet (HTTP 404)`,
+      };
+    }
     const reason =
       error instanceof Error
         ? error.message
@@ -150,7 +175,7 @@ async function syncProductRelease(
 export async function syncLatestRelease(
   signal?: AbortSignal,
 ): Promise<SyncResult> {
-  const [desktop, android] = await Promise.all([
+  const [desktop, android, ios] = await Promise.all([
     syncProductRelease(
       "desktop",
       getDesktopStableFeedUrl(),
@@ -165,20 +190,34 @@ export async function syncLatestRelease(
       parseAndroidStableJson,
       signal,
     ),
+    syncProductRelease(
+      "ios",
+      getIosStableFeedUrl(),
+      iosStableFeedSchema as unknown as z.ZodType<Record<string, unknown>>,
+      parseIosStableJson,
+      signal,
+      true,
+    ),
   ]);
 
   if (
     desktop.status === "inserted" ||
     desktop.status === "updated" ||
     android.status === "inserted" ||
-    android.status === "updated"
+    android.status === "updated" ||
+    ios.status === "inserted" ||
+    ios.status === "updated"
   ) {
     revalidateTag(RELEASES_CACHE_TAG);
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
+    revalidatePath("/sitemap.xml");
   }
 
   const failures = [
     ...(desktop.status === "skipped" ? [`desktop: ${desktop.reason}`] : []),
     ...(android.status === "skipped" ? [`android: ${android.reason}`] : []),
+    ...(ios.status === "skipped" ? [`ios: ${ios.reason}`] : []),
   ];
   if (failures.length > 0) {
     return {
@@ -186,24 +225,29 @@ export async function syncLatestRelease(
       reason: failures.join("; "),
       desktop,
       android,
+      ios,
     };
   }
 
-  const statuses = [desktop.status, android.status];
+  const statuses = [desktop.status, android.status, ios.status];
   const status = statuses.includes("inserted")
     ? "inserted"
     : statuses.includes("updated")
       ? "updated"
       : "unchanged";
+  const version =
+    desktop.status !== "skipped" && desktop.status !== "not_published"
+      ? desktop.version
+      : android.status !== "skipped" && android.status !== "not_published"
+        ? android.version
+        : ios.status !== "skipped" && ios.status !== "not_published"
+          ? ios.version
+          : "";
   return {
     status,
-    version:
-      desktop.status !== "skipped"
-        ? desktop.version
-        : android.status !== "skipped"
-          ? android.version
-          : "",
+    version,
     desktop,
     android,
+    ios,
   };
 }

@@ -12,6 +12,7 @@ import {
   type MarkdownArticleContent,
   type TemplateArticleContent,
 } from "@/lib/article-content";
+import { IOS_APP_STORE_URL } from "@/lib/mobile-releases";
 import { siteConfig } from "@/lib/site-config";
 
 export const runtime = "nodejs";
@@ -144,11 +145,13 @@ function renderArticleBody(content: ArticleContent): string {
 
 export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const [articles, desktopReleases, androidReleases] = await Promise.all([
-    listAllArticles(),
-    getAllReleases("desktop").catch(() => []),
-    getAllReleases("android").catch(() => []),
-  ]);
+  const [articles, desktopReleases, androidReleases, iosReleases] =
+    await Promise.all([
+      listAllArticles(),
+      getAllReleases("desktop").catch(() => []),
+      getAllReleases("android").catch(() => []),
+      getAllReleases("ios").catch(() => []),
+    ]);
   const published = articles
     .filter((a) => a.status === "published")
     .sort((a, b) => b.datePublished.localeCompare(a.datePublished));
@@ -191,9 +194,13 @@ export async function GET() {
   for (const [heading, productPath, list] of [
     ["# Changelog", "/changelog", desktopReleases],
     ["# Android Changelog", "/changelog/android", androidReleases],
+    ["# Unic iOS Changelog", "/changelog/ios", iosReleases],
   ] as const) {
     if (list.length === 0) continue;
     lines.push(heading, "");
+    if (productPath === "/changelog/ios") {
+      lines.push(`- [App Store](${IOS_APP_STORE_URL})`, "");
+    }
     for (const release of list) {
       for (const locale of ARTICLE_LOCALES) {
         const notes = locale === "zh" ? release.notesZh : release.notesEn;

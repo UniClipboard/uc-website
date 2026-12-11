@@ -73,7 +73,46 @@ const orderedPlatforms = (
 };
 
 export function hubBasePath(product: ReleaseProduct): string {
-  return product === "android" ? "/changelog/android" : "/changelog";
+  if (product === "android") return "/changelog/android";
+  if (product === "ios") return "/changelog/ios";
+  return "/changelog";
+}
+
+function hubStrings(
+  t: Awaited<ReturnType<typeof getTranslations<"changelogHub">>>,
+  product: ReleaseProduct,
+) {
+  if (product === "android") {
+    return {
+      seoTitle: t("androidSeoTitle"),
+      seoDescription: t("androidSeoDescription"),
+      seoKeywords: t("androidSeoKeywords"),
+      ogAlt: t("androidOgAlt"),
+      breadcrumbCurrent: t("androidBreadcrumbCurrent"),
+      subtitle: t("androidSubtitle"),
+      emptyState: t("androidEmptyState"),
+    };
+  }
+  if (product === "ios") {
+    return {
+      seoTitle: t("iosSeoTitle"),
+      seoDescription: t("iosSeoDescription"),
+      seoKeywords: t("iosSeoKeywords"),
+      ogAlt: t("iosOgAlt"),
+      breadcrumbCurrent: t("iosBreadcrumbCurrent"),
+      subtitle: t("iosSubtitle"),
+      emptyState: t("iosEmptyState"),
+    };
+  }
+  return {
+    seoTitle: t("seoTitle"),
+    seoDescription: t("seoDescription"),
+    seoKeywords: t("seoKeywords"),
+    ogAlt: t("ogAlt"),
+    breadcrumbCurrent: null,
+    subtitle: t("subtitle"),
+    emptyState: t("emptyState"),
+  };
 }
 
 export function changelogOgImage(
@@ -98,21 +137,15 @@ export async function changelogHubMetadata(
   const t = await getTranslations({ locale, namespace: "changelogHub" });
   const basePath = hubBasePath(product);
   const canonical = `${localePathPrefix(locale)}${basePath}`;
-  const isAndroid = product === "android";
-  const title = isAndroid ? t("androidSeoTitle") : t("seoTitle");
-  const description = isAndroid
-    ? t("androidSeoDescription")
-    : t("seoDescription");
-  const keywords = (isAndroid ? t("androidSeoKeywords") : t("seoKeywords"))
+  const strings = hubStrings(t, product);
+  const title = strings.seoTitle;
+  const description = strings.seoDescription;
+  const keywords = strings.seoKeywords
     .split(",")
     .map((k) => k.trim())
     .filter(Boolean);
   const meta = metaFor(locale);
-  const ogImage = changelogOgImage(
-    locale,
-    product,
-    isAndroid ? t("androidOgAlt") : t("ogAlt"),
-  );
+  const ogImage = changelogOgImage(locale, product, strings.ogAlt);
   return {
     title: { absolute: title },
     description,
@@ -152,7 +185,7 @@ export async function ChangelogHubView({
     getAllReleases(product),
   ]);
 
-  const isAndroid = product === "android";
+  const strings = hubStrings(t, product);
   const basePath = hubBasePath(product);
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const homePath = localePathPrefix(locale) || "/";
@@ -177,8 +210,8 @@ export async function ChangelogHubView({
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: isAndroid ? t("androidSeoTitle") : t("seoTitle"),
-    description: isAndroid ? t("androidSeoDescription") : t("seoDescription"),
+    name: strings.seoTitle,
+    description: strings.seoDescription,
     inLanguage: metaFor(locale).inLanguage,
     url: pageUrl,
     numberOfItems: releases.length,
@@ -200,7 +233,7 @@ export async function ChangelogHubView({
         name: t("breadcrumbHome"),
         item: `${baseUrl}${homePath}`,
       },
-      ...(isAndroid
+      ...(strings.breadcrumbCurrent
         ? [
             {
               "@type": "ListItem",
@@ -211,7 +244,7 @@ export async function ChangelogHubView({
             {
               "@type": "ListItem",
               position: 3,
-              name: t("androidBreadcrumbCurrent"),
+              name: strings.breadcrumbCurrent,
               item: pageUrl,
             },
           ]
@@ -271,7 +304,7 @@ export async function ChangelogHubView({
                     className="size-3.5 text-white/35"
                     aria-hidden
                   />
-                  {isAndroid ? (
+                  {strings.breadcrumbCurrent ? (
                     <>
                       <Link
                         href="/changelog"
@@ -284,7 +317,7 @@ export async function ChangelogHubView({
                         aria-hidden
                       />
                       <span className="text-white/90">
-                        {t("androidBreadcrumbCurrent")}
+                        {strings.breadcrumbCurrent}
                       </span>
                     </>
                   ) : (
@@ -347,6 +380,7 @@ export async function ChangelogHubView({
                       active={product}
                       desktopLabel={t("productDesktop")}
                       androidLabel={t("productAndroid")}
+                      iosLabel={t("productIos")}
                     />
                   </div>
                   <h1
@@ -370,7 +404,7 @@ export async function ChangelogHubView({
                       textWrap: "pretty",
                     }}
                   >
-                    {isAndroid ? t("androidSubtitle") : t("subtitle")}
+                    {strings.subtitle}
                   </p>
                 </div>
 
@@ -409,7 +443,7 @@ export async function ChangelogHubView({
             {releases.length === 0 ? (
               <div className="bento-tile p-10 text-center md:p-14">
                 <p className="text-[15.5px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
-                  {isAndroid ? t("androidEmptyState") : t("emptyState")}
+                  {strings.emptyState}
                 </p>
               </div>
             ) : (

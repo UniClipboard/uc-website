@@ -659,7 +659,17 @@
     "androidSubtitle": "Android 安定版の変更・修正内容 — Android リリースフィードから直接同期されています。",
     "androidDetailSeoTitle": "Unic Android v{version} — リリースノート",
     "androidDetailSeoDescription": "{date} 公開の Unic Android v{version} のリリースノート。新機能、修正、APK ダウンロード。",
-    "androidEmptyState": "Android 版のリリースはまだありません。しばらくしてからご確認ください。"
+    "androidEmptyState": "Android 版のリリースはまだありません。しばらくしてからご確認ください。",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS 更新履歴 — 各 App Store リリースの新機能と修正",
+    "iosSeoDescription": "Unic iOS 各 App Store 安定版のリリースノート。新機能、バグ修正、アップデート情報を自動同期します。",
+    "iosSeoKeywords": "unic ios 更新履歴, unic app store リリースノート, ios クリップボード同期",
+    "iosOgAlt": "Unic iOS 更新履歴 — 各バージョンのリリースノート",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "iOS App Store 安定版の変更・修正内容 — iOS リリースフィードから直接同期されています。",
+    "iosDetailSeoTitle": "Unic iOS v{version} — リリースノート",
+    "iosDetailSeoDescription": "{date} 公開の Unic iOS v{version} のリリースノート。新機能、修正、App Store 更新情報。",
+    "iosEmptyState": "iOS 版のリリースはまだありません。しばらくしてからご確認ください。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 活用ガイド — デバイス間クリップボードの実践ガイド",

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { IOS_APP_STORE_URL } from "@/lib/mobile-releases";
+
 const bilingualTextSchema = z.string().refine((s) => s.trim().length > 0);
 
 export const promotionChangelogSchema = z.object({
@@ -48,6 +50,19 @@ export const androidStableJsonSchema = z.object({
 
 export type StableJson = z.infer<typeof stableJsonSchema>;
 export type AndroidStableJson = z.infer<typeof androidStableJsonSchema>;
+
+export const iosStableJsonSchema = z.object({
+  product: z.literal("ios"),
+  channel: z.literal("stable"),
+  version: z.string().regex(/^\d+\.\d+\.\d+$/),
+  buildNumber: z.string().regex(/^[1-9]\d{0,8}$/),
+  pub_date: z.string(),
+  storeState: z.string().optional(),
+  publicAvailability: z.string().optional(),
+  changelog: promotionChangelogSchema,
+});
+
+export type IosStableJson = z.infer<typeof iosStableJsonSchema>;
 
 export type PlatformAsset = {
   key: string;
@@ -151,6 +166,31 @@ export function parseAndroidStableJson(input: unknown): ParsedRelease {
       assets.push({ key, url: artifact.downloadUrl });
     }
   }
+  return {
+    version: data.version,
+    pubDate,
+    notesEn: en,
+    notesZh: zh,
+    platforms,
+    assets,
+    raw: data,
+  };
+}
+
+export function parseIosStableJson(input: unknown): ParsedRelease {
+  const data = iosStableJsonSchema.parse(input);
+  const pubDate = new Date(data.pub_date);
+  if (Number.isNaN(pubDate.getTime())) {
+    throw new Error(`Invalid pub_date: ${data.pub_date}`);
+  }
+  const en = data.changelog.en.trim();
+  const zh = data.changelog.zh.trim();
+  const platforms: Record<string, { url: string; signature?: string }> = {
+    "ios-appstore": { url: IOS_APP_STORE_URL },
+  };
+  const assets: PlatformAsset[] = [
+    { key: "ios-appstore", url: IOS_APP_STORE_URL },
+  ];
   return {
     version: data.version,
     pubDate,

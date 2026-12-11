@@ -153,6 +153,8 @@ export const config = {
     "/:locale(zh|ru|es|fr|de|pt-BR|ja|ko|ar|hi|zh-TW)/changelog/:version",
     "/changelog/android/:version",
     "/:locale(zh|ru|es|fr|de|pt-BR|ja|ko|ar|hi|zh-TW)/changelog/android/:version",
+    "/changelog/ios/:version",
+    "/:locale(zh|ru|es|fr|de|pt-BR|ja|ko|ar|hi|zh-TW)/changelog/ios/:version",
     // Only admin APIs need Clerk auth in middleware. Other API routes
     // (v1, cron, sponsor-avatar, sponsor-invite) authenticate inside their
     // own handlers, so skip the middleware invocation entirely for them.

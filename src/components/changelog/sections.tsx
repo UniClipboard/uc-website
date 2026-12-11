@@ -180,20 +180,23 @@ const PLATFORM_ICON: Record<string, typeof Apple> = {
   "android-armeabi-v7a": Smartphone,
   "android-x86_64": Smartphone,
   "android-universal": Smartphone,
+  "ios-appstore": Apple,
 };
 
 export function ChangelogProductTabs({
   active,
   desktopLabel,
   androidLabel,
+  iosLabel,
 }: {
   active: ReleaseProduct;
   desktopLabel: string;
   androidLabel: string;
+  iosLabel: string;
 }) {
   const tabs: Array<{
     product: ReleaseProduct;
-    href: "/changelog" | "/changelog/android";
+    href: "/changelog" | "/changelog/android" | "/changelog/ios";
     label: string;
     icon: typeof Monitor;
   }> = [
@@ -208,6 +211,12 @@ export function ChangelogProductTabs({
       href: "/changelog/android",
       label: androidLabel,
       icon: Smartphone,
+    },
+    {
+      product: "ios",
+      href: "/changelog/ios",
+      label: iosLabel,
+      icon: Apple,
     },
   ];
   return (

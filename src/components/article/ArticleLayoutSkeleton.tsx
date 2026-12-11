@@ -168,19 +168,30 @@ function FaqSkeleton() {
   return (
     <section className="py-5 md:py-6">
       <div className="landing-shell">
-        <div className="grid items-start gap-6 md:grid-cols-12">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-6">
           <div className="bento-tile p-7 md:col-span-5 md:p-8">
             <div className={`h-3 w-24 ${shimmerLight}`} />
             <div className={`mt-3 h-8 w-3/4 ${shimmerLight}`} />
           </div>
-          <div className="bento-tile divide-y divide-[var(--bento-border)] md:col-span-7">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="p-6 md:p-7">
-                <div className={`mb-3 h-5 w-2/3 ${shimmerLight}`} />
-                <div className={`h-4 w-full ${shimmerLight}`} />
-                <div className={`mt-2 h-4 w-[80%] ${shimmerLight}`} />
-              </div>
-            ))}
+          <div className="rounded-[28px] border border-[var(--bento-border)] bg-[var(--bento-tile-muted)]/60 p-3 sm:p-4 md:col-span-7 md:p-5">
+            {/* Open first tile */}
+            <div className="mb-2.5 rounded-[18px] border border-black/[0.08] bg-white/60 px-6 py-4 dark:border-white/[0.08] dark:bg-black/40">
+              <div className={`mb-3 h-5 w-2/3 ${shimmerLight}`} />
+              <div className={`h-4 w-full ${shimmerLight}`} />
+              <div className={`mt-2 h-4 w-[80%] ${shimmerLight}`} />
+            </div>
+            {/* Joined closed tiles */}
+            <div className="divide-y divide-black/[0.06] overflow-hidden rounded-[18px] border border-black/[0.08] bg-white/60 dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-black/40">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between gap-4 px-6 py-4"
+                >
+                  <div className={`h-5 w-3/4 ${shimmerLight}`} />
+                  <div className={`size-4 shrink-0 rounded ${shimmerLight}`} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

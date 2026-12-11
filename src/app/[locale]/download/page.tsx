@@ -13,12 +13,8 @@ import {
   type PlatformBlock,
   PlatformBlocks,
 } from "@/components/download/PlatformBlocks";
+import { QaSection } from "@/components/faq/QaSection";
 import { AnimateIn } from "@/components/landing/AnimateIn";
-import { BrandLogo } from "@/components/landing/BrandLogo";
-import {
-  FaqAccordion,
-  type FaqItem as AccordionFaqItem,
-} from "@/components/landing/FaqAccordion";
 import { Footer } from "@/components/landing/Footer";
 import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
 import { Navigation } from "@/components/landing/Navigation";
@@ -244,10 +240,6 @@ export default async function DownloadPage({ params }: LocaleParam) {
 
   const sysReqRows = t.raw("sysreq.rows") as SysReqRow[];
   const faqItems = t.raw("faq.items") as FaqItem[];
-  const accordionFaqItems: AccordionFaqItem[] = faqItems.map((item) => ({
-    q: item.q,
-    a: item.a,
-  }));
 
   const ogImage = `${baseUrl}${metaFor(locale).ogImage}`;
 
@@ -723,51 +715,20 @@ export default async function DownloadPage({ params }: LocaleParam) {
           </div>
         </section>
 
-        {/* Download FAQ — Sticky 5+7 Bento Layout matching Homepage */}
-        <section id="faq" className="pt-10 pb-20 md:pt-16 md:pb-28">
-          <div className="landing-shell">
-            <div className="grid items-start gap-8 md:grid-cols-12 md:gap-6">
-              <div className="md:sticky md:top-24 md:col-span-5">
-                <div className="bento-tile p-7 md:p-8">
-                  <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
-                    {t("faq.eyebrow")}
-                  </p>
-                  <h2
-                    className="mt-2.5 mb-6 text-[#1d1d1f] dark:text-[#f5f5f7]"
-                    style={{
-                      fontSize: "clamp(1.85rem, 3.6vw, 2.45rem)",
-                      fontWeight: 600,
-                      letterSpacing: "-0.032em",
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    {t("faq.title")}
-                  </h2>
-
-                  <div className="flex items-start gap-4 rounded-[20px] border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-4.5">
-                    <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]">
-                      <BrandLogo size={24} variant="glyph" blink />
-                    </div>
-                    <div className="text-[14px] leading-[1.55] text-[#6e6e73] dark:text-[#a1a1a6]">
-                      <p>{tLandingFaq("docsHelpLede")}</p>
-                      <a
-                        href={docsHref}
-                        className="mt-2 inline-flex items-center gap-1 font-medium text-[#0071e3] transition-opacity hover:opacity-80 dark:text-[#2997ff]"
-                      >
-                        <span>{tLandingFaq("docsHelpCta")}</span>
-                        <ArrowUpRight className="size-3.5" aria-hidden />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-span-7">
-                <FaqAccordion items={accordionFaqItems} />
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Download FAQ — Unified Liquid Glass Tiles QA */}
+        <QaSection
+          id="faq"
+          eyebrow={t("faq.eyebrow")}
+          title={t("faq.title")}
+          items={faqItems}
+          docsHelp={{
+            lede: tLandingFaq("docsHelpLede"),
+            ctaLabel: tLandingFaq("docsHelpCta"),
+            href: docsHref,
+            blinkLogo: true,
+          }}
+          className="pt-10 pb-20 md:pt-16 md:pb-28"
+        />
       </main>
       <Footer />
       <JsonLd data={[softwareSchema, breadcrumbSchema, faqSchema]} />

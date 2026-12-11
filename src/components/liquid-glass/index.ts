@@ -3,6 +3,24 @@ export { GlassActionButton, type GlassActionButtonProps, type GlassActionState, 
 export { GlassTabs, type GlassTabsProps, type GlassTabOption } from './glass-tabs'
 export { GlassBadge, type GlassBadgeProps } from './glass-badge'
 export { GlassSlideToConfirm, type GlassSlideToConfirmProps, type GlassSlideState, type GlassSlideSize } from './glass-slide-to-confirm'
+export {
+  GlassAccordion,
+  GlassAccordionList,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+  GlassAccordionContent,
+  GlassAccordionPrevious,
+  GlassAccordionNext,
+  GlassAccordionClose,
+  createAccordionController,
+  type GlassAccordionProps,
+  type GlassAccordionVariant,
+  type GlassAccordionListProps,
+  type GlassAccordionItemProps,
+  type GlassAccordionTriggerProps,
+  type GlassAccordionContentProps,
+  type GlassAccordionControlProps,
+} from './glass-accordion'
 export { GlassCard, type GlassCardProps } from './glass-card'
 export {
   GlassButtonGroup,

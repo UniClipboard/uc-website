@@ -12,6 +12,7 @@ export default async function AdminChangelogPage() {
   const rows = await db
     .select({
       id: releases.id,
+      product: releases.product,
       version: releases.version,
       pubDate: releases.pubDate,
       manualOverride: releases.manualOverride,
@@ -22,6 +23,7 @@ export default async function AdminChangelogPage() {
 
   const initial = rows.map((r) => ({
     id: r.id,
+    product: r.product,
     version: r.version,
     pubDate: r.pubDate.toISOString(),
     manualOverride: r.manualOverride,

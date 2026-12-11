@@ -1,13 +1,14 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
 import { RELEASES_CACHE_TAG } from "@/lib/changelog-sync";
 
 import { db } from "./client";
-import { releases } from "./schema";
+import { type ReleaseProduct, releases } from "./schema";
 
 export type ReleaseRecord = {
   id: string;
+  product: ReleaseProduct;
   version: string;
   buildNumber: string | null;
   pubDate: Date;
@@ -30,6 +31,10 @@ const PLATFORM_LABEL: Record<string, string> = {
   "linux-x86_64": "Linux (AppImage)",
   "linux-amd64": "Linux (x64)",
   "linux-arm64": "Linux (ARM64)",
+  "android-arm64-v8a": "Android (ARM64)",
+  "android-armeabi-v7a": "Android (ARMv7)",
+  "android-x86_64": "Android (x86_64)",
+  "android-universal": "Android (Universal)",
 };
 
 export function platformLabel(key: string): string {
@@ -59,6 +64,7 @@ type ReleaseRecordWire = Omit<
 
 const toWire = (row: typeof releases.$inferSelect): ReleaseRecordWire => ({
   id: row.id,
+  product: row.product,
   version: row.version,
   buildNumber:
     (row.rawPayload as { buildNumber?: string } | null)?.buildNumber ?? null,
@@ -78,65 +84,108 @@ const hydrate = (wire: ReleaseRecordWire): ReleaseRecord => ({
   updatedAt: new Date(wire.updatedAt),
 });
 
-const fetchAllReleasesCached = unstable_cache(
-  async (): Promise<ReleaseRecordWire[]> => {
-    const rows = await db
-      .select()
-      .from(releases)
-      .orderBy(desc(releases.pubDate));
-    return rows.map(toWire);
-  },
-  ["releases-all-v2"],
-  { tags: [RELEASES_CACHE_TAG] },
-);
+const fetchAllReleasesCached = (product: ReleaseProduct) =>
+  unstable_cache(
+    async (): Promise<ReleaseRecordWire[]> => {
+      const rows = await db
+        .select()
+        .from(releases)
+        .where(eq(releases.product, product))
+        .orderBy(desc(releases.pubDate));
+      return rows.map(toWire);
+    },
+    ["releases-all-v3", product],
+    { tags: [RELEASES_CACHE_TAG] },
+  )();
 
-const fetchReleaseByVersionCached = (version: string) =>
+const fetchReleaseByVersionCached = (
+  version: string,
+  product: ReleaseProduct,
+) =>
   unstable_cache(
     async (): Promise<ReleaseRecordWire | null> => {
       const rows = await db
         .select()
         .from(releases)
-        .where(eq(releases.version, version))
+        .where(
+          and(eq(releases.product, product), eq(releases.version, version)),
+        )
         .limit(1);
       const row = rows[0];
       return row ? toWire(row) : null;
     },
-    ["release-by-version-v2", version],
+    ["release-by-version-v3", product, version],
     { tags: [RELEASES_CACHE_TAG] },
   )();
 
-export const getAllReleases = async (): Promise<ReleaseRecord[]> => {
-  const wire = await fetchAllReleasesCached();
+export const getAllReleases = async (
+  product: ReleaseProduct = "desktop",
+): Promise<ReleaseRecord[]> => {
+  const wire = await fetchAllReleasesCached(product);
   return wire.map(hydrate);
 };
 
 export const getReleaseByVersion = async (
   version: string,
+  product: ReleaseProduct = "desktop",
 ): Promise<ReleaseRecord | null> => {
-  const wire = await fetchReleaseByVersionCached(version);
+  const wire = await fetchReleaseByVersionCached(version, product);
   return wire ? hydrate(wire) : null;
 };
 
-const fetchAllReleaseVersionsCached = unstable_cache(
+const fetchAllReleaseVersionsCached = (product: ReleaseProduct) =>
+  unstable_cache(
+    async () => {
+      const rows = await db
+        .select({ version: releases.version, updatedAt: releases.updatedAt })
+        .from(releases)
+        .where(eq(releases.product, product))
+        .orderBy(desc(releases.pubDate));
+      return rows.map((r) => ({
+        version: r.version,
+        updatedAt: r.updatedAt.toISOString(),
+      }));
+    },
+    ["releases-versions-v3", product],
+    { tags: [RELEASES_CACHE_TAG] },
+  )();
+
+export const getAllReleaseVersions = async (
+  product: ReleaseProduct = "desktop",
+): Promise<{ version: string; updatedAt: Date }[]> => {
+  const wire = await fetchAllReleaseVersionsCached(product);
+  return wire.map((r) => ({
+    version: r.version,
+    updatedAt: new Date(r.updatedAt),
+  }));
+};
+
+const fetchAllProductReleaseVersionsCached = unstable_cache(
   async () => {
     const rows = await db
-      .select({ version: releases.version, updatedAt: releases.updatedAt })
+      .select({
+        product: releases.product,
+        version: releases.version,
+        updatedAt: releases.updatedAt,
+      })
       .from(releases)
       .orderBy(desc(releases.pubDate));
     return rows.map((r) => ({
+      product: r.product,
       version: r.version,
       updatedAt: r.updatedAt.toISOString(),
     }));
   },
-  ["releases-versions"],
+  ["releases-all-product-versions-v3"],
   { tags: [RELEASES_CACHE_TAG] },
 );
 
-export const getAllReleaseVersions = async (): Promise<
-  { version: string; updatedAt: Date }[]
+export const getAllProductReleaseVersions = async (): Promise<
+  { product: ReleaseProduct; version: string; updatedAt: Date }[]
 > => {
-  const wire = await fetchAllReleaseVersionsCached();
+  const wire = await fetchAllProductReleaseVersionsCached();
   return wire.map((r) => ({
+    product: r.product,
     version: r.version,
     updatedAt: new Date(r.updatedAt),
   }));

@@ -115,14 +115,17 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   if (isAdminRoute(path)) {
     return adminMiddleware(req, event);
   }
-  // Token-authenticated API routes (e.g. /api/v1/*) bypass intl rewriting.
-  if (path.startsWith("/api/")) {
+  // Token-authenticated API routes (e.g. /api/v1/*) and internal agent-markdown
+  // handlers have no `[locale]` segment and must bypass intl rewriting.
+  if (
+    path.startsWith("/api/") ||
+    path === "/agent-markdown" ||
+    path.startsWith("/agent-markdown/")
+  ) {
     return NextResponse.next();
   }
   if (
     (req.method === "GET" || req.method === "HEAD") &&
-    path !== "/agent-markdown" &&
-    !path.startsWith("/agent-markdown/") &&
     acceptsMarkdown(req.headers.get("accept"))
   ) {
     const url = req.nextUrl.clone();
@@ -140,11 +143,16 @@ export const config = {
   matcher: [
     // Pages: run intl middleware everywhere except Next internals, the docs
     // proxy, files with extensions, ALL API routes (API routes don't need
-    // locale routing), and the root `apple-icon` metadata route, which intl
-    // rewriting would turn into a 404 at `/en/apple-icon`.
-    "/((?!api|_next|_vercel|docs|apple-icon|.*\\..*).*)",
-    // Version paths contain dots and still need the default locale rewrite.
+    // locale routing), internal `agent-markdown` routes, and the root
+    // `apple-icon` metadata route, which intl rewriting would turn into a 404.
+    "/((?!api|_next|_vercel|docs|apple-icon|agent-markdown|.*\\..*).*)",
+    // Version paths contain dots and still need locale routing and Markdown negotiation.
+    // Match non-default locales explicitly so default-locale rewrites to `/en/changelog/...`
+    // are not re-matched by middleware under `next start -H 127.0.0.1`.
     "/changelog/:version",
+    "/:locale(zh|ru|es|fr|de|pt-BR|ja|ko|ar|hi|zh-TW)/changelog/:version",
+    "/changelog/android/:version",
+    "/:locale(zh|ru|es|fr|de|pt-BR|ja|ko|ar|hi|zh-TW)/changelog/android/:version",
     // Only admin APIs need Clerk auth in middleware. Other API routes
     // (v1, cron, sponsor-avatar, sponsor-invite) authenticate inside their
     // own handlers, so skip the middleware invocation entirely for them.

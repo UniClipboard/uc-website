@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 import { getAllPublishedSlugs } from "@/db/articles";
-import { getAllReleaseVersions } from "@/db/releases";
+import { getAllProductReleaseVersions } from "@/db/releases";
 import { env } from "@/env.mjs";
 import { localeAlternates, localePathPrefix } from "@/i18n/locale-meta";
 import { routing } from "@/i18n/routing";
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [articles, releaseVersions] = await Promise.all([
     getAllPublishedSlugs(),
-    getAllReleaseVersions().catch(() => []),
+    getAllProductReleaseVersions().catch(() => []),
   ]);
 
   // Article routes exist only in the locales their content was authored in and
@@ -42,6 +42,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
     },
     { path: "changelog", priority: 0.8, changeFrequency: "weekly" as const },
+    {
+      path: "changelog/android",
+      priority: 0.8,
+      changeFrequency: "weekly" as const,
+    },
     ...(!trySiteUrl
       ? [{ path: "try", priority: 0.7, changeFrequency: "monthly" as const }]
       : []),
@@ -53,7 +58,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       locales: ARTICLE_LOCALES,
     })),
     ...releaseVersions.map((release) => ({
-      path: `changelog/${release.version}`,
+      path:
+        release.product === "android"
+          ? `changelog/android/${release.version}`
+          : `changelog/${release.version}`,
       priority: 0.7,
       changeFrequency: "monthly" as const,
       lastModified: release.updatedAt,

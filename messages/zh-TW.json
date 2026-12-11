@@ -627,10 +627,10 @@
     "emptyState": "暫無文章，過段時間再來看看。"
   },
   "changelogHub": {
-    "seoTitle": "UniClipboard 更新紀錄 — 每個版本的新功能、修復與破壞性變更",
-    "seoDescription": "UniClipboard 每次穩定版的發布說明，涵蓋 macOS、Windows、Linux 三端的新功能、問題修復和破壞性變更。每次發版自動同步。",
-    "seoKeywords": "uniclipboard 更新紀錄, uniclipboard 發布說明, 剪貼簿同步更新, uniclipboard 版本",
-    "ogAlt": "UniClipboard 更新紀錄 — 每個版本的發布說明",
+    "seoTitle": "Unic 更新紀錄 — 每個版本的新功能、修復與破壞性變更",
+    "seoDescription": "Unic 每次穩定版的發布說明，涵蓋 macOS、Windows、Linux 三端的新功能、問題修復和破壞性變更。每次發版自動同步。",
+    "seoKeywords": "unic 更新紀錄, unic 發布說明, 剪貼簿同步更新, unic 版本",
+    "ogAlt": "Unic 更新紀錄 — 每個版本的發布說明",
     "breadcrumbHome": "首頁",
     "breadcrumbCurrent": "更新紀錄",
     "eyebrow": "更新紀錄",
@@ -647,8 +647,19 @@
     "newerRelease": "較新版本",
     "backToList": "全部版本",
     "notFoundTitle": "版本不存在",
-    "detailSeoTitle": "UniClipboard v{version} — 發布說明",
-    "detailSeoDescription": "UniClipboard v{version} 的完整發布說明，發布於 {date}，包含新功能、修復與破壞性變更。"
+    "detailSeoTitle": "Unic v{version} — 發布說明",
+    "detailSeoDescription": "Unic v{version} 的完整發布說明，發布於 {date}，包含新功能、修復與破壞性變更。",
+    "productDesktop": "桌面版",
+    "productAndroid": "Android",
+    "androidSeoTitle": "Unic Android 更新紀錄 — 每個穩定版的新功能與修復",
+    "androidSeoDescription": "Unic Android 每次穩定版的發行說明，涵蓋新功能、問題修復與 APK 下載，每次發版自動同步。",
+    "androidSeoKeywords": "unic android 更新紀錄, unic android 發行說明, 剪貼簿同步 android 更新",
+    "androidOgAlt": "Unic Android 更新紀錄 — 每個版本的發行說明",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android 穩定版的新功能、修復與變更 —— 直接來自 Android 發行來源。",
+    "androidDetailSeoTitle": "Unic Android v{version} — 發行說明",
+    "androidDetailSeoDescription": "Unic Android v{version} 的完整發行說明，發佈於 {date}，包含新功能、修復與 APK 下載。",
+    "androidEmptyState": "尚無 Android 發行版本，請稍後再查看。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 使用場景 — 跨裝置剪貼簿的實操指南",

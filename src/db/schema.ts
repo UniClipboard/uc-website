@@ -19,6 +19,9 @@ export const articleLocaleEnum = ["en", "zh"] as const;
 
 export const sponsorTierEnum = ["gold", "regular"] as const;
 
+export const releaseProductEnum = ["desktop", "android"] as const;
+export type ReleaseProduct = (typeof releaseProductEnum)[number];
+
 /**
  * Publication state of a sponsor row. Admin-created rows default to "published"
  * and show on the wall immediately; self-service submissions (via an invite
@@ -108,6 +111,9 @@ export const releases = sqliteTable(
     id: text("id")
       .primaryKey()
       .$defaultFn(() => randomUUID()),
+    product: text("product", { enum: releaseProductEnum })
+      .notNull()
+      .default("desktop"),
     version: text("version").notNull(),
     pubDate: integer("pub_date", { mode: "timestamp_ms" }).notNull(),
     notesEn: text("notes_en").notNull(),
@@ -125,8 +131,15 @@ export const releases = sqliteTable(
       .$defaultFn(() => new Date()),
   },
   (table) => [
-    uniqueIndex("releases_version_idx").on(table.version),
-    index("releases_pub_date_idx").on(table.pubDate),
+    uniqueIndex("releases_product_version_idx").on(
+      table.product,
+      table.version,
+    ),
+    index("releases_product_pub_date_idx").on(table.product, table.pubDate),
+    check(
+      "releases_product_check",
+      sql`${table.product} in ('desktop', 'android')`,
+    ),
     check("releases_platforms_check", sql`json_valid(${table.platforms})`),
     check("releases_raw_payload_check", sql`json_valid(${table.rawPayload})`),
     check(

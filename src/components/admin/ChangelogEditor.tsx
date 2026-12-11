@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
+import type { ReleaseProduct } from "@/db/schema";
+
 type Props = {
   id: string;
+  product: ReleaseProduct;
   version: string;
   pubDate: string;
   notesEn: string;
@@ -15,12 +18,18 @@ type Props = {
 
 export function ChangelogEditor({
   id,
+  product,
   version,
   pubDate,
   notesEn: initialEn,
   notesZh: initialZh,
   manualOverride: initialOverride,
 }: Props) {
+  const publicHref =
+    product === "android"
+      ? `/changelog/android/${version}`
+      : `/changelog/${version}`;
+  const productLabel = product === "android" ? "Android" : "Desktop";
   const router = useRouter();
   const [notesEn, setNotesEn] = useState(initialEn);
   const [notesZh, setNotesZh] = useState(initialZh);
@@ -78,9 +87,20 @@ export function ChangelogEditor({
               ← 返回 changelog 列表
             </Link>
           </div>
-          <h1 className="text-foreground font-mono text-2xl font-semibold">
-            v{version}
-          </h1>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-foreground font-mono text-2xl font-semibold">
+              v{version}
+            </h1>
+            <span
+              className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                product === "android"
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                  : "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400"
+              }`}
+            >
+              {productLabel}
+            </span>
+          </div>
           <p className="text-muted-foreground mt-1 text-xs">
             发布于 {pubDate.slice(0, 10)} ·{" "}
             {initialOverride ? (
@@ -93,7 +113,7 @@ export function ChangelogEditor({
           </p>
         </div>
         <Link
-          href={`/changelog/${version}`}
+          href={publicHref}
           target="_blank"
           className="text-muted-foreground hover:text-foreground text-xs"
         >

@@ -1,5 +1,6 @@
 import {
   classifySectionTone,
+  parseAndroidStableJson,
   parseStableJson,
   splitNotesByLocale,
   summarizeNotes,
@@ -71,6 +72,62 @@ describe("parseStableJson", () => {
       /pub_date/i,
     );
   });
+
+  it("prefers changelog.{en,zh} over single-build notes when present", () => {
+    const parsed = parseStableJson({
+      ...valid,
+      changelog: {
+        en: "## v0.6.0\n\n### Features\n\n- aggregated en",
+        zh: "## v0.6.0\n\n### 新功能\n\n- 汇总中文",
+      },
+    });
+    expect(parsed.notesEn).toContain("aggregated en");
+    expect(parsed.notesEn).not.toContain("en feat");
+    expect(parsed.notesZh).toContain("汇总中文");
+    expect(parsed.notesZh).not.toContain("中文功能");
+  });
+});
+
+describe("parseAndroidStableJson", () => {
+  const baseAndroid = {
+    product: "android",
+    channel: "stable",
+    version: "3.5.0",
+    buildNumber: "238",
+    pub_date: "2026-12-10T08:00:00Z",
+    notes: { en: "Single build EN", zh: "单构建 ZH" },
+    artifacts: [
+      {
+        architecture: "arm64-v8a",
+        format: "apk",
+        filename: "UniClipboard-3.5.0-arm64-v8a.apk",
+        downloadUrl:
+          "https://release.uniclipboard.app/artifacts/android/3.5.0/build.238/UniClipboard-3.5.0-arm64-v8a.apk",
+      },
+    ],
+  };
+
+  it("prefers changelog.{en,zh} and maps APK artifacts", () => {
+    const parsed = parseAndroidStableJson({
+      ...baseAndroid,
+      changelog: {
+        en: "## v3.5.0\n\n### Features\n\n- android agg en",
+        zh: "## v3.5.0\n\n### 新功能\n\n- 安卓汇总",
+      },
+    });
+    expect(parsed.version).toBe("3.5.0");
+    expect(parsed.notesEn).toContain("android agg en");
+    expect(parsed.notesZh).toContain("安卓汇总");
+    expect(parsed.platforms["android-arm64-v8a"]?.url).toContain(
+      "UniClipboard-3.5.0-arm64-v8a.apk",
+    );
+  });
+
+  it("falls back to notes.{en,zh} when changelog is absent", () => {
+    const parsed = parseAndroidStableJson(baseAndroid);
+    expect(parsed.notesEn).toBe("Single build EN");
+    expect(parsed.notesZh).toBe("单构建 ZH");
+  });
 });
 
 describe("summarizeNotes", () => {
@@ -101,6 +158,7 @@ describe("classifySectionTone", () => {
     ["破坏性变更", "breaking"],
     ["Features", "feature"],
     ["新增功能", "feature"],
+    ["新功能", "feature"],
     ["Fixes", "fix"],
     ["Bug Fixes", "fix"],
     ["修复", "fix"],

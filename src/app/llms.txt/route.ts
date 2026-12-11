@@ -4,7 +4,7 @@ import {
   getAllPublishedArticleSummaries,
   type PublishedArticleSummary,
 } from "@/db/articles";
-import { getAllReleaseVersions } from "@/db/releases";
+import { getAllProductReleaseVersions } from "@/db/releases";
 import { localeMeta, localePathPrefix } from "@/i18n/locale-meta";
 import { routing } from "@/i18n/routing";
 import { ARTICLE_LOCALES, type ArticleLocale } from "@/lib/article-content";
@@ -91,7 +91,7 @@ export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const [summaries, releaseVersions] = await Promise.all([
     getAllPublishedArticleSummaries(),
-    getAllReleaseVersions().catch(() => []),
+    getAllProductReleaseVersions().catch(() => []),
   ]);
 
   const lines: string[] = [INTRO, "", "## Primary URLs", ""];
@@ -107,6 +107,9 @@ export async function GET() {
   for (const locale of routing.locales) {
     lines.push(
       `- Changelog (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog`,
+    );
+    lines.push(
+      `- Android Changelog (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog/android`,
     );
   }
   lines.push(`- Full content dump for LLMs: ${baseUrl}/llms-full.txt`);
@@ -127,9 +130,17 @@ export async function GET() {
   }
 
   for (const release of releaseVersions) {
+    const productPath =
+      release.product === "android"
+        ? `changelog/android/${release.version}`
+        : `changelog/${release.version}`;
+    const label =
+      release.product === "android"
+        ? `Android release notes v${release.version}`
+        : `Release notes v${release.version}`;
     for (const locale of routing.locales) {
       lines.push(
-        `- Release notes v${release.version} (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog/${release.version}`,
+        `- ${label} (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/${productPath}`,
       );
     }
   }

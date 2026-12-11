@@ -627,10 +627,10 @@
     "emptyState": "記事はまだありません。後日またご覧ください。"
   },
   "changelogHub": {
-    "seoTitle": "UniClipboard 更新履歴 — すべてのリリース、修正、破壊的変更",
-    "seoDescription": "macOS、Windows、Linux 向け UniClipboard の各リリースでの機能追加、修正、破壊的変更を紹介。安定版の公開ごとに自動更新されます。",
-    "seoKeywords": "uniclipboard 更新履歴, uniclipboard リリースノート, uniclipboard 更新, クリップボード同期 リリース, uniclipboard バージョン",
-    "ogAlt": "UniClipboard 更新履歴 — すべてのバージョンのリリースノート",
+    "seoTitle": "Unic 更新履歴 — すべてのリリース、修正、破壊的変更",
+    "seoDescription": "macOS、Windows、Linux 向け Unic の各リリースでの機能追加、修正、破壊的変更を紹介。安定版の公開ごとに自動更新されます。",
+    "seoKeywords": "unic 更新履歴, unic リリースノート, unic 更新, クリップボード同期 リリース, unic バージョン",
+    "ogAlt": "Unic 更新履歴 — すべてのバージョンのリリースノート",
     "breadcrumbHome": "ホーム",
     "breadcrumbCurrent": "更新履歴",
     "eyebrow": "更新履歴",
@@ -647,8 +647,19 @@
     "newerRelease": "新しいリリース",
     "backToList": "すべてのリリース",
     "notFoundTitle": "リリースが見つかりません",
-    "detailSeoTitle": "UniClipboard v{version} — リリースノート",
-    "detailSeoDescription": "UniClipboard v{version} のリリースノート（{date} 公開）。新機能、修正、互換性に影響する変更。"
+    "detailSeoTitle": "Unic v{version} — リリースノート",
+    "detailSeoDescription": "Unic v{version} のリリースノート（{date} 公開）。新機能、修正、互換性に影響する変更。",
+    "productDesktop": "デスクトップ",
+    "productAndroid": "Android",
+    "androidSeoTitle": "Unic Android 更新履歴 — 各安定版の新機能と修正",
+    "androidSeoDescription": "Unic Android 各安定版のリリースノート。新機能、バグ修正、APK ダウンロード情報を自動同期します。",
+    "androidSeoKeywords": "unic android 更新履歴, unic apk リリースノート, android クリップボード同期",
+    "androidOgAlt": "Unic Android 更新履歴 — 各バージョンのリリースノート",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Android 安定版の変更・修正内容 — Android リリースフィードから直接同期されています。",
+    "androidDetailSeoTitle": "Unic Android v{version} — リリースノート",
+    "androidDetailSeoDescription": "{date} 公開の Unic Android v{version} のリリースノート。新機能、修正、APK ダウンロード。",
+    "androidEmptyState": "Android 版のリリースはまだありません。しばらくしてからご確認ください。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 活用ガイド — デバイス間クリップボードの実践ガイド",

@@ -627,10 +627,10 @@
     "emptyState": "Aucun article publié pour le moment. Revenez bientôt."
   },
   "changelogHub": {
-    "seoTitle": "Historique UniClipboard — chaque version, correctif et changement incompatible",
-    "seoDescription": "Les changements de chaque version de UniClipboard : fonctionnalités, corrections et changements incompatibles pour macOS, Windows et Linux. Mis à jour automatiquement à chaque version stable.",
-    "seoKeywords": "historique uniclipboard, notes de version uniclipboard, mises à jour uniclipboard, versions synchronisation presse-papiers, versions uniclipboard",
-    "ogAlt": "Historique UniClipboard — notes de toutes les versions",
+    "seoTitle": "Historique Unic — chaque version, correctif et changement incompatible",
+    "seoDescription": "Les changements de chaque version de Unic : fonctionnalités, corrections et changements incompatibles pour macOS, Windows et Linux. Mis à jour automatiquement à chaque version stable.",
+    "seoKeywords": "historique unic, notes de version unic, mises à jour unic, versions synchronisation presse-papiers, versions unic",
+    "ogAlt": "Historique Unic — notes de toutes les versions",
     "breadcrumbHome": "Accueil",
     "breadcrumbCurrent": "Historique des versions",
     "eyebrow": "Historique des versions",
@@ -647,8 +647,19 @@
     "newerRelease": "Suivantes",
     "backToList": "Toutes les versions",
     "notFoundTitle": "Version introuvable",
-    "detailSeoTitle": "UniClipboard v{version} — notes de version",
-    "detailSeoDescription": "Notes de UniClipboard v{version}, publié le {date}. Fonctionnalités, corrections et changements incompatibles."
+    "detailSeoTitle": "Unic v{version} — notes de version",
+    "detailSeoDescription": "Notes de Unic v{version}, publié le {date}. Fonctionnalités, corrections et changements incompatibles.",
+    "productDesktop": "Bureau",
+    "productAndroid": "Android",
+    "androidSeoTitle": "Unic Android — historique des versions, nouveautés et correctifs",
+    "androidSeoDescription": "Notes de version de chaque édition stable Unic pour Android — nouveautés, correctifs et téléchargements APK.",
+    "androidSeoKeywords": "unic android historique, mises à jour apk unic, notes de version android",
+    "androidOgAlt": "Historique des versions Unic Android",
+    "androidBreadcrumbCurrent": "Android",
+    "androidSubtitle": "Versions stables Android, paquets APK et correctifs — synchronisés directement depuis le flux Android.",
+    "androidDetailSeoTitle": "Unic Android v{version} — notes de version",
+    "androidDetailSeoDescription": "Notes de version de Unic Android v{version}, publiée le {date}. Nouveautés, correctifs et APK.",
+    "androidEmptyState": "Aucune version Android publiée pour le moment. Revenez bientôt."
   },
   "useCasesHub": {
     "seoTitle": "Cas d’usage UniClipboard — guides pratiques du presse-papiers entre appareils",

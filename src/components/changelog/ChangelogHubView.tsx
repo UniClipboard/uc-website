@@ -76,6 +76,21 @@ export function hubBasePath(product: ReleaseProduct): string {
   return product === "android" ? "/changelog/android" : "/changelog";
 }
 
+export function changelogOgImage(
+  locale: string,
+  product: ReleaseProduct,
+  alt: string,
+) {
+  const langSuffix = locale === "zh" ? "zh" : "en";
+  const productPrefix = product === "android" ? "android-" : "";
+  return {
+    url: `/og-changelog-${productPrefix}${langSuffix}.png`,
+    width: 1200,
+    height: 630,
+    alt,
+  };
+}
+
 export async function changelogHubMetadata(
   locale: string,
   product: ReleaseProduct,
@@ -93,14 +108,13 @@ export async function changelogHubMetadata(
     .map((k) => k.trim())
     .filter(Boolean);
   const meta = metaFor(locale);
-  const ogImage = {
-    url: meta.ogImage,
-    width: 1730,
-    height: 909,
-    alt: isAndroid ? t("androidOgAlt") : t("ogAlt"),
-  };
+  const ogImage = changelogOgImage(
+    locale,
+    product,
+    isAndroid ? t("androidOgAlt") : t("ogAlt"),
+  );
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords,
     alternates: {
@@ -112,7 +126,7 @@ export async function changelogHubMetadata(
       description,
       url: `${siteConfig.url}${canonical}`,
       type: "website",
-      siteName: siteConfig.brand,
+      siteName: "Unic",
       locale: meta.ogLocale,
       images: [ogImage],
     },

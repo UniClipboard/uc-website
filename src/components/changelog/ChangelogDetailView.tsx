@@ -34,7 +34,7 @@ import { summarizeNotes } from "@/lib/changelog-parser";
 import { renderChangelogMarkdown } from "@/lib/changelog-render";
 import { siteConfig } from "@/lib/site-config";
 
-import { hubBasePath } from "./ChangelogHubView";
+import { changelogOgImage, hubBasePath } from "./ChangelogHubView";
 
 const formatDate = (date: Date, locale: string) =>
   new Intl.DateTimeFormat(metaFor(locale).dateLocale, {
@@ -86,14 +86,53 @@ export async function changelogDetailMetadata(
   const release = await getReleaseByVersion(version, product);
   const t = await getTranslations({ locale, namespace: "changelogHub" });
 
-  if (!release) {
-    return { title: t("notFoundTitle"), robots: { index: false } };
-  }
-
   const isAndroid = product === "android";
   const basePath = hubBasePath(product);
   const routePath = `${basePath}/${version}`;
   const canonical = `${localePathPrefix(locale)}${routePath}`;
+  const keywords = (isAndroid ? t("androidSeoKeywords") : t("seoKeywords"))
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+  const meta = metaFor(locale);
+  const ogImage = changelogOgImage(
+    locale,
+    product,
+    isAndroid ? t("androidOgAlt") : t("ogAlt"),
+  );
+
+  if (!release) {
+    const notFoundTitle = `${t("notFoundTitle")} — ${isAndroid ? "Unic Android" : "Unic"}`;
+    const notFoundDescription = isAndroid
+      ? t("androidSeoDescription")
+      : t("seoDescription");
+    return {
+      title: { absolute: notFoundTitle },
+      description: notFoundDescription,
+      keywords,
+      robots: { index: false, follow: false },
+      alternates: {
+        canonical,
+        languages: localeAlternates(routePath),
+      },
+      openGraph: {
+        title: notFoundTitle,
+        description: notFoundDescription,
+        url: `${siteConfig.url}${canonical}`,
+        type: "website",
+        siteName: "Unic",
+        locale: meta.ogLocale,
+        images: [ogImage],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: notFoundTitle,
+        description: notFoundDescription,
+        images: [ogImage],
+      },
+    };
+  }
+
   const title = isAndroid
     ? t("androidDetailSeoTitle", { version })
     : t("detailSeoTitle", { version });
@@ -106,16 +145,10 @@ export async function changelogDetailMetadata(
         version,
         date: formatDate(release.pubDate, locale),
       });
-  const meta = metaFor(locale);
-  const ogImage = {
-    url: meta.ogImage,
-    width: 1730,
-    height: 909,
-    alt: isAndroid ? t("androidOgAlt") : t("ogAlt"),
-  };
   return {
-    title,
+    title: { absolute: title },
     description,
+    keywords,
     alternates: {
       canonical,
       languages: localeAlternates(routePath),
@@ -125,7 +158,7 @@ export async function changelogDetailMetadata(
       description,
       url: `${siteConfig.url}${canonical}`,
       type: "article",
-      siteName: siteConfig.brand,
+      siteName: "Unic",
       locale: meta.ogLocale,
       images: [ogImage],
       publishedTime: release.pubDate.toISOString(),
@@ -201,15 +234,15 @@ export async function ChangelogDetailView({
     dateModified: release.updatedAt.toISOString(),
     mainEntityOfPage: pageUrl,
     url: pageUrl,
-    author: { "@type": "Organization", name: siteConfig.brand, url: baseUrl },
+    author: { "@type": "Organization", name: "Unic", url: baseUrl },
     publisher: {
       "@type": "Organization",
-      name: siteConfig.brand,
+      name: "Unic",
       url: baseUrl,
     },
     about: {
       "@type": "SoftwareApplication",
-      name: "UniClipboard",
+      name: "Unic",
       softwareVersion: release.version,
       operatingSystem: isAndroid ? "Android" : "macOS, Windows, Linux",
     },

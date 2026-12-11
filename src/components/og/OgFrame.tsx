@@ -27,7 +27,11 @@ type OgFrameProps = {
   subtitle?: string;
   footer?: string;
   locale?: string;
+  brand?: string;
+  platforms?: readonly string[];
 };
+
+const DEFAULT_PLATFORMS = ["mac", "win", "linux"] as const;
 
 const cjkTextStyle = (locale?: string): CSSProperties =>
   locale && ["cjk", "arabic", "devanagari"].includes(metaFor(locale).script)
@@ -40,6 +44,8 @@ export function OgFrame({
   subtitle,
   footer,
   locale,
+  brand = "UniClipboard",
+  platforms = DEFAULT_PLATFORMS,
 }: OgFrameProps) {
   return (
     <div
@@ -171,7 +177,7 @@ export function OgFrame({
                 color: PALETTE.foreground,
               }}
             >
-              UniClipboard
+              {brand}
             </span>
             <span
               style={{
@@ -203,7 +209,7 @@ export function OgFrame({
               alignItems: "center",
             }}
           >
-            {["mac", "win", "linux"].map((label) => (
+            {platforms.map((label) => (
               <span
                 key={label}
                 style={{

@@ -1,6 +1,7 @@
 import { Check, ChevronRight, X } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { QaSection } from "@/components/faq/QaSection";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -510,44 +511,13 @@ export function FaqGrid({
   tone?: SectionTone;
 }) {
   return (
-    <section className="py-5 md:py-6">
-      <div className="landing-shell">
-        <div className="grid items-start gap-6 md:grid-cols-12">
-          <div className="md:sticky md:top-24 md:col-span-5">
-            <div className="bento-tile p-7 md:p-8">
-              <p className="text-[12.5px] font-semibold tracking-[0.05em] text-[#0071e3] uppercase dark:text-[#2997ff]">
-                {eyebrow}
-              </p>
-              <h2
-                className="mt-2.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
-                style={{
-                  fontSize: "clamp(1.65rem, 3.2vw, 2.25rem)",
-                  fontWeight: 600,
-                  letterSpacing: "-0.03em",
-                  lineHeight: 1.12,
-                  textWrap: "balance",
-                }}
-              >
-                {title}
-              </h2>
-            </div>
-          </div>
-
-          <div className="bento-tile divide-y divide-[var(--bento-border)] md:col-span-7">
-            {items.map((item, i) => (
-              <div key={i} className="p-6 md:p-7">
-                <h3 className="mb-2 text-[16px] leading-[1.4] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-[#f5f5f7]">
-                  {item.q}
-                </h3>
-                <p className="text-[15px] leading-[1.65] text-[#6e6e73] dark:text-[#a1a1a6]">
-                  {item.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+    <QaSection
+      id="faq"
+      eyebrow={eyebrow}
+      title={title}
+      items={items}
+      className="py-5 md:py-6"
+    />
   );
 }
 

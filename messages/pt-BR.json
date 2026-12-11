@@ -659,7 +659,17 @@
     "androidSubtitle": "Versões estáveis do Android, APKs e correções — sincronizadas diretamente do feed oficial.",
     "androidDetailSeoTitle": "Unic Android v{version} — notas de lançamento",
     "androidDetailSeoDescription": "Notas de lançamento do Unic Android v{version}, publicado em {date}. Recursos, correções e downloads de APK.",
-    "androidEmptyState": "Nenhuma versão Android publicada ainda. Volte em breve."
+    "androidEmptyState": "Nenhuma versão Android publicada ainda. Volte em breve.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS — histórico de versões na App Store, novidades e correções",
+    "iosSeoDescription": "Notas de lançamento de cada versão estável do Unic para iOS na App Store: recursos e correções.",
+    "iosSeoKeywords": "unic ios histórico de versões, atualizações app store unic, notas de versão ios",
+    "iosOgAlt": "Histórico de versões Unic iOS",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "Versões estáveis do iOS na App Store e correções — sincronizadas diretamente do feed oficial.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — notas de lançamento",
+    "iosDetailSeoDescription": "Notas de lançamento do Unic iOS v{version}, publicado em {date}. Recursos, correções e detalhes da App Store.",
+    "iosEmptyState": "Nenhuma versão iOS publicada ainda. Volte em breve."
   },
   "useCasesHub": {
     "seoTitle": "Casos de uso UniClipboard — guias práticos de área de transferência entre dispositivos",

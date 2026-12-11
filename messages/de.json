@@ -659,7 +659,17 @@
     "androidSubtitle": "Stabile Android-Versionen, APK-Builds und Korrekturen — direkt aus dem Android-Release-Feed.",
     "androidDetailSeoTitle": "Unic Android v{version} — Versionshinweise",
     "androidDetailSeoDescription": "Versionshinweise für Unic Android v{version}, veröffentlicht am {date}. Funktionen, Fixes und APK-Downloads.",
-    "androidEmptyState": "Noch keine Android-Versionen veröffentlicht. Schauen Sie bald wieder vorbei."
+    "androidEmptyState": "Noch keine Android-Versionen veröffentlicht. Schauen Sie bald wieder vorbei.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS Änderungsprotokoll — alle App-Store-Releases und Korrekturen",
+    "iosSeoDescription": "Versionshinweise für jedes stabile Unic-iOS-Release im App Store — neue Funktionen und Fehlerbehebungen.",
+    "iosSeoKeywords": "unic ios changelog, unic app store updates, ios zwischenablage release notes",
+    "iosOgAlt": "Unic iOS Änderungsprotokoll — Versionshinweise",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "Stabile iOS-Versionen im App Store und Korrekturen — direkt aus dem iOS-Release-Feed.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — Versionshinweise",
+    "iosDetailSeoDescription": "Versionshinweise für Unic iOS v{version}, veröffentlicht am {date}. Funktionen, Fixes und App-Store-Details.",
+    "iosEmptyState": "Noch keine iOS-Versionen veröffentlicht. Schauen Sie bald wieder vorbei."
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard-Anwendungsfälle — praktische Anleitungen für geräteübergreifende Workflows",

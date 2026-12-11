@@ -659,7 +659,17 @@
     "androidSubtitle": "Android स्थिर रिलीज़, APK बिल्ड और सुधार — सीधे Android रिलीज़ फ़ीड से सिंक किए गए।",
     "androidDetailSeoTitle": "Unic Android v{version} — रिलीज़ नोट्स",
     "androidDetailSeoDescription": "{date} को प्रकाशित Unic Android v{version} के रिलीज़ नोट्स। नई सुविधाएँ, सुधार और APK डाउनलोड।",
-    "androidEmptyState": "अभी तक कोई Android रिलीज़ प्रकाशित नहीं हुई है। कृपया शीघ्र पुनः देखें।"
+    "androidEmptyState": "अभी तक कोई Android रिलीज़ प्रकाशित नहीं हुई है। कृपया शीघ्र पुनः देखें।",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS बदलावों का इतिहास — हर App Store रिलीज़ और सुधार",
+    "iosSeoDescription": "App Store पर Unic iOS के हर स्थिर संस्करण के रिलीज़ नोट्स — नई सुविधाएँ और बग सुधार।",
+    "iosSeoKeywords": "unic ios चेंजलॉग, unic app store अपडेट, ios क्लिपबोर्ड सिंक",
+    "iosOgAlt": "Unic iOS बदलावों का इतिहास — हर संस्करण के रिलीज़ नोट्स",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "App Store पर iOS स्थिर रिलीज़ और सुधार — सीधे iOS रिलीज़ फ़ीड से सिंक किए गए।",
+    "iosDetailSeoTitle": "Unic iOS v{version} — रिलीज़ नोट्स",
+    "iosDetailSeoDescription": "{date} को प्रकाशित Unic iOS v{version} के रिलीज़ नोट्स। नई सुविधाएँ, सुधार और App Store विवरण।",
+    "iosEmptyState": "अभी तक कोई iOS रिलीज़ प्रकाशित नहीं हुई है। कृपया शीघ्र पुनः देखें।"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard उपयोग के उदाहरण — डिवाइसों के बीच क्लिपबोर्ड के व्यावहारिक गाइड",

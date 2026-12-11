@@ -5,6 +5,7 @@ import type { AndroidRelease } from "@/lib/mobile-releases";
 const DEFAULT_RELEASE_ORIGIN = "https://release.uniclipboard.app";
 export const DESKTOP_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/desktop/stable.json`;
 export const ANDROID_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/android/stable.json`;
+export const IOS_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/ios/stable.json`;
 const GITHUB_RELEASES_URL =
   "https://github.com/UniClipboard/UniClipboard/releases";
 
@@ -36,6 +37,10 @@ export function getDesktopStableFeedUrl(): string {
 
 export function getAndroidStableFeedUrl(): string {
   return `${getFlareReleaseOrigin()}/v1/android/stable.json`;
+}
+
+export function getIosStableFeedUrl(): string {
+  return `${getFlareReleaseOrigin()}/v1/ios/stable.json`;
 }
 
 const buildSchema = z.object({
@@ -98,6 +103,19 @@ export const androidFeedSchema = buildSchema.extend({
       downloadUrl: z.url(),
     }),
   ),
+});
+
+export const iosFeedSchema = buildSchema.extend({
+  product: z.literal("ios"),
+  pub_date: z.string(),
+  storeState: z.string().optional(),
+  publicAvailability: z.string().optional(),
+  changelog: z
+    .object({
+      en: z.string().refine((s) => s.trim().length > 0),
+      zh: z.string().refine((s) => s.trim().length > 0),
+    })
+    .optional(),
 });
 
 const androidArchitectures = [

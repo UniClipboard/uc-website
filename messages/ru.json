@@ -659,7 +659,17 @@
     "androidSubtitle": "Стабильные выпуски Android, сборки APK и исправления — синхронизируются напрямую из ленты релизов.",
     "androidDetailSeoTitle": "Unic Android v{version} — примечания к выпуску",
     "androidDetailSeoDescription": "Примечания к выпуску Unic Android v{version}, опубликовано {date}. Функции, исправления и APK.",
-    "androidEmptyState": "Выпусков Android пока нет. Загляните позже."
+    "androidEmptyState": "Выпусков Android пока нет. Загляните позже.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS — история изменений в App Store, функции и исправления",
+    "iosSeoDescription": "Примечания к стабильным выпускам Unic для iOS в App Store — новые функции и исправления.",
+    "iosSeoKeywords": "unic ios история изменений, обновления app store unic, список изменений ios",
+    "iosOgAlt": "История изменений Unic iOS",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "Стабильные выпуски iOS в App Store и исправления — синхронизируются напрямую из ленты релизов.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — примечания к выпуску",
+    "iosDetailSeoDescription": "Примечания к выпуску Unic iOS v{version}, опубликовано {date}. Функции, исправления и сведения об App Store.",
+    "iosEmptyState": "Выпусков iOS пока нет. Загляните позже."
   },
   "useCasesHub": {
     "seoTitle": "Сценарии использования UniClipboard — практические руководства по работе с буфером обмена между устройствами",

@@ -659,7 +659,17 @@
     "androidSubtitle": "Android stable releases, APK builds, and fixes — synced directly from the Android release feed.",
     "androidDetailSeoTitle": "Unic Android v{version} — release notes",
     "androidDetailSeoDescription": "Android release notes for Unic v{version}, published {date}. Features, fixes, and APK downloads.",
-    "androidEmptyState": "No Android releases published yet. Check back shortly."
+    "androidEmptyState": "No Android releases published yet. Check back shortly.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS Changelog — every App Store release and fix",
+    "iosSeoDescription": "Release notes for every Unic iOS App Store release — new features, bug fixes, and App Store updates.",
+    "iosSeoKeywords": "unic ios changelog, unic app store updates, ios clipboard sync release notes",
+    "iosOgAlt": "Unic iOS changelog — release notes for every version",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "iOS App Store releases and fixes — synced directly from the iOS release feed.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — release notes",
+    "iosDetailSeoDescription": "iOS release notes for Unic v{version}, published {date}. Features, fixes, and App Store release details.",
+    "iosEmptyState": "No iOS releases published yet. Check back shortly."
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard use cases — practical guides for cross-device clipboard workflows",

@@ -182,20 +182,40 @@ async function renderChangelog(
   product: ReleaseProduct = "desktop",
 ) {
   const t = await getTranslations({ locale, namespace: "changelogHub" });
-  const isAndroid = product === "android";
-  const basePath = isAndroid ? "/changelog/android" : "/changelog";
+  const basePath =
+    product === "android"
+      ? "/changelog/android"
+      : product === "ios"
+        ? "/changelog/ios"
+        : "/changelog";
   const releases = await Promise.all(
     (await getAllReleaseVersions(product)).map(async (release) => ({
       release,
       entry: await getReleaseByVersion(release.version, product),
     })),
   );
-  const title = isAndroid
-    ? `${t("title")} — ${t("productAndroid")}`
-    : t("title");
-  const subtitle = isAndroid ? t("androidSubtitle") : t("subtitle");
-  const empty = isAndroid ? t("androidEmptyState") : t("emptyState");
+  const title =
+    product === "android"
+      ? `${t("title")} — ${t("productAndroid")}`
+      : product === "ios"
+        ? `Unic ${t("productIos")} — ${t("title")}`
+        : t("title");
+  const subtitle =
+    product === "android"
+      ? t("androidSubtitle")
+      : product === "ios"
+        ? t("iosSubtitle")
+        : t("subtitle");
+  const empty =
+    product === "android"
+      ? t("androidEmptyState")
+      : product === "ios"
+        ? t("iosEmptyState")
+        : t("emptyState");
   const lines = [`# ${title}`, "", subtitle, ""];
+  if (product === "ios") {
+    lines.push(`- [App Store](${IOS_APP_STORE_URL})`, "");
+  }
   for (const { release, entry } of releases) {
     if (!entry) continue;
     const notes = locale === "zh" ? entry.notesZh : entry.notesEn;
@@ -219,12 +239,19 @@ async function renderRelease(
   const heading =
     product === "android"
       ? `# Android release notes v${release.version}`
-      : `# Release notes v${release.version}`;
+      : product === "ios"
+        ? `# Unic iOS release notes v${release.version}`
+        : `# Release notes v${release.version}`;
+  const downloadSection =
+    product === "ios"
+      ? ["", "## Download", "", `- [App Store](${IOS_APP_STORE_URL})`]
+      : [];
   return [
     `> Source: ${pageUrl(sourcePath)}`,
     `> Released: ${release.pubDate.toISOString().slice(0, 10)}`,
     "",
     heading,
+    ...downloadSection,
     "",
     notes.replace(/^##\s+.+\s*\n+/m, "").trim(),
   ].join("\n");
@@ -274,7 +301,9 @@ export async function generateStaticParams() {
     localePaths.map((localePath) =>
       release.product === "android"
         ? [...localePath, "changelog", "android", release.version]
-        : [...localePath, "changelog", release.version],
+        : release.product === "ios"
+          ? [...localePath, "changelog", "ios", release.version]
+          : [...localePath, "changelog", release.version],
     ),
   );
 
@@ -285,6 +314,7 @@ export async function generateStaticParams() {
       [...localePath, "sponsor"],
       [...localePath, "changelog"],
       [...localePath, "changelog", "android"],
+      [...localePath, "changelog", "ios"],
     ]),
     ...hubPaths,
     ...articlePaths,
@@ -348,10 +378,14 @@ export async function GET(_: Request, { params }: RouteContext) {
       body = await renderChangelog(locale, sourcePath, "desktop");
     } else if (rest.length === 2 && slug === "android") {
       body = await renderChangelog(locale, sourcePath, "android");
+    } else if (rest.length === 2 && slug === "ios") {
+      body = await renderChangelog(locale, sourcePath, "ios");
     } else if (rest.length === 2 && slug) {
       body = await renderRelease(locale, slug, sourcePath, "desktop");
     } else if (rest.length === 3 && slug === "android" && rest[2]) {
       body = await renderRelease(locale, rest[2], sourcePath, "android");
+    } else if (rest.length === 3 && slug === "ios" && rest[2]) {
+      body = await renderRelease(locale, rest[2], sourcePath, "ios");
     }
     return body ? markdownResponse(body) : notFound();
   }

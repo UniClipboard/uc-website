@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -71,6 +71,9 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
 
   await db.update(releases).set(patch).where(eq(releases.id, id));
   revalidateTag(RELEASES_CACHE_TAG);
+  revalidatePath("/llms.txt");
+  revalidatePath("/llms-full.txt");
+  revalidatePath("/sitemap.xml");
 
   return NextResponse.json({ ok: true });
 }
@@ -95,6 +98,9 @@ export async function DELETE(_req: NextRequest, ctx: Ctx) {
 
   await db.delete(releases).where(eq(releases.id, id));
   revalidateTag(RELEASES_CACHE_TAG);
+  revalidatePath("/llms.txt");
+  revalidatePath("/llms-full.txt");
+  revalidatePath("/sitemap.xml");
 
   return NextResponse.json({ ok: true });
 }

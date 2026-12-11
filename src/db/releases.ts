@@ -35,6 +35,7 @@ const PLATFORM_LABEL: Record<string, string> = {
   "android-armeabi-v7a": "Android (ARMv7)",
   "android-x86_64": "Android (x86_64)",
   "android-universal": "Android (Universal)",
+  "ios-appstore": "App Store",
 };
 
 export function platformLabel(key: string): string {

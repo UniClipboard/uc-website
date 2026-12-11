@@ -1,10 +1,12 @@
 import {
   classifySectionTone,
   parseAndroidStableJson,
+  parseIosStableJson,
   parseStableJson,
   splitNotesByLocale,
   summarizeNotes,
 } from "@/lib/changelog-parser";
+import { IOS_APP_STORE_URL } from "@/lib/mobile-releases";
 
 describe("splitNotesByLocale", () => {
   it("splits notes by the <!-- zh --> marker", () => {
@@ -127,6 +129,60 @@ describe("parseAndroidStableJson", () => {
     const parsed = parseAndroidStableJson(baseAndroid);
     expect(parsed.notesEn).toBe("Single build EN");
     expect(parsed.notesZh).toBe("单构建 ZH");
+  });
+});
+
+describe("parseIosStableJson", () => {
+  const validIos = {
+    product: "ios",
+    channel: "stable",
+    version: "3.5.0",
+    buildNumber: "238",
+    identity: "3.5.0-build.238",
+    testflightBuildId: "asc-build-238",
+    expired: false,
+    storeState: "registered",
+    publicAvailability: "unverified",
+    pub_date: "2026-12-10T08:00:00.000Z",
+    changelog: {
+      en: "## v3.5.0\n\n### Features\n\n- Unified transfer center (#2792, v3.4.0 build 234)",
+      zh: "## v3.5.0\n\n### 新功能\n\n- 统一传输中心 (#2792, v3.4.0 build 234)",
+    },
+  };
+
+  it("parses valid iOS stable feed using changelog.{en,zh} and App Store URL", () => {
+    const parsed = parseIosStableJson(validIos);
+    expect(parsed.version).toBe("3.5.0");
+    expect(parsed.pubDate).toBeInstanceOf(Date);
+    expect(parsed.notesEn).toContain("Unified transfer center");
+    expect(parsed.notesZh).toContain("统一传输中心");
+    expect(parsed.platforms).toEqual({
+      "ios-appstore": { url: IOS_APP_STORE_URL },
+    });
+    expect(parsed.assets).toEqual([
+      { key: "ios-appstore", url: IOS_APP_STORE_URL },
+    ]);
+  });
+
+  it("rejects iOS feed missing changelog instead of falling back to single-build notes", () => {
+    const withoutChangelog = { ...validIos } as Record<string, unknown>;
+    delete withoutChangelog.changelog;
+    expect(() => parseIosStableJson(withoutChangelog)).toThrow();
+    expect(() =>
+      parseIosStableJson({ ...validIos, changelog: { en: "  ", zh: "中文" } }),
+    ).toThrow();
+  });
+
+  it("rejects invalid pub_date or wrong product/channel", () => {
+    expect(() =>
+      parseIosStableJson({ ...validIos, pub_date: "not-a-date" }),
+    ).toThrow(/pub_date/i);
+    expect(() =>
+      parseIosStableJson({ ...validIos, channel: "alpha" }),
+    ).toThrow();
+    expect(() =>
+      parseIosStableJson({ ...validIos, product: "android" }),
+    ).toThrow();
   });
 });
 

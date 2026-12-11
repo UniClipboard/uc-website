@@ -78,6 +78,48 @@ const pickNotes = (release: ReleaseRecord, locale: string) =>
 const stripVersionHeading = (notes: string) =>
   notes.replace(/^##\s+.+\s*\n+/m, "").trim();
 
+function detailStrings(
+  t: Awaited<ReturnType<typeof getTranslations<"changelogHub">>>,
+  product: ReleaseProduct,
+  version: string,
+  date: string,
+) {
+  if (product === "android") {
+    return {
+      notFoundBrand: "Unic Android",
+      notFoundDescription: t("androidSeoDescription"),
+      seoKeywords: t("androidSeoKeywords"),
+      ogAlt: t("androidOgAlt"),
+      title: t("androidDetailSeoTitle", { version }),
+      description: t("androidDetailSeoDescription", { version, date }),
+      operatingSystem: "Android",
+      breadcrumbCurrent: t("androidBreadcrumbCurrent"),
+    };
+  }
+  if (product === "ios") {
+    return {
+      notFoundBrand: "Unic iOS",
+      notFoundDescription: t("iosSeoDescription"),
+      seoKeywords: t("iosSeoKeywords"),
+      ogAlt: t("iosOgAlt"),
+      title: t("iosDetailSeoTitle", { version }),
+      description: t("iosDetailSeoDescription", { version, date }),
+      operatingSystem: "iOS",
+      breadcrumbCurrent: t("iosBreadcrumbCurrent"),
+    };
+  }
+  return {
+    notFoundBrand: "Unic",
+    notFoundDescription: t("seoDescription"),
+    seoKeywords: t("seoKeywords"),
+    ogAlt: t("ogAlt"),
+    title: t("detailSeoTitle", { version }),
+    description: t("detailSeoDescription", { version, date }),
+    operatingSystem: "macOS, Windows, Linux",
+    breadcrumbCurrent: null,
+  };
+}
+
 export async function changelogDetailMetadata(
   locale: string,
   version: string,
@@ -86,26 +128,25 @@ export async function changelogDetailMetadata(
   const release = await getReleaseByVersion(version, product);
   const t = await getTranslations({ locale, namespace: "changelogHub" });
 
-  const isAndroid = product === "android";
+  const strings = detailStrings(
+    t,
+    product,
+    version,
+    release ? formatDate(release.pubDate, locale) : "",
+  );
   const basePath = hubBasePath(product);
   const routePath = `${basePath}/${version}`;
   const canonical = `${localePathPrefix(locale)}${routePath}`;
-  const keywords = (isAndroid ? t("androidSeoKeywords") : t("seoKeywords"))
+  const keywords = strings.seoKeywords
     .split(",")
     .map((k) => k.trim())
     .filter(Boolean);
   const meta = metaFor(locale);
-  const ogImage = changelogOgImage(
-    locale,
-    product,
-    isAndroid ? t("androidOgAlt") : t("ogAlt"),
-  );
+  const ogImage = changelogOgImage(locale, product, strings.ogAlt);
 
   if (!release) {
-    const notFoundTitle = `${t("notFoundTitle")} — ${isAndroid ? "Unic Android" : "Unic"}`;
-    const notFoundDescription = isAndroid
-      ? t("androidSeoDescription")
-      : t("seoDescription");
+    const notFoundTitle = `${t("notFoundTitle")} — ${strings.notFoundBrand}`;
+    const notFoundDescription = strings.notFoundDescription;
     return {
       title: { absolute: notFoundTitle },
       description: notFoundDescription,
@@ -133,29 +174,17 @@ export async function changelogDetailMetadata(
     };
   }
 
-  const title = isAndroid
-    ? t("androidDetailSeoTitle", { version })
-    : t("detailSeoTitle", { version });
-  const description = isAndroid
-    ? t("androidDetailSeoDescription", {
-        version,
-        date: formatDate(release.pubDate, locale),
-      })
-    : t("detailSeoDescription", {
-        version,
-        date: formatDate(release.pubDate, locale),
-      });
   return {
-    title: { absolute: title },
-    description,
+    title: { absolute: strings.title },
+    description: strings.description,
     keywords,
     alternates: {
       canonical,
       languages: localeAlternates(routePath),
     },
     openGraph: {
-      title,
-      description,
+      title: strings.title,
+      description: strings.description,
       url: `${siteConfig.url}${canonical}`,
       type: "article",
       siteName: "Unic",
@@ -165,8 +194,8 @@ export async function changelogDetailMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
+      title: strings.title,
+      description: strings.description,
       images: [ogImage],
     },
   };
@@ -190,7 +219,12 @@ export async function ChangelogDetailView({
 
   if (!release) notFound();
 
-  const isAndroid = product === "android";
+  const strings = detailStrings(
+    t,
+    product,
+    version,
+    formatDate(release.pubDate, locale),
+  );
   const basePath = hubBasePath(product);
   const idx = releases.findIndex((r) => r.version === version);
   const newer = idx > 0 ? releases[idx - 1] : null;
@@ -217,18 +251,8 @@ export async function ChangelogDetailView({
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: isAndroid
-      ? t("androidDetailSeoTitle", { version })
-      : t("detailSeoTitle", { version }),
-    description: isAndroid
-      ? t("androidDetailSeoDescription", {
-          version,
-          date: formatDate(release.pubDate, locale),
-        })
-      : t("detailSeoDescription", {
-          version,
-          date: formatDate(release.pubDate, locale),
-        }),
+    headline: strings.title,
+    description: strings.description,
     inLanguage: locale === "zh" ? "zh-CN" : "en",
     datePublished: release.pubDate.toISOString(),
     dateModified: release.updatedAt.toISOString(),
@@ -244,7 +268,7 @@ export async function ChangelogDetailView({
       "@type": "SoftwareApplication",
       name: "Unic",
       softwareVersion: release.version,
-      operatingSystem: isAndroid ? "Android" : "macOS, Windows, Linux",
+      operatingSystem: strings.operatingSystem,
     },
   };
 
@@ -258,7 +282,7 @@ export async function ChangelogDetailView({
         name: t("breadcrumbHome"),
         item: `${baseUrl}${homePath}`,
       },
-      ...(isAndroid
+      ...(strings.breadcrumbCurrent
         ? [
             {
               "@type": "ListItem",
@@ -269,7 +293,7 @@ export async function ChangelogDetailView({
             {
               "@type": "ListItem",
               position: 3,
-              name: t("androidBreadcrumbCurrent"),
+              name: strings.breadcrumbCurrent,
               item: parentUrl,
             },
             {
@@ -341,7 +365,7 @@ export async function ChangelogDetailView({
                     className="size-3.5 text-white/35"
                     aria-hidden
                   />
-                  {isAndroid ? (
+                  {strings.breadcrumbCurrent ? (
                     <>
                       <Link
                         href="/changelog"
@@ -354,10 +378,10 @@ export async function ChangelogDetailView({
                         aria-hidden
                       />
                       <Link
-                        href="/changelog/android"
+                        href={basePath}
                         className="transition-colors hover:text-white"
                       >
-                        {t("androidBreadcrumbCurrent")}
+                        {strings.breadcrumbCurrent}
                       </Link>
                     </>
                   ) : (
@@ -426,6 +450,7 @@ export async function ChangelogDetailView({
                       active={product}
                       desktopLabel={t("productDesktop")}
                       androidLabel={t("productAndroid")}
+                      iosLabel={t("productIos")}
                     />
                   </div>
                   <h1

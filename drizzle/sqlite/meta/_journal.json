@@ -15,6 +15,13 @@
       "when": 1796961653909,
       "tag": "0001_curious_wallflower",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796979988468,
+      "tag": "0002_add_ios_changelog",
+      "breakpoints": true
     }
   ]
 }

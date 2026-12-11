@@ -18,13 +18,17 @@ type Row = {
 
 const formatDate = (iso: string) => iso.slice(0, 10);
 
-const productLabel = (product: ReleaseProduct) =>
-  product === "android" ? "Android" : "Desktop";
+const productLabel = (product: ReleaseProduct) => {
+  if (product === "android") return "Android";
+  if (product === "ios") return "iOS";
+  return "Desktop";
+};
 
-const publicHref = (row: Pick<Row, "product" | "version">) =>
-  row.product === "android"
-    ? `/changelog/android/${row.version}`
-    : `/changelog/${row.version}`;
+const publicHref = (row: Pick<Row, "product" | "version">) => {
+  if (row.product === "android") return `/changelog/android/${row.version}`;
+  if (row.product === "ios") return `/changelog/ios/${row.version}`;
+  return `/changelog/${row.version}`;
+};
 
 const formatProductResult = (label: string, r: ProductSyncResult): string => {
   switch (r.status) {
@@ -34,13 +38,15 @@ const formatProductResult = (label: string, r: ProductSyncResult): string => {
       return `${label}: 已更新 v${r.version}`;
     case "unchanged":
       return `${label}: v${r.version} 已是最新`;
+    case "not_published":
+      return `${label}: 尚未发布 (${r.reason})`;
     case "skipped":
       return `${label}: 失败 (${r.reason})`;
   }
 };
 
 const statusMessage = (r: SyncResult): string => {
-  const details = `${formatProductResult("Desktop", r.desktop)}；${formatProductResult("Android", r.android)}`;
+  const details = `${formatProductResult("Desktop", r.desktop)}；${formatProductResult("Android", r.android)}；${formatProductResult("iOS", r.ios)}`;
   return r.status === "skipped" ? `同步部分或全部失败 — ${details}` : details;
 };
 
@@ -127,8 +133,8 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
         <div>
           <h1 className="text-foreground text-2xl font-semibold">Changelog</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            共 {initial.length} 个版本 · 从 FlareRelease 同步 Desktop 与 Android
-            稳定版。标记为「手动覆盖」的发布说明会保留。
+            共 {initial.length} 个版本 · 从 FlareRelease 同步 Desktop、Android
+            与 iOS 稳定版。标记为「手动覆盖」的发布说明会保留。
           </p>
         </div>
         <button
@@ -155,7 +161,8 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
 
       {initial.length === 0 ? (
         <div className="border-border text-muted-foreground rounded-lg border p-12 text-center text-sm">
-          还没有同步任何版本。点击「立即同步」获取 Desktop 与 Android 稳定版。
+          还没有同步任何版本。点击「立即同步」获取 Desktop、Android 与 iOS
+          稳定版。
         </div>
       ) : (
         <div className="border-border overflow-x-auto rounded-lg border">
@@ -181,7 +188,9 @@ export function ChangelogManager({ initial }: { initial: Row[] }) {
                       className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
                         row.product === "android"
                           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                          : "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400"
+                          : row.product === "ios"
+                            ? "bg-sky-500/15 text-sky-700 dark:text-sky-400"
+                            : "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400"
                       }`}
                     >
                       {productLabel(row.product)}

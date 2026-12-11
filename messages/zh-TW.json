@@ -659,7 +659,17 @@
     "androidSubtitle": "Android 穩定版的新功能、修復與變更 —— 直接來自 Android 發行來源。",
     "androidDetailSeoTitle": "Unic Android v{version} — 發行說明",
     "androidDetailSeoDescription": "Unic Android v{version} 的完整發行說明，發佈於 {date}，包含新功能、修復與 APK 下載。",
-    "androidEmptyState": "尚無 Android 發行版本，請稍後再查看。"
+    "androidEmptyState": "尚無 Android 發行版本，請稍後再查看。",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS 更新紀錄 — 每個 App Store 正式版的新功能與修復",
+    "iosSeoDescription": "Unic iOS 每次 App Store 正式版的發行說明，涵蓋新功能、問題修復與版本更新，每次發版自動同步。",
+    "iosSeoKeywords": "unic ios 更新紀錄, unic app store 發行說明, 剪貼簿同步 ios 更新",
+    "iosOgAlt": "Unic iOS 更新紀錄 — 每個版本的發行說明",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "iOS App Store 正式版的新功能、修復與變更 —— 直接來自 iOS 發行來源。",
+    "iosDetailSeoTitle": "Unic iOS v{version} — 發行說明",
+    "iosDetailSeoDescription": "Unic iOS v{version} 的完整發行說明，發佈於 {date}，包含新功能、修復與 App Store 更新詳情。",
+    "iosEmptyState": "尚無 iOS 發行版本，請稍後再查看。"
   },
   "useCasesHub": {
     "seoTitle": "UniClipboard 使用場景 — 跨裝置剪貼簿的實操指南",

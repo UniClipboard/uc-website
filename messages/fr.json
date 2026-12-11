@@ -659,7 +659,17 @@
     "androidSubtitle": "Versions stables Android, paquets APK et correctifs — synchronisés directement depuis le flux Android.",
     "androidDetailSeoTitle": "Unic Android v{version} — notes de version",
     "androidDetailSeoDescription": "Notes de version de Unic Android v{version}, publiée le {date}. Nouveautés, correctifs et APK.",
-    "androidEmptyState": "Aucune version Android publiée pour le moment. Revenez bientôt."
+    "androidEmptyState": "Aucune version Android publiée pour le moment. Revenez bientôt.",
+    "productIos": "iOS",
+    "iosSeoTitle": "Unic iOS — historique des versions App Store, nouveautés et correctifs",
+    "iosSeoDescription": "Notes de version de chaque édition stable Unic pour iOS sur l'App Store — nouveautés et correctifs.",
+    "iosSeoKeywords": "unic ios historique, mises à jour app store unic, notes de version ios",
+    "iosOgAlt": "Historique des versions Unic iOS",
+    "iosBreadcrumbCurrent": "iOS",
+    "iosSubtitle": "Versions stables iOS sur l'App Store et correctifs — synchronisés directement depuis le flux iOS.",
+    "iosDetailSeoTitle": "Unic iOS v{version} — notes de version",
+    "iosDetailSeoDescription": "Notes de version de Unic iOS v{version}, publiée le {date}. Nouveautés, correctifs et détails App Store.",
+    "iosEmptyState": "Aucune version iOS publiée pour le moment. Revenez bientôt."
   },
   "useCasesHub": {
     "seoTitle": "Cas d’usage UniClipboard — guides pratiques du presse-papiers entre appareils",

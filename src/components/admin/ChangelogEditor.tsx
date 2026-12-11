@@ -28,8 +28,11 @@ export function ChangelogEditor({
   const publicHref =
     product === "android"
       ? `/changelog/android/${version}`
-      : `/changelog/${version}`;
-  const productLabel = product === "android" ? "Android" : "Desktop";
+      : product === "ios"
+        ? `/changelog/ios/${version}`
+        : `/changelog/${version}`;
+  const productLabel =
+    product === "android" ? "Android" : product === "ios" ? "iOS" : "Desktop";
   const router = useRouter();
   const [notesEn, setNotesEn] = useState(initialEn);
   const [notesZh, setNotesZh] = useState(initialZh);

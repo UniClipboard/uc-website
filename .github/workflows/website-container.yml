@@ -102,7 +102,7 @@ jobs:
           chmod 666 .migration/ci/website.sqlite
           docker run --rm --user "$(id -u):$(id -g)" -e SQLITE_PATH=/fixture/website.sqlite -v "$PWD/.migration/ci:/fixture" --entrypoint node uc-website-maintenance --import tsx scripts/migrate.ts
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/.migration/ci:/fixture" --entrypoint node uc-website-maintenance --import tsx scripts/migration/fixture.ts /fixture/website.sqlite /fixture/fixture.env
-          docker run -d --name migration-e2e -p 127.0.0.1:3317:3000 -v "$PWD/.migration/ci:/data" --env-file .build-inputs/build.env -e CRON_SECRET=migration-fixture-secret "$WEBSITE_IMAGE"
+          docker run -d --name migration-e2e -p 127.0.0.1:3317:3000 -v "$PWD/.migration/ci:/data" --env-file .build-inputs/build.env -e CRON_SECRET=migration-fixture-secret -e GITHUB_RELEASE_WEBHOOK_SECRET=release-fixture-only -e FLARERELEASE_FEED_ORIGIN=http://127.0.0.1:3389 "$WEBSITE_IMAGE"
           if docker run --rm -e SQLITE_PATH=/data/missing.sqlite "$WEBSITE_IMAGE"; then
             echo 'Missing database must fail startup'
             exit 1
@@ -112,6 +112,7 @@ jobs:
             sleep 1
           done
           MIGRATION_E2E_URL=http://localhost:3317 node --env-file=.migration/ci/fixture.env e2e/migration/http.mjs
+          docker exec -i migration-e2e node --input-type=module < e2e/migration/release-webhook.mjs
           docker restart migration-e2e
           for _attempt in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:3317/api/health/ready >/dev/null; then break; fi

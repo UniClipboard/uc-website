@@ -89,6 +89,12 @@ try:
             with closing(sqlite3.connect(a.database)) as source, closing(sqlite3.connect(site / 'data/website.sqlite')) as target:
                 source.backup(target)
                 before_columns, before_signatures = data_signatures(target)
+            # This fixture uses the candidate image as its previous installation.
+            # Its startup guard requires a matching schema before the first backup.
+            command(['docker', 'run', '--rm', '--network', 'none', '--user', '0',
+                     '--entrypoint', 'node', '-e', 'SQLITE_PATH=/data/website.sqlite',
+                     '-v', str(site / 'data') + ':/data', a.maintenance,
+                     '--import', 'tsx', 'scripts/migrate.ts'])
             os.chown(site / 'data', 1000, 1000)
             os.chown(site / 'data/website.sqlite', 1000, 1000)
             (site / 'website.env').write_text((Path(a.runtime_env).read_text() if a.runtime_env else '') + '\nWEBSITE_READ_ONLY=1\nAPP_URL=https://www.uniclipboard.app\n')

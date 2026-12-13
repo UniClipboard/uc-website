@@ -221,3 +221,16 @@ After new SQLite writes, prefer a compatible SQLite application image.
 Returning to Neon then requires data reconciliation.
 Do not reactivate consumed invitations or revoked tokens by restoring stale data.
 Retain the old website and frozen Neon recovery source for the agreed rollback window.
+
+### GitHub release webhook
+
+Set a dedicated random GITHUB_RELEASE_WEBHOOK_SECRET in website.env before deployment.
+Configure the UniClipboard/UniClipboard repository to send only Release events to
+https://www.uniclipboard.app/api/webhooks/github-release as application/json with
+the same secret and TLS verification enabled. Never reuse the cron credential.
+
+GitHub delivers events independently of the release workflow. Signed published
+and released events for stable Desktop, Android and iOS build tags trigger the
+same feed sync and cache invalidation as the daily job. Drafts, prereleases,
+other products and ping return 204. A successful sync returns 200. Redeliver
+failed deliveries in GitHub after recovery. The daily sync remains enabled.

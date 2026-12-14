@@ -431,7 +431,7 @@
   },
   "downloadPage": {
     "seoTitle": "UniClipboard डाउनलोड — macOS, Windows, Linux इंस्टॉलर + Homebrew और Snap",
-    "seoDescription": "macOS, Windows और Linux के लिए UniClipboard की नवीनतम साइन की गई रिलीज़ डाउनलोड करें। Mac पर Homebrew, Linux पर Snap या सीधे इंस्टॉलर से लगाएँ। मुफ़्त, ओपन सोर्स, एंड-टू-एंड एन्क्रिप्टेड।",
+    "seoDescription": "macOS, Windows और Linux के लिए UniClipboard का नवीनतम रिलीज़ डाउनलोड करें। Mac पर Homebrew, Linux पर Snap या सीधे डाउनलोड का इस्तेमाल करें। मुफ़्त, ओपन सोर्स और एंड-टू-एंड एन्क्रिप्टेड।",
     "seoKeywords": "uniclipboard डाउनलोड, uniclipboard इंस्टॉल, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, appimage क्लिपबोर्ड सिंक",
     "ogAlt": "macOS, Windows और Linux के लिए UniClipboard डाउनलोड करें",
     "breadcrumbHome": "होम",
@@ -447,13 +447,13 @@
       "badgeFree": "मुफ़्त और ओपन सोर्स",
       "badgeEncrypted": "एंड-टू-एंड एन्क्रिप्टेड",
       "badgeSignedMac": "macOS पर Apple द्वारा नोटराइज़्ड",
-      "badgeSignedWin": "Authenticode से साइन किया गया",
+      "badgeSignedWin": "Windows x64 और ARM64",
       "openLatest": "GitHub पर रिलीज़ खोलें"
     },
     "direct": {
       "eyebrow": "सीधे डाउनलोड",
       "title": "अपना प्लेटफ़ॉर्म चुनें।",
-      "description": "हर इंस्टॉलर साइन किया गया है और न्यूनतम OS बताता है। पहचाने गए प्लैटफ़ॉर्म को हाइलाइट किया जाता है, लेकिन हर विकल्प एक क्लिक दूर है।",
+      "description": "अपने ऑपरेटिंग सिस्टम और आर्किटेक्चर के लिए सही पैकेज चुनें। हम पहचाने गए प्लेटफ़ॉर्म को हाइलाइट करते हैं, लेकिन आप कोई भी विकल्प चुन सकते हैं।",
       "degradedNotice": "रिलीज़ की जानकारी फिलहाल उपलब्ध नहीं है। नीचे दिया गया GitHub रिलीज़ पेज इस्तेमाल करें।",
       "noDownloads": "अभी कोई डाउनलोड उपलब्ध नहीं है।",
       "downloadsUnavailable": "अभी इंस्टॉलर लिंक लोड नहीं हो सके। UniClipboard को GitHub से डाउनलोड करें।",
@@ -483,7 +483,7 @@
       "winPortableLabel": "पोर्टेबल",
       "winPortableHint": "इंस्टॉल करने की ज़रूरत नहीं — अनज़िप करें और चलाएँ। USB ड्राइव या बिना एडमिन अधिकार वाली मशीनों के लिए उपयोगी।",
       "blockMacDescription": "macOS 12 Monterey और बाद के संस्करणों के लिए साइन किया गया और नोटराइज़्ड।",
-      "blockWinDescription": "Windows 10 और 11 के लिए Authenticode-साइन किया गया इंस्टॉलर, साथ में बिना इंस्टॉल चलने वाली पोर्टेबल .zip फ़ाइल।",
+      "blockWinDescription": "Windows 10/11 का इंस्टॉलर और पोर्टेबल .zip उपलब्ध हैं। मौजूदा Windows पैकेजों पर प्रोडक्शन Authenticode हस्ताक्षर नहीं हैं।",
       "blockLinuxDescription": "अपने Linux वितरण और प्रोसेसर आर्किटेक्चर के लिए पैकेज चुनें।",
       "blockIosDescription": "iPhone और iPad के लिए US App Store पर उपलब्ध है। यदि आपका Apple Account किसी अन्य क्षेत्र का है, तो आप नीचे TestFlight के माध्यम से इंस्टॉल कर सकते हैं।",
       "blockAndroidDescription": "साइन किया गया APK। इसके लिए Android 11 (API 30) या नया और 64-बिट ARM वाला Android सिस्टम चाहिए।",
@@ -578,7 +578,7 @@
         },
         {
           "q": "Windows SmartScreen “पहचाना नहीं गया ऐप” की चेतावनी देता है।",
-          "a": "बिल्कुल नई रिलीज़ के लिए SmartScreen में उस खास साइन की गई फ़ाइल की प्रतिष्ठा अभी नहीं बनी होती। “More info” → “Run anyway” चुनें। इंस्टॉल की संख्या बढ़ने पर चेतावनी आमतौर पर कुछ दिनों में हट जाती है।"
+          "a": "सिर्फ़ आधिकारिक साइट या आधिकारिक GitHub रिपॉज़िटरी से डाउनलोड करें। फ़ाइल चलाने से पहले, Windows डाउनलोड कार्ड में दिए गए GitHub रिलीज़ के SHA256SUMS.txt से फ़ाइल का SHA-256 हैश मिलाएँ। फ़ाइल की पुष्टि न हो पाए या हैश मेल न खाए, तो उसे न चलाएँ।"
         },
         {
           "q": "Linux पर AppImage कैसे चलाऊँ?",

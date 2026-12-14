@@ -431,7 +431,7 @@
   },
   "downloadPage": {
     "seoTitle": "Baixar UniClipboard — instaladores para macOS, Windows e Linux + Homebrew e Snap",
-    "seoDescription": "Baixe a versão assinada mais recente do UniClipboard para macOS, Windows e Linux. Instale com Homebrew no Mac, Snap no Linux ou pelo instalador direto. Gratuito, de código aberto e com criptografia de ponta a ponta.",
+    "seoDescription": "Baixe a versão mais recente do UniClipboard para macOS, Windows e Linux. Instale via Homebrew no Mac, Snap no Linux ou por download direto. Grátis, de código aberto e com criptografia de ponta a ponta.",
     "seoKeywords": "baixar uniclipboard, instalar uniclipboard, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, sincronização área de transferência appimage",
     "ogAlt": "Baixar UniClipboard para macOS, Windows e Linux",
     "breadcrumbHome": "Início",
@@ -447,13 +447,13 @@
       "badgeFree": "Gratuito e de código aberto",
       "badgeEncrypted": "Criptografia de ponta a ponta",
       "badgeSignedMac": "Reconhecido pela Apple no macOS",
-      "badgeSignedWin": "Assinado com Authenticode",
+      "badgeSignedWin": "Windows x64 e ARM64",
       "openLatest": "Abrir versão no GitHub"
     },
     "direct": {
       "eyebrow": "Downloads diretos",
       "title": "Escolha sua plataforma.",
-      "description": "Cada instalador é assinado e informa a versão mínima do sistema. Destacamos a plataforma detectada, mas todas as opções ficam a um clique.",
+      "description": "Escolha o pacote para seu sistema operacional e sua arquitetura. Destacamos a plataforma detectada, mas todas as opções estão disponíveis.",
       "degradedNotice": "Os detalhes da versão estão temporariamente indisponíveis. Use a página de versões do GitHub abaixo.",
       "noDownloads": "Nenhum download disponível ainda.",
       "downloadsUnavailable": "Não foi possível carregar os links dos instaladores agora. Baixe o UniClipboard pelo GitHub.",
@@ -483,7 +483,7 @@
       "winPortableLabel": "Portátil",
       "winPortableHint": "Sem instalação — extraia e execute. Ideal para pendrives ou máquinas sem permissão de administrador.",
       "blockMacDescription": "Assinado e reconhecido pela Apple para macOS 12 Monterey ou posterior.",
-      "blockWinDescription": "Instalador assinado com Authenticode para Windows 10 e 11, além de um .zip portátil que dispensa instalação.",
+      "blockWinDescription": "Instalador para Windows 10/11 e arquivo .zip portátil. Os pacotes atuais para Windows não têm assinatura Authenticode de produção.",
       "blockLinuxDescription": "Escolha o pacote para sua distribuição Linux e a arquitetura do processador.",
       "blockIosDescription": "Disponível na App Store dos EUA para iPhone e iPad. Se a sua Conta Apple for de outra região, você pode instalar via TestFlight abaixo.",
       "blockAndroidDescription": "APK assinado. Requer Android 11 (API 30) ou posterior e um sistema Android ARM de 64 bits.",
@@ -578,7 +578,7 @@
         },
         {
           "q": "O Windows SmartScreen avisa “aplicativo não reconhecido”.",
-          "a": "Se a versão acabou de sair, o SmartScreen ainda não criou reputação para aquele arquivo específico, mesmo assinado. Clique em “Mais informações” → “Executar assim mesmo”. O aviso costuma desaparecer em poucos dias conforme aumentam as instalações."
+          "a": "Baixe o arquivo apenas do site oficial ou do repositório oficial no GitHub. Antes de executá-lo, compare o hash SHA-256 com SHA256SUMS.txt da versão indicada no cartão de download do Windows. Não execute o arquivo se não puder verificá-lo ou se o hash for diferente."
         },
         {
           "q": "Como executar uma AppImage no Linux?",

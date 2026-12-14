@@ -431,7 +431,7 @@
   },
   "downloadPage": {
     "seoTitle": "UniClipboard をダウンロード — macOS・Windows・Linux インストーラー、Homebrew・Snap",
-    "seoDescription": "macOS、Windows、Linux 向け UniClipboard の最新署名済みリリースをダウンロード。Mac は Homebrew、Linux は Snap、または直接インストールできます。無料、オープンソース、エンドツーエンド暗号化。",
+    "seoDescription": "macOS、Windows、Linux 向けの最新版 UniClipboard をダウンロード。Mac では Homebrew、Linux では Snap からインストールでき、直接ダウンロードも可能です。無料のオープンソースで、エンドツーエンド暗号化に対応しています。",
     "seoKeywords": "uniclipboard ダウンロード, uniclipboard インストール, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, appimage クリップボード同期",
     "ogAlt": "macOS、Windows、Linux 用 UniClipboard をダウンロード",
     "breadcrumbHome": "ホーム",
@@ -447,13 +447,13 @@
       "badgeFree": "無料・オープンソース",
       "badgeEncrypted": "エンドツーエンド暗号化",
       "badgeSignedMac": "macOS 公証済み",
-      "badgeSignedWin": "Authenticode 署名済み",
+      "badgeSignedWin": "Windows x64・ARM64",
       "openLatest": "GitHub でリリースを開く"
     },
     "direct": {
       "eyebrow": "直接ダウンロード",
       "title": "プラットフォームを選択。",
-      "description": "各インストーラーは署名済みで、必要な最小 OS バージョンを明記しています。検出したプラットフォームを強調表示していますが、他の選択肢にもワンクリックでアクセスできます。",
+      "description": "OS とアーキテクチャに合ったパッケージを選んでください。検出したプラットフォームを強調表示しますが、他の選択肢も利用できます。",
       "degradedNotice": "リリース情報を一時的に取得できません。代わりに下の GitHub リリースページをご利用ください。",
       "noDownloads": "ダウンロードはまだありません。",
       "downloadsUnavailable": "インストーラーのリンクを読み込めませんでした。GitHub から UniClipboard をダウンロードしてください。",
@@ -483,7 +483,7 @@
       "winPortableLabel": "ポータブル",
       "winPortableHint": "インストール不要。展開して実行するだけです。USB メモリや管理者権限のないパソコンに便利です。",
       "blockMacDescription": "macOS 12 Monterey 以降向け。署名・公証済み。",
-      "blockWinDescription": "Windows 10・11 用の Authenticode 署名済みインストーラーと、インストール不要のポータブル .zip を提供。",
+      "blockWinDescription": "Windows 10/11 向けのインストーラーとポータブル版 .zip です。現在の Windows パッケージには本番用の Authenticode 署名がありません。",
       "blockLinuxDescription": "Linux ディストリビューションと CPU アーキテクチャに合ったパッケージを選択してください。",
       "blockIosDescription": "iPhone・iPad 向けに米国 App Store で配信中です。米国以外の地域の Apple Account をお使いの場合は、下の TestFlight からインストールできます。",
       "blockAndroidDescription": "署名済み APK。Android 11（API 30）以降で、64 ビット ARM に対応した Android システムが必要です。",
@@ -578,7 +578,7 @@
         },
         {
           "q": "Windows SmartScreen で「認識されないアプリ」と警告される。",
-          "a": "公開直後のバージョンでは、署名済みでもそのファイルに対する SmartScreen の評価がまだ蓄積されていません。「詳細情報」→「実行」を選択してください。通常はインストール数が増えるにつれ、数日で警告が表示されなくなります。"
+          "a": "公式サイトまたは GitHub の公式リポジトリからのみダウンロードしてください。実行する前に、Windows ダウンロードカードから該当する GitHub リリースを開き、ファイルの SHA-256 を SHA256SUMS.txt と照合してください。確認できない場合やハッシュが一致しない場合は実行しないでください。"
         },
         {
           "q": "Linux で AppImage を実行するには？",

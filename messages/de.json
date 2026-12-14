@@ -431,7 +431,7 @@
   },
   "downloadPage": {
     "seoTitle": "UniClipboard herunterladen — macOS-, Windows-, Linux-Installer + Homebrew und Snap",
-    "seoDescription": "Lade die neueste signierte UniClipboard-Version für macOS, Windows und Linux herunter. Installiere sie mit Homebrew auf dem Mac, Snap unter Linux oder direkt per Installer. Kostenlos, quelloffen, Ende-zu-Ende-verschlüsselt.",
+    "seoDescription": "Lade die neueste UniClipboard-Version für macOS, Windows und Linux herunter. Installiere sie per Homebrew auf dem Mac, per Snap unter Linux oder direkt. Kostenlos, quelloffen und Ende-zu-Ende-verschlüsselt.",
     "seoKeywords": "uniclipboard herunterladen, uniclipboard installieren, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, appimage Zwischenablage synchronisieren",
     "ogAlt": "UniClipboard für macOS, Windows und Linux herunterladen",
     "breadcrumbHome": "Startseite",
@@ -447,13 +447,13 @@
       "badgeFree": "Kostenlos und quelloffen",
       "badgeEncrypted": "Ende-zu-Ende-verschlüsselt",
       "badgeSignedMac": "Für macOS notarisiert",
-      "badgeSignedWin": "Authenticode-signiert",
+      "badgeSignedWin": "Windows x64 und ARM64",
       "openLatest": "Version auf GitHub öffnen"
     },
     "direct": {
       "eyebrow": "Direkte Downloads",
       "title": "Wähle deine Plattform.",
-      "description": "Jeder Installer ist signiert und zeigt das benötigte Mindestbetriebssystem. Die erkannte Plattform wird hervorgehoben, alle anderen Optionen sind nur einen Klick entfernt.",
+      "description": "Wähle das Paket für dein Betriebssystem und deine Architektur. Die erkannte Plattform ist hervorgehoben, aber du kannst jede Option wählen.",
       "degradedNotice": "Versionsdetails sind vorübergehend nicht verfügbar. Nutze stattdessen die GitHub-Releases-Seite unten.",
       "noDownloads": "Noch keine Downloads verfügbar.",
       "downloadsUnavailable": "Die Downloadlinks konnten gerade nicht geladen werden. Lade UniClipboard stattdessen von GitHub herunter.",
@@ -483,7 +483,7 @@
       "winPortableLabel": "Portabel",
       "winPortableHint": "Keine Installation nötig — entpacken und starten. Gut für USB-Sticks oder Computer ohne Administratorrechte.",
       "blockMacDescription": "Signiert und notarisiert für macOS 12 Monterey und neuer.",
-      "blockWinDescription": "Authenticode-signierter Installer für Windows 10 und 11 sowie eine portable .zip-Datei ohne Installation.",
+      "blockWinDescription": "Installer für Windows 10/11 und portable .zip-Datei. Die aktuellen Windows-Pakete haben keine Authenticode-Produktionssignatur.",
       "blockLinuxDescription": "Wähle das Paket für deine Linux-Distribution und Prozessorarchitektur.",
       "blockIosDescription": "Für iPhone und iPad im US App Store verfügbar. Falls dein Apple Account einer anderen Region zugeordnet ist, kannst du unten über TestFlight installieren.",
       "blockAndroidDescription": "Signierte APK. Erfordert Android 11 (API 30) oder neuer und ein 64-Bit-ARM-Android-System.",
@@ -578,7 +578,7 @@
         },
         {
           "q": "Windows SmartScreen meldet eine „unbekannte App“.",
-          "a": "Bei einer ganz neuen Version hat SmartScreen für genau diese signierte Datei noch keine Reputation aufgebaut. Klicke auf „Weitere Informationen“ → „Trotzdem ausführen“. Mit zunehmenden Installationen verschwindet die Warnung normalerweise innerhalb weniger Tage."
+          "a": "Lade die Datei nur von der offiziellen Website oder dem offiziellen GitHub-Repository herunter. Vergleiche vor dem Ausführen ihren SHA-256-Hash mit SHA256SUMS.txt im passenden GitHub-Release. Den Link findest du in der Windows-Downloadkarte. Führe die Datei nicht aus, wenn du sie nicht verifizieren kannst oder der Hash abweicht."
         },
         {
           "q": "Wie starte ich eine AppImage unter Linux?",

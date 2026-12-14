@@ -431,7 +431,7 @@
   },
   "downloadPage": {
     "seoTitle": "下載 UniClipboard — macOS / Windows / Linux 安裝檔 + Homebrew & Snap",
-    "seoDescription": "下載最新簽名的 UniClipboard：macOS、Windows、Linux 都提供簽名安裝檔。Mac 可用 Homebrew，Linux 可用 Snap，也支援直鏈安裝檔。免費、開源、端到端加密。",
+    "seoDescription": "下載最新版 UniClipboard，支援 macOS、Windows 和 Linux。可透過 Mac 上的 Homebrew 或 Linux 上的 Snap 安裝，也可直接下載安裝檔。免費開放原始碼，支援端對端加密。",
     "seoKeywords": "UniClipboard 下載, 安裝 UniClipboard, brew install uniclipboard, snap install uniclipboard, UniClipboard mac, UniClipboard windows, UniClipboard linux, AppImage 剪貼簿",
     "ogAlt": "下載 UniClipboard for macOS / Windows / Linux",
     "breadcrumbHome": "首頁",
@@ -447,13 +447,13 @@
       "badgeFree": "免費 & 開源",
       "badgeEncrypted": "端到端加密",
       "badgeSignedMac": "macOS 公證簽名",
-      "badgeSignedWin": "Authenticode 簽名",
+      "badgeSignedWin": "Windows x64 和 ARM64",
       "openLatest": "在 GitHub 查看版本"
     },
     "direct": {
       "eyebrow": "直鏈下載",
       "title": "選你的平台。",
-      "description": "每個安裝檔都已簽名，標註了所需的最低系統版本。我們會高亮當前識別到的平台，但其他選項也都一鍵可達。",
+      "description": "請選擇適合你的作業系統和架構的安裝檔。頁面會標示偵測到的平台，你也可以選擇其他下載選項。",
       "degradedNotice": "release 後設資料暫不可用，可以用底部的 GitHub releases 連結作為兜底。",
       "noDownloads": "暫無可下載的版本。",
       "downloadsUnavailable": "安裝檔連結暫時無法載入，請前往 GitHub 下載 UniClipboard。",
@@ -483,7 +483,7 @@
       "winPortableLabel": "便攜版",
       "winPortableHint": "免安裝，解壓即用。適合 U 盤隨身攜帶或沒有管理員許可權的電腦。",
       "blockMacDescription": "已簽名並經蘋果公證，支援 macOS 12 Monterey 及以上。",
-      "blockWinDescription": "Authenticode 簽名安裝檔，支援 Windows 10 / 11；另提供免安裝的便攜版 .zip。",
+      "blockWinDescription": "提供 Windows 10/11 安裝檔和免安裝的可攜版 .zip。目前的 Windows 套件未使用正式版 Authenticode 憑證簽署。",
       "blockLinuxDescription": "選擇適用於你的 Linux 發行版和 CPU 架構的安裝套件。",
       "blockIosDescription": "iOS 正式版已上架美區 App Store，支援 iPhone 與 iPad。若你的 Apple 帳號位於其他地區，可透過下方 TestFlight 安裝。",
       "blockAndroidDescription": "簽署的 APK。需要 Android 11（API 30）或更新版本，且系統支援 64 位元 ARM。",
@@ -578,7 +578,7 @@
         },
         {
           "q": "Windows SmartScreen 提示「未識別的應用」？",
-          "a": "新版本即使有簽名，SmartScreen 也需要時間為這個 exact 二進位制建立信譽。點「更多資訊」→「仍要執行」即可。隨著安裝量上升，幾天內提示就會消失。"
+          "a": "僅從官方網站或 GitHub 官方儲存庫下載。執行前，請開啟 Windows 下載卡片中的 GitHub 發行連結，並將檔案的 SHA-256 與對應版本的 SHA256SUMS.txt 比對。若無法驗證檔案，或雜湊值不符，請勿執行。"
         },
         {
           "q": "Linux 上怎麼執行 AppImage？",

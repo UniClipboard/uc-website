@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "支援する"
+      "sponsor": "支援する",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約"
     },
     "sponsor": {
       "seoTitle": "UniClipboard を支援",
@@ -901,5 +903,25 @@
     "title": "問題が発生しました",
     "description": "もう一度お試しください。",
     "retry": "再試行"
+  },
+  "legal": {
+    "eyebrow": "法務情報",
+    "breadcrumbHome": "ホーム",
+    "lastUpdatedLabel": "最終更新日",
+    "tableOfContents": "目次",
+    "relatedTitle": "関連ドキュメント",
+    "languageAvailability": "法的文書の全文は英語および簡体字中国語で提供されています：",
+    "privacy": {
+      "seoTitle": "プライバシーポリシー",
+      "seoDescription": "UniClipboard（Unic）がデスクトップ・モバイル・CLI、任意の Unic Cloud ハイブリッドリレー、およびウェブサイトでプライバシーをどのように保護するかを説明します。",
+      "title": "プライバシーポリシー",
+      "subtitle": "ローカルファーストなアプリ、エンドツーエンド暗号化同期、任意の Unic Cloud ログイン、およびウェブサイトにおける UniClipboard（Unic）のデータ取り扱い方針。"
+    },
+    "terms": {
+      "seoTitle": "利用規約",
+      "seoDescription": "UniClipboard（Unic）アプリ、AGPL-3.0 オープンソースライセンスとの関係、ウェブサイト、および任意の Unic Cloud ホストサービスのご利用条件。",
+      "title": "利用規約",
+      "subtitle": "UniClipboard（Unic）のアプリケーション、ウェブサイト、および任意のホストサービスのご利用に関する規約。"
+    }
   }
 }

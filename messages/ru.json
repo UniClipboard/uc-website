@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "Поддержать"
+      "sponsor": "Поддержать",
+      "privacy": "Политика конфиденциальности",
+      "terms": "Условия использования"
     },
     "sponsor": {
       "seoTitle": "Поддержать UniClipboard",
@@ -901,5 +903,25 @@
     "title": "Произошла ошибка",
     "description": "Попробуйте ещё раз.",
     "retry": "Повторить"
+  },
+  "legal": {
+    "eyebrow": "Правовая информация",
+    "breadcrumbHome": "Главная",
+    "lastUpdatedLabel": "Обновлено",
+    "tableOfContents": "На этой странице",
+    "relatedTitle": "Связанные документы",
+    "languageAvailability": "Полный юридический текст доступен на английском и упрощённом китайском языках:",
+    "privacy": {
+      "seoTitle": "Политика конфиденциальности",
+      "seoDescription": "Как UniClipboard (Unic) защищает ваши данные в приложениях, CLI, опциональном Unic Cloud Hybrid Relay и на наших сайтах.",
+      "title": "Политика конфиденциальности",
+      "subtitle": "Как UniClipboard (Unic) обрабатывает данные в локальных приложениях, при сквозном шифровании синхронизации, опциональном входе в Unic Cloud и на сайтах."
+    },
+    "terms": {
+      "seoTitle": "Условия использования",
+      "seoDescription": "Условия использования приложений UniClipboard (Unic), открытой лицензии AGPL-3.0, веб-сайтов и опциональных облачных сервисов Unic Cloud.",
+      "title": "Условия использования",
+      "subtitle": "Условия, регулирующие использование приложений, веб-сайтов и опциональных сервисов UniClipboard (Unic)."
+    }
   }
 }

@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "ادعم المشروع"
+      "sponsor": "ادعم المشروع",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الخدمة"
     },
     "sponsor": {
       "seoTitle": "ادعم UniClipboard",
@@ -901,5 +903,25 @@
     "title": "حدث خطأ",
     "description": "يرجى المحاولة مجددًا.",
     "retry": "إعادة المحاولة"
+  },
+  "legal": {
+    "eyebrow": "الشؤون القانونية",
+    "breadcrumbHome": "الرئيسية",
+    "lastUpdatedLabel": "آخر تحديث",
+    "tableOfContents": "في هذه الصفحة",
+    "relatedTitle": "مستندات ذات صلة",
+    "languageAvailability": "يتوفر النص القانوني الكامل باللغتين الإنجليزية والصينية المبسطة:",
+    "privacy": {
+      "seoTitle": "سياسة الخصوصية",
+      "seoDescription": "كيف يحمي UniClipboard (Unic) خصوصيتك عبر تطبيقات سطح المكتب والجوال وواجهة الأوامر وخدمة Unic Cloud الاختيارية ومواقعنا الإلكترونية.",
+      "title": "سياسة الخصوصية",
+      "subtitle": "كيف يتعامل UniClipboard (Unic) مع البيانات عبر تطبيقاتنا المحلية والمزامنة المشفرة من طرف إلى طرف وتسجيل الدخول الاختياري إلى Unic Cloud ومواقعنا."
+    },
+    "terms": {
+      "seoTitle": "شروط الخدمة",
+      "seoDescription": "الشروط التي تحكم استخدامك لتطبيقات UniClipboard (Unic) وعلاقة ترخيص AGPL-3.0 مفتوح المصدر والمواقع الإلكترونية وخدمات Unic Cloud الاختيارية.",
+      "title": "شروط الخدمة",
+      "subtitle": "الشروط والأحكام التي تنظم استخدامك لتطبيقات ومواقع وخدمات UniClipboard (Unic) المستضافة الاختيارية."
+    }
   }
 }

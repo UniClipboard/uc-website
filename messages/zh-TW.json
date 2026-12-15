@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "贊助支援"
+      "sponsor": "贊助支援",
+      "privacy": "隱私權政策",
+      "terms": "服務條款"
     },
     "sponsor": {
       "seoTitle": "贊助 UniClipboard",
@@ -901,5 +903,25 @@
     "title": "出現錯誤",
     "description": "請重試。",
     "retry": "重試"
+  },
+  "legal": {
+    "eyebrow": "法律條款",
+    "breadcrumbHome": "首頁",
+    "lastUpdatedLabel": "最後更新",
+    "tableOfContents": "本頁目錄",
+    "relatedTitle": "相關文件",
+    "languageAvailability": "完整法律正文提供英文與簡體中文版本：",
+    "privacy": {
+      "seoTitle": "隱私權政策",
+      "seoDescription": "了解 UniClipboard（Unic）如何在桌面端、行動端、CLI、可選 Unic Cloud 混合中轉、Google OAuth 登入及官網中保護你的隱私。",
+      "title": "隱私權政策",
+      "subtitle": "說明 UniClipboard（Unic）在本地優先應用、端到端加密同步、可選 Unic Cloud 登入與網站中如何處理資料。"
+    },
+    "terms": {
+      "seoTitle": "服務條款",
+      "seoDescription": "使用 UniClipboard（Unic）用戶端、AGPL-3.0 開源授權關係、官方網站及可選 Unic Cloud 託管服務的相關條款。",
+      "title": "服務條款",
+      "subtitle": "規範你使用 UniClipboard（Unic）應用、網站及可選託管服務的條款與條件。"
+    }
   }
 }

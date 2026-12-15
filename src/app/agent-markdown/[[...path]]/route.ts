@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { getLegalDocument, type LegalDocSlug } from "@/content/legal";
 import {
   getAllPublishedSlugs,
   getArticle,
@@ -278,6 +279,26 @@ async function renderInfoPage(
   ].join("\n");
 }
 
+async function renderLegalPage(
+  locale: string,
+  slug: LegalDocSlug,
+  sourcePath: string[],
+) {
+  const t = await getTranslations({ locale, namespace: "legal" });
+  const { document } = getLegalDocument(slug, locale);
+  return [
+    `> Source: ${pageUrl(sourcePath)}`,
+    `> Effective: ${document.effectiveDate}`,
+    `> Last updated: ${document.lastUpdatedDate}`,
+    "",
+    `# ${t(`${slug}.title`)}`,
+    "",
+    t(`${slug}.subtitle`),
+    "",
+    document.body.trim(),
+  ].join("\n");
+}
+
 export async function generateStaticParams() {
   const articles = await getAllPublishedSlugs();
   const releases = await getAllProductReleaseVersions();
@@ -312,6 +333,8 @@ export async function generateStaticParams() {
     ...localePaths.flatMap((localePath) => [
       [...localePath, "download"],
       [...localePath, "sponsor"],
+      [...localePath, "privacy"],
+      [...localePath, "terms"],
       [...localePath, "changelog"],
       [...localePath, "changelog", "android"],
       [...localePath, "changelog", "ios"],
@@ -336,6 +359,10 @@ export async function GET(_: Request, { params }: RouteContext) {
       new URL(`${localePathPrefix(locale)}/blog/whitepaper`, siteConfig.url),
       308,
     );
+  }
+
+  if ((section === "privacy" || section === "terms") && rest.length === 1) {
+    return markdownResponse(await renderLegalPage(locale, section, sourcePath));
   }
 
   if (section === "download" && rest.length === 1) {

@@ -104,6 +104,10 @@ export async function GET() {
     );
   }
   lines.push(`- Technical whitepaper: ${baseUrl}/blog/whitepaper`);
+  lines.push(`- Privacy Policy (English): ${baseUrl}/privacy`);
+  lines.push(`- Privacy Policy (Simplified Chinese): ${baseUrl}/zh/privacy`);
+  lines.push(`- Terms of Service (English): ${baseUrl}/terms`);
+  lines.push(`- Terms of Service (Simplified Chinese): ${baseUrl}/zh/terms`);
   for (const locale of routing.locales) {
     lines.push(
       `- Changelog (${localeMeta[locale].englishName}): ${baseUrl}${localePathPrefix(locale)}/changelog`,

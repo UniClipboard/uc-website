@@ -44,7 +44,10 @@ export async function Footer() {
   const locale = await getLocale();
   const language = await getTranslations("languagePicker");
   const docsHref = getDocsHref(locale);
-  const sponsorHref = `${localePathPrefix(locale)}/sponsor`;
+  const prefix = localePathPrefix(locale);
+  const sponsorHref = `${prefix}/sponsor`;
+  const privacyHref = `${prefix}/privacy`;
+  const termsHref = `${prefix}/terms`;
 
   return (
     <footer className="apple-surface border-t border-white/[0.08] bg-[#09090b] py-[72px] pb-[56px] text-[#f5f5f7]">
@@ -200,7 +203,21 @@ export async function Footer() {
         )}
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-[12px] text-[#86868b]">
-          <span>{t("copyright")}</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>{t("copyright")}</span>
+            <a
+              href={privacyHref}
+              className="text-[#a1a1a6] transition-colors hover:text-white"
+            >
+              {t("privacy")}
+            </a>
+            <a
+              href={termsHref}
+              className="text-[#a1a1a6] transition-colors hover:text-white"
+            >
+              {t("terms")}
+            </a>
+          </div>
           <span>{t("rustNote")}</span>
         </div>
       </div>

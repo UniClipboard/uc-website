@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "Apoiar"
+      "sponsor": "Apoiar",
+      "privacy": "Política de Privacidade",
+      "terms": "Termos de Serviço"
     },
     "sponsor": {
       "seoTitle": "Apoiar o UniClipboard",
@@ -901,5 +903,25 @@
     "title": "Algo deu errado",
     "description": "Tente novamente.",
     "retry": "Tentar novamente"
+  },
+  "legal": {
+    "eyebrow": "Jurídico",
+    "breadcrumbHome": "Início",
+    "lastUpdatedLabel": "Última atualização",
+    "tableOfContents": "Nesta página",
+    "relatedTitle": "Relacionados",
+    "languageAvailability": "O texto jurídico completo é fornecido em inglês e chinês simplificado:",
+    "privacy": {
+      "seoTitle": "Política de Privacidade",
+      "seoDescription": "Como o UniClipboard (Unic) protege sua privacidade no desktop, celular, CLI, Unic Cloud Hybrid Relay opcional e em nossos sites.",
+      "title": "Política de Privacidade",
+      "subtitle": "Como o UniClipboard (Unic) trata dados em nossos apps locais, sincronização criptografada de ponta a ponta, login opcional no Unic Cloud e sites."
+    },
+    "terms": {
+      "seoTitle": "Termos de Serviço",
+      "seoDescription": "Termos que regem o uso dos aplicativos UniClipboard (Unic), a licença de código aberto AGPL-3.0, os sites e os serviços hospedados opcionais do Unic Cloud.",
+      "title": "Termos de Serviço",
+      "subtitle": "Os termos que regem o uso dos aplicativos, sites e serviços hospedados opcionais do UniClipboard (Unic)."
+    }
   }
 }

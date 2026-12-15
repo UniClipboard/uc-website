@@ -119,10 +119,12 @@ const RootLayout = async ({
 
   const gaId = siteConfig.analytics.gaMeasurementId;
 
-  // Every page serialises the client messages into its HTML. The /try page's
-  // copy is large and only used there, so that page provides it itself.
+  // Every page serialises the client messages into its HTML. Server-only or
+  // page-scoped namespaces (`try`, `legal`) are omitted from the root payload.
   const messages = Object.fromEntries(
-    Object.entries(await getMessages()).filter(([ns]) => ns !== "try"),
+    Object.entries(await getMessages()).filter(
+      ([ns]) => ns !== "try" && ns !== "legal",
+    ),
   );
 
   return (

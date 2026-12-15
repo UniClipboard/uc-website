@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "सहयोग करें"
+      "sponsor": "सहयोग करें",
+      "privacy": "गोपनीयता नीति",
+      "terms": "सेवा की शर्तें"
     },
     "sponsor": {
       "seoTitle": "UniClipboard को सहयोग दें",
@@ -901,5 +903,25 @@
     "title": "कुछ गड़बड़ हुई",
     "description": "फिर कोशिश करें।",
     "retry": "फिर कोशिश करें"
+  },
+  "legal": {
+    "eyebrow": "कानूनी",
+    "breadcrumbHome": "होम",
+    "lastUpdatedLabel": "अंतिम अपडेट",
+    "tableOfContents": "इस पृष्ठ पर",
+    "relatedTitle": "संबंधित दस्तावेज़",
+    "languageAvailability": "पूर्ण कानूनी पाठ अंग्रेज़ी और सरलीकृत चीनी में उपलब्ध है:",
+    "privacy": {
+      "seoTitle": "गोपनीयता नीति",
+      "seoDescription": "जानें कि UniClipboard (Unic) डेस्कटॉप, मोबाइल, CLI, वैकल्पिक Unic Cloud हाइब्रिड रिले और हमारी वेबसाइटों पर आपकी गोपनीयता की रक्षा कैसे करता है।",
+      "title": "गोपनीयता नीति",
+      "subtitle": "हमारे लोकल-फर्स्ट ऐप्स, एंड-टू-एंड एन्क्रिप्टेड सिंक, वैकल्पिक Unic Cloud साइन-इन और वेबसाइटों पर UniClipboard (Unic) डेटा को कैसे संभालता है।"
+    },
+    "terms": {
+      "seoTitle": "सेवा की शर्तें",
+      "seoDescription": "UniClipboard (Unic) ऐप्स, AGPL-3.0 ओपन-सोर्स लाइसेंस संबंध, वेबसाइटों और वैकल्पिक Unic Cloud होस्टेड सेवाओं के उपयोग को नियंत्रित करने वाली शर्तें।",
+      "title": "सेवा की शर्तें",
+      "subtitle": "UniClipboard (Unic) एप्लिकेशन, वेबसाइटों और वैकल्पिक होस्टेड सेवाओं के आपके उपयोग को नियंत्रित करने वाली शर्तें।"
+    }
   }
 }

@@ -341,7 +341,9 @@
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
       "rustNote": "Built with Go · Native UI · AGPL-3.0",
-      "sponsor": "Soutenir"
+      "sponsor": "Soutenir",
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d’utilisation"
     },
     "sponsor": {
       "seoTitle": "Soutenir UniClipboard",
@@ -901,5 +903,25 @@
     "title": "Une erreur est survenue",
     "description": "Veuillez réessayer.",
     "retry": "Réessayer"
+  },
+  "legal": {
+    "eyebrow": "Mentions légales",
+    "breadcrumbHome": "Accueil",
+    "lastUpdatedLabel": "Dernière mise à jour",
+    "tableOfContents": "Sur cette page",
+    "relatedTitle": "Documents associés",
+    "languageAvailability": "Le texte juridique complet est fourni en anglais et en chinois simplifié :",
+    "privacy": {
+      "seoTitle": "Politique de confidentialité",
+      "seoDescription": "Comment UniClipboard (Unic) protège votre vie privée sur ordinateur, mobile, CLI, Unic Cloud Hybrid Relay optionnel et nos sites web.",
+      "title": "Politique de confidentialité",
+      "subtitle": "Comment UniClipboard (Unic) traite les données dans nos applications locales, la synchronisation chiffrée de bout en bout, la connexion optionnelle à Unic Cloud et nos sites web."
+    },
+    "terms": {
+      "seoTitle": "Conditions d’utilisation",
+      "seoDescription": "Conditions régissant l’utilisation des applications UniClipboard (Unic), de la licence open source AGPL-3.0, des sites web et des services hébergés optionnels Unic Cloud.",
+      "title": "Conditions d’utilisation",
+      "subtitle": "Les conditions régissant votre utilisation des applications, sites web et services hébergés optionnels UniClipboard (Unic)."
+    }
   }
 }

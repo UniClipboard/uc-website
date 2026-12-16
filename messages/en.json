@@ -433,7 +433,7 @@
   },
   "downloadPage": {
     "seoTitle": "Download UniClipboard — macOS, Windows, Linux installers + Homebrew & Snap",
-    "seoDescription": "Download the latest signed UniClipboard release for macOS, Windows, and Linux. Install with Homebrew on Mac, Snap on Linux, or grab the direct installer. Free, open source, end-to-end encrypted.",
+    "seoDescription": "Download the latest UniClipboard release for macOS, Windows, and Linux. Install with Homebrew on Mac, Snap on Linux, or grab the direct installer. Free, open source, end-to-end encrypted.",
     "seoKeywords": "uniclipboard download, install uniclipboard, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, appimage clipboard sync",
     "ogAlt": "Download UniClipboard for macOS, Windows, and Linux",
     "breadcrumbHome": "Home",
@@ -449,13 +449,13 @@
       "badgeFree": "Free & open source",
       "badgeEncrypted": "End-to-end encrypted",
       "badgeSignedMac": "Notarized on macOS",
-      "badgeSignedWin": "Authenticode signed",
+      "badgeSignedWin": "Windows x64 & ARM64",
       "openLatest": "Open release on GitHub"
     },
     "direct": {
       "eyebrow": "Direct downloads",
       "title": "Pick your platform.",
-      "description": "Each installer is signed and ships with the minimum OS it requires. We highlight the platform we detect for you, but every option is one click away.",
+      "description": "Choose the installer for your operating system and architecture. We highlight the platform we detect, but every option is one click away.",
       "degradedNotice": "Release details are temporarily unavailable. Use the GitHub releases page below as a fallback.",
       "noDownloads": "No downloads available yet.",
       "downloadsUnavailable": "Installer links could not be loaded right now. Download UniClipboard from GitHub instead.",
@@ -485,7 +485,7 @@
       "winPortableLabel": "Portable",
       "winPortableHint": "No install required — unzip and run. Good for USB drives or machines without admin rights.",
       "blockMacDescription": "Signed and notarized for macOS 12 Monterey and later.",
-      "blockWinDescription": "Authenticode-signed installer for Windows 10 and 11, plus a portable .zip that runs without installation.",
+      "blockWinDescription": "Windows 10/11 installer and portable .zip. The current Windows packages do not have a production Authenticode signature.",
       "blockLinuxDescription": "Choose the package for your Linux distribution and CPU architecture.",
       "blockIosDescription": "Available on the US App Store for iPhone and iPad. If your Apple Account is in another region, you can install via TestFlight below.",
       "blockAndroidDescription": "Signed APK. Requires Android 11 (API 30) or newer and a 64-bit ARM Android system.",
@@ -580,7 +580,7 @@
         },
         {
           "q": "Windows SmartScreen warns \"unrecognized app\".",
-          "a": "If the build is brand-new, SmartScreen has not yet built reputation for that exact binary even though it is signed. Click \"More info\" → \"Run anyway\". The warning disappears within a few days for each release as install counts grow."
+          "a": "Download only from the official site or the official GitHub repository. Before running the file, compare its SHA-256 hash with SHA256SUMS.txt on the matching GitHub release linked in the Windows download card. If you cannot verify the file or the hash does not match, do not run it."
         },
         {
           "q": "How do I run an AppImage on Linux?",

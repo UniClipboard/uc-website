@@ -433,7 +433,7 @@
   },
   "downloadPage": {
     "seoTitle": "UniClipboard 다운로드 — macOS, Windows, Linux 설치 파일 + Homebrew 및 Snap",
-    "seoDescription": "macOS, Windows, Linux용 UniClipboard 최신 서명 버전을 받으세요. Mac은 Homebrew, Linux는 Snap 또는 직접 설치 파일을 사용할 수 있습니다. 무료, 오픈 소스, 종단간 암호화.",
+    "seoDescription": "macOS, Windows, Linux용 최신 UniClipboard를 다운로드하세요. Mac은 Homebrew, Linux는 Snap을 사용하거나 직접 다운로드할 수 있습니다. 무료 오픈 소스이며 종단 간 암호화를 지원합니다.",
     "seoKeywords": "uniclipboard 다운로드, uniclipboard 설치, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, appimage 클립보드 동기화",
     "ogAlt": "macOS, Windows, Linux용 UniClipboard 다운로드",
     "breadcrumbHome": "홈",
@@ -449,13 +449,13 @@
       "badgeFree": "무료 오픈 소스",
       "badgeEncrypted": "종단간 암호화",
       "badgeSignedMac": "macOS 공증 완료",
-      "badgeSignedWin": "Authenticode 서명 완료",
+      "badgeSignedWin": "Windows x64 및 ARM64",
       "openLatest": "GitHub에서 릴리스 열기"
     },
     "direct": {
       "eyebrow": "직접 다운로드",
       "title": "플랫폼을 선택하세요.",
-      "description": "모든 설치 파일은 서명되어 있으며 최소 OS 버전을 표시합니다. 감지한 플랫폼을 강조하지만 다른 옵션도 한 번에 선택할 수 있습니다.",
+      "description": "운영체제와 아키텍처에 맞는 패키지를 선택하세요. 감지된 플랫폼을 강조해서 보여 주지만 다른 옵션도 선택할 수 있습니다.",
       "degradedNotice": "릴리스 정보를 일시적으로 불러올 수 없습니다. 아래 GitHub 릴리스 페이지를 이용하세요.",
       "noDownloads": "아직 다운로드할 파일이 없습니다.",
       "downloadsUnavailable": "설치 파일 링크를 불러오지 못했습니다. GitHub에서 UniClipboard를 다운로드하세요.",
@@ -485,7 +485,7 @@
       "winPortableLabel": "포터블",
       "winPortableHint": "설치 없이 압축을 풀고 실행하세요. USB 드라이브나 관리자 권한이 없는 컴퓨터에 적합합니다.",
       "blockMacDescription": "macOS 12 Monterey 이상용으로 서명 및 공증되었습니다.",
-      "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
+      "blockWinDescription": "Windows 10/11 설치 파일과 포터블 .zip을 제공합니다. 현재 Windows 패키지에는 프로덕션용 Authenticode 서명이 없습니다.",
       "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
       "blockIosDescription": "iPhone 및 iPad용 정식 버전이 미국 App Store에 출시되었습니다. 다른 지역의 Apple 계정을 사용 중이라면 아래 TestFlight로 설치할 수 있습니다.",
       "blockAndroidDescription": "서명된 APK입니다. Android 11(API 30) 이상과 64비트 ARM을 지원하는 Android 시스템이 필요합니다.",
@@ -580,7 +580,7 @@
         },
         {
           "q": "Windows SmartScreen에서 “인식할 수 없는 앱” 경고가 표시됩니다.",
-          "a": "새로 나온 버전은 서명되어 있어도 해당 파일에 대한 SmartScreen 평판이 아직 쌓이지 않았을 수 있습니다. “추가 정보” → “실행”을 누르세요. 설치 수가 늘어나면 보통 며칠 안에 경고가 사라집니다."
+          "a": "공식 사이트 또는 GitHub 공식 저장소에서만 다운로드하세요. 실행하기 전에 Windows 다운로드 카드가 가리키는 GitHub 릴리스의 SHA256SUMS.txt와 파일의 SHA-256 해시를 비교하세요. 확인할 수 없거나 해시가 일치하지 않으면 파일을 실행하지 마세요."
         },
         {
           "q": "Linux에서 AppImage를 어떻게 실행하나요?",

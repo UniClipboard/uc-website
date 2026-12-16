@@ -433,7 +433,7 @@
   },
   "downloadPage": {
     "seoTitle": "Скачать UniClipboard — установщики для macOS, Windows, Linux + Homebrew и Snap",
-    "seoDescription": "Скачайте последний подписанный релиз UniClipboard для macOS, Windows и Linux. Установка через Homebrew на Mac, Snap на Linux или прямой установщик. Бесплатно, открытый код, сквозное шифрование.",
+    "seoDescription": "Скачайте последнюю версию UniClipboard для macOS, Windows и Linux. Установите через Homebrew на Mac, через Snap в Linux или скачайте напрямую. Бесплатно, с открытым кодом и сквозным шифрованием.",
     "seoKeywords": "скачать uniclipboard, установить uniclipboard, brew install uniclipboard, snap install uniclipboard, uniclipboard для mac, uniclipboard для windows, uniclipboard для linux, appimage синхронизация буфера обмена",
     "ogAlt": "Скачать UniClipboard для macOS, Windows и Linux",
     "breadcrumbHome": "Главная",
@@ -449,13 +449,13 @@
       "badgeFree": "Бесплатно и открыто",
       "badgeEncrypted": "Сквозное шифрование",
       "badgeSignedMac": "Нотаризовано в macOS",
-      "badgeSignedWin": "Подпись Authenticode",
+      "badgeSignedWin": "Windows x64 и ARM64",
       "openLatest": "Открыть релиз на GitHub"
     },
     "direct": {
       "eyebrow": "Прямые загрузки",
       "title": "Выберите платформу.",
-      "description": "Каждый установщик подписан и указывает минимальные требования к ОС. Мы подсвечиваем платформу, которую определили, но любой вариант — в один клик.",
+      "description": "Выберите пакет для своей операционной системы и архитектуры. Определённая платформа выделена, но доступны все варианты.",
       "degradedNotice": "Сведения о релизе временно недоступны. Воспользуйтесь страницей релизов на GitHub ниже.",
       "noDownloads": "Загрузок пока нет.",
       "downloadsUnavailable": "Сейчас не удалось загрузить ссылки на установщики. Скачайте UniClipboard с GitHub.",
@@ -485,7 +485,7 @@
       "winPortableLabel": "Портативная версия",
       "winPortableHint": "Установка не нужна — распакуйте и запустите. Подходит для USB-накопителей и машин без прав администратора.",
       "blockMacDescription": "Подписано и нотаризовано для macOS 12 Monterey и новее.",
-      "blockWinDescription": "Установщик с подписью Authenticode для Windows 10 и 11, а также портативный .zip, работающий без установки.",
+      "blockWinDescription": "Установщик для Windows 10/11 и портативный архив .zip. Текущие пакеты для Windows не имеют производственной подписи Authenticode.",
       "blockLinuxDescription": "Выберите пакет для своего дистрибутива Linux и архитектуры процессора.",
       "blockIosDescription": "Доступно в App Store США для iPhone и iPad. Если ваш Аккаунт Apple относится к другому региону, установите приложение через TestFlight ниже.",
       "blockAndroidDescription": "Подписанный APK. Требуется Android 11 (API 30) или новее и система Android с поддержкой 64-битной архитектуры ARM.",
@@ -580,7 +580,7 @@
         },
         {
           "q": "Windows SmartScreen предупреждает о «неизвестном приложении».",
-          "a": "Если сборка совсем свежая, SmartScreen ещё не набрал репутацию именно для этого файла, хотя он и подписан. Нажмите «Подробнее» → «Выполнить в любом случае». Для каждого релиза предупреждение исчезает в течение нескольких дней по мере роста числа установок."
+          "a": "Скачивайте файл только с официального сайта или из официального репозитория GitHub. Перед запуском сравните SHA-256 файла со значением в SHA256SUMS.txt соответствующего релиза по ссылке в карточке загрузки Windows. Если файл не удаётся проверить или хеш не совпадает, не запускайте его."
         },
         {
           "q": "Как запустить AppImage в Linux?",

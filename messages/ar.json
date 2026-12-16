@@ -433,7 +433,7 @@
   },
   "downloadPage": {
     "seoTitle": "تنزيل UniClipboard — ملفات تثبيت macOS وWindows وLinux مع Homebrew وSnap",
-    "seoDescription": "نزّل أحدث إصدار موقّع من UniClipboard لأنظمة macOS وWindows وLinux. ثبّته عبر Homebrew على Mac أو Snap على Linux أو ملف التثبيت المباشر. مجاني ومفتوح المصدر ومشفّر من طرف إلى طرف.",
+    "seoDescription": "نزّل أحدث إصدار من UniClipboard لأنظمة macOS وWindows وLinux. ثبّته عبر Homebrew على Mac أو Snap على Linux، أو نزّل الحزمة مباشرة. مجاني ومفتوح المصدر ويدعم التشفير التام بين الطرفين.",
     "seoKeywords": "تنزيل uniclipboard, تثبيت uniclipboard, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, مزامنة حافظة appimage",
     "ogAlt": "تنزيل UniClipboard لأنظمة macOS وWindows وLinux",
     "breadcrumbHome": "الرئيسية",
@@ -449,13 +449,13 @@
       "badgeFree": "مجاني ومفتوح المصدر",
       "badgeEncrypted": "تشفير من طرف إلى طرف",
       "badgeSignedMac": "موثّق من Apple على macOS",
-      "badgeSignedWin": "موقّع باستخدام Authenticode",
+      "badgeSignedWin": "Windows بمعماريتَي x64 وARM64",
       "openLatest": "فتح الإصدار على GitHub"
     },
     "direct": {
       "eyebrow": "تنزيلات مباشرة",
       "title": "اختر منصتك.",
-      "description": "كل ملف تثبيت موقّع ويبيّن الحد الأدنى لنظام التشغيل. نبرز المنصة التي نكتشفها، لكن جميع الخيارات متاحة بنقرة واحدة.",
+      "description": "اختر الحزمة المناسبة لنظام التشغيل ومعمارية جهازك. نميّز المنصة التي تعرّفنا عليها، ويمكنك اختيار أي خيار آخر.",
       "degradedNotice": "تفاصيل الإصدار غير متاحة مؤقتًا. استخدم صفحة إصدارات GitHub أدناه بدلًا منها.",
       "noDownloads": "لا تتوفر تنزيلات بعد.",
       "downloadsUnavailable": "تعذر تحميل روابط التثبيت الآن. نزّل UniClipboard من GitHub بدلًا من ذلك.",
@@ -485,7 +485,7 @@
       "winPortableLabel": "محمول",
       "winPortableHint": "بلا تثبيت — فك الضغط وشغّل. مناسب لوحدات USB أو الحواسيب دون صلاحيات مسؤول.",
       "blockMacDescription": "موقّع وموثّق من Apple لنظام macOS 12 Monterey وما بعده.",
-      "blockWinDescription": "ملف تثبيت موقّع بـ Authenticode لنظامي Windows 10 و11، مع ملف .zip محمول يعمل دون تثبيت.",
+      "blockWinDescription": "ملف تثبيت لنظامَي Windows 10 و11 وأرشيف .zip محمول. حزم Windows الحالية لا تحمل توقيع Authenticode للإنتاج.",
       "blockLinuxDescription": "اختر الحزمة التي تناسب توزيعة Linux ومعمارية المعالج.",
       "blockIosDescription": "متوفر في App Store الأمريكي لأجهزة iPhone وiPad. إذا كان حساب Apple الخاص بك في منطقة أخرى، يمكنك التثبيت عبر TestFlight أدناه.",
       "blockAndroidDescription": "ملف APK موقّع. يتطلب Android 11 (API 30) أو أحدث ونظام Android يدعم ARM بمعمارية 64 بت.",
@@ -580,7 +580,7 @@
         },
         {
           "q": "يحذر Windows SmartScreen من «تطبيق غير معروف».",
-          "a": "إذا كان الإصدار جديدًا جدًا، فقد لا يكون SmartScreen قد كوّن سمعة لهذا الملف المحدد رغم توقيعه. اختر «مزيد من المعلومات» ثم «تشغيل على أي حال». عادةً يختفي التحذير خلال أيام مع زيادة عدد عمليات التثبيت."
+          "a": "نزّل الملف من الموقع الرسمي أو مستودع GitHub الرسمي فقط. قبل تشغيله، قارن قيمة SHA-256 بملف SHA256SUMS.txt في إصدار GitHub المرتبط ببطاقة تنزيل Windows. لا تشغّل الملف إذا تعذّر التحقق منه أو لم تتطابق القيمة."
         },
         {
           "q": "كيف أشغّل AppImage على Linux؟",

@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "その他のプラットフォーム",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "すべてのアーキテクチャを収録。ファイルは最大ですが、どの構成にもインストールできます。",
       "winPortableLabel": "ポータブル",
       "winPortableHint": "インストール不要。展開して実行するだけです。USB メモリや管理者権限のないパソコンに便利です。",
-      "blockMacDescription": "macOS 12 Monterey 以降向け。署名・公証済み。",
+      "blockMacDescription": "macOS 13 Ventura 以降が必要です。",
       "blockWinDescription": "Windows 10・11 用の Authenticode 署名済みインストーラーと、インストール不要のポータブル .zip を提供。",
       "blockLinuxDescription": "Linux ディストリビューションと CPU アーキテクチャに合ったパッケージを選択してください。",
       "blockIosDescription": "iPhone・iPad 向けに米国 App Store で配信中です。米国以外の地域の Apple Account をお使いの場合は、下の TestFlight からインストールできます。",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey 以降",
+          "minOS": "macOS 13 Ventura 以降",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "待機中 約 60 MB",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS で「UniClipboard.app は壊れているため開けません」と表示される。",
-          "a": "公証の確認前に、ダウンロードしたファイルに Gatekeeper の隔離属性が付くと表示されます。アプリを /Applications に移動し、xattr -dr com.apple.quarantine /Applications/UniClipboard.app を一度実行してください。以後、アプリ内更新機能からインストールする更新ではこの操作は不要です。"
+          "a": "macOS がアプリの破損を報告した場合は、そのコピーを開かないでください。UniClipboard 公式の GitHub Releases からお使いの Mac に合った DMG をダウンロードし直し、同じリリースの SHA256SUMS.txt と SHA-256 を照合してください。警告が続く場合はサポートにお問い合わせください。"
         },
         {
           "q": "Windows SmartScreen で「認識されないアプリ」と警告される。",

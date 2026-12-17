@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "다른 플랫폼",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "모든 아키텍처를 포함합니다. 파일은 가장 크지만 어느 구성에나 설치할 수 있습니다.",
       "winPortableLabel": "포터블",
       "winPortableHint": "설치 없이 압축을 풀고 실행하세요. USB 드라이브나 관리자 권한이 없는 컴퓨터에 적합합니다.",
-      "blockMacDescription": "macOS 12 Monterey 이상용으로 서명 및 공증되었습니다.",
+      "blockMacDescription": "macOS 13 Ventura 이상이 필요합니다.",
       "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
       "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
       "blockIosDescription": "iPhone 및 iPad용 정식 버전이 미국 App Store에 출시되었습니다. 다른 지역의 Apple 계정을 사용 중이라면 아래 TestFlight로 설치할 수 있습니다.",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey 이상",
+          "minOS": "macOS 13 Ventura 이상",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "대기 중 약 60 MB",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS에서 “UniClipboard.app이 손상되어 열 수 없습니다”라고 표시됩니다.",
-          "a": "공증을 확인하기 전에 다운로드한 파일에 Gatekeeper 격리 속성이 설정되면 나타납니다. 앱을 /Applications로 옮긴 뒤 xattr -dr com.apple.quarantine /Applications/UniClipboard.app을 한 번 실행하세요. 이후 앱 내 업데이트로 설치하는 버전에는 이 과정이 필요 없습니다."
+          "a": "macOS에서 앱이 손상되었다고 표시되면 해당 사본을 열지 마세요. UniClipboard 공식 GitHub Releases 페이지에서 Mac에 맞는 DMG를 다시 내려받고, 같은 릴리스의 SHA256SUMS.txt에 있는 값과 SHA-256을 비교하세요. 경고가 계속 표시되면 지원팀에 문의하세요."
         },
         {
           "q": "Windows SmartScreen에서 “인식할 수 없는 앱” 경고가 표시됩니다.",

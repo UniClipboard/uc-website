@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "منصات أخرى",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "يجمع كل المعماريات — أكبر حجمًا، لكنه قابل للتثبيت على أي منها.",
       "winPortableLabel": "محمول",
       "winPortableHint": "بلا تثبيت — فك الضغط وشغّل. مناسب لوحدات USB أو الحواسيب دون صلاحيات مسؤول.",
-      "blockMacDescription": "موقّع وموثّق من Apple لنظام macOS 12 Monterey وما بعده.",
+      "blockMacDescription": "يتطلب macOS 13 Ventura أو أحدث.",
       "blockWinDescription": "ملف تثبيت موقّع بـ Authenticode لنظامي Windows 10 و11، مع ملف .zip محمول يعمل دون تثبيت.",
       "blockLinuxDescription": "اختر الحزمة التي تناسب توزيعة Linux ومعمارية المعالج.",
       "blockIosDescription": "متوفر في App Store الأمريكي لأجهزة iPhone وiPad. إذا كان حساب Apple الخاص بك في منطقة أخرى، يمكنك التثبيت عبر TestFlight أدناه.",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey أو أحدث",
+          "minOS": "macOS 13 Ventura أو أحدث",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "نحو 60 MB أثناء الخمول",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "يقول macOS إن «UniClipboard.app تالف ولا يمكن فتحه».",
-          "a": "يظهر ذلك عند تعيين سمة الحجر في Gatekeeper على الملف قبل التحقق من توثيق Apple. انقل التطبيق إلى /Applications، ثم نفّذ xattr -dr com.apple.quarantine /Applications/UniClipboard.app مرة واحدة. التحديثات اللاحقة عبر أداة التحديث داخل التطبيق لا تحتاج إلى هذه الخطوة."
+          "a": "إذا أفاد macOS بأن التطبيق تالف، فلا تفتح هذه النسخة. أعد تنزيل ملف DMG المناسب لجهازك من صفحة إصدارات UniClipboard الرسمية على GitHub، وقارن قيمة SHA-256 للملف بالقيمة المدرجة في SHA256SUMS.txt للإصدار نفسه. إذا استمر التحذير، تواصل مع الدعم."
         },
         {
           "q": "يحذر Windows SmartScreen من «تطبيق غير معروف».",

@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "其它平台",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "含全部架構，體積最大但相容性最好。",
       "winPortableLabel": "便攜版",
       "winPortableHint": "免安裝，解壓即用。適合 U 盤隨身攜帶或沒有管理員許可權的電腦。",
-      "blockMacDescription": "已簽名並經蘋果公證，支援 macOS 12 Monterey 及以上。",
+      "blockMacDescription": "需要 macOS 13 Ventura 或更新版本。",
       "blockWinDescription": "Authenticode 簽名安裝檔，支援 Windows 10 / 11；另提供免安裝的便攜版 .zip。",
       "blockLinuxDescription": "選擇適用於你的 Linux 發行版和 CPU 架構的安裝套件。",
       "blockIosDescription": "iOS 正式版已上架美區 App Store，支援 iPhone 與 iPad。若你的 Apple 帳號位於其他地區，可透過下方 TestFlight 安裝。",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey 或更新",
+          "minOS": "macOS 13 Ventura 或更新",
           "arch": "Apple Silicon (arm64)、Intel (x86_64)",
           "memory": "空閒約 60 MB",
           "disk": "約 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS 提示「UniClipboard.app 已損壞，無法開啟」？",
-          "a": "這是 Gatekeeper 在公證檢查之前給檔案打了 quarantine 屬性導致的。先把 app 拖進 /Applications，然後執行一次 xattr -dr com.apple.quarantine /Applications/UniClipboard.app。後續透過應用內更新裝的版本不會再遇到這個提示。"
+          "a": "如果 macOS 提示 App 已損毀，請勿開啟這份副本。請到 UniClipboard 官方 GitHub Releases 重新下載適用的 DMG，並比對同一版本 SHA256SUMS.txt 中的 SHA-256。如果警告仍然出現，請聯絡支援團隊。"
         },
         {
           "q": "Windows SmartScreen 提示「未識別的應用」？",

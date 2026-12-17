@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "Autres plateformes",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "Toutes les architectures réunies : fichier plus volumineux, mais compatible partout.",
       "winPortableLabel": "Portable",
       "winPortableHint": "Sans installation : décompressez et lancez. Pratique sur clé USB ou sur une machine sans droits administrateur.",
-      "blockMacDescription": "Signé et notarié pour macOS 12 Monterey et versions ultérieures.",
+      "blockMacDescription": "Nécessite macOS 13 Ventura ou une version ultérieure.",
       "blockWinDescription": "Installateur signé Authenticode pour Windows 10 et 11, plus une archive .zip portable qui fonctionne sans installation.",
       "blockLinuxDescription": "Choisissez le paquet adapté à votre distribution Linux et à l’architecture de votre processeur.",
       "blockIosDescription": "Disponible sur l’App Store US pour iPhone et iPad. Si votre compte Apple est dans une autre région, vous pouvez l’installer via TestFlight ci-dessous.",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey ou ultérieur",
+          "minOS": "macOS 13 Ventura ou ultérieur",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "≈ 60 Mo au repos",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS indique « UniClipboard.app est endommagé et ne peut pas être ouvert ».",
-          "a": "Ce message apparaît lorsque l’attribut de quarantaine de Gatekeeper est défini sur le fichier téléchargé avant la vérification de notarisation. Déplacez l’application dans /Applications, puis exécutez une fois xattr -dr com.apple.quarantine /Applications/UniClipboard.app. Cette étape n’est pas nécessaire pour les mises à jour suivantes installées depuis l’application."
+          "a": "Si macOS indique que l’application est endommagée, n’ouvrez pas cette copie. Téléchargez à nouveau le fichier DMG adapté depuis la page officielle des versions de UniClipboard sur GitHub et comparez son empreinte SHA-256 à celle du fichier SHA256SUMS.txt de la même version. Si l’avertissement persiste, contactez l’assistance."
         },
         {
           "q": "Windows SmartScreen signale une « application non reconnue ».",

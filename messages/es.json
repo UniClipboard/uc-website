@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "Otras plataformas",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "Incluye todas las arquitecturas: ocupa más, pero se instala en todas.",
       "winPortableLabel": "Portátil",
       "winPortableHint": "Sin instalación: descomprime y ejecuta. Ideal para memorias USB o equipos sin permisos de administrador.",
-      "blockMacDescription": "Firmado y certificado por Apple para macOS 12 Monterey y posteriores.",
+      "blockMacDescription": "Requiere macOS 13 Ventura o posterior.",
       "blockWinDescription": "Instalador con firma Authenticode para Windows 10 y 11, más un .zip portátil que funciona sin instalación.",
       "blockLinuxDescription": "Elige el paquete para tu distribución de Linux y la arquitectura de tu procesador.",
       "blockIosDescription": "Disponible en el App Store de EE. UU. para iPhone y iPad. Si tu cuenta de Apple es de otra región, puedes instalarla mediante TestFlight abajo.",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey o posterior",
+          "minOS": "macOS 13 Ventura o posterior",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "≈ 60 MB en reposo",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS dice «UniClipboard.app está dañado y no puede abrirse».",
-          "a": "Sucede cuando el archivo descargado tiene el atributo de cuarentena de Gatekeeper antes de comprobar su certificación. Mueve la aplicación a /Applications y ejecuta una vez xattr -dr com.apple.quarantine /Applications/UniClipboard.app. Las futuras actualizaciones desde la aplicación no necesitan este paso."
+          "a": "Si macOS indica que la aplicación está dañada, no abras esa copia. Vuelve a descargar el DMG adecuado desde la página oficial de GitHub Releases de UniClipboard y comprueba su SHA-256 con el archivo SHA256SUMS.txt de la misma versión. Si el aviso persiste, contacta con el equipo de soporte."
         },
         {
           "q": "Windows SmartScreen avisa «aplicación desconocida».",

@@ -268,7 +268,7 @@
       "ctaOtherPlatforms": "Other platforms",
       "ctaLinuxX64": "Linux · x64",
       "ctaLinuxArm": "Linux · ARM64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -471,7 +471,7 @@
       "archIntel": "Intel",
       "archX64": "x64",
       "archAppimage": "x64",
-      "minOSMac": "macOS 12+",
+      "minOSMac": "macOS 13+",
       "minOSWin": "Windows 10/11",
       "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
@@ -484,7 +484,7 @@
       "androidHintUniversal": "Bundles all architectures — largest file, but installs anywhere.",
       "winPortableLabel": "Portable",
       "winPortableHint": "No install required — unzip and run. Good for USB drives or machines without admin rights.",
-      "blockMacDescription": "Signed and notarized for macOS 12 Monterey and later.",
+      "blockMacDescription": "Requires macOS 13 Ventura or later.",
       "blockWinDescription": "Authenticode-signed installer for Windows 10 and 11, plus a portable .zip that runs without installation.",
       "blockLinuxDescription": "Choose the package for your Linux distribution and CPU architecture.",
       "blockIosDescription": "Available on the US App Store for iPhone and iPad. If your Apple Account is in another region, you can install via TestFlight below.",
@@ -521,7 +521,7 @@
       "rows": [
         {
           "platform": "macOS",
-          "minOS": "macOS 12 Monterey or newer",
+          "minOS": "macOS 13 Ventura or newer",
           "arch": "Apple Silicon (arm64), Intel (x86_64)",
           "memory": "≈ 60 MB at idle",
           "disk": "≈ 80 MB"
@@ -576,7 +576,7 @@
       "items": [
         {
           "q": "macOS says \"UniClipboard.app is damaged and can't be opened\".",
-          "a": "This shows up when Gatekeeper's quarantine attribute is set on the downloaded file before notarization is checked. Drag the app to /Applications, then run xattr -dr com.apple.quarantine /Applications/UniClipboard.app once. Future updates installed via the in-app updater do not need this step."
+          "a": "If macOS says the app is damaged, don’t open that copy. Download the correct DMG again from UniClipboard’s official GitHub Releases page and check its SHA-256 against SHA256SUMS.txt for the same release. If the warning persists, contact support."
         },
         {
           "q": "Windows SmartScreen warns \"unrecognized app\".",

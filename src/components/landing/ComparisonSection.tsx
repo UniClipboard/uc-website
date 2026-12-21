@@ -2,7 +2,6 @@ import { Check, Minus, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { AnimateIn } from "./AnimateIn";
 import { BrandLogo } from "./BrandLogo";
 
 type Verdict = "yes" | "no" | "partial" | "neutral";
@@ -156,99 +155,94 @@ export async function ComparisonSection() {
   return (
     <section
       id="compare"
-      className="relative isolate overflow-hidden bg-[var(--bento-canvas)] py-[64px] md:py-[96px]"
+      className="relative isolate overflow-hidden bg-[var(--bento-canvas)] py-10 md:py-16"
     >
       <div className="landing-shell">
         <div className="mb-10 max-w-[740px] md:mb-12">
-          <AnimateIn variant="fade-in" duration={0.5}>
-            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
-              {t("eyebrow")}
-            </p>
-          </AnimateIn>
-          <AnimateIn delay={0.06} duration={0.6}>
-            <h2
-              className="mt-2.5 mb-3.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
-              style={{
-                fontSize: "clamp(1.9rem, 4.2vw, 3.1rem)",
-                fontWeight: 600,
-                letterSpacing: "-0.035em",
-                textWrap: "balance",
-                lineHeight: 1.08,
-              }}
-            >
-              {t("title")}
-            </h2>
-          </AnimateIn>
-          <AnimateIn delay={0.1} duration={0.5}>
-            <p className="max-w-[620px] text-[16px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
-              {t("subtitle")}
-            </p>
-          </AnimateIn>
+          <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
+            {t("eyebrow")}
+          </p>
+
+          <h2
+            className="mt-2.5 mb-3.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
+            style={{
+              fontSize: "clamp(1.9rem, 4.2vw, 3.1rem)",
+              fontWeight: 600,
+              letterSpacing: "-0.035em",
+              textWrap: "balance",
+              lineHeight: 1.08,
+            }}
+          >
+            {t("title")}
+          </h2>
+
+          <p className="max-w-[620px] text-[16px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
+            {t("subtitle")}
+          </p>
         </div>
 
         {/* Desktop Bento Comparison Table */}
-        <AnimateIn delay={0.14} duration={0.6}>
-          <div className="bento-tile hidden overflow-hidden md:block">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-[var(--bento-border)]">
+
+        <div className="bento-tile hidden overflow-hidden md:block">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b border-[var(--bento-border)]">
+                <th
+                  scope="col"
+                  className="px-6 py-5 text-start text-[12px] font-medium text-[#86868b]"
+                  style={{ width: "28%" }}
+                >
+                  &nbsp;
+                </th>
+                {tools.map((tool) => (
+                  <ToolHeader
+                    key={tool}
+                    label={toolLabels[tool]}
+                    highlight={tool === "uc"}
+                  />
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rowData.map((row, i) => (
+                <tr
+                  key={row.key}
+                  className={
+                    i < rowData.length - 1
+                      ? "border-b border-[var(--bento-border)]"
+                      : ""
+                  }
+                >
                   <th
-                    scope="col"
-                    className="px-6 py-5 text-start text-[12px] font-medium text-[#86868b]"
-                    style={{ width: "28%" }}
+                    scope="row"
+                    className="px-6 py-4.5 text-start text-[14px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]"
                   >
-                    &nbsp;
+                    {row.label}
                   </th>
                   {tools.map((tool) => (
-                    <ToolHeader
+                    <td
                       key={tool}
-                      label={toolLabels[tool]}
-                      highlight={tool === "uc"}
-                    />
+                      className={
+                        tool === "uc"
+                          ? "bg-[#0071e3]/[0.05] px-5 py-4.5 dark:bg-[#2997ff]/[0.09]"
+                          : "px-5 py-4.5"
+                      }
+                    >
+                      <Cell
+                        verdict={row.verdicts[tool]}
+                        text={row.cells[tool]}
+                        highlight={tool === "uc"}
+                      />
+                    </td>
                   ))}
                 </tr>
-              </thead>
-              <tbody>
-                {rowData.map((row, i) => (
-                  <tr
-                    key={row.key}
-                    className={
-                      i < rowData.length - 1
-                        ? "border-b border-[var(--bento-border)]"
-                        : ""
-                    }
-                  >
-                    <th
-                      scope="row"
-                      className="px-6 py-4.5 text-start text-[14px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]"
-                    >
-                      {row.label}
-                    </th>
-                    {tools.map((tool) => (
-                      <td
-                        key={tool}
-                        className={
-                          tool === "uc"
-                            ? "bg-[#0071e3]/[0.05] px-5 py-4.5 dark:bg-[#2997ff]/[0.09]"
-                            : "px-5 py-4.5"
-                        }
-                      >
-                        <Cell
-                          verdict={row.verdicts[tool]}
-                          text={row.cells[tool]}
-                          highlight={tool === "uc"}
-                        />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </AnimateIn>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         {/* Mobile: compact verdict matrix */}
-        <AnimateIn variant="fade-up" duration={0.5} className="md:hidden">
+        <div className="md:hidden">
           <div className="bento-tile overflow-hidden">
             <div
               className="grid"
@@ -308,9 +302,7 @@ export async function ComparisonSection() {
               </div>
             ))}
           </div>
-        </AnimateIn>
-
-        <p className="mt-6 text-[12px] text-[#86868b]">{t("footnote")}</p>
+        </div>
       </div>
     </section>
   );

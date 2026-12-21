@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go 原生 · 非 Electron",
       "e2e": "端對端加密 · 免登入",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — 產品演示片",
       "videoPlay": "播放示範",
       "videoPause": "暫停",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "拖動進度",
       "videoOpen": "觀看示範",
       "videoClose": "關閉影片",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "非美區 Apple 帳號？",
         "fallbackCta": "用 TestFlight 安裝",
         "dismiss": "關閉 iOS App 提示橫幅"
+      },
+      "videoFilm": {
+        "watch": "播放產品演示",
+        "replay": "重播演示",
+        "withSound": "1080p60 · 有聲",
+        "mute": "靜音",
+        "unmute": "取消靜音",
+        "fullscreen": "全螢幕播放",
+        "exitFullscreen": "退出全螢幕",
+        "chaptersLabel": "鏡頭章節",
+        "prevShot": "上一鏡",
+        "nextShot": "下一鏡",
+        "filmLangLabel": "影片語言",
+        "playError": "請點擊播放鍵繼續。"
       }
     },
     "features": {
       "eyebrow": "核心能力",
-      "title": "你複製的一切——毫秒搜尋、自動整理、隨手擴充、跨裝置直達。",
+      "title": "你複製的一切，隨時取用。",
       "moreEyebrow": "為日常高頻使用打磨",
       "moreTitle": "每一處細節，都像系統原生工具一樣順手。",
       "h1": {
         "eyebrow": "01 — 快捷面板與智慧工作台",
         "title": "幾個月前複製的內容，毫秒找回。",
-        "lede": "在任意應用程式按 ⌘ ⌃ V（Windows / Linux 為 Ctrl Alt V）呼叫快捷面板，用 #標籤、@裝置、/類型 精準篩選並直接貼上。",
+        "lede": "在任意應用程式按 ⌘ ⌃ V（Windows / Linux 為 Ctrl Alt V）呼叫快捷面板，用 <badge>#標籤</badge>、<badge>@裝置</badge>、<badge>/類型</badge> 精準篩選並直接貼上。",
         "b1Title": "結構化快速搜尋",
-        "b1Desc": "關鍵字搭配 #標籤、@裝置、/類型 與收藏篩選，複製的連結還支援以網頁標題與摘要搜尋。",
+        "b1Desc": "關鍵字搭配 <badge>#標籤</badge>、<badge>@裝置</badge>、<badge>/類型</badge> 與收藏篩選，複製的連結還支援以網頁標題與摘要搜尋。",
         "b2Title": "自動分類與智慧預覽",
         "b2Desc": "自動辨識連結、色碼、版本號、UUID 與 IP 位址（支援自訂正規表達式規則），自動產生連結預覽卡片。",
         "b3Title": "順手的貼上方式",
@@ -220,8 +234,7 @@
           "selfhost": "自付伺服器成本",
           "manager": "$30/年訂閱"
         }
-      },
-      "footnote": "依據 Unic 公開文件整理，如有出入歡迎在 GitHub 提交 Issue。"
+      }
     },
     "howItWorks": {
       "eyebrow": "三步驟開始",

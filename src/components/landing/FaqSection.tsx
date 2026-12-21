@@ -41,7 +41,7 @@ export async function FaqSection() {
         ctaLabel: t("docsHelpCta"),
         href: docsHref,
       }}
-      className="bg-[var(--bento-canvas)] py-[64px] md:py-[96px]"
+      className="bg-[var(--bento-canvas)] py-10 md:py-16"
     />
   );
 }

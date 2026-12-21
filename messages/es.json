@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go nativo · Sin Electron",
       "e2e": "Cifrado E2E · Sin iniciar sesión",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — Vídeo del producto",
       "videoPlay": "Reproducir demostración",
       "videoPause": "Pausar",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "Buscar en el vídeo",
       "videoOpen": "Ver demostración",
       "videoClose": "Cerrar vídeo",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "¿Tu cuenta de Apple es de otra región?",
         "fallbackCta": "Usar TestFlight",
         "dismiss": "Cerrar banner de la app de iOS"
+      },
+      "videoFilm": {
+        "watch": "Ver vídeo del producto",
+        "replay": "Volver a ver",
+        "withSound": "1080p60 · Sonido",
+        "mute": "Silenciar",
+        "unmute": "Activar sonido",
+        "fullscreen": "Pantalla completa",
+        "exitFullscreen": "Salir de pantalla completa",
+        "chaptersLabel": "Capítulos",
+        "prevShot": "Capítulo anterior",
+        "nextShot": "Siguiente capítulo",
+        "filmLangLabel": "Idioma del vídeo",
+        "playError": "Pulsa reproducir para continuar."
       }
     },
     "features": {
       "eyebrow": "ESPACIO DE TRABAJO UNIC",
-      "title": "Todo lo que copias: buscable, organizado, extensible y en todas partes.",
+      "title": "Todo lo que copias, siempre a mano.",
       "moreEyebrow": "PENSADO PARA TU DÍA A DÍA",
       "moreTitle": "Pequeños detalles que hacen que Unic se sienta nativo.",
       "h1": {
         "eyebrow": "01 — PANEL RÁPIDO Y ESPACIO INTELIGENTE",
         "title": "Recupera cualquier cosa en milisegundos.",
-        "lede": "Pulsa ⌘ ⌃ V (Ctrl Alt V en Windows / Linux) en cualquier app para buscar entre meses de historial, filtrar por #etiqueta, @dispositivo o /tipo y pegar limpiamente.",
+        "lede": "Pulsa ⌘ ⌃ V (Ctrl Alt V en Windows / Linux) en cualquier app para buscar entre meses de historial, filtrar por <badge>#etiqueta</badge>, <badge>@dispositivo</badge> o <badge>/tipo</badge> y pegar limpiamente.",
         "b1Title": "Filtros estructurados",
-        "b1Desc": "Combina palabras clave con #etiqueta, @dispositivo, /tipo y favoritos; incluso busca enlaces por título de página y resumen.",
+        "b1Desc": "Combina palabras clave con <badge>#etiqueta</badge>, <badge>@dispositivo</badge>, <badge>/tipo</badge> y favoritos; incluso busca enlaces por título de página y resumen.",
         "b2Title": "Autoetiquetas y tarjetas de enlace",
         "b2Desc": "Detecta automáticamente URLs, colores, versiones semver, UUIDs e IPs (con reglas regex personalizadas) y genera vistas previas enriquecidas de enlaces.",
         "b3Title": "Pega a tu manera",
@@ -220,8 +234,7 @@
           "selfhost": "Coste de servidor",
           "manager": "30 $/año"
         }
-      },
-      "footnote": "Basado en la arquitectura y la documentación pública de Unic. ¿Ves alguna imprecisión? Abre un issue en GitHub."
+      }
     },
     "howItWorks": {
       "eyebrow": "INICIO RÁPIDO",

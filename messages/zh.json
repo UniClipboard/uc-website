@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go 原生 · 非 Electron",
       "e2e": "端到端加密 · 免登录",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — 产品演示片",
       "videoPlay": "播放演示",
       "videoPause": "暂停",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "拖动进度",
       "videoOpen": "观看演示",
       "videoClose": "关闭视频",
@@ -84,23 +84,37 @@
         "fallbackPrefix": "非美区 Apple 账号？",
         "fallbackCta": "用 TestFlight 安装",
         "dismiss": "关闭 iOS 应用提示横幅"
+      },
+      "videoFilm": {
+        "watch": "播放产品演示",
+        "replay": "重播演示",
+        "withSound": "1080p60 · 有声",
+        "mute": "静音",
+        "unmute": "取消静音",
+        "fullscreen": "全屏播放",
+        "exitFullscreen": "退出全屏",
+        "chaptersLabel": "镜头章节",
+        "prevShot": "上一镜",
+        "nextShot": "下一镜",
+        "filmLangLabel": "视频语言",
+        "playError": "请点击播放键继续。"
       }
     },
     "features": {
       "eyebrow": "核心能力",
-      "title": "你复制的一切——毫秒可搜、自动整理、随手扩展、跨端直达。",
+      "title": "你复制的一切，随时取用。",
       "moreEyebrow": "为日常高频使用打磨",
       "moreTitle": "每一处细节，都像系统原生工具一样顺手。",
       "h1": {
-        "eyebrow": "01 — 快捷面板与智能工作台",
-        "title": "几个月前复制的内容，毫秒找回。",
-        "lede": "在任意应用按 ⌘ ⌃ V（Windows / Linux 为 Ctrl Alt V）呼出快捷面板，用 #标签、@设备、/类型 精准筛选并直接粘贴。",
-        "b1Title": "结构化快速查找",
-        "b1Desc": "关键词搭配 #标签、@设备、/类型 与收藏筛选，复制的链接还支持按网页标题与简介检索。",
-        "b2Title": "自动分类与智能预览",
-        "b2Desc": "自动识别链接、颜色值、版本号、UUID 与 IP 地址（支持自定义正则规则），自动生成链接预览卡片。",
-        "b3Title": "顺手的粘贴方式",
-        "b3Desc": "按 Enter 保留原格式粘贴，按 Shift+Enter 一键以纯文本粘贴。"
+        "eyebrow": "01 — 快捷面板",
+        "title": "复制了十条，想贴第一条？",
+        "lede": "写周报时，先把链接、数据和摘录逐条复制好。回到文档，按 ⌘ ⌃ V 打开快捷面板。Windows 和 Linux 用 Ctrl+Alt+V。",
+        "b1Title": "只记得几个字？",
+        "b1Desc": "输入「发布计划」，Unic 会帮你搜网页标题和简介。记不住网址也能找回链接。",
+        "b2Title": "草稿还是定稿？",
+        "b2Desc": "用 <badge>#url</badge> 筛出链接，看预览卡片就能挑出定稿，省去逐个打开网页的麻烦。",
+        "b3Title": "接着写周报",
+        "b3Desc": "按 Enter 原样粘贴链接。再选一段摘录，按 Shift+Enter 只贴文字，去掉网页里的字体和颜色。"
       },
       "h2": {
         "eyebrow": "02 — 跨端同步、文件夹与 6 位码快传",
@@ -220,8 +234,7 @@
           "selfhost": "自付服务器成本",
           "manager": "$30/年订阅"
         }
-      },
-      "footnote": "基于 Unic 公开文档整理，如有出入欢迎在 GitHub 提 Issue。"
+      }
     },
     "howItWorks": {
       "eyebrow": "三步开始",

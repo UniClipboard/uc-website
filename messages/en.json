@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go Native · No Electron",
       "e2e": "E2E Encrypted · No Sign-in",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — Product Film",
       "videoPlay": "Play demo",
       "videoPause": "Pause",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "Seek",
       "videoOpen": "Watch demo",
       "videoClose": "Close video",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "Not using a US Apple Account?",
         "fallbackCta": "Use TestFlight",
         "dismiss": "Dismiss iOS app banner"
+      },
+      "videoFilm": {
+        "watch": "Watch product film",
+        "replay": "Replay film",
+        "withSound": "1080p60 · Sound",
+        "mute": "Mute",
+        "unmute": "Unmute",
+        "fullscreen": "Fullscreen",
+        "exitFullscreen": "Exit fullscreen",
+        "chaptersLabel": "Film chapters",
+        "prevShot": "Previous chapter",
+        "nextShot": "Next chapter",
+        "filmLangLabel": "Film language",
+        "playError": "Press play to continue."
       }
     },
     "features": {
       "eyebrow": "UNIC WORKSPACE",
-      "title": "Everything you copy — searchable, organized, extensible, and everywhere.",
+      "title": "Everything you copy, ready on demand.",
       "moreEyebrow": "BUILT FOR DAILY FLOW",
       "moreTitle": "Small details that make Unic feel native.",
       "h1": {
         "eyebrow": "01 — QUICK PANEL & SMART WORKSPACE",
         "title": "Recall anything in milliseconds.",
-        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by #tag, @device, or /type, and paste cleanly.",
+        "lede": "Press ⌘ ⌃ V (Ctrl Alt V on Windows / Linux) in any app to search months of history, filter by <badge>#tag</badge>, <badge>@device</badge>, or <badge>/type</badge>, and paste cleanly.",
         "b1Title": "Structured filters",
-        "b1Desc": "Combine keywords with #tag, @device, /type, and favorites — even search links by page title and summary.",
+        "b1Desc": "Combine keywords with <badge>#tag</badge>, <badge>@device</badge>, <badge>/type</badge>, and favorites — even search links by page title and summary.",
         "b2Title": "Auto-tags & link cards",
         "b2Desc": "Automatically detects URLs, colors, semver versions, UUIDs, and IPs (with custom regex rules) and builds rich link previews.",
         "b3Title": "Paste your way",
@@ -220,8 +234,7 @@
           "selfhost": "Server cost",
           "manager": "$30/yr"
         }
-      },
-      "footnote": "Based on Unic architecture and public docs. Spot an inaccuracy? Open an issue on GitHub."
+      }
     },
     "howItWorks": {
       "eyebrow": "QUICK START",

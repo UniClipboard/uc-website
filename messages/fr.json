@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go natif · Sans Electron",
       "e2e": "Chiffré E2E · Sans connexion",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — Film produit",
       "videoPlay": "Lire la démo",
       "videoPause": "Pause",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "Position de lecture",
       "videoOpen": "Voir la démo",
       "videoClose": "Fermer la vidéo",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "Pas de compte Apple US ?",
         "fallbackCta": "Via TestFlight",
         "dismiss": "Fermer la bannière iOS"
+      },
+      "videoFilm": {
+        "watch": "Voir le film produit",
+        "replay": "Revoir le film",
+        "withSound": "1080p60 · Son",
+        "mute": "Couper le son",
+        "unmute": "Activer le son",
+        "fullscreen": "Plein écran",
+        "exitFullscreen": "Quitter le plein écran",
+        "chaptersLabel": "Chapitres",
+        "prevShot": "Chapitre précédent",
+        "nextShot": "Chapitre suivant",
+        "filmLangLabel": "Langue du film",
+        "playError": "Appuyez sur lecture pour continuer."
       }
     },
     "features": {
       "eyebrow": "ESPACE UNIC",
-      "title": "Tout ce que vous copiez — consultable, organisé, extensible et partout avec vous.",
+      "title": "Tout ce que vous copiez, à portée de main.",
       "moreEyebrow": "CONÇU POUR LE QUOTIDIEN",
       "moreTitle": "Les petits détails qui rendent Unic vraiment natif.",
       "h1": {
         "eyebrow": "01 — PANNEAU RAPIDE & ESPACE INTELLIGENT",
         "title": "Retrouvez tout en quelques millisecondes.",
-        "lede": "Appuyez sur ⌘ ⌃ V (Ctrl Alt V sous Windows / Linux) dans n’importe quelle app pour explorer des mois d’historique, filtrer par #tag, @appareil ou /type et coller proprement.",
+        "lede": "Appuyez sur ⌘ ⌃ V (Ctrl Alt V sous Windows / Linux) dans n’importe quelle app pour explorer des mois d’historique, filtrer par <badge>#tag</badge>, <badge>@appareil</badge> ou <badge>/type</badge> et coller proprement.",
         "b1Title": "Filtres structurés",
-        "b1Desc": "Combinez mots-clés, #tag, @appareil, /type et favoris — recherchez même vos liens par titre de page et résumé.",
+        "b1Desc": "Combinez mots-clés, <badge>#tag</badge>, <badge>@appareil</badge>, <badge>/type</badge> et favoris — recherchez même vos liens par titre de page et résumé.",
         "b2Title": "Auto-tags & cartes de liens",
         "b2Desc": "Détecte automatiquement les URL, couleurs, versions semver, UUID et adresses IP (avec règles regex personnalisées) et génère des aperçus de liens enrichis.",
         "b3Title": "Collez à votre façon",
@@ -220,8 +234,7 @@
           "selfhost": "Coût du serveur",
           "manager": "30 $/an"
         }
-      },
-      "footnote": "Basé sur l’architecture et la documentation publique d’Unic. Une inexactitude ? Ouvrez une issue sur GitHub."
+      }
     },
     "howItWorks": {
       "eyebrow": "DÉMARRAGE RAPIDE",

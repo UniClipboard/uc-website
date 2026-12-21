@@ -1,97 +1,74 @@
 "use client";
 
-import { ArrowRight, Download } from "lucide-react";
-import { useLocale } from "next-intl";
+import { Download } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { GlassButton } from "@/components/liquid-glass";
 import { Link } from "@/i18n/navigation";
-import { getTryHref } from "@/lib/try-site";
 
-export type HeroDownloadCtaLabels = {
-  primary: string;
-  otherPlatforms: string;
-  /** Secondary button to the in-browser demo; omitted when absent. */
-  tryOnline?: string;
-};
+type DetectedTarget = "ios" | "android" | "default";
 
 type Props = {
-  labels: HeroDownloadCtaLabels;
-  fullWidth?: boolean;
-  /** Render contrast tokens for an always-dark hero stage (e.g. Obsidian Keynote card). */
-  darkSurface?: boolean;
+  defaultLabel: string;
+  iosLabel: string;
+  iosHref: string;
+  androidLabel: string;
+  androidUrl: string;
 };
 
+function detectTarget(): DetectedTarget {
+  if (typeof navigator === "undefined") return "default";
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const plat = (navigator.platform || "").toLowerCase();
+  const isIPadOS = plat === "macintel" && (navigator.maxTouchPoints ?? 0) > 1;
+  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat) || isIPadOS)
+    return "ios";
+  if (/android/.test(ua)) return "android";
+  return "default";
+}
+
 export function HeroDownloadCta({
-  labels,
-  fullWidth = false,
-  darkSurface = false,
+  defaultLabel,
+  iosLabel,
+  iosHref,
+  androidLabel,
+  androidUrl,
 }: Props) {
-  const locale = useLocale();
+  const [target, setTarget] = useState<DetectedTarget>("default");
+
+  useEffect(() => {
+    setTarget(detectTarget());
+  }, []);
+
+  const mobile = target === "ios" || target === "android";
+  const label =
+    target === "ios"
+      ? iosLabel
+      : target === "android"
+        ? androidLabel
+        : defaultLabel;
 
   return (
-    <div
-      className={
-        fullWidth
-          ? "flex w-full flex-col items-stretch gap-4"
-          : "flex flex-col items-center gap-4"
-      }
+    <GlassButton
+      asChild
+      material="tinted"
+      size="lg"
+      pull={false}
+      icon={<Download />}
+      iconPosition="start"
+      className="max-w-full bg-[#006bd6] whitespace-normal! text-white shadow-[0_6px_18px_-6px_rgba(0,100,230,0.45)]"
     >
-      <div
-        className={
-          fullWidth
-            ? "flex w-full flex-col items-stretch gap-3"
-            : "flex flex-wrap items-center justify-center gap-3.5"
-        }
-      >
-        <GlassButton
-          asChild
-          material="tinted"
-          size="lg"
-          icon={<Download className="size-4" strokeWidth={2} />}
-          iconPosition="start"
-          className={
-            fullWidth
-              ? "w-full bg-[#0071e3] text-white"
-              : "bg-[#0071e3] text-white"
-          }
+      {mobile ? (
+        <a
+          href={target === "ios" ? iosHref : androidUrl}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <Link href="/download">{labels.primary}</Link>
-        </GlassButton>
-
-        {labels.tryOnline && (
-          <GlassButton
-            asChild
-            material="clear"
-            size="lg"
-            tint={darkSurface ? 0.14 : 0.2}
-            className={
-              [fullWidth ? "w-full" : "", darkSurface ? "text-white" : ""]
-                .filter(Boolean)
-                .join(" ") || undefined
-            }
-          >
-            <Link href={getTryHref(locale)} prefetch={false}>
-              {labels.tryOnline}
-            </Link>
-          </GlassButton>
-        )}
-      </div>
-
-      <div
-        className={
-          darkSurface
-            ? "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#2997ff]"
-            : "flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#0071e3] dark:text-[#2997ff]"
-        }
-      >
-        <Link
-          href="/download"
-          className="group inline-flex items-center gap-1 transition-opacity hover:opacity-80"
-        >
-          <span>{labels.otherPlatforms}</span>
-          <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-        </Link>
-      </div>
-    </div>
+          {label}
+        </a>
+      ) : (
+        <Link href="/download">{label}</Link>
+      )}
+    </GlassButton>
   );
 }

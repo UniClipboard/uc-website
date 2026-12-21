@@ -348,7 +348,7 @@ test("new-origin compatibility routes and the 20 MB guard", async ({
   });
 });
 
-test("website navigation and hero entries use the new locale origin", async ({
+test("website navigation entry uses the new locale origin", async ({
   request,
 }) => {
   for (const prefix of ["", "/zh", "/ru"]) {
@@ -356,11 +356,11 @@ test("website navigation and hero entries use the new locale origin", async ({
     expect(response.status()).toBe(200);
     const html = await response.text();
     const count = html.split(`href="${origin}${prefix || "/"}"`).length - 1;
-    expect(count).toBeGreaterThanOrEqual(2);
+    expect(count).toBeGreaterThanOrEqual(1);
   }
   results.push({
     test: "website-entries",
     locales: 3,
-    navigationAndHero: true,
+    navigation: true,
   });
 });

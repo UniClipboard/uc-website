@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go 네이티브 · 비 Electron",
       "e2e": "E2E 암호화 · 로그인 불필요",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — 제품 소개 영상",
       "videoPlay": "데모 재생",
       "videoPause": "일시 정지",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "재생 위치",
       "videoOpen": "데모 보기",
       "videoClose": "동영상 닫기",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "미국 외 Apple 계정이신가요?",
         "fallbackCta": "TestFlight 사용",
         "dismiss": "iOS 앱 배너 닫기"
+      },
+      "videoFilm": {
+        "watch": "제품 영상 보기",
+        "replay": "다시 재생",
+        "withSound": "1080p60 · 사운드",
+        "mute": "음소거",
+        "unmute": "음소거 해제",
+        "fullscreen": "전체 화면",
+        "exitFullscreen": "전체 화면 종료",
+        "chaptersLabel": "챕터",
+        "prevShot": "이전 챕터",
+        "nextShot": "다음 챕터",
+        "filmLangLabel": "영상 언어",
+        "playError": "재생 버튼을 눌러 계속하세요."
       }
     },
     "features": {
       "eyebrow": "UNIC 워크스페이스",
-      "title": "복사한 모든 것을 — 빠르게 검색하고, 자동으로 정리하며, 유연하게 확장하고 어디서나 동기화.",
+      "title": "복사한 모든 것을, 필요할 때 바로.",
       "moreEyebrow": "매일의 흐름에 맞춘 설계",
       "moreTitle": "네이티브 도구처럼 자연스러운 디테일.",
       "h1": {
         "eyebrow": "01 — 퀵 패널 및 스마트 워크스페이스",
         "title": "몇 달 전 복사한 내용도 밀리초 만에 찾기.",
-        "lede": "어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 몇 달 치 기록을 검색하고 #태그, @기기, /유형으로 필터링해 깔끔하게 붙여넣으세요.",
+        "lede": "어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 몇 달 치 기록을 검색하고 <badge>#태그</badge>, <badge>@기기</badge>, <badge>/유형</badge>으로 필터링해 깔끔하게 붙여넣으세요.",
         "b1Title": "구조화된 필터",
-        "b1Desc": "키워드에 #태그, @기기, /유형, 즐겨찾기를 조합해 검색하세요. 복사한 링크는 페이지 제목과 요약으로도 찾을 수 있습니다.",
+        "b1Desc": "키워드에 <badge>#태그</badge>, <badge>@기기</badge>, <badge>/유형</badge>, 즐겨찾기를 조합해 검색하세요. 복사한 링크는 페이지 제목과 요약으로도 찾을 수 있습니다.",
         "b2Title": "자동 태그 및 링크 카드",
         "b2Desc": "URL, 색상 코드, 시맨틱 버전, UUID, IP 주소를 자동으로 감지하고(사용자 지정 정규식 지원) 풍부한 링크 미리보기를 생성합니다.",
         "b3Title": "원하는 방식으로 붙여넣기",
@@ -220,8 +234,7 @@
           "selfhost": "서버 비용 발생",
           "manager": "연 $30"
         }
-      },
-      "footnote": "Unic 아키텍처와 공개 문서를 바탕으로 정리했습니다. 정확하지 않은 내용이 있다면 GitHub에 이슈를 남겨 주세요."
+      }
     },
     "howItWorks": {
       "eyebrow": "빠른 시작",

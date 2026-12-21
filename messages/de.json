@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go nativ · Kein Electron",
       "e2e": "E2E-verschlüsselt · Ohne Anmeldung",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — Produktfilm",
       "videoPlay": "Demo abspielen",
       "videoPause": "Pause",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "Wiedergabeposition",
       "videoOpen": "Demo ansehen",
       "videoClose": "Video schließen",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "Kein US-Apple-Account?",
         "fallbackCta": "TestFlight nutzen",
         "dismiss": "iOS-App-Banner schließen"
+      },
+      "videoFilm": {
+        "watch": "Produktfilm ansehen",
+        "replay": "Erneut abspielen",
+        "withSound": "1080p60 · Ton",
+        "mute": "Stummschalten",
+        "unmute": "Ton einschalten",
+        "fullscreen": "Vollbild",
+        "exitFullscreen": "Vollbild beenden",
+        "chaptersLabel": "Kapitel",
+        "prevShot": "Vorheriges Kapitel",
+        "nextShot": "Nächstes Kapitel",
+        "filmLangLabel": "Filmsprache",
+        "playError": "Zum Fortfahren auf Wiedergabe tippen."
       }
     },
     "features": {
       "eyebrow": "UNIC WORKSPACE",
-      "title": "Alles, was du kopierst — durchsuchbar, geordnet, erweiterbar und überall verfügbar.",
+      "title": "Alles, was du kopierst — sofort griffbereit.",
       "moreEyebrow": "FÜR DEN ALLTAG GEMACHT",
       "moreTitle": "Kleine Details, durch die sich Unic wie ein natives Systemtool anfühlt.",
       "h1": {
         "eyebrow": "01 — SCHNELLPANEL & SMARTER WORKSPACE",
         "title": "Alles in Millisekunden wiederfinden.",
-        "lede": "Drücke ⌘ ⌃ V (Ctrl Alt V unter Windows / Linux) in jeder App, um monatelangen Verlauf zu durchsuchen, nach #Tag, @Gerät oder /Typ zu filtern und sauber einzufügen.",
+        "lede": "Drücke ⌘ ⌃ V (Ctrl Alt V unter Windows / Linux) in jeder App, um monatelangen Verlauf zu durchsuchen, nach <badge>#Tag</badge>, <badge>@Gerät</badge> oder <badge>/Typ</badge> zu filtern und sauber einzufügen.",
         "b1Title": "Strukturierte Filter",
-        "b1Desc": "Kombiniere Suchbegriffe mit #Tag, @Gerät, /Typ und Favoriten — durchsuche sogar Links nach Seitentitel und Zusammenfassung.",
+        "b1Desc": "Kombiniere Suchbegriffe mit <badge>#Tag</badge>, <badge>@Gerät</badge>, <badge>/Typ</badge> und Favoriten — durchsuche sogar Links nach Seitentitel und Zusammenfassung.",
         "b2Title": "Auto-Tags & Link-Karten",
         "b2Desc": "Erkennt automatisch URLs, Farben, Semver-Versionen, UUIDs und IP-Adressen (auch mit eigenen Regex-Regeln) und erstellt reichhaltige Link-Vorschauen.",
         "b3Title": "Einfügen nach deiner Art",
@@ -220,8 +234,7 @@
           "selfhost": "Serverkosten",
           "manager": "30 $/Jahr"
         }
-      },
-      "footnote": "Basierend auf der Unic-Architektur und öffentlichen Dokumenten. Ungenauigkeit entdeckt? Erstelle ein Issue auf GitHub."
+      }
     },
     "howItWorks": {
       "eyebrow": "SCHNELLSTART",

@@ -40,30 +40,35 @@ export function SyncTransferShowcase() {
   const [mode, setMode] = useState<Mode>("paired");
 
   return (
-    <div className="flex h-full w-full flex-col justify-between gap-3.5 p-4 sm:p-5">
+    <div className="flex h-full w-full flex-1 flex-col">
       {/* Liquid Glass mode switcher */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] bg-black/[0.015] px-3.5 py-2 dark:border-white/[0.08] dark:bg-white/[0.02]">
         <GlassTabs
           aria-label="Sync mode"
+          className="max-sm:[&_button]:px-2"
           size="sm"
           value={mode}
           onValueChange={setMode}
           options={MODE_OPTIONS}
         />
-        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400">
+        <span className="hidden items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700 sm:inline-flex dark:text-emerald-400">
           <Lock className="size-3" />
           E2E
         </span>
       </div>
 
       {mode === "paired" ? (
-        <div className="flex flex-1 flex-col justify-between gap-3">
+        <div className="flex flex-1 flex-col justify-between">
           {/* Devices row */}
-          <div className="grid flex-1 grid-cols-3 gap-2.5">
+          <div className="grid flex-1 grid-cols-3 gap-2 p-3 sm:gap-2.5 sm:p-4">
             {DEVICES.map(({ name, role, payload, Icon, active }) => (
               <div
                 key={name}
-                className="flex flex-col justify-between rounded-[18px] border border-black/[0.07] bg-white/90 p-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.1)] backdrop-blur-md dark:border-white/[0.1] dark:bg-[#1c1c1e]/90"
+                className={
+                  active
+                    ? "flex flex-col justify-between rounded-[14px] bg-[#0071e3]/[0.07] p-2.5 sm:p-3 dark:bg-[#2997ff]/[0.12]"
+                    : "flex flex-col justify-between rounded-[14px] bg-black/[0.03] p-2.5 sm:p-3 dark:bg-white/[0.04]"
+                }
               >
                 <div className="flex items-center justify-between">
                   <span
@@ -98,8 +103,8 @@ export function SyncTransferShowcase() {
             ))}
           </div>
 
-          {/* Fingerprint verification bar */}
-          <div className="flex items-center justify-between rounded-[14px] border border-black/[0.07] bg-white/85 px-3.5 py-2 text-[11px] backdrop-blur-md dark:border-white/[0.1] dark:bg-[#1c1c1e]/85">
+          {/* Fingerprint verification footer */}
+          <div className="flex items-center justify-between border-t border-black/[0.06] bg-black/[0.02] px-4 py-2.5 text-[11px] dark:border-white/[0.08] dark:bg-white/[0.02]">
             <span className="font-mono text-[10.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
               Fingerprint · 9F4A C201 88E3
             </span>
@@ -110,22 +115,25 @@ export function SyncTransferShowcase() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3.5 rounded-[20px] border border-black/[0.07] bg-white/90 p-5 text-center shadow-[0_12px_32px_-12px_rgba(0,0,0,0.1)] backdrop-blur-xl dark:border-white/[0.1] dark:bg-[#1c1c1e]/90">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4 text-center sm:p-6">
           <div className="text-[11px] font-medium tracking-[0.04em] text-[#86868b] uppercase">
             No pairing · No device record
           </div>
           {/* 6-digit pickup code */}
-          <div className="flex items-center gap-2">
+          <div
+            className="grid w-full max-w-[280px] grid-cols-6 gap-1.5 sm:gap-2"
+            dir="ltr"
+          >
             {["4", "8", "2", "9", "1", "3"].map((digit, i) => (
               <span
                 key={i}
-                className="inline-flex size-9 items-center justify-center rounded-[12px] border border-black/[0.08] bg-[#f5f5f7] text-[18px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] sm:size-10 sm:text-[20px] dark:border-white/[0.12] dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:shadow-none"
+                className="inline-flex aspect-square items-center justify-center rounded-[12px] bg-black/[0.045] text-[18px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums sm:text-[20px] dark:bg-white/[0.08] dark:text-[#f5f5f7]"
               >
                 {digit}
               </span>
             ))}
           </div>
-          <div className="rounded-full border border-black/[0.07] bg-black/[0.03] px-3 py-1 font-mono text-[10.5px] text-[#6e6e73] dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#a1a1a6]">
+          <div className="rounded-full bg-black/[0.04] px-3.5 py-1 font-mono text-[10.5px] text-[#6e6e73] dark:bg-white/[0.06] dark:text-[#a1a1a6]">
             $ unic recv 482913 · try.uniclipboard.app
           </div>
         </div>

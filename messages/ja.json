@@ -66,10 +66,10 @@
       "starsFallback": "GitHub",
       "free": "Go ネイティブ · 非 Electron",
       "e2e": "E2E 暗号化 · ログイン不要",
-      "videoLabel": "unic — demo.mp4",
+      "videoLabel": "Unic — プロダクトフィルム",
       "videoPlay": "デモを再生",
       "videoPause": "一時停止",
-      "videoDuration": "00:60",
+      "videoDuration": "0:32",
       "videoSeek": "再生位置",
       "videoOpen": "デモを見る",
       "videoClose": "動画を閉じる",
@@ -84,19 +84,33 @@
         "fallbackPrefix": "米国以外の Apple Account の場合",
         "fallbackCta": "TestFlight を使う",
         "dismiss": "iOS アプリバナーを閉じる"
+      },
+      "videoFilm": {
+        "watch": "プロダクト動画を見る",
+        "replay": "もう一度再生",
+        "withSound": "1080p60 · 音声あり",
+        "mute": "ミュート",
+        "unmute": "ミュート解除",
+        "fullscreen": "フルスクリーン",
+        "exitFullscreen": "フルスクリーン終了",
+        "chaptersLabel": "チャプター",
+        "prevShot": "前のチャプター",
+        "nextShot": "次のチャプター",
+        "filmLangLabel": "動画の言語",
+        "playError": "再生ボタンを押して続行してください。"
       }
     },
     "features": {
       "eyebrow": "UNIC ワークスペース",
-      "title": "コピーしたすべてを——瞬時に検索、自動整理、自在に拡張、どこでも同期。",
+      "title": "コピーしたすべてを、すぐ手元に。",
       "moreEyebrow": "毎日の作業を快適に",
       "moreTitle": "OS 標準のように馴染む、細部へのこだわり。",
       "h1": {
         "eyebrow": "01 — クイックパネル＆スマートワークスペース",
         "title": "数か月前のコピーも、ミリ秒で呼び出す。",
-        "lede": "どのアプリからでも ⌘ ⌃ V（Windows / Linux は Ctrl Alt V）で数か月分の履歴を検索。#タグ、@デバイス、/種別 で絞り込み、そのままペーストできます。",
+        "lede": "どのアプリからでも ⌘ ⌃ V（Windows / Linux は Ctrl Alt V）で数か月分の履歴を検索。<badge>#タグ</badge>、<badge>@デバイス</badge>、<badge>/種別</badge> で絞り込み、そのままペーストできます。",
         "b1Title": "構造化フィルター",
-        "b1Desc": "キーワードに #タグ、@デバイス、/種別、お気に入りを組み合わせて検索。コピーしたリンクはページタイトルや要約からも探せます。",
+        "b1Desc": "キーワードに <badge>#タグ</badge>、<badge>@デバイス</badge>、<badge>/種別</badge>、お気に入りを組み合わせて検索。コピーしたリンクはページタイトルや要約からも探せます。",
         "b2Title": "自動タグ＆リンクカード",
         "b2Desc": "URL、カラーコード、セマンティックバージョン、UUID、IP アドレスを自動検出し（カスタム正規表現にも対応）、リッチなリンクプレビューを生成します。",
         "b3Title": "思い通りのペースト",
@@ -220,8 +234,7 @@
           "selfhost": "サーバー費用",
           "manager": "年額 $30"
         }
-      },
-      "footnote": "Unic の設計および公開ドキュメントに基づいています。誤りを見つけた場合は GitHub で Issue を作成してください。"
+      }
     },
     "howItWorks": {
       "eyebrow": "クイックスタート",

@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AndroidRelease } from "@/lib/mobile-releases";
 
 const DEFAULT_RELEASE_ORIGIN = "https://release.uniclipboard.app";
+export const RELEASES_CACHE_TAG = "changelog";
 export const DESKTOP_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/desktop/stable.json`;
 export const ANDROID_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/android/stable.json`;
 export const IOS_STABLE_FEED_URL = `${DEFAULT_RELEASE_ORIGIN}/v1/ios/stable.json`;
@@ -125,10 +126,14 @@ const androidArchitectures = [
   "universal",
 ];
 
-async function readReleaseJson<T>(url: string, schema: z.ZodType<T>) {
+async function readReleaseJson<T>(
+  url: string,
+  schema: z.ZodType<T>,
+  revalidateSeconds = 1800,
+) {
   try {
     const response = await fetch(url, {
-      next: { revalidate: 1800 },
+      next: { revalidate: revalidateSeconds, tags: [RELEASES_CACHE_TAG] },
       headers: { accept: "application/json" },
       signal: AbortSignal.timeout(5000),
     });
@@ -140,6 +145,15 @@ async function readReleaseJson<T>(url: string, schema: z.ZodType<T>) {
     console.warn(`[release-feed] ${url}:`, error);
     return null;
   }
+}
+
+export async function getDesktopStableVersion(): Promise<string | null> {
+  const feed = await readReleaseJson(
+    getDesktopStableFeedUrl(),
+    desktopFeedSchema,
+    3600,
+  );
+  return feed?.version ?? null;
 }
 
 export async function getDesktopDownloadRelease() {

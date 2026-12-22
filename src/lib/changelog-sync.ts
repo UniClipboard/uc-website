@@ -20,9 +20,10 @@ import {
   getDesktopStableFeedUrl,
   getIosStableFeedUrl,
   iosFeedSchema,
+  RELEASES_CACHE_TAG,
 } from "./release-feed/flarerelease-downloads";
 
-export const RELEASES_CACHE_TAG = "changelog";
+export { RELEASES_CACHE_TAG };
 
 const desktopStableFeedSchema = desktopFeedSchema.extend({
   channel: z.literal("stable"),

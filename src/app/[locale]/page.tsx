@@ -14,29 +14,11 @@ import { WhyUnicSection } from "@/components/landing/WhyUnicSection";
 import { localePathPrefix, metaFor } from "@/i18n/locale-meta";
 import { fetchGitHubStars } from "@/lib/github-stars";
 import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
-import {
-  FALLBACK_RELEASE_URL,
-  fetchStableRelease,
-} from "@/lib/release-feed/fetch-stable-release";
-import {
-  normalizeStableRelease,
-  type StableReleaseViewModel,
-} from "@/lib/release-feed/normalize-release";
+import { getDesktopStableVersion } from "@/lib/release-feed/flarerelease-downloads";
 import { siteConfig } from "@/lib/site-config";
 
 // Prerender as ISR (regenerate at most hourly) instead of rendering per request.
 export const revalidate = 3600;
-
-const buildDegradedFallback = (): StableReleaseViewModel => ({
-  status: "degraded",
-  version: null,
-  publishedAt: null,
-  notes: ["notes unavailable"],
-  downloads: [],
-  fallbackReleaseUrl: FALLBACK_RELEASE_URL,
-  blockedPlatforms: [],
-  degradedReason: "network-error",
-});
 
 type LandingPageProps = {
   params: Promise<{ locale: string }>;
@@ -45,18 +27,13 @@ type LandingPageProps = {
 const LandingPage = async ({ params }: LandingPageProps) => {
   const { locale } = await params;
 
-  let stableRelease = buildDegradedFallback();
-
-  try {
-    stableRelease = normalizeStableRelease(await fetchStableRelease());
-  } catch {
-    stableRelease = buildDegradedFallback();
-  }
-
-  const starsResult = await fetchGitHubStars();
+  const [latestVersion, starsResult] = await Promise.all([
+    getDesktopStableVersion().catch(() => null),
+    fetchGitHubStars(),
+  ]);
   const stars = starsResult.stars;
 
-  const versionForSchema = stableRelease.version ?? undefined;
+  const versionForSchema = latestVersion ?? undefined;
 
   const tFaq = await getTranslations({
     locale,
@@ -181,7 +158,7 @@ const LandingPage = async ({ params }: LandingPageProps) => {
         <QuickStartSection />
         <ComparisonSection />
         <FaqSection />
-        <FinalDownloadCta release={stableRelease} />
+        <FinalDownloadCta version={latestVersion} />
       </main>
       <Footer />
       <IosAppBanner

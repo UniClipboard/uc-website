@@ -1,22 +1,19 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import type { StableReleaseViewModel } from "@/lib/release-feed/normalize-release";
-
 import { BrandLogo } from "./BrandLogo";
 import { GlassLinkButton } from "./GlassLinkButton";
 
 type FinalDownloadCtaProps = {
-  release: StableReleaseViewModel;
+  version: string | null;
 };
 
-export async function FinalDownloadCta({ release }: FinalDownloadCtaProps) {
+export async function FinalDownloadCta({ version }: FinalDownloadCtaProps) {
   const t = await getTranslations("landing.finalCta");
 
-  const versionLine =
-    release.status === "ok" && release.version
-      ? `${t("versionPrefix")} v${release.version} · ${t("platformsLine")}`
-      : t("platformsLine");
+  const versionLine = version
+    ? `${t("versionPrefix")} v${version} · ${t("platformsLine")}`
+    : t("platformsLine");
 
   return (
     <section

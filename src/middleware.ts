@@ -134,6 +134,15 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   }
   const res = intlMiddleware(req);
   if (req.method === "GET" || req.method === "HEAD") {
+    // /en canonicalizes to /. next-intl can omit the cookie when the header
+    // matches English, even if the browser exposes a different language list.
+    if (path === `/${routing.defaultLocale}` && res.status === 307) {
+      res.cookies.set("NEXT_LOCALE", routing.defaultLocale, {
+        path: "/",
+        sameSite: "lax",
+      });
+      res.headers.set("cache-control", "private, no-store");
+    }
     return applyPublicCdnCache(res);
   }
   return res;

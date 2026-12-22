@@ -1,10 +1,10 @@
-import { ArrowUpRight, Plus, Sparkles, Users } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Plus, Sparkles, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { AnimateIn } from "@/components/landing/AnimateIn";
 import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
 import { Monogram } from "@/components/landing/Monogram";
-import { type Sponsor, sponsorPrimaryChannel } from "@/lib/sponsors";
+import { type Sponsor, sponsorPrimaryCtaTarget } from "@/lib/sponsors";
 import { getPublicSponsors } from "@/lib/sponsors-store";
 
 /**
@@ -109,12 +109,19 @@ function Nameplate({
 }
 
 /** Dashed "you could be next" pill floated along with the sponsors. */
-function JoinPlate({ href, label }: { href: string; label: string }) {
+function JoinPlate({
+  href,
+  external,
+  label,
+}: {
+  href: string;
+  external: boolean;
+  label: string;
+}) {
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="flex flex-none items-center gap-2.5 rounded-full border border-dashed border-[var(--bento-border-hover)] bg-[var(--bento-tile-muted)]/60 py-2 ps-2.5 pe-5 text-[#6e6e73] transition-colors hover:border-[#0071e3]/50 hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:border-[#2997ff]/50 dark:hover:text-[#f5f5f7]"
     >
       <span className="inline-flex size-9 flex-none items-center justify-center rounded-full bg-[var(--bento-tile)] text-[#0071e3] shadow-xs dark:text-[#2997ff]">
@@ -181,7 +188,7 @@ function MarqueeRow({
 export async function SponsorWall() {
   const t = await getTranslations("landing.sponsor.wall");
   const sponsors = await getPublicSponsors();
-  const primary = sponsorPrimaryChannel(await getLocale());
+  const primary = sponsorPrimaryCtaTarget(await getLocale());
   const sinceLabel = t("sinceLabel");
   const isEmpty = sponsors.length === 0;
 
@@ -260,10 +267,16 @@ export async function SponsorWall() {
                       <div className="mt-7">
                         <GlassLinkButton
                           href={primary.href}
-                          external
+                          external={primary.external}
                           material="tinted"
                           size="md"
-                          icon={<ArrowUpRight className="size-4" />}
+                          icon={
+                            primary.external ? (
+                              <ArrowUpRight className="size-4" />
+                            ) : (
+                              <ArrowUp className="size-4" />
+                            )
+                          }
                           iconPosition="end"
                           className="bg-[#0071e3] text-white"
                         >
@@ -309,6 +322,7 @@ export async function SponsorWall() {
                       {isLast && primary && (
                         <JoinPlate
                           href={primary.href}
+                          external={primary.external}
                           label={t("becomeTitle")}
                         />
                       )}

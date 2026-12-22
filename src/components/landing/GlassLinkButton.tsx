@@ -37,6 +37,14 @@ export function GlassLinkButton({
     );
   }
 
+  if (href.startsWith("#")) {
+    return (
+      <GlassButton asChild {...glassProps}>
+        <a href={href}>{children}</a>
+      </GlassButton>
+    );
+  }
+
   return (
     <GlassButton asChild {...glassProps}>
       <Link href={href} prefetch={prefetch}>

@@ -5,9 +5,9 @@ import { Check, ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { lazy, Suspense, useEffect, useState } from "react";
 
-import { localeMeta } from "@/i18n/locale-meta";
+import { isLocale, localeMeta, localePathPrefix } from "@/i18n/locale-meta";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { type Locale, routing } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { isArticleLocale } from "@/lib/article-content";
 
 export const items = routing.locales.map((code) => ({
@@ -15,6 +15,43 @@ export const items = routing.locales.map((code) => ({
   ...localeMeta[code],
 }));
 export type LocaleItem = (typeof items)[number];
+
+function browserLocales() {
+  const languages = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  return languages.flatMap((language) => {
+    const tag = language.toLowerCase();
+    const base = tag.split("-")[0];
+    const alias = /^zh-(tw|hk|mo|hant)(-|$)/.test(tag)
+      ? "zh-TW"
+      : base === "pt"
+        ? "pt-BR"
+        : base;
+    const match =
+      items.find(
+        (item) =>
+          item.inLanguage.toLowerCase() === tag ||
+          item.code.toLowerCase() === tag,
+      ) ?? items.find((item) => item.code === alias);
+    return match ? [match.code] : [];
+  });
+}
+
+// Keep the shared, static home response independent of the visitor. Only the
+// unprefixed home may detect a locale, and detection never writes a preference.
+export function HomeLocaleRedirect() {
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    if (pathname !== "/") return;
+    const saved = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/)?.[1];
+    const locale = saved && isLocale(saved) ? saved : browserLocales()[0];
+    if (locale && locale !== routing.defaultLocale) {
+      window.location.replace(`${localePathPrefix(locale)}${search}${hash}`);
+    }
+  }, []);
+  return null;
+}
 
 /** Current locale, browser-recommended locales, and a navigate-to-locale action. */
 export function useLocaleSwitch() {
@@ -25,43 +62,27 @@ export function useLocaleSwitch() {
   const current = items.find((item) => item.code === locale) ?? items[0];
 
   useEffect(() => {
-    setRecommended(
-      navigator.languages.flatMap((language) => {
-        const tag = language.toLowerCase();
-        const alias = /^zh-(tw|hk|mo|hant)(-|$)/.test(tag)
-          ? "zh-TW"
-          : tag.startsWith("zh")
-            ? "zh"
-            : tag.startsWith("pt")
-              ? "pt-BR"
-              : tag.split("-")[0];
-        const match =
-          items.find(
-            (item) =>
-              item.inLanguage.toLowerCase() === tag ||
-              item.code.toLowerCase() === tag,
-          ) ?? items.find((item) => item.code === alias);
-        return match ? [match.code] : [];
-      }),
-    );
+    setRecommended(browserLocales());
   }, []);
 
   const articleDetail = /^\/(blog|compare|use-cases)\/.+/.test(pathname);
 
   const switchTo = (item: LocaleItem | null) => {
     if (!item || item.code === locale) return;
+    const { search, hash } = window.location;
+    // The client router drops the fragment on next-intl's /en -> / redirect.
+    // A browser navigation inherits it and keeps next-intl's locale cookie.
+    if (pathname === "/" && item.code === routing.defaultLocale && hash) {
+      window.location.replace(`/${item.code}${search}${hash}`);
+      return;
+    }
     // Detail translations only exist in the content locales. Keep users in
     // the same section and show its availability notice instead of a 404.
     const target =
       articleDetail && !isArticleLocale(item.code)
         ? `/${pathname.split("/")[1]}`
         : pathname;
-    router.replace(
-      `${target}${window.location.search}${window.location.hash}`,
-      {
-        locale: item.code as Locale,
-      },
-    );
+    router.replace(`${target}${search}${hash}`, { locale: item.code });
   };
 
   return { locale, current, recommended, articleDetail, switchTo };

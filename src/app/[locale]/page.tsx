@@ -6,6 +6,7 @@ import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { FinalDownloadCta } from "@/components/landing/FinalDownloadCta";
 import { Footer } from "@/components/landing/Footer";
 import { HeroSection } from "@/components/landing/HeroSection";
+import { HomeLocaleRedirect } from "@/components/landing/LangSwitcher";
 import { IosAppBanner } from "@/components/landing/mobile/IosAppBanner";
 import { Navigation } from "@/components/landing/Navigation";
 import { QuickStartSection } from "@/components/landing/QuickStartSection";
@@ -171,6 +172,7 @@ const LandingPage = async ({ params }: LandingPageProps) => {
 
   return (
     <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
+      <HomeLocaleRedirect />
       <Navigation />
       <main className="landing-home">
         <HeroSection stars={stars} />

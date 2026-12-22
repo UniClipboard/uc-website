@@ -361,7 +361,7 @@
     "sponsor": {
       "seoTitle": "赞助 UniClipboard",
       "seoDescription": "UniClipboard 是一款免费、开源、跨设备的剪贴板工具。如果它帮到了你，你的赞助会让它走得更远。",
-      "seoKeywords": "UniClipboard 赞助,支持开源,赞助开发者,爱发电,开源捐赠",
+      "seoKeywords": "UniClipboard 赞助,支持开源,赞助开发者,微信赞赏,支付宝赞助,爱发电,开源捐赠",
       "ogAlt": "赞助 UniClipboard",
       "hero": {
         "eyebrow": "支持这个项目",
@@ -422,13 +422,13 @@
       "cta": {
         "title": "让它继续走下去",
         "subtitle": "如果 UniClipboard 帮你省下了时间，一点点支持，就能让它走得更远。每一份，我都记得。",
-        "primary": "去赞助",
+        "primary": "扫码赞助",
         "secondary": "在 GitHub 上 Star",
-        "note": "赞助为自愿 · 随时可取消",
+        "note": "自愿赞助 · 微信 / 支付宝零抽成，亦支持爱发电",
         "claimNoteBefore": "已赞助？发邮件到",
         "claimNoteAfter": "领取赞助墙填写链接。",
         "claimMailSubject": "领取 UniClipboard 赞助墙填写链接",
-        "claimMailBody": "你好，我已经赞助 UniClipboard，想领取赞助墙资料填写链接。\n\n赞助平台：\n赞助昵称 / 订单信息：\n\n谢谢！"
+        "claimMailBody": "你好，我已经赞助 UniClipboard，想领取赞助墙资料填写链接。\n\n赞助方式（微信 / 支付宝 / 爱发电）：\n赞助昵称 / 付款备注或订单信息：\n\n谢谢！"
       }
     },
     "why": {

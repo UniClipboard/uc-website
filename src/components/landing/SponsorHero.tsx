@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Heart, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Heart, Sparkles } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
@@ -7,7 +7,7 @@ import {
   GITHUB_REPO_URL,
   nextSponsorMilestone,
   SPONSOR_MILESTONE_MIN,
-  sponsorPrimaryChannel,
+  sponsorPrimaryCtaTarget,
 } from "@/lib/sponsors";
 import { getPublicSponsors } from "@/lib/sponsors-store";
 
@@ -15,7 +15,7 @@ export async function SponsorHero() {
   const t = await getTranslations("landing.sponsor.hero");
   const sponsors = await getPublicSponsors();
   const locale = await getLocale();
-  const primary = sponsorPrimaryChannel(locale);
+  const primary = sponsorPrimaryCtaTarget(locale);
   const count = sponsors.length;
   const preview = sponsors.slice(0, 6);
 
@@ -126,7 +126,7 @@ export async function SponsorHero() {
               {primary && (
                 <GlassLinkButton
                   href={primary.href}
-                  external
+                  external={primary.external}
                   material="tinted"
                   size="lg"
                   icon={<Heart className="size-4" strokeWidth={2} />}
@@ -135,7 +135,11 @@ export async function SponsorHero() {
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <span>{t("primaryCta")}</span>
-                    <ArrowUpRight className="size-4" aria-hidden />
+                    {primary.external ? (
+                      <ArrowUpRight className="size-4" aria-hidden />
+                    ) : (
+                      <ArrowDown className="size-4" aria-hidden />
+                    )}
                   </span>
                 </GlassLinkButton>
               )}

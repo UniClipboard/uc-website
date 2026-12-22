@@ -59,10 +59,74 @@ export const sponsorChannels = (locale: string): SponsorChannel[] =>
   locale === "zh" ? [AFDIAN_CHANNEL] : [KOFI_CHANNEL];
 
 export const GITHUB_REPO_URL = "https://github.com/UniClipboard/UniClipboard";
+export const SPONSOR_CONTACT_EMAIL = "mkdir700@gmail.com";
+export const SPONSOR_PAY_ANCHOR = "#sponsor-pay";
 
 export const sponsorPrimaryChannel = (
   locale: string,
 ): SponsorChannel | undefined => sponsorChannels(locale)[0];
+
+/**
+ * Direct QR code sponsorship (WeChat Pay & Alipay) is shown on the Simplified
+ * Chinese (`/zh/sponsor`) page as the zero-commission primary payment option,
+ * with Afdian preserved as a secondary channel.
+ */
+export const hasDirectQrSponsor = (locale: string): boolean => locale === "zh";
+
+export type DirectQrPaymentId = "wechat" | "alipay";
+
+export type DirectQrPaymentMethod = {
+  id: DirectQrPaymentId;
+  /** Path under `public/` — replace the PNG file directly to go live. */
+  qrSrc: string;
+  /** Suggested filename when a mobile visitor taps "Save QR code". */
+  downloadFilename: string;
+  /** Official brand accent hex used for subtle card atmosphere & controls. */
+  brandColor: string;
+  /**
+   * Flip to `false` once you replace `public/sponsor/{wechat,alipay}-qr.png`
+   * with your real payment QR images.
+   */
+  isPlaceholder: boolean;
+};
+
+export const SPONSOR_DIRECT_QR_METHODS: readonly DirectQrPaymentMethod[] = [
+  {
+    id: "wechat",
+    qrSrc: "/sponsor/wechat-qr.png",
+    downloadFilename: "uniclipboard-wechat-pay.png",
+    brandColor: "#07C160",
+    isPlaceholder: false,
+  },
+  {
+    id: "alipay",
+    qrSrc: "/sponsor/alipay-qr.png",
+    downloadFilename: "uniclipboard-alipay.png",
+    brandColor: "#1677FF",
+    isPlaceholder: false,
+  },
+] as const;
+
+export type SponsorPrimaryCtaTarget = {
+  href: string;
+  external: boolean;
+};
+
+/**
+ * Resolves where "Become a sponsor" / "You could be next" actions point:
+ * on `zh`, smoothly scrolls to the on-page WeChat/Alipay QR stage; on other
+ * locales, opens the external primary channel (Ko-fi).
+ */
+export const sponsorPrimaryCtaTarget = (
+  locale: string,
+): SponsorPrimaryCtaTarget | undefined => {
+  if (hasDirectQrSponsor(locale)) {
+    return { href: SPONSOR_PAY_ANCHOR, external: false };
+  }
+  const channel = sponsorPrimaryChannel(locale);
+  if (!channel) return undefined;
+  return { href: channel.href, external: true };
+};
 
 /**
  * Sponsor count at/above which the hero shows a milestone progress bar. Below

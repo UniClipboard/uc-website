@@ -1,15 +1,23 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, QrCode } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { AnimateIn } from "@/components/landing/AnimateIn";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
-import { GITHUB_REPO_URL, sponsorChannels } from "@/lib/sponsors";
+import {
+  GITHUB_REPO_URL,
+  hasDirectQrSponsor,
+  SPONSOR_CONTACT_EMAIL,
+  SPONSOR_PAY_ANCHOR,
+  sponsorChannels,
+} from "@/lib/sponsors";
 
 export async function SponsorCta() {
   const t = await getTranslations("landing.sponsor.cta");
-  const channels = sponsorChannels(await getLocale());
-  const sponsorMailHref = `mailto:mkdir700@gmail.com?subject=${encodeURIComponent(
+  const locale = await getLocale();
+  const hasQr = hasDirectQrSponsor(locale);
+  const channels = sponsorChannels(locale);
+  const sponsorMailHref = `mailto:${SPONSOR_CONTACT_EMAIL}?subject=${encodeURIComponent(
     t("claimMailSubject"),
   )}&body=${encodeURIComponent(t("claimMailBody"))}`;
 
@@ -79,35 +87,68 @@ export async function SponsorCta() {
 
               <AnimateIn delay={0.18} duration={0.55}>
                 <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-                  {channels.map((channel, i) =>
-                    i === 0 ? (
+                  {hasQr ? (
+                    <>
                       <GlassLinkButton
-                        key={channel.id}
-                        href={channel.href}
-                        external
+                        href={SPONSOR_PAY_ANCHOR}
                         material="tinted"
                         size="lg"
-                        icon={<ArrowUpRight className="size-4" />}
-                        iconPosition="end"
+                        icon={<QrCode className="size-4" strokeWidth={2} />}
+                        iconPosition="start"
                         className="w-full justify-center bg-[#0071e3] text-white sm:w-auto"
                       >
-                        {t("primary")}
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>{t("primary")}</span>
+                          <ArrowUp className="size-4" aria-hidden />
+                        </span>
                       </GlassLinkButton>
-                    ) : (
-                      <GlassLinkButton
-                        key={channel.id}
-                        href={channel.href}
-                        external
-                        material="clear"
-                        size="lg"
-                        tint={0.14}
-                        icon={<ArrowUpRight className="size-4" />}
-                        iconPosition="end"
-                        className="w-full justify-center text-white sm:w-auto"
-                      >
-                        {channel.label}
-                      </GlassLinkButton>
-                    ),
+                      {channels.map((channel) => (
+                        <GlassLinkButton
+                          key={channel.id}
+                          href={channel.href}
+                          external
+                          material="clear"
+                          size="lg"
+                          tint={0.14}
+                          icon={<ArrowUpRight className="size-4" />}
+                          iconPosition="end"
+                          className="w-full justify-center text-white sm:w-auto"
+                        >
+                          {channel.label}
+                        </GlassLinkButton>
+                      ))}
+                    </>
+                  ) : (
+                    channels.map((channel, i) =>
+                      i === 0 ? (
+                        <GlassLinkButton
+                          key={channel.id}
+                          href={channel.href}
+                          external
+                          material="tinted"
+                          size="lg"
+                          icon={<ArrowUpRight className="size-4" />}
+                          iconPosition="end"
+                          className="w-full justify-center bg-[#0071e3] text-white sm:w-auto"
+                        >
+                          {t("primary")}
+                        </GlassLinkButton>
+                      ) : (
+                        <GlassLinkButton
+                          key={channel.id}
+                          href={channel.href}
+                          external
+                          material="clear"
+                          size="lg"
+                          tint={0.14}
+                          icon={<ArrowUpRight className="size-4" />}
+                          iconPosition="end"
+                          className="w-full justify-center text-white sm:w-auto"
+                        >
+                          {channel.label}
+                        </GlassLinkButton>
+                      ),
+                    )
                   )}
                   <GlassLinkButton
                     href={GITHUB_REPO_URL}

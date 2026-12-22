@@ -6,6 +6,7 @@ import { Navigation } from "@/components/landing/Navigation";
 import { SponsorBenefits } from "@/components/landing/SponsorBenefits";
 import { SponsorCta } from "@/components/landing/SponsorCta";
 import { SponsorHero } from "@/components/landing/SponsorHero";
+import { SponsorQrPay } from "@/components/landing/SponsorQrPay";
 import { SponsorWall } from "@/components/landing/SponsorWall";
 import {
   localeAlternates,
@@ -92,6 +93,7 @@ export default async function SponsorPage({ params }: LocaleParam) {
       <Navigation />
       <main>
         <SponsorHero />
+        <SponsorQrPay />
         <SponsorBenefits />
         <SponsorWall />
         <SponsorCta />

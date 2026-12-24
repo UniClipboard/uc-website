@@ -14,12 +14,12 @@ import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
 import { Navigation } from "@/components/landing/Navigation";
 import { getAllReleases, type ReleaseRecord } from "@/db/releases";
 import { type ReleaseProduct } from "@/db/schema";
+import { Link } from "@/i18n/intent-link";
 import {
   localeAlternates,
   localePathPrefix,
   metaFor,
 } from "@/i18n/locale-meta";
-import { Link } from "@/i18n/navigation";
 import { summarizeNotes } from "@/lib/changelog-parser";
 import { renderChangelogMarkdown } from "@/lib/changelog-render";
 import { siteConfig } from "@/lib/site-config";

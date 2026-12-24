@@ -3,7 +3,14 @@
 import { Check, Copy, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { localePathPrefix } from "@/i18n/locale-meta";
 import {
@@ -38,7 +45,6 @@ import { loadTailcat, TailcatLoadError } from "@/lib/web-transfer/tailcat";
 
 import { ComposeCard } from "./ComposeCard";
 import { formatBytes, Heading, ProgressBar, ProgressRing } from "./parts";
-import { QrCode } from "./QrCode";
 import {
   type CopyStatus,
   copyToClipboard,
@@ -50,6 +56,10 @@ import {
   type EntryError,
   SenderCode,
 } from "./ShortCode";
+
+const QrCode = lazy(() =>
+  import("./QrCode").then((module) => ({ default: module.QrCode })),
+);
 
 type ErrorCode =
   | TransferErrorCode
@@ -686,7 +696,9 @@ export function TryTransfer({
         <div className="try-column">
           <Heading text={t("ready.title")} />
           <div className="try-card try-card--pad try-share">
-            <QrCode value={view.link} label={t("ready.qrLabel")} />
+            <Suspense fallback={<div className="try-qr" aria-hidden />}>
+              <QrCode value={view.link} label={t("ready.qrLabel")} />
+            </Suspense>
             <div className="try-share-side">
               {codeSlot ? (
                 <SenderCode

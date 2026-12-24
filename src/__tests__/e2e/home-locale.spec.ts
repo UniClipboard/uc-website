@@ -99,6 +99,15 @@ test("use the first supported browser language and keep the query and fragment",
 test.describe("a Chinese browser", () => {
   test.use({ locale: "zh-CN" });
 
+  test("redirects before hydration without losing URL state", async ({
+    page,
+  }) => {
+    await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
+    await page.goto("/" + suffix, { waitUntil: "commit" });
+    await expectNavigation(page).toHaveURL("/zh" + suffix);
+    await expect(page.locator("main h1")).toBeVisible();
+  });
+
   test("fall back to the primary language when the language list is empty", async ({
     page,
   }) => {

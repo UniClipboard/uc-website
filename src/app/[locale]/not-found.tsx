@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { Footer } from "@/components/landing/Footer";
-import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
 import { Navigation } from "@/components/landing/Navigation";
+import { Link } from "@/i18n/intent-link";
 
 export default async function NotFound() {
   const t = await getTranslations("errors");
@@ -62,27 +62,20 @@ export default async function NotFound() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <GlassLinkButton
+              <Link
                 href="/"
-                material="tinted"
-                size="lg"
-                icon={<ArrowLeft className="size-4" />}
-                iconPosition="start"
-                className="bg-[#0071e3] text-white"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#0077ed]"
               >
+                <ArrowLeft className="size-4" aria-hidden />
                 {t("home")}
-              </GlassLinkButton>
-              <GlassLinkButton
+              </Link>
+              <Link
                 href="/download"
-                material="clear"
-                size="lg"
-                tint={0.14}
-                icon={<Download className="size-4" />}
-                iconPosition="start"
-                className="text-white"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15"
               >
+                <Download className="size-4" aria-hidden />
                 {tNav("download")}
-              </GlassLinkButton>
+              </Link>
             </div>
           </div>
         </div>

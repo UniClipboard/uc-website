@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
-import { GlassTabs } from "@/components/liquid-glass";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import type {
   DirectQrPaymentId,
   DirectQrPaymentMethod,

@@ -1,33 +1,63 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
-
-const defaultTransition = {
-  duration: 0.7,
-  ease: [0.25, 0.1, 0.25, 1] as const, // Apple-style cubic-bezier
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const fadeIn: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-const scaleUp: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1 },
-};
+import { type ReactNode, useCallback } from "react";
 
 const variantMap = {
-  "fade-up": fadeUp,
-  "fade-in": fadeIn,
-  "scale-up": scaleUp,
+  "fade-up": "translateY(28px)",
+  "fade-in": "none",
+  "scale-up": "scale(0.96)",
 } as const;
+
+function useEntrance(
+  transform: string,
+  delay: number,
+  duration: number,
+  stagger?: number,
+) {
+  return useCallback(
+    (element: HTMLElement | null) => {
+      if (
+        !element?.animate ||
+        !window.IntersectionObserver ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      let wasOffscreen = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+          wasOffscreen = true;
+          return;
+        }
+        observer.disconnect();
+        if (!wasOffscreen) return;
+
+        const targets =
+          stagger === undefined
+            ? [element]
+            : element.querySelectorAll("[data-stagger-child]");
+        targets.forEach((target, index) => {
+          target.animate(
+            [
+              { opacity: 0, transform },
+              { opacity: 1, transform: "none" },
+            ],
+            {
+              duration: duration * 1000,
+              delay: (delay + index * (stagger ?? 0)) * 1000,
+              easing: "ease",
+              fill: "backwards",
+            },
+          );
+        });
+      });
+      observer.observe(element);
+      return () => observer.disconnect();
+    },
+    [delay, duration, stagger, transform],
+  );
+}
 
 type AnimateInProps = {
   children: ReactNode;
@@ -42,25 +72,14 @@ export function AnimateIn({
   children,
   variant = "fade-up",
   delay = 0,
-  duration,
+  duration = 0.7,
   className,
-  as = "div",
+  as: Component = "div",
 }: AnimateInProps) {
-  const Component = motion.create(as);
+  const ref = useEntrance(variantMap[variant], delay, duration);
 
   return (
-    <Component
-      variants={variantMap[variant]}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        ...defaultTransition,
-        delay,
-        ...(duration ? { duration } : {}),
-      }}
-      className={className}
-    >
+    <Component ref={ref} className={className}>
       {children}
     </Component>
   );
@@ -74,41 +93,17 @@ type StaggerProps = {
   as?: "div" | "section" | "ul";
 };
 
-const staggerContainer: Variants = {
-  hidden: {},
-  visible: (stagger: number) => ({
-    transition: { staggerChildren: stagger },
-  }),
-};
-
-const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: defaultTransition,
-  },
-};
-
 export function StaggerIn({
   children,
   stagger = 0.1,
   delay = 0,
   className,
-  as = "div",
+  as: Component = "div",
 }: StaggerProps) {
-  const Component = motion.create(as);
+  const ref = useEntrance("translateY(20px)", delay, 0.7, stagger);
 
   return (
-    <Component
-      variants={staggerContainer}
-      custom={stagger}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ delay }}
-      className={className}
-    >
+    <Component ref={ref} className={className}>
       {children}
     </Component>
   );
@@ -122,8 +117,8 @@ export function StaggerChild({
   className?: string;
 }) {
   return (
-    <motion.div variants={staggerChild} className={className}>
+    <div data-stagger-child="" className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

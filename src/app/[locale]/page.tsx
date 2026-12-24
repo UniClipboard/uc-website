@@ -11,9 +11,16 @@ import { IosAppBanner } from "@/components/landing/mobile/IosAppBanner";
 import { Navigation } from "@/components/landing/Navigation";
 import { QuickStartSection } from "@/components/landing/QuickStartSection";
 import { WhyUnicSection } from "@/components/landing/WhyUnicSection";
+import { browserLocaleMap } from "@/i18n/browser-locales";
 import { localePathPrefix, metaFor } from "@/i18n/locale-meta";
+import { routing } from "@/i18n/routing";
 import { fetchGitHubStars } from "@/lib/github-stars";
-import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
+import {
+  getAndroidPrimaryDownloadUrl,
+  getAndroidRelease,
+  IOS_APP_STORE_URL,
+  IOS_TESTFLIGHT_URL,
+} from "@/lib/mobile-releases";
 import { getDesktopStableVersion } from "@/lib/release-feed/flarerelease-downloads";
 import { siteConfig } from "@/lib/site-config";
 
@@ -24,30 +31,46 @@ type LandingPageProps = {
   params: Promise<{ locale: string }>;
 };
 
+const homeRedirectScript = String.raw`(() => {
+  if (location.pathname !== "/") return;
+  const saved = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/)?.[1];
+  let locale = ${JSON.stringify(routing.locales)}.includes(saved) ? saved : null;
+  if (!locale) {
+    const aliases = new Map(${JSON.stringify([...browserLocaleMap])});
+    for (const language of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+      const tag = language.toLowerCase();
+      locale = aliases.get(tag) || aliases.get(tag.split("-", 2).join("-")) || aliases.get(tag.split("-")[0]);
+      if (locale) break;
+    }
+  }
+  if (locale && locale !== ${JSON.stringify(routing.defaultLocale)}) {
+    location.replace("/" + locale + location.search + location.hash);
+  }
+})();`;
+
 const LandingPage = async ({ params }: LandingPageProps) => {
   const { locale } = await params;
 
-  const [latestVersion, starsResult] = await Promise.all([
+  const [
+    latestVersion,
+    starsResult,
+    androidRelease,
+    tFaq,
+    tHow,
+    tIosBanner,
+    tSeo,
+  ] = await Promise.all([
     getDesktopStableVersion().catch(() => null),
     fetchGitHubStars(),
+    getAndroidRelease(),
+    getTranslations({ locale, namespace: "landing.faq" }),
+    getTranslations({ locale, namespace: "landing.howItWorks" }),
+    getTranslations({ locale, namespace: "landing.hero.iosBanner" }),
+    getTranslations({ locale, namespace: "seo" }),
   ]);
   const stars = starsResult.stars;
 
   const versionForSchema = latestVersion ?? undefined;
-
-  const tFaq = await getTranslations({
-    locale,
-    namespace: "landing.faq",
-  });
-  const tHow = await getTranslations({
-    locale,
-    namespace: "landing.howItWorks",
-  });
-  const tIosBanner = await getTranslations({
-    locale,
-    namespace: "landing.hero.iosBanner",
-  });
-  const tSeo = await getTranslations({ locale, namespace: "seo" });
 
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const pageUrl = `${baseUrl}${localePathPrefix(locale) || "/"}`;
@@ -149,10 +172,18 @@ const LandingPage = async ({ params }: LandingPageProps) => {
 
   return (
     <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
-      <HomeLocaleRedirect />
+      {locale === routing.defaultLocale && (
+        <>
+          <script dangerouslySetInnerHTML={{ __html: homeRedirectScript }} />
+          <HomeLocaleRedirect />
+        </>
+      )}
       <Navigation />
       <main className="landing-home">
-        <HeroSection stars={stars} />
+        <HeroSection
+          stars={stars}
+          androidUrl={getAndroidPrimaryDownloadUrl(androidRelease)}
+        />
         <WhyUnicSection />
         <FeaturesSection />
         <QuickStartSection />

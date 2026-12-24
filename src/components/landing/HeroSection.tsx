@@ -2,11 +2,7 @@ import { Github, Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
-import {
-  getAndroidPrimaryDownloadUrl,
-  getAndroidRelease,
-  IOS_APP_STORE_URL,
-} from "@/lib/mobile-releases";
+import { IOS_APP_STORE_URL } from "@/lib/mobile-releases";
 
 import { defaultHeroFilmLang } from "./hero-film-config";
 import { HeroDownloadCta } from "./HeroDownloadCta";
@@ -22,13 +18,20 @@ const platforms = [
   ["cli", "CLI"],
 ] as const;
 
-export async function HeroSection({ stars }: { stars: number | null }) {
-  const locale = await getLocale();
-  const t = await getTranslations("landing.hero");
-  const tFilm = await getTranslations("landing.hero.videoFilm");
-  const tDl = await getTranslations("landing.download");
-  const tOg = await getTranslations("og.home");
-  const androidRelease = await getAndroidRelease();
+export async function HeroSection({
+  stars,
+  androidUrl,
+}: {
+  stars: number | null;
+  androidUrl: string;
+}) {
+  const [locale, t, tFilm, tDl, tOg] = await Promise.all([
+    getLocale(),
+    getTranslations("landing.hero"),
+    getTranslations("landing.hero.videoFilm"),
+    getTranslations("landing.download"),
+    getTranslations("og.home"),
+  ]);
 
   const defaultFilmLang = defaultHeroFilmLang(locale);
   const isCjk =
@@ -104,7 +107,7 @@ export async function HeroSection({ stars }: { stars: number | null }) {
                 iosLabel={t("mobileBadgeIOS")}
                 iosHref={IOS_APP_STORE_URL}
                 androidLabel={t("mobileBadgeAndroid")}
-                androidUrl={getAndroidPrimaryDownloadUrl(androidRelease)}
+                androidUrl={androidUrl}
               />
             </div>
 

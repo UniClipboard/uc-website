@@ -452,7 +452,7 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
             priority
             fetchPriority="high"
             quality={92}
-            sizes="(min-width: 1200px) 1104px, (min-width: 768px) 92vw, 100vw"
+            sizes="(min-width: 1168px) 1022px, (min-width: 1024px) calc(100vw - 146px), (min-width: 768px) calc(100vw - 114px), (min-width: 640px) calc(100vw - 66px), calc(100vw - 62px)"
             className={`object-cover transition-opacity duration-300 ${
               started && hasFrame ? "opacity-0" : "opacity-100"
             }`}
@@ -465,7 +465,6 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
             playsInline
             muted={muted}
             preload="none"
-            poster={edition.poster}
             aria-label={labels.videoLabel}
             onClick={togglePlayPause}
             onDoubleClick={toggleFullscreen}

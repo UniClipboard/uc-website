@@ -6,12 +6,12 @@ import { Article, BreadcrumbBar, JsonLd } from "@/components/article/sections";
 import { Footer } from "@/components/landing/Footer";
 import { Navigation } from "@/components/landing/Navigation";
 import { getLegalDocument, type LegalDocSlug } from "@/content/legal";
+import { Link } from "@/i18n/intent-link";
 import {
   localeAlternates,
   localePathPrefix,
   metaFor,
 } from "@/i18n/locale-meta";
-import { Link } from "@/i18n/navigation";
 import { renderLegalMarkdown } from "@/lib/legal-markdown";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";

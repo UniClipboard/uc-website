@@ -22,8 +22,9 @@ import {
   LangSheetButton,
   LangSwitcher,
 } from "@/components/landing/LangSwitcher";
-import { GlassButton } from "@/components/liquid-glass";
-import { Link, usePathname } from "@/i18n/navigation";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { Link } from "@/i18n/intent-link";
+import { usePathname } from "@/i18n/navigation";
 import { getDocsHref } from "@/lib/docs-href";
 import { getTryHref, trySiteUrl } from "@/lib/try-site";
 

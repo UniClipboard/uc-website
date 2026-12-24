@@ -6,14 +6,14 @@ import { getMessages, getTranslations } from "next-intl/server";
 
 import { Footer } from "@/components/landing/Footer";
 import { Navigation } from "@/components/landing/Navigation";
-import { tryFontsFor } from "@/components/try/fonts";
+import { tryFonts } from "@/components/try/fonts";
 import { TryTransfer } from "@/components/try/TryTransfer";
+import { Link } from "@/i18n/intent-link";
 import {
   localeAlternates,
   localePathPrefix,
   metaFor,
 } from "@/i18n/locale-meta";
-import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site-config";
 import { FRAGMENT_CAPTURE_SCRIPT } from "@/lib/web-transfer/link";
 
@@ -72,7 +72,7 @@ export default async function TryPage({ params }: LocaleParam) {
           connection fragment into memory and strips it from the URL. */}
       <script dangerouslySetInnerHTML={{ __html: FRAGMENT_CAPTURE_SCRIPT }} />
       <Navigation />
-      <div className={`try-page ${tryFontsFor(locale)}`}>
+      <div className={`try-page ${tryFonts}`}>
         <div className="try-frame">
           <Plus side="left" />
           <Plus side="right" />

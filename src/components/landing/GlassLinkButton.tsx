@@ -2,8 +2,11 @@
 
 import type { ReactNode } from "react";
 
-import { GlassButton, type GlassButtonProps } from "@/components/liquid-glass";
-import { Link } from "@/i18n/navigation";
+import {
+  GlassButton,
+  type GlassButtonProps,
+} from "@/components/liquid-glass/glass-button";
+import { Link } from "@/i18n/intent-link";
 
 type Props = {
   href: string;

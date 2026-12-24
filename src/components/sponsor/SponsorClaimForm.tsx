@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Loader2, Rocket, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Cloud, Loader2, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   type ReactNode,
@@ -11,7 +11,11 @@ import {
   useTransition,
 } from "react";
 
-import { monogramFor, type SponsorTier } from "@/lib/sponsors";
+import {
+  monogramFor,
+  SPONSOR_CLOUD_TRAFFIC,
+  type SponsorTier,
+} from "@/lib/sponsors";
 
 const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
 const URL_RE = /^https?:\/\//i;
@@ -275,8 +279,6 @@ const CORNER_TICKS = [
   "bottom-3 right-3 border-b border-r",
 ];
 
-/** The single "certificate" payoff — name, appreciation, Pro seat and perks
- * as one engraved document instead of stacked cards. */
 function Certificate({
   tier,
   name,
@@ -284,8 +286,8 @@ function Certificate({
   eyebrow,
   body,
   tierLabel,
-  proSeatTitle,
-  proSeatBody,
+  cloudSeatTitle,
+  cloudSeatBody,
   perksTitle,
   perks,
 }: {
@@ -295,8 +297,8 @@ function Certificate({
   eyebrow: string;
   body: string;
   tierLabel: string;
-  proSeatTitle: string;
-  proSeatBody: string;
+  cloudSeatTitle: string;
+  cloudSeatBody: string;
   perksTitle: string;
   perks: string[];
 }) {
@@ -352,14 +354,17 @@ function Certificate({
       <div className="my-7 h-px w-full bg-[#f4efe0]/10" />
 
       <div className="flex items-start gap-3.5">
-        <Rocket
+        <Cloud
+          aria-hidden
           className="mt-0.5 size-4 flex-none text-amber-300/80"
           strokeWidth={1.8}
         />
         <div>
-          <p className="text-sm font-semibold text-[#f4efe0]">{proSeatTitle}</p>
+          <p className="text-sm font-semibold text-[#f4efe0]">
+            {cloudSeatTitle}
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-[#f4efe0]/50">
-            {proSeatBody}
+            {cloudSeatBody}
           </p>
         </div>
       </div>
@@ -943,8 +948,8 @@ export function SponsorClaimForm({
                 eyebrow={t("plaqueEyebrow")}
                 body={t("plaqueBody")}
                 tierLabel={gold ? t("tierGold") : t("tierRegular")}
-                proSeatTitle={t("proSeatTitle")}
-                proSeatBody={t("proSeatBody")}
+                cloudSeatTitle={t("cloudSeatTitle")}
+                cloudSeatBody={t("cloudSeatBody", SPONSOR_CLOUD_TRAFFIC)}
                 perksTitle={t("perksTitle")}
                 perks={[
                   t("perkVote"),

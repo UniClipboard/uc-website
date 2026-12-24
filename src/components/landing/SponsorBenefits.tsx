@@ -1,151 +1,134 @@
 import {
+  ArrowUpRight,
   BadgeCheck,
-  Handshake,
-  type LucideIcon,
+  Heart,
   MessageCircle,
-  Rocket,
+  Plus,
   Sparkles,
   Vote,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import {
-  AnimateIn,
-  StaggerChild,
-  StaggerIn,
-} from "@/components/landing/AnimateIn";
+import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
+import { CloudRelay } from "@/components/landing/illustrations/CloudRelay";
+import { SPONSOR_CLOUD_TRAFFIC } from "@/lib/sponsors";
 
-/** The two headline perks get oversized "featured" accent tiles; the rest sit in a 4-up bento row. */
-const FEATURED: {
-  key: string;
-  index: string;
-  Icon: LucideIcon;
-  tone: "amber" | "blue";
-}[] = [
-  { key: "b1", index: "01", Icon: Sparkles, tone: "amber" },
-  { key: "b2", index: "02", Icon: Rocket, tone: "blue" },
-];
+import styles from "./SponsorBenefits.module.css";
 
-const REST: { key: string; index: string; Icon: LucideIcon }[] = [
-  { key: "b3", index: "03", Icon: Vote },
-  { key: "b4", index: "04", Icon: MessageCircle },
-  { key: "b5", index: "05", Icon: BadgeCheck },
-  { key: "b6", index: "06", Icon: Handshake },
-];
+const perks = [
+  { key: "wall", Icon: Sparkles },
+  { key: "badge", Icon: BadgeCheck },
+  { key: "feedback", Icon: Vote },
+  { key: "contact", Icon: MessageCircle },
+] as const;
 
 export async function SponsorBenefits() {
-  const t = await getTranslations("landing.sponsor.benefits");
+  const translate = await getTranslations("landing.sponsor.benefits");
 
   return (
-    <section className="bg-[var(--bento-canvas)] py-12 md:py-20">
-      <div className="landing-shell">
-        <div className="mb-10 max-w-[700px] md:mb-12">
-          <AnimateIn variant="fade-in" duration={0.45}>
-            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
-              {t("eyebrow")}
-            </p>
-          </AnimateIn>
-          <AnimateIn delay={0.05} duration={0.55}>
-            <h2
-              className="mt-2.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
-              style={{
-                fontSize: "clamp(1.85rem, 4vw, 2.75rem)",
-                fontWeight: 600,
-                letterSpacing: "-0.034em",
-                lineHeight: 1.09,
-                textWrap: "balance",
-              }}
-            >
-              {t("title")}
-            </h2>
-          </AnimateIn>
-          <AnimateIn delay={0.1} duration={0.5}>
-            <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[#6e6e73] md:text-[16.5px] dark:text-[#a1a1a6]">
-              {t("subtitle")}
-            </p>
-          </AnimateIn>
-        </div>
+    <section
+      id="sponsor-benefits"
+      aria-labelledby="benefits-title"
+      className={`${styles.section} scroll-mt-16 bg-[var(--bento-canvas)] py-12 md:py-16`}
+    >
+      <div className="landing-shell max-[370px]:px-4">
+        <header className="mb-[clamp(28px,3vw,40px)] max-w-[700px]">
+          <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0062c7] uppercase dark:text-[#65b6ff]">
+            {translate("eyebrow")}
+          </p>
+          <h2
+            id="benefits-title"
+            className="mt-2.5 text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.034em] text-balance"
+          >
+            {translate("title")}
+          </h2>
+          <p className="mt-3.5 text-[clamp(0.96875rem,1.5vw,1.03125rem)] leading-[1.6] text-pretty text-[var(--apple-ink-secondary)]">
+            {translate("subtitle")}
+          </p>
+        </header>
 
-        <StaggerIn
-          stagger={0.06}
-          className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-2"
+        <article
+          aria-labelledby="cloud-title"
+          className={`bento-tile-accent ${styles.cloud}`}
         >
-          {/* Two headline perks — elevated Bento Accent tiles */}
-          {FEATURED.map(({ key, index, Icon, tone }) => (
-            <StaggerChild key={key}>
-              <div className="bento-tile-accent group relative flex h-full flex-col gap-6 overflow-hidden p-7 md:p-9">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full opacity-70 transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background:
-                      tone === "amber"
-                        ? "radial-gradient(circle, rgba(245, 184, 76, 0.2), transparent 70%)"
-                        : "radial-gradient(circle, rgba(41, 151, 255, 0.18), transparent 70%)",
-                  }}
-                />
-
-                <div className="relative flex items-center justify-between gap-3">
-                  <span
-                    className={
-                      tone === "amber"
-                        ? "inline-flex size-12 items-center justify-center rounded-2xl bg-amber-500/12 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300"
-                        : "inline-flex size-12 items-center justify-center rounded-2xl bg-[#0071e3]/12 text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#2997ff]"
-                    }
-                  >
-                    <Icon className="size-6" strokeWidth={1.75} />
-                  </span>
-                  <span className="font-mono text-[12px] font-semibold tracking-[0.06em] text-[#86868b] tabular-nums">
-                    {index}
-                  </span>
-                </div>
-
-                <div className="relative">
-                  <h3
-                    className="text-[#1d1d1f] dark:text-[#f5f5f7]"
-                    style={{
-                      fontSize: "clamp(1.2rem, 1.9vw, 1.45rem)",
-                      fontWeight: 600,
-                      letterSpacing: "-0.025em",
-                      lineHeight: 1.24,
-                    }}
-                  >
-                    {t(`items.${key}.title`)}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
-                    {t(`items.${key}.desc`)}
-                  </p>
-                </div>
-              </div>
-            </StaggerChild>
-          ))}
-
-          {/* Remaining perks — four-up Bento tiles */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:col-span-2 lg:grid-cols-4">
-            {REST.map(({ key, index, Icon }) => (
-              <StaggerChild key={key}>
-                <div className="bento-tile flex h-full flex-col gap-6 p-6 md:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex size-10 flex-none items-center justify-center rounded-2xl bg-[#0071e3]/10 text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#2997ff]">
-                      <Icon className="size-[19px]" strokeWidth={1.75} />
-                    </span>
-                    <span className="font-mono text-[11.5px] font-semibold tracking-[0.06em] text-[#86868b] tabular-nums">
-                      {index}
-                    </span>
+          <div className={styles.copy}>
+            <h3
+              id="cloud-title"
+              className="text-[clamp(1.125rem,5.55vw,1.875rem)] leading-[1.3] font-semibold tracking-[-0.03em] text-balance break-keep text-[var(--apple-ink)] sm:text-[clamp(1.25rem,2.55vw,1.875rem)]"
+            >
+              {translate("cloud.title")}
+            </h3>
+            <p className="mt-3 text-[15.5px] leading-[1.65] text-balance">
+              {translate("cloud.desc")}
+            </p>
+            <dl className={styles.traffic}>
+              {Object.entries(SPONSOR_CLOUD_TRAFFIC).map(([key, quota]) => {
+                const [amount, unit] = quota.split(" ");
+                return (
+                  <div key={key} className="flex flex-col-reverse gap-1.5">
+                    <dt className="text-sm leading-normal font-medium text-balance hyphens-auto">
+                      {translate(`cloud.${key}`)}
+                    </dt>
+                    <dd className={styles.amount}>
+                      {key === "permanent" && (
+                        <Plus aria-hidden className={styles.plus} />
+                      )}
+                      <bdi dir="ltr">
+                        {amount} <span>{unit}</span>
+                      </bdi>
+                    </dd>
                   </div>
-                  <div>
-                    <h3 className="text-[16px] leading-[1.3] font-semibold tracking-[-0.02em] text-[#1d1d1f] dark:text-[#f5f5f7]">
-                      {t(`items.${key}.title`)}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[1.6] text-[#6e6e73] dark:text-[#a1a1a6]">
-                      {t(`items.${key}.desc`)}
-                    </p>
-                  </div>
-                </div>
-              </StaggerChild>
-            ))}
+                );
+              })}
+            </dl>
+            <GlassLinkButton
+              href="https://cloud.uniclipboard.app/#how-it-works"
+              external
+              material="tinted"
+              icon={<ArrowUpRight aria-hidden />}
+              className={styles.learn}
+            >
+              {translate("cloud.learn")}
+            </GlassLinkButton>
           </div>
-        </StaggerIn>
+          <div className={styles.relay} aria-hidden>
+            <CloudRelay />
+          </div>
+        </article>
+
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:mt-5 md:gap-5 lg:grid-cols-4">
+          {perks.map(({ key, Icon }) => (
+            <li
+              key={key}
+              className="bento-tile grid grid-cols-[auto_1fr] content-start gap-x-3.5 gap-y-1.5 p-[22px] sm:gap-x-3 sm:gap-y-3.5 sm:p-[26px] lg:gap-x-2.5 lg:p-[clamp(18px,10vw-84px,26px)]"
+            >
+              <span
+                className={`row-span-2 grid size-10 place-items-center rounded-[15px] sm:row-auto ${
+                  key === "wall"
+                    ? "bg-amber-500/13 text-[#c77400] dark:text-[#ffc467]"
+                    : "bg-current/10 text-[var(--apple-blue)]"
+                }`}
+              >
+                <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+              </span>
+              <h3 className="self-center text-[17px] leading-[1.4] font-semibold tracking-[-0.02em] text-balance">
+                {translate(`items.${key}.title`)}
+              </h3>
+              <p className="text-[14.5px] leading-[1.65] text-balance text-[var(--apple-ink-secondary)] sm:col-span-full">
+                {translate(`items.${key}.desc`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p
+          className={`${styles.thanks} mt-8 text-center text-[14.5px] leading-[1.65] text-balance text-[var(--apple-ink-secondary)]`}
+        >
+          <Heart
+            aria-hidden
+            className="me-1.5 inline size-[17px] fill-[#f26177] stroke-none align-[-0.18em]"
+          />
+          {translate("thanks")}
+        </p>
       </div>
     </section>
   );

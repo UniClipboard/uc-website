@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>赞助权益 · UniClipboard</title>
+    <script>
+      const appearance = window.matchMedia("(prefers-color-scheme: dark)");
+      document.documentElement.classList.toggle("dark", appearance.matches);
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body, h2, h3, p, dl, dd, ul {
+        margin: 0;
+      }
+
+      .apple-surface {
+        --apple-ink: #1d1d1f;
+        --apple-ink-secondary: #6e6e73;
+        --apple-blue: #0071e3;
+        --link: #0062c7;
+        --bento-canvas: #f2f2f5;
+        --bento-tile: #fff;
+        --bento-border: rgb(29 29 31 / 7.5%);
+        --bento-border-hover: rgb(29 29 31 / 15%);
+        --bento-shadow: 0 1px 2px rgb(0 0 0 / 3%), 0 12px 32px -16px rgb(15 23 42 / 9%);
+        --bento-shadow-hover: 0 2px 6px rgb(0 0 0 / 4%), 0 20px 44px -18px rgb(15 23 42 / 14%);
+        --sky: #b8dcff;
+        --sky-base: #f7fbff;
+        --sky-edge: #e4f0ff;
+        --cloud-copy: #4d5d73;
+        --route: #479af1;
+        --amber: #c77400;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        background: var(--bento-canvas);
+        color: var(--apple-ink);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "SF Pro Text", "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .dark .apple-surface {
+        color-scheme: dark;
+        --apple-ink: #f5f5f7;
+        --apple-ink-secondary: #a1a1a6;
+        --apple-blue: #2997ff;
+        --link: #65b6ff;
+        --bento-canvas: #050507;
+        --bento-tile: #141417;
+        --bento-border: rgb(255 255 255 / 9%);
+        --bento-border-hover: rgb(255 255 255 / 18%);
+        --bento-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 16px 40px -20px rgb(0 0 0 / 70%);
+        --bento-shadow-hover: inset 0 1px rgb(255 255 255 / 9%), 0 24px 52px -20px rgb(0 0 0 / 85%);
+        --sky: #194885;
+        --sky-base: #101722;
+        --sky-edge: #122338;
+        --cloud-copy: #b4c4d9;
+        --route: #79beff;
+        --amber: #ffc467;
+      }
+
+      main {
+        display: grid;
+        align-items: center;
+        min-height: 100svh;
+      }
+
+      .landing-shell {
+        width: 100%;
+        max-width: 1280px;
+        margin-inline: auto;
+        padding: 48px 24px;
+        overflow-wrap: anywhere;
+      }
+
+      header {
+        position: relative;
+        margin-bottom: clamp(28px, 3vw, 40px);
+      }
+
+      .eyebrow {
+        color: var(--link);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      h2 {
+        margin-top: 10px;
+        font-size: clamp(1.85rem, 4vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.034em;
+        text-wrap: balance;
+      }
+
+      .intro {
+        margin-top: 14px;
+        font-size: clamp(0.96875rem, 1.5vw, 1.03125rem);
+        color: var(--apple-ink-secondary);
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+
+      .icon {
+        display: block;
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .theme {
+        position: absolute;
+        inset: -12px 0 auto auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--bento-border);
+        background: var(--bento-tile);
+        box-shadow: var(--bento-shadow);
+        color: var(--apple-ink-secondary);
+        cursor: pointer;
+        font-size: 1.125rem;
+        transition: color 200ms, transform 200ms var(--ease);
+      }
+
+      .theme svg {
+        margin: auto;
+      }
+
+      html:not(.dark) .sun, .dark .moon {
+        display: none;
+      }
+
+      .theme:hover {
+        color: var(--apple-ink);
+      }
+
+      .theme:active {
+        transform: scale(0.94);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--apple-blue);
+        outline-offset: 4px;
+      }
+
+      .bento-tile, .bento-tile-accent {
+        position: relative;
+        border-radius: 28px;
+        border: 1px solid var(--bento-border);
+        background: var(--bento-tile);
+        box-shadow: var(--bento-shadow);
+        transition: border-color 220ms var(--ease), box-shadow 260ms var(--ease);
+      }
+
+      .bento-tile-accent {
+        display: grid;
+        overflow: hidden;
+        isolation: isolate;
+        border-color: color-mix(in srgb, var(--apple-blue) 20%, transparent);
+        background:
+          radial-gradient(ellipse 82% 54% at 65% 4%, var(--sky), transparent),
+          linear-gradient(165deg, var(--sky-edge), var(--sky-base) 75%);
+      }
+
+      .cloud-copy {
+        padding: 0 clamp(20px, 5vw, 40px) 24px;
+      }
+
+      .cloud-copy h3 {
+        font-size: clamp(1.125rem, 5.55vw, 1.875rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.3;
+        word-break: keep-all;
+        text-wrap: balance;
+      }
+
+      .cloud-copy p {
+        margin-top: 12px;
+        color: var(--cloud-copy);
+        font-size: 0.96875rem;
+        line-height: 1.65;
+        text-wrap: balance;
+      }
+
+      .traffic {
+        --gap: clamp(20px, 4.2vw, 44px);
+        display: flex;
+        align-items: center;
+        column-gap: var(--gap);
+        margin-block: 24px;
+      }
+
+      .traffic div {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 6px;
+      }
+
+      .traffic dt {
+        font-size: 0.875rem;
+        color: var(--cloud-copy);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .amount {
+        position: relative;
+        color: var(--link);
+        font-size: clamp(2.125rem, 8vw, 2.875rem);
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .amount span {
+        font-size: 0.5em;
+        letter-spacing: -0.025em;
+      }
+
+      .traffic div + div {
+        margin-left: calc(1.25rem + var(--gap));
+      }
+
+      .traffic div + div .amount::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(100% + var(--gap));
+        transform: translateY(-50%);
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--apple-blue);
+        background:
+          linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+          linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+        opacity: 0.6;
+      }
+
+      .learn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        gap: 6px;
+        padding-inline: 17px;
+        border: 1px solid color-mix(in srgb, var(--apple-blue) 16%, transparent);
+        background: color-mix(in srgb, var(--bento-tile) 70%, transparent);
+        border-radius: 100px;
+        color: var(--link);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 220ms, border-color 220ms;
+      }
+
+      .learn .icon {
+        font-size: 1rem;
+        stroke-width: 2;
+        transition: transform 240ms var(--ease);
+      }
+
+      .learn:is(:hover, :focus-visible) {
+        background: var(--bento-tile);
+        border-color: var(--apple-blue);
+      }
+
+      .learn:is(:hover, :focus-visible) .icon {
+        transform: translate(2px, -2px);
+      }
+
+      .relay {
+        position: relative;
+        grid-row: 1;
+        display: grid;
+        place-items: center;
+        height: clamp(144px, 48vw, 226px);
+        pointer-events: none;
+      }
+
+      .relay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--route) 0.9px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.24;
+        mask-image: radial-gradient(ellipse at center, black 24%, transparent 72%);
+      }
+
+      .relay > svg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .benefits {
+        display: grid;
+        list-style: none;
+        padding: 0;
+        margin-top: 16px;
+        gap: 16px;
+      }
+
+      .benefits li {
+        display: grid;
+        align-content: start;
+        grid-template-columns: auto 1fr;
+        gap: 6px 14px;
+        padding: 22px;
+      }
+
+      .benefits .symbol {
+        display: grid;
+        grid-row: span 2;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 15px;
+        font-size: 1.25rem;
+        color: var(--apple-blue);
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+
+      .benefits .gold {
+        color: var(--amber);
+        background: rgb(245 158 11 / 13%);
+      }
+
+      .benefits h3 {
+        align-self: center;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+      }
+
+      .benefits p, .thanks {
+        font-size: 0.90625rem;
+        color: var(--apple-ink-secondary);
+        line-height: 1.65;
+        text-wrap: balance;
+      }
+
+      .thanks {
+        margin-top: 32px;
+        text-align: center;
+      }
+
+      .thanks svg {
+        display: inline;
+        margin-right: 3px;
+        vertical-align: -0.18em;
+        fill: #f26177;
+        stroke: none;
+        font-size: 1.0625rem;
+      }
+
+      @media (min-width: 640px) {
+        .benefits {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .benefits li {
+          gap: 14px 12px;
+          padding: 26px;
+        }
+
+        .benefits .symbol {
+          grid-row: auto;
+        }
+
+        .benefits p {
+          grid-column: 1 / -1;
+        }
+
+        .bento-tile-accent {
+          grid-template-columns: 1.1fr 1fr;
+          background:
+            radial-gradient(ellipse 56% 130% at 83% 15%, var(--sky), transparent 78%),
+            linear-gradient(115deg, var(--sky-base) 8%, var(--sky-edge));
+        }
+
+        .cloud-copy {
+          padding: clamp(28px, 3.2vw, 40px) 0 clamp(28px, 3.2vw, 40px) clamp(28px, 3.6vw, 48px);
+        }
+
+        .cloud-copy h3 {
+          font-size: clamp(1.25rem, 2.55vw, 1.875rem);
+        }
+
+        .relay {
+          grid-area: 1 / 2;
+          height: auto;
+        }
+
+        .amount {
+          font-size: clamp(2rem, 3.7vw, 2.875rem);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .landing-shell {
+          padding: 64px 48px;
+        }
+
+        .benefits {
+          margin-top: 20px;
+          gap: 20px;
+        }
+
+        .cloud-copy p span {
+          display: block;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .landing-shell {
+          padding-inline: 64px;
+        }
+
+        .benefits {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .benefits li {
+          padding: clamp(18px, 10vw - 84px, 26px);
+          column-gap: 10px;
+        }
+      }
+
+      @media (min-width: 1024px) and (max-height: 845px) {
+        .landing-shell {
+          padding-block: 28px;
+        }
+
+        header {
+          margin-bottom: 28px;
+        }
+
+        .cloud-copy {
+          padding-block: 32px;
+        }
+
+        .thanks {
+          margin-top: 24px;
+        }
+      }
+
+      @media (max-width: 369px) {
+        .landing-shell {
+          padding-inline: 16px;
+        }
+
+        .theme {
+          top: -26px;
+        }
+      }
+
+      @media (hover: hover) {
+        .bento-tile:hover {
+          border-color: var(--bento-border-hover);
+          box-shadow: var(--bento-shadow-hover);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .eyelids {
+          animation: blink 4.6s steps(1, end) infinite;
+        }
+
+        .bento-tile-accent:is(:hover, :focus-within) .route {
+          animation: sync 1.8s linear infinite;
+        }
+
+        @keyframes blink {
+          0%, 93%, 100% { opacity: 0; }
+          94%, 98% { opacity: 1; }
+        }
+
+        @keyframes sync {
+          to { stroke-dashoffset: -48; }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="apple-surface">
+    <main>
+      <section class="landing-shell" aria-labelledby="benefits-title">
+        <header>
+          <p class="eyebrow">赞助权益</p>
+          <h2 id="benefits-title">一点心意，一点回馈</h2>
+          <p class="intro">无论赞助多少，这些权益都属于你。</p>
+          <button class="theme" type="button" aria-label="深色模式" hidden>
+            <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+            </svg>
+            <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41" />
+            </svg>
+          </button>
+        </header>
+
+        <article class="bento-tile-accent" aria-labelledby="cloud-title">
+          <div class="cloud-copy">
+            <h3 id="cloud-title">免费获得 Unic Cloud 赞助席位</h3>
+            <p>
+              <span>剪贴板内容经云端中转，全程端到端加密。</span>手机上复制，几分钟后唤醒电脑就能粘贴。
+            </p>
+            <dl class="traffic">
+              <div>
+                <dt>每月中转流量</dt>
+                <dd class="amount">200 <span>MB</span></dd>
+              </div>
+              <div>
+                <dt>永久流量包</dt>
+                <dd class="amount">2 <span>GB</span></dd>
+              </div>
+            </dl>
+            <a class="learn" href="https://cloud.uniclipboard.app/#how-it-works" target="_blank" rel="noopener noreferrer">
+              了解 Unic Cloud
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="relay" aria-hidden="true">
+            <svg viewBox="0 0 560 320" fill="none">
+              <defs>
+                <linearGradient id="blue" x1=".34" y1="0" x2=".52" y2="1">
+                  <stop stop-color="#9be4ff" />
+                  <stop offset=".32" stop-color="#56baff" />
+                  <stop offset=".72" stop-color="#2084f9" />
+                  <stop offset="1" stop-color="#0665e5" />
+                </linearGradient>
+                <linearGradient id="rim" x2=".25" y2="1">
+                  <stop stop-color="#fff" stop-opacity=".96" />
+                  <stop offset=".44" stop-color="#ebfaff" stop-opacity=".2" />
+                  <stop offset="1" stop-color="#bdeaff" stop-opacity=".58" />
+                </linearGradient>
+                <linearGradient id="ceramic" x2=".4" y2="1">
+                  <stop stop-color="#fff" />
+                  <stop offset=".65" stop-color="#f9fcff" />
+                  <stop offset="1" stop-color="#e4efff" />
+                </linearGradient>
+                <filter id="float" x="-80%" y="-75%" width="260%" height="280%">
+                  <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0061cd" flood-opacity=".24" />
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0051a9" flood-opacity=".12" />
+                </filter>
+                <path id="cloud" d="M205 226a51 51 0 0 1-21-97.5 42 42 0 0 1 46-33.8A72 72 0 0 1 357 125a50.6 50.6 0 0 1-4.5 101Z" />
+                <path id="spark" d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12" />
+                <g id="tile">
+                  <rect x="-37" y="-35" width="74" height="74" rx="21" fill="#b4d3fc" />
+                  <rect x="-37" y="-37" width="74" height="74" rx="21" fill="url(#ceramic)" stroke="white" stroke-width="2" />
+                </g>
+              </defs>
+
+              <g stroke="var(--route)" transform="rotate(-14 278 164)">
+                <ellipse cx="278" cy="164" rx="208" ry="89" stroke-width="1.5" opacity=".2" />
+                <ellipse class="route" cx="278" cy="164" rx="208" ry="89" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 10" opacity=".66" />
+                <g fill="var(--apple-blue)" stroke="#f3faff" stroke-width="3">
+                  <circle cx="157" cy="91.6" r="6" />
+                  <circle cx="400" cy="236" r="6" />
+                </g>
+              </g>
+
+              <g fill="var(--route)">
+                <use href="#spark" transform="translate(146 64) scale(.78)" />
+                <use href="#spark" transform="translate(426 233) scale(.92)" />
+                <circle cx="179" cy="263" r="3" opacity=".55" />
+              </g>
+              <g fill="white">
+                <use href="#spark" transform="translate(380 55) scale(.68)" />
+                <use href="#spark" transform="translate(149 250) scale(.55)" />
+                <use href="#spark" transform="translate(444 214) scale(.45)" />
+              </g>
+
+              <g filter="url(#float)">
+                <use href="#cloud" y="5" fill="#0665d6" />
+                <use href="#cloud" fill="url(#blue)" stroke="url(#rim)" stroke-width="2.5" />
+                <svg x="239" y="118" width="80" height="66" viewBox="160 220 934 780" fill="white">
+                  <path fill-rule="evenodd" d="M313 274H425V336H482V397H537V460H717V397H772V336H829V274H941V590H1006V663H941V725H1067V785H941V843H1006V909H941V874H878V952H376V874H313V909H247V843H313V785H186V725H313V663H247V590H313ZM392 460H457V523H392ZM797 460H862V523H797ZM454 634H521V742H454ZM733 634H801V742H733ZM565 779H689V829H653V875H601V829H565Z" />
+                  <g class="eyelids" opacity="0">
+                    <rect x="450" y="630" width="74" height="82" />
+                    <rect x="729" y="630" width="76" height="82" />
+                  </g>
+                </svg>
+              </g>
+
+              <g transform="translate(78 210) rotate(-10)" filter="url(#float)">
+                <use href="#tile" />
+                <svg x="-19" y="-19" width="38" height="38" viewBox="0 0 24 24" stroke="#147bea" stroke-width="1.7" stroke-linecap="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2.5" />
+                  <path d="M11 18.5h2" />
+                </svg>
+              </g>
+              <g transform="translate(476 113) rotate(9)" filter="url(#float)">
+                <use href="#tile" />
+                <svg x="-21" y="-22" width="42" height="42" viewBox="0 0 24 24" stroke="#147bea" stroke-width="1.65" stroke-linejoin="round">
+                  <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2ZM20.054 15.987H3.946" />
+                </svg>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <ul class="benefits" role="list">
+          <li class="bento-tile">
+            <span class="symbol gold">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4" />
+                <circle cx="4" cy="20" r="2" />
+              </svg>
+            </span>
+            <h3>赞助墙留名</h3>
+            <p>你的名字和头像会一直留在项目的赞助墙上。</p>
+          </li>
+          <li class="bento-tile">
+            <span class="symbol">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Zm5.15 3.38 2 2 4-4" />
+              </svg>
+            </span>
+            <h3>赞助者徽章</h3>
+            <p>在社区里，用专属徽章展示你对 Unic 的支持。</p>
+          </li>
+          <li class="bento-tile">
+            <span class="symbol">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 12 2 2 4-4M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7ZM22 19H2" />
+              </svg>
+            </span>
+            <h3>功能建议优先</h3>
+            <p>规划新版本时，我会优先考虑你的建议和反馈。</p>
+          </li>
+          <li class="bento-tile">
+            <span class="symbol">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+              </svg>
+            </span>
+            <h3>有问题直接找我</h3>
+            <p>遇到问题发邮件给我，我会优先回复你。</p>
+          </li>
+        </ul>
+        <p class="thanks">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+          </svg>
+          有你支持，Unic 才能一直免费、开源、无广告。
+        </p>
+      </section>
+    </main>
+    <script>
+      const toggle = document.querySelector(".theme");
+      const root = document.documentElement;
+      function setDarkMode(enabled) {
+        root.classList.toggle("dark", enabled);
+        toggle.setAttribute("aria-pressed", String(enabled));
+        toggle.title = enabled ? "切换到浅色模式" : "切换到深色模式";
+      }
+      setDarkMode(appearance.matches);
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => setDarkMode(!root.classList.contains("dark")));
+    </script>
+  </body>
+</html>

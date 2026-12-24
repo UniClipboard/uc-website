@@ -377,33 +377,33 @@
       "benefits": {
         "eyebrow": "Ventajas del patrocinio",
         "title": "Un pequeño agradecimiento",
-        "subtitle": "Sin niveles ni mínimos: aportes lo que aportes, recibes todo esto.",
+        "subtitle": "Recibes todas estas ventajas, sea cual sea tu aportación.",
+        "cloud": {
+          "title": "Acceso gratuito a Unic Cloud para patrocinadores",
+          "desc": "Unic Cloud transmite tu portapapeles con cifrado de extremo a extremo. Copia en el móvil y pega en el ordenador cuando lo actives unos minutos después.",
+          "monthly": "Datos al mes",
+          "permanent": "Datos sin caducidad",
+          "learn": "Descubre Unic Cloud"
+        },
         "items": {
-          "b1": {
-            "title": "Tu nombre, aquí",
-            "desc": "Tu nombre aparecerá y permanecerá en el muro de patrocinadores como agradecimiento público duradero."
+          "wall": {
+            "title": "Muro de patrocinadores",
+            "desc": "Tu nombre y tu avatar tendrán un lugar permanente en el muro del proyecto."
           },
-          "b2": {
-            "title": "Tu licencia Pro gratuita",
-            "desc": "Las funciones principales siempre serán gratuitas. Si se lanza una suscripción o nivel Pro, lo recibirás automáticamente como patrocinador inicial, sin coste adicional."
+          "badge": {
+            "title": "Insignia de patrocinador",
+            "desc": "Muestra tu apoyo a Unic con una insignia especial en la comunidad."
           },
-          "b3": {
-            "title": "Tus ideas, escuchadas primero",
-            "desc": "Tus peticiones y comentarios tienen prioridad e influyen en el rumbo del proyecto."
+          "feedback": {
+            "title": "Tus ideas primero",
+            "desc": "Al planificar cada versión, reviso primero tus sugerencias y comentarios."
           },
-          "b4": {
+          "contact": {
             "title": "Contacto directo conmigo",
-            "desc": "Si algo falla, contáctame directamente y recibe una respuesta más rápida, sin esperar en la cola."
-          },
-          "b5": {
-            "title": "Una insignia de patrocinador",
-            "desc": "Una insignia en la comunidad que reconoce tu ayuda al código abierto."
-          },
-          "b6": {
-            "title": "Gratis para todos los demás",
-            "desc": "Tu apoyo mantiene UniClipboard gratuito, de código abierto y sin anuncios para todos."
+            "desc": "Si tienes algún problema, escríbeme por correo y daré prioridad a tu mensaje."
           }
-        }
+        },
+        "thanks": "Gracias a tu apoyo, Unic sigue siendo gratuito, de código abierto y sin anuncios."
       },
       "wall": {
         "eyebrow": "Muro de patrocinadores",
@@ -726,8 +726,8 @@
     "viewWallCta": "Ver el muro de patrocinadores",
     "plaqueEyebrow": "Tu placa de recuerdo",
     "plaqueBody": "Gracias por formar parte de UniClipboard. Tu apoyo queda registrado.",
-    "proSeatTitle": "Tu licencia Pro está reservada",
-    "proSeatBody": "Las funciones principales siempre serán gratuitas. Cuando se publique un nivel Pro de pago, los patrocinadores iniciales lo obtendrán sin coste adicional.",
+    "cloudSeatTitle": "Tu acceso a Unic Cloud como patrocinador",
+    "cloudSeatBody": "Recibes gratis {monthly} de datos de retransmisión al mes y un paquete adicional de {permanent} sin caducidad.",
     "perksTitle": "Tus ventajas como patrocinador",
     "perkVote": "Tus ideas se escuchan primero",
     "perkContact": "Contacto directo para comunicar problemas",

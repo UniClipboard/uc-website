@@ -61,6 +61,10 @@ export const sponsorChannels = (locale: string): SponsorChannel[] =>
 export const GITHUB_REPO_URL = "https://github.com/UniClipboard/UniClipboard";
 export const SPONSOR_CONTACT_EMAIL = "mkdir700@gmail.com";
 export const SPONSOR_PAY_ANCHOR = "#sponsor-pay";
+export const SPONSOR_CLOUD_TRAFFIC = {
+  monthly: "200 MB",
+  permanent: "2 GB",
+} as const;
 
 export const sponsorPrimaryChannel = (
   locale: string,

@@ -377,33 +377,33 @@
       "benefits": {
         "eyebrow": "Benefícios para apoiadores",
         "title": "Um pequeno agradecimento, na prática",
-        "subtitle": "Sem níveis nem valor mínimo — qualquer contribuição dá direito a tudo isso.",
+        "subtitle": "Você recebe todos estes benefícios, independentemente do valor da contribuição.",
+        "cloud": {
+          "title": "Acesso gratuito ao Unic Cloud para apoiadores",
+          "desc": "O Unic Cloud transmite o conteúdo da área de transferência com criptografia de ponta a ponta. Copie no celular e cole no computador ao tirá-lo do modo de suspensão alguns minutos depois.",
+          "monthly": "Dados por mês",
+          "permanent": "Pacote que não expira",
+          "learn": "Conheça o Unic Cloud"
+        },
         "items": {
-          "b1": {
-            "title": "Seu nome, bem aqui",
-            "desc": "Seu nome entra no mural de apoiadores abaixo e permanece lá — um agradecimento público duradouro."
+          "wall": {
+            "title": "Mural de apoiadores",
+            "desc": "Seu nome e seu avatar têm lugar permanente no mural do projeto."
           },
-          "b2": {
-            "title": "Seu acesso Pro gratuito",
-            "desc": "O núcleo será sempre gratuito. Se uma assinatura ou versão Pro for lançada, você a receberá automaticamente como apoiador inicial, sem custo extra."
+          "badge": {
+            "title": "Selo de apoiador",
+            "desc": "Mostre seu apoio ao Unic com um selo especial na comunidade."
           },
-          "b3": {
-            "title": "Suas ideias em primeiro lugar",
-            "desc": "Seus pedidos e comentários ganham prioridade e influenciam diretamente os próximos passos do projeto."
+          "feedback": {
+            "title": "Suas ideias primeiro",
+            "desc": "Ao planejar novas versões, analiso primeiro suas sugestões e seus comentários."
           },
-          "b4": {
-            "title": "Contato direto comigo",
-            "desc": "Quando algo falhar, fale comigo diretamente para receber uma resposta mais rápida."
-          },
-          "b5": {
-            "title": "Um selo de apoiador",
-            "desc": "Um pequeno selo na comunidade mostra que você ajudou a manter o código aberto vivo."
-          },
-          "b6": {
-            "title": "Gratuito para todos os outros",
-            "desc": "Seu apoio mantém o UniClipboard gratuito, de código aberto e sem anúncios para todos."
+          "contact": {
+            "title": "Contato direto",
+            "desc": "Teve algum problema? Envie um e-mail direto para mim e darei prioridade à sua mensagem."
           }
-        }
+        },
+        "thanks": "Seu apoio mantém o Unic gratuito, de código aberto e sem anúncios."
       },
       "wall": {
         "eyebrow": "Mural de apoiadores",
@@ -726,8 +726,8 @@
     "viewWallCta": "Ver mural de apoiadores",
     "plaqueEyebrow": "Sua placa de lembrança",
     "plaqueBody": "Obrigado por fazer parte do UniClipboard — seu apoio está registrado.",
-    "proSeatTitle": "Seu acesso Pro está reservado",
-    "proSeatBody": "Os recursos essenciais serão sempre gratuitos. Quando uma versão Pro paga for lançada, apoiadores iniciais como você terão acesso sem custo extra.",
+    "cloudSeatTitle": "Seu acesso de apoiador ao Unic Cloud",
+    "cloudSeatBody": "Você recebe gratuitamente {monthly} de dados de transmissão por mês e um pacote extra de {permanent} que nunca expira.",
     "perksTitle": "Seus benefícios como apoiador",
     "perkVote": "Suas ideias são ouvidas primeiro",
     "perkContact": "Contato direto comigo para resolver problemas",

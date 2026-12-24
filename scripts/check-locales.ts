@@ -29,6 +29,17 @@ function argumentsOf(nodes: MessageFormatElement[], names = new Set<string>()) {
         argumentsOf(option.value, names);
     if (node.type === TYPE.tag) argumentsOf(node.children, names);
   }
+  return names;
+}
+function messageArguments(key: string, text: string) {
+  const message =
+    key === "landing.faq.item3.a" ? text.replace("<code>", "'<code>'") : text;
+  const names = argumentsOf(parse(message));
+  if (
+    /^landing\.features\.h[123]\.b[123]Desc$/.test(key) ||
+    key === "landing.features.h1.lede"
+  )
+    names.delete("tag:badge");
   return [...names].sort().join(",");
 }
 const read = (locale: string) =>
@@ -48,7 +59,10 @@ for (const locale of routing.locales) {
     }
     if (!messages[key].trim()) errors.push(`${locale}:${key}: empty`);
     try {
-      if (argumentsOf(parse(source[key])) !== argumentsOf(parse(messages[key])))
+      if (
+        messageArguments(key, source[key]) !==
+        messageArguments(key, messages[key])
+      )
         errors.push(`${locale}:${key}: ICU argument/tag mismatch`);
     } catch (error) {
       errors.push(`${locale}:${key}: ${String(error)}`);

@@ -118,6 +118,7 @@ The following scripts are available in the `package.json`:
 - `test:watch`: Run unit tests in watch mode
 - `e2e`: Run end-to-end tests
 - `e2e:ui`: Run end-to-end tests with UI
+- `check:frontend` runs the [production frontend checks](docs/frontend-checks.md) for the website or transfer site.
 - `postbuild`: Generate sitemap
 - `prepare`: Install Husky for managing Git hooks
 
@@ -133,4 +134,4 @@ To contribute, please follow these steps:
 
 If you liked the project, I will appreciate if you leave a star. 🌟😊
 
-Made by <a href="https://michalskolak.netlify.app/">Michał Skolak</a> 
+Made by <a href="https://michalskolak.netlify.app/">Michał Skolak</a>

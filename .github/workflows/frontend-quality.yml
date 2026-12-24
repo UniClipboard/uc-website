@@ -1,0 +1,91 @@
+name: Frontend checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Frontend quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HUSKY: "0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Identify affected sites
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          website=false
+          transfer=false
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            website=true
+            transfer=true
+          else
+            git diff --no-renames --name-only -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed"
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                src/app/api/*|src/__tests__/*|apps/try/src/app/api/*|apps/try/deploy/*) ;;
+                src/components/try/*|src/components/theme-provider.tsx|src/lib/web-transfer/*|src/lib/utils.ts|\
+                public/tailcat/*|messages/en.json|messages/zh.json|messages/ru.json|package.json|bun.lock|\
+                e2e/frontend/*|playwright.frontend.config.ts|scripts/check-frontend.sh|.github/workflows/frontend-quality.yml)
+                  website=true
+                  transfer=true ;;
+                apps/try/*) transfer=true ;;
+                src/*|content/*|messages/*|public/*|patches/*|next.config.*|postcss.config.*|tailwind.config.*|\
+                tsconfig.json|drizzle/sqlite/*|scripts/check-locales.ts|scripts/check-static-locales.ts|scripts/seed-articles.ts|scripts/migrate.ts)
+                  website=true ;;
+              esac
+            done < "$RUNNER_TEMP/changed"
+          fi
+          printf 'website=%s\ntransfer=%s\n' "$website" "$transfer" >> "$GITHUB_OUTPUT"
+          printf 'Website **%s** · Transfer **%s**\n\n' "$website" "$transfer" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$website" == false && "$transfer" == false ]]; then
+            echo "No frontend changes. Skipping builds and browser tests." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "affected=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.affected == 'true'
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        if: steps.scope.outputs.affected == 'true'
+        with:
+          bun-version: 1.3.4
+      - name: Install test dependencies and Chromium
+        id: install
+        if: steps.scope.outputs.affected == 'true'
+        run: |
+          bun install --frozen-lockfile
+          bunx playwright install --with-deps --only-shell chromium
+      - name: Check marketing website
+        if: steps.scope.outputs.website == 'true'
+        run: bun run check:frontend website
+      - name: Check transfer site
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.scope.outputs.transfer == 'true' }}
+        run: |
+          (cd apps/try && bun install --frozen-lockfile)
+          bun run check:frontend transfer
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.scope.outputs.affected == 'true' }}
+        with:
+          name: frontend-quality
+          path: playwright-report/frontend-*
+          if-no-files-found: ignore
+          retention-days: 7

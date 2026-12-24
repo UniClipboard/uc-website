@@ -15,11 +15,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Prepare the public page database
+        run: |
+          export SQLITE_PATH="$RUNNER_TEMP/playwright.sqlite"
+          bun run db:migrate
+          bun run db:seed
+          echo "SQLITE_PATH=$SQLITE_PATH" >> "$GITHUB_ENV"
       - name: Install playwright browsers
         run: bunx playwright install --with-deps
       - name: Run tests

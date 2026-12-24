@@ -377,33 +377,33 @@
       "benefits": {
         "eyebrow": "Vorteile für Sponsoren",
         "title": "Ein kleines, konkretes Dankeschön",
-        "subtitle": "Keine Stufen, keine Mindestbeträge — all das gehört dazu, egal wie viel du gibst.",
+        "subtitle": "Alle Vorteile gelten für dich, egal wie viel du gibst.",
+        "cloud": {
+          "title": "Kostenloser Sponsorenzugang zu Unic Cloud",
+          "desc": "Unic Cloud überträgt deine Zwischenablage mit Ende-zu-Ende-Verschlüsselung. Kopiere etwas auf dem Handy und füge es ein, wenn du deinen Computer ein paar Minuten später aufweckst.",
+          "monthly": "Daten pro Monat",
+          "permanent": "Datenpaket ohne Verfall",
+          "learn": "Mehr über Unic Cloud"
+        },
         "items": {
-          "b1": {
-            "title": "Dein Name, genau hier",
-            "desc": "Dein Name erscheint auf der Sponsorenwand unten und bleibt dort — ein dauerhaftes öffentliches Dankeschön."
+          "wall": {
+            "title": "Sponsorenwand",
+            "desc": "Dein Name und dein Profilbild behalten ihren Platz auf der Sponsorenwand."
           },
-          "b2": {
-            "title": "Dein kostenloser Pro-Zugang",
-            "desc": "Der Kern bleibt immer kostenlos. Falls es künftig ein Abo oder eine Pro-Version gibt, erhältst du sie als früher Sponsor automatisch ohne Aufpreis."
+          "badge": {
+            "title": "Dein Abzeichen",
+            "desc": "Ein besonderes Abzeichen zeigt der Community, dass du Unic unterstützt."
           },
-          "b3": {
+          "feedback": {
             "title": "Deine Ideen zuerst",
-            "desc": "Deine Wünsche und Rückmeldungen werden bevorzugt gehört und prägen die Entwicklung direkt."
+            "desc": "Wenn ich neue Versionen plane, schaue ich mir deine Wünsche und dein Feedback zuerst an."
           },
-          "b4": {
-            "title": "Direkter Kontakt zu mir",
-            "desc": "Wenn etwas nicht funktioniert, erreichst du mich direkt und bekommst schneller eine Antwort."
-          },
-          "b5": {
-            "title": "Ein Sponsorenabzeichen",
-            "desc": "Ein kleines Abzeichen in der Community zeigt, dass du Open Source unterstützt hast."
-          },
-          "b6": {
-            "title": "Kostenlos für alle anderen",
-            "desc": "Deine Unterstützung hält UniClipboard für alle kostenlos, quelloffen und werbefrei."
+          "contact": {
+            "title": "Direkter Kontakt",
+            "desc": "Bei Problemen kannst du mir direkt eine E-Mail schreiben. Ich antworte dir bevorzugt."
           }
-        }
+        },
+        "thanks": "Dank deiner Unterstützung bleibt Unic kostenlos, quelloffen und werbefrei."
       },
       "wall": {
         "eyebrow": "Sponsorenwand",
@@ -726,8 +726,8 @@
     "viewWallCta": "Sponsorenwand ansehen",
     "plaqueEyebrow": "Deine Erinnerungsplakette",
     "plaqueBody": "Danke, dass du Teil von UniClipboard bist — deine Unterstützung bleibt festgehalten.",
-    "proSeatTitle": "Dein Pro-Zugang ist reserviert",
-    "proSeatBody": "Die Kernfunktionen bleiben für immer kostenlos. Wenn eine kostenpflichtige Pro-Version erscheint, erhalten frühe Sponsoren wie du sie ohne Aufpreis.",
+    "cloudSeatTitle": "Dein Sponsorenzugang zu Unic Cloud",
+    "cloudSeatBody": "Du bekommst jeden Monat {monthly} kostenloses Datenvolumen für die Übertragung und zusätzlich ein Datenpaket von {permanent} ohne Ablaufdatum.",
     "perksTitle": "Deine Vorteile als Sponsor",
     "perkVote": "Deine Ideen werden zuerst gehört",
     "perkContact": "Direkter Kontakt zu mir bei Problemen",

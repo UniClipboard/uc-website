@@ -377,33 +377,33 @@
       "benefits": {
         "eyebrow": "Sponsor perks",
         "title": "A small thank-you, in kind",
-        "subtitle": "No tiers, no thresholds — whatever you give, all of this is yours.",
+        "subtitle": "Every sponsor gets these perks, whatever the amount.",
+        "cloud": {
+          "title": "Get a free Unic Cloud sponsor seat",
+          "desc": "Unic Cloud relays your clipboard with end-to-end encryption. Copy on your phone, then wake your computer a few minutes later and paste.",
+          "monthly": "Monthly relay data",
+          "permanent": "Data that never expires",
+          "learn": "Explore Unic Cloud"
+        },
         "items": {
-          "b1": {
-            "title": "Your name, right here",
-            "desc": "Your name goes on the sponsor wall below and stays there — a public thank-you that sticks around."
+          "wall": {
+            "title": "Sponsor wall",
+            "desc": "Your name and avatar get a permanent spot on the sponsor wall."
           },
-          "b2": {
-            "title": "Your free Pro seat",
-            "desc": "The core stays free — always. And if a subscription or Pro tier ever launches, you'll get it automatically as an early sponsor, at no extra cost."
+          "badge": {
+            "title": "Sponsor badge",
+            "desc": "Show your support for Unic with a special badge in the community."
           },
-          "b3": {
-            "title": "Your ideas, heard first",
-            "desc": "Your requests and feedback move to the front of the line and genuinely shape where it goes."
+          "feedback": {
+            "title": "Your ideas first",
+            "desc": "I review your feature requests and feedback first when planning releases."
           },
-          "b4": {
+          "contact": {
             "title": "A direct line to me",
-            "desc": "When something breaks, skip the queue — reach me directly and get a faster reply."
-          },
-          "b5": {
-            "title": "A sponsor badge",
-            "desc": "A small badge in the community that says you helped keep open source alive."
-          },
-          "b6": {
-            "title": "Free for everyone else",
-            "desc": "Your support is what keeps UniClipboard free, open-source, and ad-free for everyone."
+            "desc": "Run into a problem? Email me directly and I’ll prioritize your message."
           }
-        }
+        },
+        "thanks": "Your support keeps Unic free, open source, and ad-free."
       },
       "wall": {
         "eyebrow": "Sponsor wall",
@@ -726,8 +726,8 @@
     "viewWallCta": "See the sponsor wall",
     "plaqueEyebrow": "Your keepsake plaque",
     "plaqueBody": "Thank you for becoming part of UniClipboard — this support is on the record.",
-    "proSeatTitle": "Your Pro seat is reserved",
-    "proSeatBody": "Core features stay free forever. When a paid Pro tier ships, early sponsors like you unlock it at no extra cost.",
+    "cloudSeatTitle": "Your Unic Cloud sponsor seat",
+    "cloudSeatBody": "You get {monthly} of free relay data every month, plus an extra {permanent} that never expires.",
     "perksTitle": "What you get as a sponsor",
     "perkVote": "Your ideas get heard first",
     "perkContact": "A direct line to reach me with issues",

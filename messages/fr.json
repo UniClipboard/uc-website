@@ -377,33 +377,33 @@
       "benefits": {
         "eyebrow": "Vos avantages",
         "title": "Quelques remerciements concrets",
-        "subtitle": "Sans niveaux ni seuils : quel que soit votre don, tous ces avantages sont à vous.",
+        "subtitle": "Vous bénéficiez de tous ces avantages, quel que soit le montant de votre don.",
+        "cloud": {
+          "title": "Accès gratuit à Unic Cloud pour les mécènes",
+          "desc": "Unic Cloud relaie le contenu de votre presse-papiers avec un chiffrement de bout en bout. Copiez sur votre téléphone et collez sur votre ordinateur en le sortant de veille quelques minutes plus tard.",
+          "monthly": "Données par mois",
+          "permanent": "Forfait sans expiration",
+          "learn": "Découvrir Unic Cloud"
+        },
         "items": {
-          "b1": {
-            "title": "Votre nom, ici même",
-            "desc": "Votre nom rejoint le mur des mécènes ci-dessous et y reste : un remerciement public qui dure."
+          "wall": {
+            "title": "Mur des mécènes",
+            "desc": "Votre nom et votre avatar gardent une place sur le mur des mécènes du projet."
           },
-          "b2": {
-            "title": "Votre accès Pro offert",
-            "desc": "Le cœur de l’application restera toujours gratuit. Si un abonnement ou une offre Pro voit le jour, vous en bénéficierez automatiquement en tant que mécène des débuts, sans frais supplémentaires."
+          "badge": {
+            "title": "Badge de mécène",
+            "desc": "Un badge spécial témoigne de votre soutien à Unic au sein de la communauté."
           },
-          "b3": {
+          "feedback": {
             "title": "Vos idées en priorité",
-            "desc": "Vos demandes et commentaires passent en priorité et orientent directement l’évolution du projet."
+            "desc": "Je consulte vos suggestions et vos retours en priorité pour préparer les prochaines versions."
           },
-          "b4": {
-            "title": "Un contact direct avec moi",
-            "desc": "En cas de problème, contactez-moi directement pour obtenir une réponse plus rapide."
-          },
-          "b5": {
-            "title": "Un badge de mécène",
-            "desc": "Un petit badge dans la communauté qui témoigne de votre soutien à l’open source."
-          },
-          "b6": {
-            "title": "Gratuit pour tous les autres",
-            "desc": "Votre soutien permet à UniClipboard de rester gratuit, open source et sans publicité pour tout le monde."
+          "contact": {
+            "title": "Contact direct",
+            "desc": "Un souci ? Écrivez-moi directement par e-mail. Je vous répondrai en priorité."
           }
-        }
+        },
+        "thanks": "Grâce à votre soutien, Unic reste gratuit, open source et sans publicité."
       },
       "wall": {
         "eyebrow": "Mur des mécènes",
@@ -726,8 +726,8 @@
     "viewWallCta": "Voir le mur des mécènes",
     "plaqueEyebrow": "Votre plaque souvenir",
     "plaqueBody": "Merci de faire partie de UniClipboard : votre soutien est inscrit dans son histoire.",
-    "proSeatTitle": "Votre accès Pro est réservé",
-    "proSeatBody": "Les fonctions essentielles resteront toujours gratuites. Si une offre Pro payante voit le jour, les premiers mécènes comme vous y accéderont sans frais supplémentaires.",
+    "cloudSeatTitle": "Votre accès mécène à Unic Cloud",
+    "cloudSeatBody": "Vous bénéficiez gratuitement de {monthly} de données relayées par mois et de {permanent} supplémentaires sans date d’expiration.",
     "perksTitle": "Vos avantages en tant que mécène",
     "perkVote": "Vos idées sont écoutées en priorité",
     "perkContact": "Un contact direct avec moi en cas de problème",

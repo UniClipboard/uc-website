@@ -2,7 +2,7 @@ import { Check, ChevronRight, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { QaSection } from "@/components/faq/QaSection";
-import { Link } from "@/i18n/navigation";
+import { Link } from "@/i18n/intent-link";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };

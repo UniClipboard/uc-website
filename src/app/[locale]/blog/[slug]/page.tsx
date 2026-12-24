@@ -6,7 +6,9 @@ import {
   MarkdownArticleLayout,
 } from "@/components/article/MarkdownArticleLayout";
 import { getAllPublishedSlugs, getArticle } from "@/db/articles";
-import { ARTICLE_LOCALES, isArticleLocale } from "@/lib/article-content";
+import { ARTICLE_LOCALES, isArticleLocale } from "@/lib/article-locales";
+
+export const revalidate = 86400;
 
 const CATEGORY = "blog" as const;
 

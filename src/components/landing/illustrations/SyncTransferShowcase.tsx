@@ -3,7 +3,7 @@
 import { CheckCircle2, Laptop, Lock, Server, Smartphone } from "lucide-react";
 import { useState } from "react";
 
-import { GlassTabs } from "@/components/liquid-glass";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 
 type Mode = "paired" | "pickup";
 

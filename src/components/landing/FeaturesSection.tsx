@@ -12,7 +12,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { GlassCard, type GlassOptics } from "@/components/liquid-glass";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import type { GlassOptics } from "@/components/liquid-glass/glass-layer";
 
 import { ExtendCliShowcase } from "./illustrations/ExtendCliShowcase";
 import { QuickPanelShowcase } from "./illustrations/QuickPanelShowcase";

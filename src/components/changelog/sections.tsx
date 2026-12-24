@@ -2,7 +2,7 @@ import { Apple, Download, Monitor, Smartphone, Terminal } from "lucide-react";
 
 import { platformLabel } from "@/db/releases";
 import { type ReleaseProduct } from "@/db/schema";
-import { Link } from "@/i18n/navigation";
+import { Link } from "@/i18n/intent-link";
 import {
   classifySectionTone,
   type ReleaseSection,

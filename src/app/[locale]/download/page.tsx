@@ -19,12 +19,12 @@ import { Footer } from "@/components/landing/Footer";
 import { GlassLinkButton } from "@/components/landing/GlassLinkButton";
 import { Navigation } from "@/components/landing/Navigation";
 import { PlatformGlyph } from "@/components/landing/PlatformGlyphs";
+import { Link } from "@/i18n/intent-link";
 import {
   localeAlternates,
   localePathPrefix,
   metaFor,
 } from "@/i18n/locale-meta";
-import { Link } from "@/i18n/navigation";
 import { getDocsHref } from "@/lib/docs-href";
 import {
   buildMobileGroups,

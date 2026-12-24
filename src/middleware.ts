@@ -7,7 +7,7 @@ import {
 import createIntlMiddleware from "next-intl/middleware";
 
 import { routing } from "./i18n/routing";
-import { isArticleLocale } from "./lib/article-content";
+import { isArticleLocale } from "./lib/article-locales";
 import { acceptsMarkdown } from "./lib/markdown-negotiation";
 import { tryPathFor, trySiteUrl } from "./lib/try-site";
 

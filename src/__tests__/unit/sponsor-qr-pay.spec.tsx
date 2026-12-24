@@ -13,7 +13,7 @@ import {
   sponsorPrimaryCtaTarget,
 } from "@/lib/sponsors";
 
-jest.mock("../../components/liquid-glass", () => ({
+jest.mock("../../components/liquid-glass/glass-tabs", () => ({
   GlassTabs: ({
     options,
     value,

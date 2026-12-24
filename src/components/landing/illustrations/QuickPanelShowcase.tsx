@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 
-import { GlassTabs } from "@/components/liquid-glass";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 
 type FilterKey = "all" | "#url" | "#color" | "@mac" | "/file";
 

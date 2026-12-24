@@ -4,7 +4,6 @@ import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/components/landing/BrandLogo";
-import { GlassButton } from "@/components/liquid-glass";
 import { Link } from "@/i18n/navigation";
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
@@ -57,16 +56,14 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <GlassButton
-              material="tinted"
-              size="lg"
+            <button
+              type="button"
               onClick={reset}
-              icon={<RotateCcw className="size-4" />}
-              iconPosition="start"
-              className="bg-[#0071e3] text-white"
+              className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#0077ed]"
             >
+              <RotateCcw className="size-4" aria-hidden />
               {t("retry")}
-            </GlassButton>
+            </button>
             <Link
               href="/"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-5 text-[14px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/[0.14]"

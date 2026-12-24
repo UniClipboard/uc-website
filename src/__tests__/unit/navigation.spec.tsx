@@ -16,15 +16,13 @@ jest.mock("../../i18n/navigation", () => ({
   Link: ({
     children,
     href,
-    // Next's prefetch prop is not a DOM attribute.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     prefetch,
     ...props
   }: AnchorHTMLAttributes<HTMLAnchorElement> & {
     href: string;
     prefetch?: boolean;
   }) => (
-    <a href={href} {...props}>
+    <a href={href} data-prefetch={prefetch ?? "auto"} {...props}>
       {children}
     </a>
   ),
@@ -39,9 +37,14 @@ jest.mock("next-themes", () => ({
 
 describe("Navigation", () => {
   beforeEach(() => {
+    jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
     replace.mockClear();
     setTheme.mockClear();
     mockUseLocale.mockReturnValue("en");
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   // The language switcher is a searchable combobox; its trigger is labelled by
@@ -60,6 +63,22 @@ describe("Navigation", () => {
     expect(
       screen.getByRole("button", { name: "themeLight" }),
     ).toBeInTheDocument();
+  });
+
+  it("prefetches on pointer or keyboard intent and respects opt-outs", () => {
+    render(<Navigation />);
+    const changelog = screen.getByRole("link", { name: "changelog" });
+    const sponsor = screen.getByRole("link", { name: "sponsor" });
+    const transfer = screen.getByRole("link", { name: "try" });
+
+    expect(changelog).toHaveAttribute("data-prefetch", "false");
+    expect(sponsor).toHaveAttribute("data-prefetch", "false");
+    fireEvent.pointerEnter(changelog);
+    fireEvent.focus(sponsor);
+    fireEvent.pointerEnter(transfer);
+    expect(changelog).toHaveAttribute("data-prefetch", "auto");
+    expect(sponsor).toHaveAttribute("data-prefetch", "auto");
+    expect(transfer).toHaveAttribute("data-prefetch", "false");
   });
 
   it("reveals one option per routed locale once opened", async () => {

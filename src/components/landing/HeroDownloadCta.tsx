@@ -3,8 +3,8 @@
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { GlassButton } from "@/components/liquid-glass";
-import { Link } from "@/i18n/navigation";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { Link } from "@/i18n/intent-link";
 
 type DetectedTarget = "ios" | "android" | "default";
 

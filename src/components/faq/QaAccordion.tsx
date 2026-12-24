@@ -8,8 +8,8 @@ import {
   GlassAccordionContent,
   GlassAccordionItem,
   GlassAccordionTrigger,
-  GlassButton,
-} from "@/components/liquid-glass";
+} from "@/components/liquid-glass/glass-accordion";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { cn } from "@/lib/utils";
 
 export type QaItem = {

@@ -5,12 +5,12 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/landing/Footer";
 import { Navigation } from "@/components/landing/Navigation";
 import { getPublishedArticlesByCategory } from "@/db/articles";
+import { Link } from "@/i18n/intent-link";
 import {
   localeAlternates,
   localePathPrefix,
   metaFor,
 } from "@/i18n/locale-meta";
-import { Link } from "@/i18n/navigation";
 import {
   ARTICLE_LOCALES,
   type ArticleCategoryValue,

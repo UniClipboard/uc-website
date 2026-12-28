@@ -365,14 +365,14 @@
       "ogAlt": "UniClipboard を支援",
       "hero": {
         "eyebrow": "プロジェクトを支援",
-        "title": "良いツールを、",
-        "titleLine2": "これからも良いままに。",
-        "description": "UniClipboard は無料、オープンソース、広告なし。これからも変わりません。1 人で開発・保守し、サーバー費用も自分で負担しています。日々の作業に役立っているなら、支援は改善を後押しする最も直接的な方法です。より安定した同期、素早い更新、これからの新機能につながります。",
-        "descriptionShort": "UniClipboard は 1 人で開発している、無料・オープンソース・広告なしのアプリです。日々の作業に役立っているなら、支援が開発を続ける力になります。",
-        "primaryCta": "スポンサーになる",
-        "secondaryCta": "GitHub でスターを付ける",
+        "title": "開発はひとり。",
+        "titleLine2": "歩みはみんなで。",
+        "description": "UniClipboard は私がひとりで開発する、広告のない無料のオープンソースアプリです。",
+        "thanks": "ここまで支えてくださった皆さん、ありがとうございます。",
+        "primaryCta": "支援に参加する",
+        "secondaryCta": "すべての支援者を見る",
         "count": "{count, plural, other {すでに # 人が支援しています}}",
-        "milestoneTarget": "目標：{target}"
+        "close": "閉じる"
       },
       "benefits": {
         "eyebrow": "スポンサー特典",

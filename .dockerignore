@@ -1,5 +1,9 @@
 .git
 .next
+.local
+content/sponsor-seeds
+scripts/dev.ts
+scripts/seed-sponsors.ts
 node_modules
 .env*
 .vercel

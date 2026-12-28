@@ -365,14 +365,14 @@
       "ogAlt": "贊助 UniClipboard",
       "hero": {
         "eyebrow": "支援這個專案",
-        "title": "讓好用的東西，",
-        "titleLine2": "一直好用下去。",
-        "description": "UniClipboard 免費、開源、沒有廣告——以後也是。它由我一個人開發和維護，伺服器也是自己的。如果它幫到了你，贊助是讓它走得更遠的最直接方式：更穩的同步、更快的更新，以及更多還在路上的功能。",
-        "descriptionShort": "UniClipboard 免費、開源、沒有廣告——由我一個人開發和維護。如果它幫到了你，贊助就是讓它走得更遠的最直接方式。",
-        "primaryCta": "成為贊助者",
-        "secondaryCta": "在 GitHub 上 Star",
-        "count": "已有 {count} 位朋友在支援",
-        "milestoneTarget": "目標 {target} 位"
+        "title": "一個人開發，",
+        "titleLine2": "一群人同行。",
+        "description": "UniClipboard 由我獨立維護，免費、開源、無廣告。",
+        "thanks": "謝謝每一位讓它走到今天的朋友。",
+        "primaryCta": "加入他們",
+        "secondaryCta": "查看所有贊助者",
+        "count": "已有 {count} 位朋友在支持 UniClipboard",
+        "close": "關閉"
       },
       "benefits": {
         "eyebrow": "贊助權益",

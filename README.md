@@ -66,7 +66,8 @@ bun install
 ```
 
 ### 3. Set up environment variables
-Create `.env` file and set env variables from `.env.example` file.
+For local sponsor page development, no environment file is required.
+For custom settings, copy `.env.example` to `.env.local`.
 
 ### 4. Prepare husky
 It is required if you want husky to work
@@ -80,10 +81,17 @@ bun run prepare
 You can start the server using this command:
 
 ```bash
-bun run dev
+bun dev
 ```
 
-and open http://localhost:3000/ to see this app.
+Open http://localhost:3000/zh/sponsor to preview the sponsor page.
+With `SQLITE_PATH` unset, development uses `.local/website.sqlite`, applies
+migrations and loads the public sponsor snapshot from `content/sponsor-seeds`
+when the sponsors table is empty. Avatars are local and work offline.
+
+If you set `SQLITE_PATH`, `bun dev` leaves that database untouched at startup.
+To load the snapshot into a custom local database, run `bun run db:migrate`
+and then `bun run db:seed:sponsors`. The seed skips nonempty sponsor tables.
 
 ## 📁 Project structure
 

@@ -30,6 +30,10 @@ export type Sponsor = {
   tier?: SponsorTier;
 };
 
+/** The orbit and the wall both open the same server-rendered profile. */
+export const sponsorProfileId = (sponsor: Sponsor) =>
+  `sponsor-profile-${sponsor.id}`;
+
 /**
  * Where the "Sponsor" buttons point. The first entry is used as the primary
  * call-to-action across the page.

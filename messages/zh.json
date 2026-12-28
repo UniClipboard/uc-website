@@ -365,21 +365,21 @@
       "ogAlt": "赞助 UniClipboard",
       "hero": {
         "eyebrow": "支持这个项目",
-        "title": "让好用的东西，",
-        "titleLine2": "一直好用下去。",
-        "description": "UniClipboard 免费、开源、没有广告——以后也是。它由我一个人开发和维护，服务器也是自己的。如果它帮到了你，赞助是让它走得更远的最直接方式：更稳的同步、更快的更新，以及更多还在路上的功能。",
-        "descriptionShort": "UniClipboard 免费、开源、没有广告——由我一个人开发和维护。如果它帮到了你，赞助就是让它走得更远的最直接方式。",
-        "primaryCta": "成为赞助者",
-        "secondaryCta": "在 GitHub 上 Star",
-        "count": "已有 {count} 位朋友在支持",
-        "milestoneTarget": "目标 {target} 位"
+        "title": "一个人开发，",
+        "titleLine2": "一群人同行。",
+        "description": "我独立维护着免费开源的 UniClipboard。",
+        "thanks": "你的赞助会用于服务器续费和日常开发。",
+        "primaryCta": "支持这个项目",
+        "secondaryCta": "查看赞助者",
+        "count": "已有 {count} 位朋友在支持 UniClipboard",
+        "close": "关闭"
       },
       "benefits": {
         "eyebrow": "赞助权益",
         "title": "一点心意，一点回馈",
         "subtitle": "无论赞助多少，这些权益都属于你。",
         "cloud": {
-          "title": "免费获得 Unic Cloud 赞助席位",
+          "title": "赞助即享 Unic Cloud",
           "desc": "剪贴板内容经云端中转，全程端到端加密。手机上复制，几分钟后唤醒电脑就能粘贴。",
           "monthly": "每月中转流量",
           "permanent": "永久流量包",
@@ -408,7 +408,7 @@
       "wall": {
         "eyebrow": "赞助墙",
         "title": "感谢这些朋友",
-        "subtitle": "正是因为有你们，UniClipboard 才走到了今天。这份名单，会一直写下去。",
+        "subtitle": "每个头像背后，都是一位支持 Unic 的朋友。点击头像，看看他们的留言。",
         "supporters": "{count, plural, other {# 位赞助者}}",
         "goldLabel": "金牌赞助",
         "backerLabel": "支持者",
@@ -420,15 +420,15 @@
         "emptyDesc": "这面墙还空着——很期待第一个名字是你。"
       },
       "cta": {
-        "title": "让它继续走下去",
-        "subtitle": "如果 UniClipboard 帮你省下了时间，一点点支持，就能让它走得更远。每一份，我都记得。",
+        "title": "谢谢你，一路同行。",
+        "subtitle": "如果 Unic 帮你省下了时间，也欢迎在 GitHub 上点一颗星。",
         "primary": "扫码赞助",
         "secondary": "在 GitHub 上 Star",
         "note": "自愿赞助 · 微信 / 支付宝零抽成，亦支持爱发电",
-        "claimNoteBefore": "已赞助？发邮件到",
-        "claimNoteAfter": "领取赞助墙填写链接。",
-        "claimMailSubject": "领取 UniClipboard 赞助墙填写链接",
-        "claimMailBody": "你好，我已经赞助 UniClipboard，想领取赞助墙资料填写链接。\n\n赞助方式（微信 / 支付宝 / 爱发电）：\n赞助昵称 / 付款备注或订单信息：\n\n谢谢！"
+        "claimNoteBefore": "已赞助？请发邮件到",
+        "claimNoteAfter": "领取权益。",
+        "claimMailSubject": "领取 UniClipboard 赞助权益",
+        "claimMailBody": "你好，我已经赞助 UniClipboard，想领取赞助权益和赞助墙填写链接。\n\n赞助方式（微信 / 支付宝 / 爱发电）：\n赞助昵称 / 付款备注或订单信息：\n\n谢谢！"
       }
     },
     "why": {

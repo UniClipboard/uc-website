@@ -138,7 +138,9 @@ test("language keyboard, native/code/English search, client recommendation and U
   page,
 }) => {
   await page.addInitScript(() =>
-    Object.defineProperty(navigator, "languages", { value: ["ja-JP"] }),
+    Object.defineProperty(navigator, "languages", {
+      value: ["ja-JP", "ja", "pt-BR"],
+    }),
   );
   await page.goto("/download?ref=preview#direct");
   const trigger = page.getByTestId("language-trigger").first();
@@ -148,15 +150,30 @@ test("language keyboard, native/code/English search, client recommendation and U
     exact: true,
   });
   await expect(input).toBeFocused();
-  await expect(page.locator('[data-locale="ja"]')).toContainText(
-    "Browser recommendation",
+  const recommended = page.getByRole("group", {
+    name: "Browser recommendation",
+  });
+  await expect(recommended.getByRole("option")).toHaveCount(2);
+  await expect(recommended.locator('[data-locale="ja"]')).toBeVisible();
+  await expect(recommended.locator('[data-locale="pt-BR"]')).toContainText(
+    "Brazilian Portuguese",
   );
+  await expect(page.getByRole("option")).toHaveCount(routing.locales.length);
   for (const query of ["Deutsch", "German", "de"]) {
     await input.fill(query);
     await expect(page.locator('[data-locale="de"]')).toBeVisible();
   }
   await input.fill("not-a-language");
   await expect(page.getByText("No matching languages")).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
+  await expect(recommended).toBeVisible();
+  await expect(page.getByRole("option", { selected: true })).toHaveAttribute(
+    "data-locale",
+    "en",
+  );
+  await input.fill("not-a-language");
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await trigger.click();

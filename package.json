@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "bun@1.3.4",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --import tsx scripts/dev.ts",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -23,6 +23,7 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/seed-articles.ts",
+    "db:seed:sponsors": "node --import tsx scripts/dev.ts --seed-only",
     "prepare": "husky",
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/react-grab/dist/index.global.js','public/react-grab.global.js')\""
   },

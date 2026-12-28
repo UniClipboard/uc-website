@@ -1,41 +1,11 @@
 .cloud {
-  --sky: #b8dcff;
-  --sky-base: #f7fbff;
-  --sky-edge: #e4f0ff;
-  --route: #479af1;
-  --link: #0062c7;
+  --route: #92caff;
+  --link: var(--sponsor-accent);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  isolation: isolate;
-  overflow: hidden;
-  color: #4d5d73;
-}
-
-:global(.dark) .cloud {
-  --sky: #194885;
-  --sky-base: #101722;
-  --sky-edge: #122338;
-  --route: #79beff;
-  --link: #65b6ff;
-  color: #b4c4d9;
-}
-
-.cloud::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 82% 54% at 65% 4%, var(--sky), transparent),
-    linear-gradient(165deg, var(--sky-edge), var(--sky-base) 75%);
-}
-
-.cloud:dir(rtl)::before {
-  transform: scaleX(-1);
-}
-
-.copy {
-  padding: 0 clamp(20px, 5vw, 40px) 24px;
+  color: var(--apple-ink-secondary);
+  border-top: 1px solid var(--bento-border);
+  padding-top: 24px;
 }
 
 .traffic {
@@ -69,7 +39,7 @@
   transform: translateY(-50%);
   width: 1.25rem;
   height: 1.25rem;
-  color: var(--apple-blue);
+  color: var(--link);
   opacity: 0.6;
 }
 
@@ -79,7 +49,7 @@
   height: auto;
   padding: 8px 17px;
   gap: 6px;
-  border: 1px solid color-mix(in srgb, var(--apple-blue) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--link) 16%, transparent);
   background: color-mix(in srgb, var(--bento-tile) 70%, transparent);
   color: var(--link);
   font-weight: 500;
@@ -89,7 +59,7 @@
 
 .learn:is(:hover, :focus-visible) {
   background: var(--bento-tile);
-  border-color: var(--apple-blue);
+  border-color: var(--link);
 }
 
 .relay {
@@ -103,10 +73,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--route) 0.9px, transparent 1px);
-  background-size: 20px 20px;
-  opacity: 0.24;
-  mask-image: radial-gradient(ellipse at center, black 24%, transparent 72%);
+  background: radial-gradient(ellipse, #346cac40, transparent 72%);
 }
 
 @media (min-width: 40rem) {
@@ -114,15 +81,8 @@
     grid-template-columns: minmax(0, 1.1fr) 1fr;
   }
 
-  .cloud::before {
-    background:
-      radial-gradient(ellipse 56% 130% at 83% 15%, var(--sky), transparent 78%),
-      linear-gradient(115deg, var(--sky-base) 8%, var(--sky-edge));
-  }
-
   .copy {
     padding-block: clamp(28px, 3.2vw, 40px);
-    padding-inline: clamp(28px, 3.6vw, 48px) 0;
   }
 
   .amount {

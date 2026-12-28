@@ -15,6 +15,8 @@ import {
 } from "@/i18n/locale-meta";
 import { siteConfig } from "@/lib/site-config";
 
+import styles from "./page.module.css";
+
 // Sponsors are DB-backed but change rarely, so the wall renders statically and
 // is rebuilt on demand: the list is cached under SPONSORS_PUBLIC_CACHE_TAG (see
 // sponsors-store) and every admin mutation calls `revalidateTag` to refresh it.
@@ -89,12 +91,12 @@ export default async function SponsorPage({ params }: LocaleParam) {
   };
 
   return (
-    <div className="apple-surface min-h-screen bg-[var(--bento-canvas)] text-[var(--apple-ink)]">
+    <div className={`dark ${styles.page}`}>
       <Navigation />
-      <main>
+      <main className="apple-surface">
         <SponsorHero />
-        <SponsorQrPay />
         <SponsorBenefits />
+        <SponsorQrPay />
         <SponsorWall />
         <SponsorCta />
       </main>

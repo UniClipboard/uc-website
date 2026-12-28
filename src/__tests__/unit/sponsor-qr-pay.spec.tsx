@@ -42,15 +42,14 @@ jest.mock("../../components/liquid-glass/glass-tabs", () => ({
 }));
 
 const copy: SponsorQrPayCopy = {
-  eyebrow: "直接扫码赞助 · 零平台抽成",
-  titleLine1: "微信或支付宝，",
-  titleLine2: "扫码即达",
-  subtitle: "无需注册第三方账号，任意金额随心支持。",
-  stepsTitle: "赞助后如何登上赞助墙",
+  eyebrow: "扫码赞助 · 零平台抽成",
+  title: "请我喝杯咖啡",
+  subtitle: "金额随心，欢迎备注昵称方便核对。",
+  stepsTitle: "已赞助？领取赞助权益",
   steps: [
-    { index: "01", title: "扫码随心赞助", desc: "微信或支付宝扫一扫。" },
-    { index: "02", title: "发一封简短邮件", desc: "把昵称发到下方邮箱。" },
-    { index: "03", title: "领取专属填写链接", desc: "核对后回复填写链接。" },
+    "发邮件告诉我赞助方式和付款备注，也可以附上隐去敏感信息的付款截图。",
+    "核对后，我会回复专属链接。请打开链接填写想展示的昵称、头像和留言。",
+    "资料经人工确认后会出现在赞助墙上。如需协助领取 Unic Cloud 席位，请在邮件中告诉我。",
   ],
   copyEmail: "复制邮箱",
   copiedEmail: "已复制",
@@ -59,10 +58,10 @@ const copy: SponsorQrPayCopy = {
   placeholderBadge: "示例二维码 · 替换为真实收款码即生效",
   saveQrShort: "保存收款码",
   zoomLabel: "放大扫描",
-  clickToZoomHint: "点击放大扫描",
+  copyError: "请手动复制邮箱地址",
   mobileTabsAriaLabel: "选择扫码支付方式",
   closeDialogLabel: "关闭放大二维码弹窗",
-  afdianPrompt: "习惯按月发电或需要平台订单记录？",
+  afdianPrompt: "想按月支持？",
   afdianCta: "前往爱发电",
   methods: {
     wechat: {
@@ -175,9 +174,13 @@ describe("SponsorQrPayInteractive", () => {
       />,
     );
 
-    fireEvent.click(
-      screen.getAllByRole("button", { name: "放大微信支付收款码" })[0],
-    );
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+    };
+    fireEvent.click(screen.getByRole("button", { name: "放大微信支付收款码" }));
 
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("微信支付")).toBeInTheDocument();
@@ -185,7 +188,7 @@ describe("SponsorQrPayInteractive", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "切换支付宝" }));
     expect(within(dialog).getByText("支付宝")).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent(dialog, new Event("cancel"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
@@ -205,6 +208,12 @@ describe("SponsorQrPayInteractive", () => {
       />,
     );
 
+    fireEvent.click(screen.getByText(copy.stepsTitle));
+    expect(screen.getByText(copy.steps[2])).toBeVisible();
+    expect(screen.getByRole("link", { name: "发邮件" })).toHaveAttribute(
+      "href",
+      mailHref,
+    );
     fireEvent.click(screen.getByRole("button", { name: "复制邮箱" }));
     expect(writeText).toHaveBeenCalledWith(SPONSOR_CONTACT_EMAIL);
     expect(

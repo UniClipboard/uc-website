@@ -3,6 +3,7 @@
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Copy,
   Download,
   Mail,
@@ -31,15 +32,10 @@ export type DirectQrMethodCopy = {
 
 export type SponsorQrPayCopy = {
   eyebrow: string;
-  titleLine1: string;
-  titleLine2: string;
+  title: string;
   subtitle: string;
   stepsTitle: string;
-  steps: readonly [
-    { index: string; title: string; desc: string },
-    { index: string; title: string; desc: string },
-    { index: string; title: string; desc: string },
-  ];
+  steps: readonly string[];
   copyEmail: string;
   copiedEmail: string;
   sendEmail: string;
@@ -47,7 +43,7 @@ export type SponsorQrPayCopy = {
   placeholderBadge: string;
   saveQrShort: string;
   zoomLabel: string;
-  clickToZoomHint: string;
+  copyError: string;
   mobileTabsAriaLabel: string;
   closeDialogLabel: string;
   afdianPrompt: string;
@@ -123,7 +119,7 @@ const BRAND_THEME: Record<
     bracket: "border-[#07C160]/45 group-hover/qr:border-[#07C160]/90",
     tabAccent: "text-[#07C160]",
     mobileBtn:
-      "bg-[#07C160] text-white shadow-[0_10px_24px_-10px_rgba(7,193,96,0.7)] hover:bg-[#06ad56]",
+      "bg-[#07C160] text-[#072617] shadow-[0_10px_24px_-10px_rgba(7,193,96,0.7)] hover:bg-[#06ad56]",
   },
   alipay: {
     badgeBg:
@@ -132,7 +128,7 @@ const BRAND_THEME: Record<
     bracket: "border-[#1677FF]/45 group-hover/qr:border-[#1677FF]/90",
     tabAccent: "text-[#1677FF]",
     mobileBtn:
-      "bg-[#1677FF] text-white shadow-[0_10px_24px_-10px_rgba(22,119,255,0.7)] hover:bg-[#0e68e6]",
+      "bg-[#1262d6] text-white shadow-[0_10px_24px_-10px_rgba(22,119,255,0.7)] hover:bg-[#0b55bd]",
   },
 };
 
@@ -151,11 +147,11 @@ const BRACKET_POSITIONS = [
 function QrOpticalFrame({
   method,
   qrAlt,
-  sizeClass = "w-[188px] lg:w-[200px]",
+  sizeClass,
 }: {
   method: DirectQrPaymentMethod;
   qrAlt: string;
-  sizeClass?: string;
+  sizeClass: string;
 }) {
   const theme = BRAND_THEME[method.id];
   return (
@@ -194,14 +190,14 @@ export function SponsorQrPayInteractive({
     methods[0]?.id ?? "wechat",
   );
   const [zoomedId, setZoomedId] = useState<DirectQrPaymentId | null>(null);
-  const [emailCopied, setEmailCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "success" | "error">(
+    "idle",
+  );
 
   const dialogTitleId = useId();
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const activeMobileMethod =
-    methods.find((m) => m.id === activeMobileId) ?? methods[0];
   const zoomedMethod = zoomedId
     ? (methods.find((m) => m.id === zoomedId) ?? null)
     : null;
@@ -223,26 +219,28 @@ export function SponsorQrPayInteractive({
 
   useEffect(() => {
     if (!zoomedId) return;
-    closeButtonRef.current?.focus();
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeZoom();
-    };
-    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      dialog?.close();
     };
-  }, [zoomedId, closeZoom]);
+  }, [zoomedId]);
+
+  useEffect(() => {
+    if (copyStatus === "idle") return;
+    const timeout = window.setTimeout(() => setCopyStatus("idle"), 3000);
+    return () => window.clearTimeout(timeout);
+  }, [copyStatus]);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contactEmail);
-      setEmailCopied(true);
-      window.setTimeout(() => setEmailCopied(false), 2000);
+      setCopyStatus("success");
     } catch {
-      // Clipboard API unavailable in restricted contexts; mailto stays available.
+      setCopyStatus("error");
     }
   };
 
@@ -259,310 +257,193 @@ export function SponsorQrPayInteractive({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-12">
-        {/* Left column on desktop (below QR on mobile so tapping "#sponsor-pay" lands right on the QR code) */}
-        <div className="bento-tile order-2 flex flex-col justify-between p-7 md:p-9 lg:order-1 lg:col-span-5">
-          <div>
-            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0071e3] uppercase dark:text-[#2997ff]">
-              {copy.eyebrow}
-            </p>
-            <h2
-              className="mt-2.5 text-[#1d1d1f] dark:text-[#f5f5f7]"
-              style={{
-                fontSize: "clamp(1.75rem, 3.1vw, 2.35rem)",
-                fontWeight: 600,
-                letterSpacing: "-0.034em",
-                lineHeight: 1.15,
-              }}
-            >
-              <span className="block">{copy.titleLine1}</span>
-              <span className="block">{copy.titleLine2}</span>
-            </h2>
-            <p className="mt-3.5 text-[15px] leading-[1.62] text-[#6e6e73] dark:text-[#a1a1a6]">
-              {copy.subtitle}
-            </p>
-
-            {/* 3-step sponsor wall claim timeline */}
-            <div className="mt-7 border-t border-[var(--bento-border)] pt-6">
-              <p className="text-[12px] font-semibold tracking-[0.05em] text-[#86868b] uppercase">
-                {copy.stepsTitle}
-              </p>
-              <ol className="mt-4 space-y-3.5">
-                {copy.steps.map((step) => (
-                  <li key={step.index} className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex h-6 w-7 flex-none items-center justify-center rounded-lg bg-[var(--bento-tile-muted)] font-mono text-[11px] font-semibold text-[#0071e3] tabular-nums ring-1 ring-[var(--bento-border)] dark:text-[#2997ff]">
-                      {step.index}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[14px] leading-snug font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                        {step.title}
-                      </p>
-                      <p className="mt-0.5 text-[13px] leading-[1.55] text-[#6e6e73] dark:text-[#a1a1a6]">
-                        {step.desc}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              {/* Inline email copy + mailto utility */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] p-2 ps-3.5">
-                <span className="min-w-0 truncate font-mono text-[13px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
-                  {contactEmail}
-                </span>
-                <div className="flex flex-none items-center gap-1.5">
+      <div className="mx-auto max-w-[640px] text-center">
+        <p className="text-[13px] font-semibold tracking-wide text-[var(--sponsor-accent)]">
+          {copy.eyebrow}
+        </p>
+        <h2
+          id="pay-title"
+          className="mt-2 text-[clamp(1.85rem,4vw,2.75rem)] leading-tight font-semibold tracking-tight"
+        >
+          {copy.title}
+        </h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-balance text-[var(--apple-ink-secondary)]">
+          {copy.subtitle}
+        </p>
+        <div className="mt-5 flex justify-center md:hidden">
+          <GlassTabs
+            aria-label={copy.mobileTabsAriaLabel}
+            size="md"
+            value={activeMobileId}
+            onValueChange={setActiveMobileId}
+            options={tabOptions}
+            className="bg-white/10"
+          />
+        </div>
+        <div className="mt-6 md:mt-9 md:grid md:grid-cols-2 md:gap-8">
+          {methods.map((method) => {
+            const labels = copy.methods[method.id];
+            const theme = BRAND_THEME[method.id];
+            return (
+              <div
+                key={method.id}
+                className={
+                  method.id === activeMobileId ? "block" : "hidden md:block"
+                }
+              >
+                <h3 className="mb-6 hidden items-center justify-center gap-2 text-lg font-semibold md:flex">
+                  <span
+                    className={`grid size-7 place-items-center rounded-lg ${theme.badgeBg}`}
+                  >
+                    <PaymentGlyph id={method.id} />
+                  </span>
+                  {labels.name}
+                </h3>
+                <div className="relative mx-auto w-fit">
+                  <QrOpticalFrame
+                    method={method}
+                    qrAlt={labels.qrAlt}
+                    sizeClass="w-[min(54vw,196px)] md:w-[180px]"
+                  />
+                  <p className="mt-4 text-[13px] text-[var(--apple-ink-secondary)]">
+                    {labels.recipientLabel}
+                  </p>
+                  {method.isPlaceholder && (
+                    <p className="mt-2 text-xs text-amber-300">
+                      {copy.placeholderBadge}
+                    </p>
+                  )}
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--bento-border)] bg-[var(--bento-tile)] px-2.5 text-[12px] font-medium text-[#1d1d1f] transition-colors hover:border-[var(--bento-border-hover)] dark:text-[#f5f5f7]"
+                    onClick={(e) => openZoom(method.id, e.currentTarget)}
+                    aria-label={labels.zoomAriaLabel}
+                    className="absolute -end-10 -bottom-3 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full text-sm text-[var(--apple-ink-secondary)] hover:text-[var(--sponsor-accent)] md:static md:mt-1 md:px-3 md:before:absolute md:before:inset-x-0 md:before:top-0 md:before:aspect-square md:before:cursor-zoom-in"
                   >
-                    {emailCopied ? (
-                      <>
-                        <Check
-                          className="size-3.5 text-emerald-500"
-                          aria-hidden
-                        />
-                        <span>{copy.copiedEmail}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy
-                          className="size-3.5 text-[#6e6e73] dark:text-[#a1a1a6]"
-                          aria-hidden
-                        />
-                        <span>{copy.copyEmail}</span>
-                      </>
-                    )}
+                    <Maximize2 className="size-4" aria-hidden />
+                    <span className="hidden md:inline">{copy.zoomLabel}</span>
                   </button>
                   <a
-                    href={claimMailHref}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-[#0071e3]/10 px-2.5 text-[12px] font-medium text-[#0071e3] transition-colors hover:bg-[#0071e3]/16 dark:bg-[#2997ff]/15 dark:text-[#2997ff] dark:hover:bg-[#2997ff]/24"
+                    href={method.qrSrc}
+                    download={method.downloadFilename}
+                    className="hidden min-h-11 items-center gap-1.5 rounded-full px-3 text-sm text-[var(--apple-ink-secondary)] hover:text-[var(--sponsor-accent)] md:inline-flex"
                   >
-                    <Mail className="size-3.5" aria-hidden />
-                    <span>{copy.sendEmail}</span>
+                    <Download className="size-4" aria-hidden />
+                    {copy.saveQrShort}
                   </a>
                 </div>
-              </div>
-              <span className="sr-only" aria-live="polite">
-                {emailCopied ? copy.copiedEmail : ""}
-              </span>
-            </div>
-          </div>
-
-          {/* Secondary alternative: Afdian */}
-          {afdianChannel && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bento-border)] pt-5">
-              <span className="text-[13px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                {copy.afdianPrompt}
-              </span>
-              <a
-                href={afdianChannel.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] px-3.5 py-1.5 text-[13px] font-medium text-[#1d1d1f] transition-colors hover:border-[#0071e3]/40 hover:text-[#0071e3] dark:text-[#f5f5f7] dark:hover:border-[#2997ff]/50 dark:hover:text-[#2997ff]"
-              >
-                <span>{copy.afdianCta}</span>
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
-            </div>
-          )}
-        </div>
-
-        {/* Right column on desktop (first on mobile for immediate QR visibility) */}
-        <div className="order-1 lg:order-2 lg:col-span-7">
-          {/* Desktop / Tablet: Both WeChat Pay & Alipay visible simultaneously for zero-click phone scan */}
-          <div className="hidden h-full md:grid md:grid-cols-2 md:gap-5">
-            {methods.map((method) => {
-              const mCopy = copy.methods[method.id];
-              const theme = BRAND_THEME[method.id];
-              return (
-                <div
-                  key={method.id}
-                  className="bento-tile relative flex h-full flex-col justify-between overflow-hidden p-6 lg:p-7"
-                >
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0"
-                    style={{ background: theme.aura }}
-                  />
-
-                  {/* Card header */}
-                  <div className="relative flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`inline-flex size-10 flex-none items-center justify-center rounded-[13px] ${theme.badgeBg}`}
-                      >
-                        <PaymentGlyph id={method.id} className="size-5" />
-                      </span>
-                      <div>
-                        <h3 className="text-[17px] leading-tight font-semibold tracking-[-0.02em] text-[#1d1d1f] dark:text-[#f5f5f7]">
-                          {mCopy.name}
-                        </h3>
-                        <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                          {mCopy.scanPrompt}
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => openZoom(method.id, e.currentTarget)}
-                      aria-label={mCopy.zoomAriaLabel}
-                      className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-full border border-[var(--bento-border)] bg-[var(--bento-tile-muted)]/85 text-[#6e6e73] transition-colors hover:border-[var(--bento-border-hover)] hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-[#f5f5f7]"
-                    >
-                      <Maximize2 className="size-4" aria-hidden />
-                    </button>
-                  </div>
-
-                  {/* Interactive QR optical stage */}
-                  <div className="relative my-7 flex flex-col items-center">
-                    <button
-                      type="button"
-                      onClick={(e) => openZoom(method.id, e.currentTarget)}
-                      aria-label={mCopy.zoomAriaLabel}
-                      className="group/qr cursor-pointer rounded-[26px] p-2.5 transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071e3]"
-                    >
-                      <QrOpticalFrame method={method} qrAlt={mCopy.qrAlt} />
-                    </button>
-                    <p className="mt-3.5 text-[12px] text-[#86868b]">
-                      {mCopy.recipientLabel} · {copy.amountHint}
-                    </p>
-                    {method.isPlaceholder && (
-                      <span className="mt-2 inline-flex items-center rounded-full border border-amber-500/25 bg-amber-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:border-amber-400/25 dark:text-amber-300">
-                        {copy.placeholderBadge}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Card footer actions */}
-                  <div className="relative flex items-center justify-between gap-2 border-t border-[var(--bento-border)] pt-4">
+                {method.id === activeMobileId && (
+                  <div className="mx-auto mt-4 max-w-xs md:hidden">
                     <a
                       href={method.qrSrc}
                       download={method.downloadFilename}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] px-3.5 py-1.5 text-[12.5px] font-medium text-[#1d1d1f] transition-colors hover:border-[var(--bento-border-hover)] hover:bg-[var(--bento-tile)] dark:text-[#f5f5f7]"
+                      className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold ${theme.mobileBtn}`}
                     >
-                      <Download className="size-3.5" aria-hidden />
-                      <span>{copy.saveQrShort}</span>
+                      <Download className="size-4" aria-hidden />
+                      {labels.saveLabel}
                     </a>
-                    <button
-                      type="button"
-                      onClick={(e) => openZoom(method.id, e.currentTarget)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] transition-colors hover:bg-[var(--bento-tile-muted)] hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-[#f5f5f7]"
-                    >
-                      <Maximize2 className="size-3.5" aria-hidden />
-                      <span>{copy.zoomLabel}</span>
-                    </button>
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-balance text-[var(--apple-ink-secondary)]">
+                      {labels.mobileGuide}
+                    </p>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile: Liquid Glass segmented switcher + single focused QR + save-to-album flow */}
-          {activeMobileMethod && (
-            <div className="bento-tile relative overflow-hidden p-5 sm:p-6 md:hidden">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                style={{ background: BRAND_THEME[activeMobileMethod.id].aura }}
-              />
-
-              <div className="relative flex flex-col items-center">
-                <GlassTabs
-                  aria-label={copy.mobileTabsAriaLabel}
-                  size="md"
-                  value={activeMobileMethod.id}
-                  onValueChange={setActiveMobileId}
-                  options={tabOptions}
-                  className="bg-black/[0.06] dark:bg-white/[0.1]"
-                />
-
-                <div className="mt-5 flex w-full items-center justify-between gap-2 px-1">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`inline-flex size-9 flex-none items-center justify-center rounded-[11px] ${BRAND_THEME[activeMobileMethod.id].badgeBg}`}
-                    >
-                      <PaymentGlyph
-                        id={activeMobileMethod.id}
-                        className="size-4.5"
-                      />
-                    </span>
-                    <div>
-                      <p className="text-[15.5px] leading-tight font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                        {copy.methods[activeMobileMethod.id].name}
-                      </p>
-                      <p className="text-[12px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                        {copy.methods[activeMobileMethod.id].scanPrompt}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={(e) =>
-                      openZoom(activeMobileMethod.id, e.currentTarget)
-                    }
-                    aria-label={
-                      copy.methods[activeMobileMethod.id].zoomAriaLabel
-                    }
-                    className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-[var(--bento-border)] bg-[var(--bento-tile-muted)] text-[#6e6e73] dark:text-[#a1a1a6]"
-                  >
-                    <Maximize2 className="size-4" aria-hidden />
-                  </button>
-                </div>
-
-                {/* Keep <img> directly touchable on mobile so native long-press Save / WeChat Recognize works */}
-                <div className="mt-6 mb-3">
-                  <QrOpticalFrame
-                    method={activeMobileMethod}
-                    qrAlt={copy.methods[activeMobileMethod.id].qrAlt}
-                    sizeClass="w-[220px]"
-                  />
-                </div>
-
-                <p className="text-[12px] text-[#86868b]">
-                  {copy.methods[activeMobileMethod.id].recipientLabel} ·{" "}
-                  {copy.amountHint}
-                </p>
-
-                {activeMobileMethod.isPlaceholder && (
-                  <span className="mt-2 inline-flex items-center rounded-full border border-amber-500/25 bg-amber-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:border-amber-400/25 dark:text-amber-300">
-                    {copy.placeholderBadge}
-                  </span>
                 )}
-
-                <a
-                  href={activeMobileMethod.qrSrc}
-                  download={activeMobileMethod.downloadFilename}
-                  className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-colors ${BRAND_THEME[activeMobileMethod.id].mobileBtn}`}
-                >
-                  <Download className="size-4" aria-hidden />
-                  <span>{copy.methods[activeMobileMethod.id].saveLabel}</span>
-                </a>
-
-                <p className="mt-3 text-center text-[12.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
-                  {copy.methods[activeMobileMethod.id].mobileGuide}
-                </p>
               </div>
-            </div>
-          )}
+            );
+          })}
         </div>
+        {afdianChannel && (
+          <p className="mt-2 text-sm text-[var(--apple-ink-secondary)]">
+            {copy.afdianPrompt}
+            <a
+              href={afdianChannel.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 text-[var(--sponsor-accent)] hover:underline"
+            >
+              {copy.afdianCta}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </p>
+        )}
+        <details
+          id="sponsor-claim"
+          className="group mt-4 scroll-mt-24 border-y border-[var(--bento-border)] text-start"
+        >
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 px-1 font-semibold hover:text-[var(--sponsor-accent)] [&::-webkit-details-marker]:hidden">
+            <span className="inline-flex items-center gap-2">
+              <Mail
+                className="size-5 text-[var(--sponsor-accent)]"
+                aria-hidden
+              />
+              {copy.stepsTitle}
+            </span>
+            <ChevronDown
+              aria-hidden
+              className="size-5 group-open:rotate-180 motion-safe:transition-transform"
+            />
+          </summary>
+          <ol className="list-decimal space-y-2 ps-6 text-sm leading-relaxed text-[var(--apple-ink-secondary)] marker:text-[var(--sponsor-accent)]">
+            {copy.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <div className="mt-4 mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--bento-tile-muted)] px-4 py-2 text-sm">
+            <span className="select-all">{contactEmail}</span>
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 hover:underline"
+              >
+                {copyStatus === "success" ? (
+                  <>
+                    <Check className="size-4" aria-hidden />
+                    {copy.copiedEmail}
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-4" aria-hidden />
+                    {copy.copyEmail}
+                  </>
+                )}
+              </button>
+              <a
+                href={claimMailHref}
+                className="inline-flex min-h-11 items-center gap-1.5 text-[var(--sponsor-accent)] hover:underline"
+              >
+                <Mail className="size-4" aria-hidden />
+                {copy.sendEmail}
+              </a>
+            </div>
+            <span
+              role="status"
+              className={
+                copyStatus === "error"
+                  ? "w-full text-[var(--sponsor-accent)]"
+                  : "sr-only"
+              }
+            >
+              {copyStatus === "error"
+                ? copy.copyError
+                : copyStatus === "success"
+                  ? copy.copiedEmail
+                  : ""}
+            </span>
+          </div>
+        </details>
       </div>
 
       {/* High-contrast enlarged QR Lightbox for scanning from a distance */}
       {zoomedMethod && (
-        <div
-          role="dialog"
+        <dialog
+          ref={dialogRef}
+          onCancel={closeZoom}
           aria-modal="true"
           aria-labelledby={dialogTitleId}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 m-auto max-h-none max-w-none bg-transparent p-4 text-[var(--apple-ink)] backdrop:bg-black/65 backdrop:backdrop-blur-md"
         >
-          <div
-            aria-hidden
-            onClick={closeZoom}
-            className="fixed inset-0 bg-black/65 backdrop-blur-md transition-opacity"
-          />
+          <div aria-hidden onClick={closeZoom} className="fixed inset-0" />
 
-          <div className="relative z-10 w-full max-w-[380px] overflow-hidden rounded-[30px] border border-[var(--bento-border)] bg-[var(--bento-tile)] p-6 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.55)]">
+          <div className="relative z-10 max-h-[90svh] w-[min(380px,100vw-32px)] overflow-y-auto rounded-[30px] border border-[var(--bento-border)] bg-[var(--bento-tile)] p-6 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.55)]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
@@ -579,17 +460,16 @@ export function SponsorQrPayInteractive({
                 <div>
                   <h3
                     id={dialogTitleId}
-                    className="text-[17px] leading-tight font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
+                    className="text-[17px] leading-tight font-semibold text-[var(--apple-ink)]"
                   >
                     {copy.methods[zoomedMethod.id].name}
                   </h3>
-                  <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1a6]">
+                  <p className="mt-0.5 text-[12.5px] text-[var(--apple-ink-secondary)]">
                     {copy.methods[zoomedMethod.id].scanPrompt}
                   </p>
                 </div>
               </div>
               <button
-                ref={closeButtonRef}
                 type="button"
                 onClick={closeZoom}
                 aria-label={copy.closeDialogLabel}
@@ -603,9 +483,9 @@ export function SponsorQrPayInteractive({
               <QrOpticalFrame
                 method={zoomedMethod}
                 qrAlt={copy.methods[zoomedMethod.id].qrAlt}
-                sizeClass="w-[260px] sm:w-[276px]"
+                sizeClass="w-[min(60vw,276px)]"
               />
-              <p className="mt-4 text-[12.5px] text-[#86868b]">
+              <p className="mt-4 text-[12.5px] text-[var(--apple-ink-secondary)]">
                 {copy.methods[zoomedMethod.id].recipientLabel} ·{" "}
                 {copy.amountHint}
               </p>
@@ -616,7 +496,7 @@ export function SponsorQrPayInteractive({
               )}
             </div>
 
-            <div className="relative flex items-center justify-between gap-2 border-t border-[var(--bento-border)] pt-4">
+            <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-[var(--bento-border)] pt-4">
               <a
                 href={zoomedMethod.qrSrc}
                 download={zoomedMethod.downloadFilename}
@@ -644,7 +524,7 @@ export function SponsorQrPayInteractive({
                 ))}
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

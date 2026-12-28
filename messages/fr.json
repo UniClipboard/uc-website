@@ -365,14 +365,14 @@
       "ogAlt": "Soutenir UniClipboard",
       "hero": {
         "eyebrow": "Soutenir le projet",
-        "title": "Les bons outils méritent",
-        "titleLine2": "le meilleur, durablement.",
-        "description": "UniClipboard est gratuit, open source et sans publicité — et le restera. Une seule personne le développe et le maintient, sur des serveurs que je finance moi-même. S’il fait partie de votre quotidien, le soutenir est le moyen le plus direct de l’améliorer : synchronisation plus fiable, mises à jour plus rapides et nouvelles fonctionnalités.",
-        "descriptionShort": "UniClipboard est gratuit, open source et sans publicité, développé par une seule personne. S’il fait partie de votre quotidien, le soutenir est le moyen le plus direct de le faire durer.",
-        "primaryCta": "Devenir mécène",
-        "secondaryCta": "Mettre une étoile sur GitHub",
+        "title": "Je développe.",
+        "titleLine2": "On avance ensemble.",
+        "description": "Je maintiens UniClipboard en solo. L’application est gratuite, libre et sans publicité.",
+        "thanks": "Merci à toutes les personnes qui ont rendu ce projet possible.",
+        "primaryCta": "Participer",
+        "secondaryCta": "Voir les soutiens",
         "count": "{count, plural, one {# personne contribue déjà} other {# personnes contribuent déjà}}",
-        "milestoneTarget": "Objectif : {target}"
+        "close": "Fermer"
       },
       "benefits": {
         "eyebrow": "Vos avantages",

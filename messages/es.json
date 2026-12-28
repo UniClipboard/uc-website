@@ -365,14 +365,14 @@
       "ogAlt": "Patrocina UniClipboard",
       "hero": {
         "eyebrow": "Apoya el proyecto",
-        "title": "Las buenas herramientas merecen",
-        "titleLine2": "seguir siendo buenas.",
-        "description": "UniClipboard es gratuito, de código abierto y sin anuncios, y siempre lo será. Una sola persona lo desarrolla y mantiene, pagando los servidores de su bolsillo. Si forma parte de tu día a día, patrocinar es la forma más directa de mejorarlo: sincronización más estable, actualizaciones más rápidas y nuevas funciones.",
-        "descriptionShort": "UniClipboard es gratuito, de código abierto y sin anuncios, creado por una persona. Si te acompaña cada día, patrocinar es la forma más directa de mantenerlo en marcha.",
-        "primaryCta": "Hazte patrocinador",
-        "secondaryCta": "Dale una estrella en GitHub",
+        "title": "Lo creé a solas.",
+        "titleLine2": "Crecemos juntos.",
+        "description": "Mantengo UniClipboard por mi cuenta. Es gratis, de código abierto y sin anuncios.",
+        "thanks": "Gracias a quienes me han ayudado a llegar hasta aquí.",
+        "primaryCta": "Únete",
+        "secondaryCta": "Ver patrocinadores",
         "count": "{count, plural, one {# persona ya contribuye} other {# personas ya contribuyen}}",
-        "milestoneTarget": "Meta: {target}"
+        "close": "Cerrar"
       },
       "benefits": {
         "eyebrow": "Ventajas del patrocinio",

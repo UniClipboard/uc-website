@@ -68,6 +68,7 @@ export default class VisualReporter implements Reporter {
       JSON.stringify(
         {
           base: process.env.UI_BASE,
+          platform: process.platform,
           site,
           status: incomplete ? "failed" : result.status,
           scenes: this.scenes,

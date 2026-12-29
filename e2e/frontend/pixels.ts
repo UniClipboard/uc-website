@@ -78,7 +78,18 @@ export async function comparePixels(
   return { sizes, changed, bounds: { left, top, right, bottom }, digest, diff };
 }
 
-export function reviewReason(review: unknown, digest: string | undefined) {
+export function reviewReason(
+  reviews: unknown,
+  digest: string | undefined,
+  platform = process.platform,
+) {
+  if (
+    !reviews ||
+    typeof reviews !== "object" ||
+    !Object.hasOwn(reviews, platform)
+  )
+    return;
+  const review = (reviews as Record<string, unknown>)[platform];
   if (
     digest &&
     review &&

@@ -166,13 +166,18 @@ code first. A build failure can precede report generation.
 For an intentional change, inspect all three images and include the evidence
 and rationale in the PR. Record only the specific reviewed changes in
 `e2e/frontend/visual-reviews.json`. For example, replace the placeholder
-below with the scene's CI digest.
+below with the scene's CI digest. Key reviews by the `platform` field in
+`results.json`. Inspect each platform's reference, candidate and diff
+independently. Keep a separate `win32` entry alongside `linux` when both
+have intentional differences. A clean comparison needs no entry.
 
 ```json
 {
   "website.mobile.home.languages": {
-    "digest": "<digest from results.json>",
-    "reason": "Increase the language sheet close target while preserving the visible rows."
+    "linux": {
+      "digest": "<digest from results.json>",
+      "reason": "Increase the language sheet close target while preserving the visible rows."
+    }
   }
 }
 ```

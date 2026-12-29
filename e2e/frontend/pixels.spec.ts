@@ -23,12 +23,18 @@ test("one painted pixel fails, the exact reviewed pair passes and reverting clea
       .raw()
       .toBuffer()),
   ]).toEqual([230, 0, 65]);
-  const review = { digest: result.digest, reason: "Intentional highlight" };
+  const entry = { digest: result.digest, reason: "Intentional highlight" };
+  const review = { [process.platform]: entry };
   expect(reviewReason(undefined, result.digest)).toBeUndefined();
   expect(
-    reviewReason({ ...review, reason: "  " }, result.digest),
+    reviewReason({ linux: { ...entry, reason: "  " } }, result.digest, "linux"),
   ).toBeUndefined();
-  expect(reviewReason(review, result.digest)).toBe(review.reason);
+  expect(reviewReason(review, result.digest)).toBe(entry.reason);
+  const windowsOnly = { win32: entry };
+  expect(reviewReason(windowsOnly, result.digest, "linux")).toBeUndefined();
+  const both = { ...windowsOnly, linux: { ...entry, reason: "Linux review" } };
+  expect(reviewReason(both, result.digest, "linux")).toBe("Linux review");
+  expect(reviewReason(both, result.digest, "win32")).toBe(entry.reason);
   for (const other of [
     await comparePixels(before, after, "next:scene"),
     await comparePixels(after, before, "base:scene"),

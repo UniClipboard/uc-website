@@ -18,6 +18,7 @@ node_modules
 .worktrees
 apps
 e2e
+playwright*.config.ts
 src/__tests__
 test-results
 playwright-report

@@ -107,7 +107,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const desktop = window.matchMedia("(min-width: 64rem)");
+    const desktop = window.matchMedia("(min-width: 70rem)");
     const landscape = window.matchMedia("(orientation: landscape)");
     const close = () => setMenuOpen(false);
     const onOutside = (event: Event) => {
@@ -291,7 +291,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
   return (
     <header className="apple-surface pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <nav
-        className={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out lg:min-w-fit lg:gap-2 ${
+        className={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out min-[70rem]:min-w-fit min-[70rem]:gap-2 ${
           scrolled
             ? "h-[52px] max-w-[1040px] border-black/[0.09] bg-white/82 px-2.5 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-180 dark:border-white/[0.14] dark:bg-[#111114]/82 dark:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.09)]"
             : "h-[58px] max-w-[1160px] border-black/[0.07] bg-white/70 px-3 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.11] dark:bg-[#111114]/70 dark:shadow-[0_10px_34px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.07)]"
@@ -313,7 +313,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
         {/* Center Floating Pill */}
         <div
           ref={dropdownRef}
-          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] lg:flex lg:max-[72rem]:text-xs dark:bg-white/[0.06]"
+          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] min-[70rem]:flex min-[70rem]:max-[72rem]:text-xs dark:bg-white/[0.06]"
         >
           {featureMenu && (
             <div className="relative">
@@ -406,10 +406,10 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
 
         {/* Right Controls */}
         <div className="flex items-center gap-1.5">
-          <div className="hidden sm:block lg:max-[72rem]:hidden">
-            <LangSwitcher className="lg:max-w-28" />
+          <div className="hidden sm:block min-[70rem]:max-[72rem]:hidden">
+            <LangSwitcher className="min-[70rem]:max-w-28" />
           </div>
-          <div className="sm:hidden lg:max-[72rem]:block">
+          <div className="sm:hidden min-[70rem]:max-[72rem]:block">
             <LangSheetButton />
           </div>
 
@@ -418,7 +418,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
             aria-label={themeLabels[currentTheme]}
             title={mounted ? themeLabels[currentTheme] : undefined}
             onClick={() => setTheme(nextTheme)}
-            className="hidden size-8 cursor-pointer items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex lg:max-[72rem]:hidden dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
+            className="hidden size-8 cursor-pointer items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex min-[70rem]:max-[72rem]:hidden dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
             suppressHydrationWarning
           >
             {themeIcon}
@@ -465,7 +465,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
             aria-controls={menuOpen ? "mobile-navigation" : undefined}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] lg:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] min-[70rem]:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -478,7 +478,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
           ref={menuRef}
           id="mobile-navigation"
           tabIndex={-1}
-          className="pointer-events-auto mx-auto mt-2.5 max-h-[calc(100dvh-5.75rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl outline-none lg:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
+          className="pointer-events-auto mx-auto mt-2.5 max-h-[calc(100dvh-5.75rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl outline-none min-[70rem]:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
           role="dialog"
           aria-label={t("menu")}
         >

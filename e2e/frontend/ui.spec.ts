@@ -4,33 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import baseline from "./axe-baseline.json";
+import { homepages, paths, profiles, transfer } from "./samples";
 
 test.use({ screenshot: "on" });
-
-const transfer = process.env.FRONTEND_SITE === "transfer";
-const homepages = ["/", "/zh", "/ar"];
-const paths = transfer
-  ? ["/", "/send", "/receive", "/zh", "/ar/receive"]
-  : [
-      ...homepages,
-      "/download",
-      "/sponsor",
-      "/blog",
-      "/blog/language-fixture",
-      "/compare",
-      "/compare/maccy",
-      "/use-cases",
-      "/use-cases/mac-to-windows-clipboard",
-      "/changelog",
-      "/changelog/9.8.7",
-      "/privacy",
-      "/terms",
-      "/try",
-    ];
-const profiles = {
-  mobile: { width: 375, height: 812, colorScheme: "light" },
-  desktop: { width: 1366, height: 900, colorScheme: "dark" },
-} as const;
 
 for (const [name, { width, height, colorScheme }] of Object.entries(profiles)) {
   test.describe(name, () => {

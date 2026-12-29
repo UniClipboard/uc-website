@@ -29,11 +29,11 @@ export async function SponsorBenefits() {
     <section
       id="sponsor-benefits"
       aria-labelledby="benefits-title"
-      className={`${styles.section} scroll-mt-16 bg-[var(--bento-canvas)] py-12 md:py-16`}
+      className={`${styles.section} scroll-mt-16 py-12 md:py-16`}
     >
       <div className="landing-shell max-[370px]:px-4">
         <header className="mb-[clamp(28px,3vw,40px)] max-w-[700px]">
-          <p className="text-[13px] font-semibold tracking-[0.04em] text-[#0062c7] uppercase dark:text-[#65b6ff]">
+          <p className="text-[13px] font-semibold tracking-[0.04em] text-[var(--sponsor-accent)] uppercase">
             {translate("eyebrow")}
           </p>
           <h2
@@ -47,10 +47,7 @@ export async function SponsorBenefits() {
           </p>
         </header>
 
-        <article
-          aria-labelledby="cloud-title"
-          className={`bento-tile-accent ${styles.cloud}`}
-        >
+        <article aria-labelledby="cloud-title" className={styles.cloud}>
           <div className={styles.copy}>
             <h3
               id="cloud-title"
@@ -96,19 +93,13 @@ export async function SponsorBenefits() {
           </div>
         </article>
 
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:mt-5 md:gap-5 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-7 border-t border-[var(--bento-border)] pt-8 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map(({ key, Icon }) => (
             <li
               key={key}
-              className="bento-tile grid grid-cols-[auto_1fr] content-start gap-x-3.5 gap-y-1.5 p-[22px] sm:gap-x-3 sm:gap-y-3.5 sm:p-[26px] lg:gap-x-2.5 lg:p-[clamp(18px,10vw-84px,26px)]"
+              className="grid grid-cols-[auto_1fr] content-start gap-x-3 gap-y-1.5 sm:gap-y-3.5"
             >
-              <span
-                className={`row-span-2 grid size-10 place-items-center rounded-[15px] sm:row-auto ${
-                  key === "wall"
-                    ? "bg-amber-500/13 text-[#c77400] dark:text-[#ffc467]"
-                    : "bg-current/10 text-[var(--apple-blue)]"
-                }`}
-              >
+              <span className="row-span-2 grid size-10 place-items-center rounded-full bg-amber-200/10 text-[var(--sponsor-accent)] sm:row-auto">
                 <Icon aria-hidden className="size-5" strokeWidth={1.75} />
               </span>
               <h3 className="self-center text-[17px] leading-[1.4] font-semibold tracking-[-0.02em] text-balance">

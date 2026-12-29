@@ -1,0 +1,22 @@
+{
+  "website.mobile.home.menu": {
+    "linux": {
+      "digest": "41e242b05a3e6b9cc384887ef534b0ce867987ca4eb8f5f601d5fa5226fd7cd2",
+      "reason": "UI-COVER-004 enables scrolling on short screens. On Ubuntu Chromium the 91 changed pixels are icon edges, including the arrows and download glyph. Maximum channel difference is 7. Text and button geometry are unchanged."
+    },
+    "win32": {
+      "digest": "c8c3835ecaad145b7bdef6e39b41423d45df2109aea85eefe7c0f94dde46a1eb",
+      "reason": "UI-COVER-004 makes the menu scrollable on short screens. Windows Chromium changed 91 antialiased icon pixels in the open menu. Labels, targets and spacing are unchanged."
+    }
+  },
+  "website.tablet.home.page": {
+    "linux": {
+      "digest": "8049862e3aff17940ed7a207e12071957298847ce32b5da2666e07edfa3bc263",
+      "reason": "UI-NAV-001 and UI-NAV-002 move secondary links into the menu so the clipped Install button fits at 768px. The 31,895 changed pixels on Ubuntu Chromium are confined to x122–767, y12–70. The rest of the 9,750px page is unchanged."
+    },
+    "win32": {
+      "digest": "21d163be41a79e9fc50b0415654581768a59b24796aadec1c1a2fb6b9ea233cc",
+      "reason": "UI-NAV-001 and UI-NAV-002 move secondary links into the menu so Install fits at 768px. Reviewed the Windows Chromium diff at x122–767, y12–70. The hero and all content below the header are unchanged."
+    }
+  }
+}

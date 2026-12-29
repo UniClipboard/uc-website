@@ -66,7 +66,8 @@ bun install
 ```
 
 ### 3. Set up environment variables
-Create `.env` file and set env variables from `.env.example` file.
+For local sponsor page development, no environment file is required.
+For custom settings, copy `.env.example` to `.env.local`.
 
 ### 4. Prepare husky
 It is required if you want husky to work
@@ -80,10 +81,17 @@ bun run prepare
 You can start the server using this command:
 
 ```bash
-bun run dev
+bun dev
 ```
 
-and open http://localhost:3000/ to see this app.
+Open http://localhost:3000/zh/sponsor to preview the sponsor page.
+With `SQLITE_PATH` unset, development uses `.local/website.sqlite`, applies
+migrations and loads the public sponsor snapshot from `content/sponsor-seeds`
+when the sponsors table is empty. Avatars are local and work offline.
+
+If you set `SQLITE_PATH`, `bun dev` leaves that database untouched at startup.
+To load the snapshot into a custom local database, run `bun run db:migrate`
+and then `bun run db:seed:sponsors`. The seed skips nonempty sponsor tables.
 
 ## 📁 Project structure
 
@@ -119,6 +127,8 @@ The following scripts are available in the `package.json`:
 - `e2e`: Run end-to-end tests
 - `e2e:ui`: Run end-to-end tests with UI
 - `check:frontend` runs the [production frontend checks](docs/frontend-checks.md) for the website or transfer site.
+- `check:ui` runs just the [pixel comparisons](docs/frontend-checks.md#pixel-gate). Use `bun run check:ui website` or `bun run check:ui transfer`, optionally followed by a scene filter.
+- `check:cases` runs the [P0 counterexamples](docs/frontend-checks.md#p0-counterexamples). For example, `bun run check:cases website UI-NAV-002` exercises the German navigation breakpoints.
 - `postbuild`: Generate sitemap
 - `prepare`: Install Husky for managing Git hooks
 

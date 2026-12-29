@@ -1,0 +1,27 @@
+.page {
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  color: #fffaf4;
+  background:
+    url("./sky.svg") center top / 620px 540px repeat,
+    radial-gradient(ellipse 62% 560px at 50% 100svh, #bd632742, transparent),
+    radial-gradient(ellipse 65% 560px at 8% 46%, #69325840, transparent),
+    radial-gradient(ellipse 52% 640px at 93% 67%, #84442236, transparent),
+    radial-gradient(ellipse 65% 480px at 50% 100%, #ac532d50, transparent),
+    #0e0e14;
+}
+
+.page > main {
+  --apple-ink: #fffaf4;
+  --apple-ink-secondary: #cec4c4;
+  --bento-tile: #31282a;
+  --bento-tile-muted: #ffdfb510;
+  --bento-border: #ffdfb52b;
+  --bento-border-hover: #ffdfb566;
+  --sponsor-accent: #ffcc91;
+}
+
+.page > footer {
+  background: transparent;
+}

@@ -1,0 +1,408 @@
+.hero {
+  --nav-space: 88px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--nav-space);
+  color: #fffaf4;
+  background:
+    radial-gradient(ellipse 55% 48% at 10% 47%, #46234655, transparent),
+    radial-gradient(ellipse 50% 50% at 94% 29%, #51362c55, transparent);
+}
+
+.stage {
+  container-type: inline-size;
+  max-width: 1320px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding-block: 100px;
+  min-height: max(590px, 100svh - var(--nav-space));
+}
+
+.rings,
+.rings::before,
+.rings::after {
+  position: absolute;
+  border: 1px solid #ffddba21;
+  border-radius: 50%;
+}
+
+.rings {
+  z-index: -1;
+  inset: 10% 1%;
+  transform: rotate(-11deg);
+}
+
+.rings::before {
+  content: "";
+  inset: -16%;
+  opacity: 0.6;
+}
+.rings::after {
+  content: "";
+  inset: 11%;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.copy {
+  width: 46%;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.count,
+.actions,
+.actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.count {
+  color: #ffdbaf;
+  margin-bottom: 20px;
+}
+.count svg,
+.actions svg {
+  flex: none;
+}
+
+.copy h1 {
+  font-size: clamp(34px, 4.6cqw, 54px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.copy:lang(zh) h1 {
+  font-size: 5.7cqw;
+}
+.copy h1 span {
+  position: relative;
+  display: inline-block;
+  color: #ffcc91;
+}
+.copy h1 svg {
+  position: absolute;
+  bottom: -0.16em;
+  left: 6%;
+  width: 85%;
+  height: 0.32em;
+  color: #ffb565;
+}
+
+.copy p {
+  font-size: clamp(15px, 1.45cqw, 17px);
+  line-height: 1.8;
+  color: #d6cfd1;
+  margin-block: 32px;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.actions a {
+  min-height: 44px;
+  color: #f6e8df;
+}
+.actions a:hover {
+  color: #ffca94;
+}
+.actions a:first-child {
+  padding: 13px 23px;
+  border-radius: 40px;
+  background: #ffd5a1;
+  color: #351a10;
+  font-size: 16px;
+  box-shadow:
+    0 4px 30px #ffae5533,
+    inset 0 1px 0 #fff8;
+}
+.actions a:first-child:hover {
+  background: #ffe3bf;
+}
+
+.orbit {
+  display: contents;
+}
+
+.orb {
+  position: absolute;
+  width: clamp(34px, var(--size), 84px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.orb > button {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1e1921;
+  box-shadow:
+    0 0 0 3px #191820,
+    0 0 0 4px #ffdfab77,
+    0 8px 24px #09081288;
+  cursor: pointer;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.orb > button:is(:hover, :focus-visible) {
+  animation-play-state: paused;
+  outline: 2px solid #ffd39a;
+  outline-offset: 3px;
+}
+
+.orb > button > :first-child {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  font-weight: 650;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+.orb:nth-child(even) > button {
+  animation-delay: -5s;
+}
+.orb:nth-child(3n) > button {
+  animation-delay: -8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb > button {
+    animation: none;
+  }
+}
+
+.quote {
+  position: absolute;
+  bottom: 100%;
+  left: 60%;
+  width: max-content;
+  max-width: max(15cqw, 164px);
+  padding: 8px 12px;
+  border: 1px solid #ffdeae38;
+  background: #31282a;
+  color: #ffe1bf;
+  border-radius: 16px 16px 16px 4px;
+  font-size: clamp(12px, 1.2cqw, 14px);
+  line-height: 1.5;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.orb:nth-child(2) .quote {
+  left: auto;
+  right: 60%;
+  border-radius: 16px 16px 4px;
+}
+
+/* Place the two messages first, then alternate sides as the list grows. */
+.orb:nth-child(1) {
+  left: 11%;
+  top: 35%;
+  --size: 7cqw;
+}
+.orb:nth-child(2) {
+  left: 89%;
+  top: 72%;
+  --size: 7cqw;
+}
+.orb:nth-child(3) {
+  left: 76%;
+  top: 15%;
+  --size: 5.5cqw;
+}
+.orb:nth-child(4) {
+  left: 20%;
+  top: 76%;
+  --size: 6cqw;
+}
+.orb:nth-child(5) {
+  left: 27%;
+  top: 13%;
+  --size: 4.5cqw;
+}
+.orb:nth-child(6) {
+  left: 80%;
+  top: 42%;
+  --size: 5cqw;
+}
+.orb:nth-child(7) {
+  left: 6%;
+  top: 59%;
+  --size: 4cqw;
+}
+.orb:nth-child(8) {
+  left: 58%;
+  top: 8%;
+  --size: 3.5cqw;
+}
+.orb:nth-child(9) {
+  left: 93%;
+  top: 27%;
+  --size: 3.5cqw;
+}
+.orb:nth-child(10) {
+  left: 65%;
+  top: 89%;
+  --size: 4.5cqw;
+}
+.orb:nth-child(11) {
+  left: 37%;
+  top: 92%;
+  --size: 3.6cqw;
+}
+.orb:nth-child(12) {
+  left: 94%;
+  top: 51%;
+  --size: 4.4cqw;
+}
+
+@container (max-width: 760px) {
+  .scene {
+    min-height: 0;
+    padding-block: 58px;
+  }
+  .scene:has(.orbit) {
+    min-height: calc(100svh - var(--nav-space));
+    padding-block: 170px;
+  }
+  .rings {
+    inset: 12% -25%;
+    transform: rotate(-25deg);
+  }
+  .copy {
+    width: 94%;
+  }
+  .copy h1 {
+    font-size: clamp(28px, 8.7cqw, 46px);
+  }
+  .copy:lang(zh) h1 {
+    font-size: clamp(32px, 11.8cqw, 50px);
+  }
+  .copy p {
+    margin-block: 24px;
+    font-size: clamp(13px, 3.6cqw, 16px);
+  }
+  .count,
+  .actions a {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 6px 12px;
+  }
+  .actions a:first-child {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .orb {
+    width: clamp(30px, calc(var(--size) * 2), 44px);
+  }
+  .quote {
+    max-width: 45cqw;
+    bottom: 52%;
+    left: 100%;
+    padding: 6px 10px;
+  }
+  .orb:nth-child(2) .quote {
+    right: 100%;
+  }
+  .orb:nth-child(1) {
+    left: 14%;
+    top: 100px;
+  }
+  .orb:nth-child(2) {
+    left: 85%;
+    top: calc(100% - 94px);
+  }
+  .orb:nth-child(3) {
+    left: 81%;
+    top: 78px;
+  }
+  .orb:nth-child(4) {
+    left: 22%;
+    top: calc(100% - 86px);
+  }
+  .orb:nth-child(5) {
+    left: 46%;
+    top: 127px;
+  }
+  .orb:nth-child(6) {
+    left: 55%;
+    top: calc(100% - 62px);
+  }
+  .orb:nth-child(7) {
+    left: 28%;
+    top: 30px;
+  }
+  .orb:nth-child(8) {
+    left: 62%;
+    top: 30px;
+  }
+  .orb:nth-child(9) {
+    left: 92%;
+    top: 137px;
+  }
+  .orb:nth-child(10) {
+    left: 72%;
+    top: calc(100% - 35px);
+  }
+  .orb:nth-child(11) {
+    left: 37%;
+    top: calc(100% - 34px);
+  }
+  .orb:nth-child(12) {
+    left: 8%;
+    top: calc(100% - 135px);
+  }
+}
+
+@container (min-width: 761px) and (max-width: 960px) {
+  .quote {
+    bottom: calc(100% + 8px);
+    left: 0;
+  }
+  .orb:nth-child(2) .quote {
+    right: 0;
+  }
+}
+
+@container (max-width: 370px) {
+  .scene:has(.orbit) {
+    padding-block: 154px;
+  }
+  .copy p {
+    margin-block: 18px;
+  }
+  .actions a:first-child {
+    padding-inline: 12px;
+  }
+  .orb:nth-child(10),
+  .orb:nth-child(11) {
+    top: calc(100% - 41px);
+  }
+}

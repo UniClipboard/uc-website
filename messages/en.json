@@ -330,14 +330,14 @@
       "ogAlt": "Sponsor UniClipboard",
       "hero": {
         "eyebrow": "Support the project",
-        "title": "Good tools deserve",
-        "titleLine2": "to stay good.",
-        "description": "UniClipboard is free, open-source, and ad-free — and always will be. It is built and maintained by one person, on servers I pay for myself. If it has earned a place in your day, sponsoring is the most direct way to keep it getting better: steadier sync, faster updates, and the features still on the way.",
-        "descriptionShort": "UniClipboard is free, open-source, and ad-free — built by one person. If it has earned a place in your day, sponsoring is the most direct way to keep it going.",
-        "primaryCta": "Become a sponsor",
-        "secondaryCta": "Star on GitHub",
+        "title": "Built by one.",
+        "titleLine2": "Backed by many.",
+        "description": "I maintain UniClipboard on my own. It’s free, open source, and ad-free.",
+        "thanks": "Thank you to everyone who’s helped it come this far.",
+        "primaryCta": "Join them",
+        "secondaryCta": "See all sponsors",
         "count": "{count, plural, one {# person already chips in} other {# people already chip in}}",
-        "milestoneTarget": "Goal: {target}"
+        "close": "Close"
       },
       "benefits": {
         "eyebrow": "Sponsor perks",
@@ -852,6 +852,9 @@
     "search": "Search languages",
     "empty": "No matching languages",
     "recommended": "Browser recommendation",
+    "other": "Other languages",
+    "clearSearch": "Clear search",
+    "close": "Close language list",
     "articleAvailability": "Article text is available in English and Simplified Chinese. Other languages open the section overview.",
     "contentAvailability": "Articles are available in these languages:",
     "notesAvailability": "Release notes are provided in English.",

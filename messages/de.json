@@ -330,14 +330,14 @@
       "ogAlt": "UniClipboard unterstützen",
       "hero": {
         "eyebrow": "Projekt unterstützen",
-        "title": "Gute Werkzeuge verdienen es,",
-        "titleLine2": "gut zu bleiben.",
-        "description": "UniClipboard ist kostenlos, quelloffen und werbefrei — und bleibt es. Eine Person entwickelt und pflegt es, auf Servern, die ich selbst bezahle. Wenn es Teil deines Alltags geworden ist, hilft deine Unterstützung direkt dabei, es zu verbessern: zuverlässigere Synchronisierung, schnellere Updates und neue Funktionen.",
-        "descriptionShort": "UniClipboard ist kostenlos, quelloffen und werbefrei, entwickelt von einer Person. Wenn es Teil deines Alltags ist, ist Unterstützung der direkteste Weg, es am Leben zu halten.",
-        "primaryCta": "Sponsor werden",
-        "secondaryCta": "Stern auf GitHub geben",
+        "title": "Allein entwickelt.",
+        "titleLine2": "Gemeinsam getragen.",
+        "description": "Ich betreue UniClipboard allein. Die App ist kostenlos, quelloffen und werbefrei.",
+        "thanks": "Danke an alle, die mich auf diesem Weg begleitet haben.",
+        "primaryCta": "Mitmachen",
+        "secondaryCta": "Alle Unterstützer ansehen",
         "count": "{count, plural, one {# Person unterstützt bereits} other {# Personen unterstützen bereits}}",
-        "milestoneTarget": "Ziel: {target}"
+        "close": "Schließen"
       },
       "benefits": {
         "eyebrow": "Vorteile für Sponsoren",
@@ -852,6 +852,9 @@
     "search": "Sprachen suchen",
     "empty": "Keine passenden Sprachen",
     "recommended": "Browserempfehlung",
+    "other": "Weitere Sprachen",
+    "clearSearch": "Suche löschen",
+    "close": "Sprachliste schließen",
     "articleAvailability": "Artikel sind auf Englisch und vereinfachtem Chinesisch verfügbar. Andere Sprachen öffnen die Bereichsübersicht.",
     "contentAvailability": "Artikel sind in diesen Sprachen verfügbar:",
     "notesAvailability": "Die Versionshinweise werden auf Englisch bereitgestellt.",

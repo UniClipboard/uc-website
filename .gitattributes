@@ -1,0 +1,3 @@
+# The transfer HTTP suite and manifest verify these exact bytes on every OS.
+public/tailcat/wasm_exec.*.js text eol=lf
+public/tailcat/*.wasm.gz -text

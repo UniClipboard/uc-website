@@ -89,10 +89,18 @@ test("all seven feature sections show product closeups without trial prompts", a
 test("a partially visible feature waits on its poster", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1366, height: 900 });
-  await page.goto("/#features");
+  await page.goto("/");
+  // Control visibility independently of anchor scrolling and hero layout.
+  const history = page.locator('#history [data-scene="history"]');
+  await history.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await expect(history).toBeInViewport({ ratio: 0.8 });
   const search = page.locator("#history img");
   await expect(search).toHaveAttribute("src", /history-en\..+\.gif$/);
   const stack = page.locator("#floating-stack img");
+  await expect(stack).toBeInViewport();
+  await expect(stack).not.toBeInViewport({ ratio: 0.8 });
   await expect(stack).toHaveAttribute("src", /stack-en\..+\.webp$/);
   await stack.scrollIntoViewIfNeeded();
   await expect(stack).toHaveAttribute("src", /stack-en\..+\.gif$/);

@@ -16,10 +16,11 @@ jobs:
   quality:
     name: Frontend quality
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       HUSKY: "0"
       NEXT_TELEMETRY_DISABLED: "1"
+      UI_BASE: ${{ github.event.pull_request.base.sha || 'HEAD^' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +44,7 @@ jobs:
                 src/app/api/*|src/__tests__/*|apps/try/src/app/api/*|apps/try/deploy/*) ;;
                 src/components/try/*|src/components/theme-provider.tsx|src/lib/web-transfer/*|src/lib/utils.ts|\
                 public/tailcat/*|messages/en.json|messages/zh.json|messages/ru.json|package.json|bun.lock|\
-                e2e/frontend/*|playwright.frontend.config.ts|scripts/check-frontend.sh|.github/workflows/frontend-quality.yml)
+                e2e/frontend/*|playwright.frontend.config.ts|.gitattributes|.github/workflows/frontend-quality.yml)
                   website=true
                   transfer=true ;;
                 apps/try/*) transfer=true ;;
@@ -74,6 +75,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bunx playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y fonts-noto-cjk
       - name: Check marketing website
         if: steps.scope.outputs.website == 'true'
         run: bun run check:frontend website
@@ -86,6 +88,9 @@ jobs:
         if: ${{ !cancelled() && steps.scope.outputs.affected == 'true' }}
         with:
           name: frontend-quality
-          path: playwright-report/frontend-*
+          path: |
+            playwright-report/frontend-*
+            playwright-report/pixels-*
+            playwright-report/counterexamples-*
           if-no-files-found: ignore
           retention-days: 7

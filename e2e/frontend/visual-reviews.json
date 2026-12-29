@@ -1,0 +1,10 @@
+{
+  "website.mobile.home.menu": {
+    "digest": "c8c3835ecaad145b7bdef6e39b41423d45df2109aea85eefe7c0f94dde46a1eb",
+    "reason": "UI-COVER-004 makes the menu scrollable on short screens. Windows Chromium changed 91 antialiased icon pixels in the open menu. Labels, targets and spacing are unchanged."
+  },
+  "website.tablet.home.page": {
+    "digest": "21d163be41a79e9fc50b0415654581768a59b24796aadec1c1a2fb6b9ea233cc",
+    "reason": "UI-NAV-001 and UI-NAV-002 move secondary links into the menu so Install fits at 768px. Reviewed the Windows Chromium diff at x122–767, y12–70. The hero and all content below the header are unchanged."
+  }
+}

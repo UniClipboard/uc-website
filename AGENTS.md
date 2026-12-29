@@ -8,6 +8,23 @@ UniClipboard marketing site — Next.js App Router, `bun`, Drizzle/SQLite, next-
 | Typecheck | `bun run typecheck` |
 | Lint | `bun run lint` |
 | Build / inspect route table | `bun run build` |
+| Pixel comparison | `bun run check:ui website` or `bun run check:ui transfer` |
+| P0 counterexamples | `bun run check:cases website` or `bun run check:cases transfer` |
+| Full frontend gate | `bun run check:frontend website` or `bun run check:frontend transfer` |
+
+## UI regression loop
+
+- For public UI work, see [frontend checks](docs/frontend-checks.md). Test both sites for shared changes. Local comparisons use `origin/main` unless `UI_BASE` names another trusted commit.
+- Read `playwright-report/pixels-<site>/results.json`. Open each failed scene's expected, actual and diff images. Check the coordinates against the reported DOM rectangles and identify the originating component.
+- Fix the cause, run the scene's `rerun` command, then rerun the full affected gate. If a defect escaped, add the smallest reproducing state or assertion and demonstrate that it catches the original defect. Keep that test.
+- Never auto-accept pixels, weaken budgets, mask a regression or edit the reference build. For intended visual changes, document each reviewed scene and design reason as described in the guide. Report the base, remaining differences and any untested states.
+
+### RSI maintenance
+
+- Before UI work, use `bun run check:cases <site> --list` to find related IDs in [the registry](e2e/frontend/counterexamples/registry.ts). Follow [the counterexample guide](docs/frontend-checks.md#p0-counterexamples). Check both pixel and counterexample reports.
+- For each escaped UI defect, reproduce it before the fix. Retain the smallest real route, state, theme, width and affected neighbours. Extend the related case or add a permanent ID. Define what must remain true and a reversible fault that breaks exactly that rule.
+- Require clean state, the predicted failure during injection, clean restoration and working recovery. A missed injection means the detector needs work. Never waive a P0 using pixel review, skip a case, or pass by changing its expected failure to match an unrelated error.
+- Re-run the affected ID after fixing the cause. Finish with fresh full gates. In the handoff record case IDs, before/after evidence, detection gaps and how to reproduce. Use synthetic data and local stubs only.
 
 ## Rendering & Performance (must follow)
 

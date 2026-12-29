@@ -127,6 +127,8 @@ The following scripts are available in the `package.json`:
 - `e2e`: Run end-to-end tests
 - `e2e:ui`: Run end-to-end tests with UI
 - `check:frontend` runs the [production frontend checks](docs/frontend-checks.md) for the website or transfer site.
+- `check:ui` runs just the [pixel comparisons](docs/frontend-checks.md#pixel-gate). Use `bun run check:ui website` or `bun run check:ui transfer`, optionally followed by a scene filter.
+- `check:cases` runs the [P0 counterexamples](docs/frontend-checks.md#p0-counterexamples). For example, `bun run check:cases website UI-NAV-002` exercises the German navigation breakpoints.
 - `postbuild`: Generate sitemap
 - `prepare`: Install Husky for managing Git hooks
 

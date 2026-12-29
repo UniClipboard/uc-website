@@ -88,10 +88,15 @@ export function Navigation() {
   }, [resourcesOpen]);
 
   useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const desktop = window.matchMedia?.("(min-width: 70rem)");
+    const closeMenu = () => setMenuOpen(false);
+    desktop?.addEventListener("change", closeMenu);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      desktop?.removeEventListener("change", closeMenu);
+      document.body.style.overflow = overflow;
     };
   }, [menuOpen]);
 
@@ -248,7 +253,7 @@ export function Navigation() {
         {/* Center Floating Pill */}
         <div
           ref={resourcesRef}
-          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] md:flex dark:bg-white/[0.06]"
+          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] min-[70rem]:flex dark:bg-white/[0.06]"
         >
           {renderDesktopLink(primaryItems[0])}
           {renderDesktopLink(primaryItems[1])}
@@ -365,7 +370,7 @@ export function Navigation() {
             aria-label={menuOpen ? t("menuClose") : t("menu")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] md:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] min-[70rem]:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -375,7 +380,7 @@ export function Navigation() {
       {/* Mobile Floating Glass Sheet */}
       {menuOpen && (
         <div
-          className="pointer-events-auto mx-auto mt-2.5 max-w-[1160px] rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl md:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
+          className="pointer-events-auto mx-auto mt-2.5 max-h-[calc(100dvh-5.75rem)] max-w-[1160px] overflow-y-auto rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl min-[70rem]:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
           role="dialog"
           aria-modal="true"
         >

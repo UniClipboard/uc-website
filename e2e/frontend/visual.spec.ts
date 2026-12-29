@@ -122,8 +122,18 @@ async function capture(page: Page, origin: string, scene: Scene) {
     ),
     "The visible navigation glass layer must finish drawing before capture",
   ).toHaveCount(0, { timeout: 10_000 });
-  if (!transfer && scene.path === "/download") {
-    // The clear button caches a sample of the background behind it. Ask
+  if (
+    !transfer &&
+    scene.path === "/download" &&
+    (await page.getByRole("tablist").count())
+  ) {
+    // Wait for OS detection to replace the server's default selection.
+    await expect(
+      page.locator('main [data-ready] [role="tab"][aria-selected="true"]'),
+    ).toBeVisible();
+    await expect(page.getByRole("tabpanel")).toBeVisible();
+  } else if (!transfer && scene.path === "/download") {
+    // The previous download page caches a sample behind its glass button. Ask
     // the renderer to measure the final geometry after webfonts settle.
     const release = page.locator(
       "main > section:first-child a[data-glass-host]",

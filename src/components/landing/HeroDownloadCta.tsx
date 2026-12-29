@@ -52,6 +52,7 @@ export function HeroDownloadCta({
         </a>
       ) : (
         <Link
+          data-testid="hero-download"
           className={buttonClass}
           href={target ? `/download#platform-${target}` : "/download"}
         >

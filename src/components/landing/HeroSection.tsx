@@ -43,7 +43,9 @@ export async function HeroSection({
     return (
       <>
         {text.slice(0, -1)}
-        <span className="max-sm:sr-only">{text.slice(-1)}</span>
+        <span className="max-sm:sr-only max-sm:start-1/2">
+          {text.slice(-1)}
+        </span>
       </>
     );
   }

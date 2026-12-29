@@ -47,15 +47,17 @@ const fixtures = new Map([
     {
       ...release,
       product: "android",
-      artifacts: ["arm64-v8a", "universal"].map((architecture) => {
-        const filename = `Unic-${architecture}.apk`;
-        return {
-          architecture,
-          format: "apk",
-          filename,
-          downloadUrl: `${origin}/artifacts/android/9.8.7/build.1/${filename}`,
-        };
-      }),
+      artifacts: ["arm64-v8a", "armeabi-v7a", "x86_64", "universal"].map(
+        (architecture) => {
+          const filename = `Unic-${architecture}.apk`;
+          return {
+            architecture,
+            format: "apk",
+            filename,
+            downloadUrl: `${origin}/artifacts/android/9.8.7/build.1/${filename}`,
+          };
+        },
+      ),
     },
   ],
 ]);

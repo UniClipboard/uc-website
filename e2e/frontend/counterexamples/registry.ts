@@ -140,7 +140,7 @@ const examples: Example[] = [
     path: "/de",
     widths: [320, 375],
     state: "page",
-    target: '#top a[href$="/download"]',
+    target: '#top a[data-testid="hero-download"]',
     rule: "clipped",
     invariant: "The German download label fits the call to action.",
   },

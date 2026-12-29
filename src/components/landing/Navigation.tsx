@@ -436,15 +436,24 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
           </a>
 
           <div className="hidden md:block">
-            <GlassButton
-              asChild
-              material="tinted"
-              size="sm"
-              pull={false}
-              className="bg-[#0071e3] text-white"
-            >
-              <Link href="/download">{t("download")}</Link>
-            </GlassButton>
+            {pathname === "/download" ? (
+              <span
+                aria-current="page"
+                className="px-3 text-sm font-semibold text-[#0063c6] dark:text-[#80bdff]"
+              >
+                {t("download")}
+              </span>
+            ) : (
+              <GlassButton
+                asChild
+                material="tinted"
+                size="sm"
+                pull={false}
+                className="bg-[#0071e3] text-white"
+              >
+                <Link href="/download">{t("download")}</Link>
+              </GlassButton>
+            )}
           </div>
 
           <button

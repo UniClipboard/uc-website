@@ -5,6 +5,11 @@ import { homepages, paths, profiles, referencePort, transfer } from "./samples";
 import reviews from "./visual-reviews.json";
 
 const site = transfer ? "transfer" : "website";
+// Repaint complete tiles when transfer popovers open. Partial repaints can
+// leave a different antialiased SVG edge in Chromium.
+if (transfer)
+  test.use({ launchOptions: { args: ["--disable-partial-raster"] } });
+
 const screens = {
   ...profiles,
   compact: { width: 320, height: 680, colorScheme: "dark" },
@@ -110,13 +115,43 @@ async function capture(page: Page, origin: string, scene: Scene) {
     await document.fonts.ready;
   }, fullPage);
   // The canvas renderer can finish after network idle and font loading.
-  // Wait for its first paint on the visible header action in both builds.
+  // Wait for the same first paint in both builds.
   await expect(
     page.locator(
       "header nav [data-glass-host]:visible:not([data-glass-ready])",
     ),
     "The visible navigation glass layer must finish drawing before capture",
   ).toHaveCount(0, { timeout: 10_000 });
+  if (!transfer && scene.path === "/download") {
+    // The clear button caches a sample of the background behind it. Ask
+    // the renderer to measure the final geometry after webfonts settle.
+    const release = page.locator(
+      "main > section:first-child a[data-glass-host]",
+    );
+    await expect(release).toHaveAttribute("data-glass-ready", "", {
+      timeout: 10_000,
+    });
+    await release.evaluate((el) =>
+      el.dispatchEvent(new Event("glass-measure")),
+    );
+  }
+  if (scene.state !== "page" || scene.path === "/download") {
+    await page.evaluate(async () => {
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter(
+            (a) =>
+              a.playState === "running" &&
+              a.effect?.getComputedTiming().iterations !== Infinity,
+          )
+          .map((a) => a.finished.catch(() => {})),
+      );
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+    });
+  }
   const overflow = await page.evaluate(
     () =>
       document.documentElement.scrollWidth -

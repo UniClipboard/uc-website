@@ -34,13 +34,24 @@ export async function HeroSection({
   ]);
 
   const defaultFilmLang = defaultHeroFilmLang(locale);
-  const isCjk =
-    locale === "zh" || locale === "zh-TW" || locale === "ja" || locale === "ko";
+  const isChinese = locale === "zh" || locale === "zh-TW";
+  const isCjk = isChinese || locale === "ja" || locale === "ko";
+
+  // A mobile line break carries the pause. Keep the punctuation for speech.
+  function headlinePart(text: string) {
+    if (!isChinese || !/[，。]$/.test(text)) return text;
+    return (
+      <>
+        {text.slice(0, -1)}
+        <span className="max-sm:sr-only">{text.slice(-1)}</span>
+      </>
+    );
+  }
 
   return (
     <section
       id="top"
-      className="relative isolate overflow-clip pt-24 pb-3 sm:pt-[100px]"
+      className="relative isolate overflow-clip pt-[clamp(96px,13svh,112px)] pb-3 sm:pt-[clamp(108px,15svh,134px)]"
     >
       <div
         aria-hidden
@@ -50,7 +61,7 @@ export async function HeroSection({
       <div className="landing-shell">
         <div className="mx-auto max-w-[960px]">
           <div className="mx-auto flex max-w-[960px] flex-col items-center text-center">
-            <div className="mb-3 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-black/[0.08] bg-white/80 px-3.5 py-1 text-[12.5px] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-md dark:border-white/[0.11] dark:bg-white/[0.06]">
+            <div className="mb-[clamp(16px,2.4svh,20px)] inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-black/[0.08] bg-white/80 px-3.5 py-1 text-[12.5px] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-md sm:mb-[clamp(18px,calc(5svh-17px),28px)] dark:border-white/[0.11] dark:bg-white/[0.06]">
               <span className="inline-flex items-center gap-1.5 font-semibold tracking-[0.04em] text-[var(--apple-blue)] uppercase">
                 <span
                   aria-hidden
@@ -87,14 +98,16 @@ export async function HeroSection({
             </div>
 
             <h1 className="text-[clamp(2rem,4.5vw,4rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance [&:lang(zh)]:text-[clamp(2.4rem,4.8vw,4rem)]">
-              <span className="inline-block">{t("title")}</span>
+              <span className="inline-block max-sm:[&:lang(zh)]:block">
+                {headlinePart(t("title"))}
+              </span>
               {isCjk ? "" : " "}
-              <span className="inline-block text-[var(--apple-blue)]">
-                {t("titleLine2")}
+              <span className="inline-block text-[var(--apple-blue)] max-sm:[&:lang(zh)]:block sm:[&:lang(zh)]:-me-[0.55em]">
+                {headlinePart(t("titleLine2"))}
               </span>
             </h1>
 
-            <p className="mt-3 max-w-[39rem] text-base leading-[1.6] text-balance whitespace-pre-line text-[var(--apple-ink-secondary)] sm:text-[18px]">
+            <p className="mt-4 max-w-[39rem] text-base leading-[1.6] text-balance whitespace-pre-line text-[var(--apple-ink-secondary)] sm:mt-[clamp(18px,calc(7svh-31px),32px)] sm:text-[18px]">
               <span className="md:hidden">{t("descriptionMobile")}</span>
               <span className="hidden md:inline">{t("description")}</span>
             </p>

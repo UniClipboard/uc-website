@@ -430,7 +430,7 @@ export function HeroFilmStage({
     started && (!playing || hudActive || hoveredChapter !== null || ended);
 
   const actions = (
-    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-7">
+    <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:mt-[clamp(24px,calc(6svh-18px),36px)] sm:gap-x-7">
       {children}
       <button
         type="button"
@@ -469,7 +469,7 @@ export function HeroFilmStage({
   );
 
   const film = (
-    <div className="relative mt-6 sm:mt-7">
+    <div className="relative mt-8 sm:mt-[clamp(32px,calc(12svh-52px),56px)]">
       {/* Soft twilight glow harmonizing the dark cinema viewport with light and dark canvases */}
       <div
         aria-hidden

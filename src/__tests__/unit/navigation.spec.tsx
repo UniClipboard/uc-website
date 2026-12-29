@@ -253,7 +253,7 @@ describe("Navigation", () => {
       expect(toggle).toHaveAttribute("aria-expanded", "false");
     });
 
-    it.each(["(min-width: 64rem)", "(orientation: landscape)"])(
+    it.each(["(min-width: 70rem)", "(orientation: landscape)"])(
       "releases the scroll lock when %s changes",
       (query) => {
         document.body.style.overflow = "auto";

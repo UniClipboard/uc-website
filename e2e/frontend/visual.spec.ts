@@ -109,6 +109,14 @@ async function capture(page: Page, origin: string, scene: Scene) {
     );
     await document.fonts.ready;
   }, fullPage);
+  // The canvas renderer can finish after network idle and font loading.
+  // Wait for its first paint on the visible header action in both builds.
+  await expect(
+    page.locator(
+      "header nav [data-glass-host]:visible:not([data-glass-ready])",
+    ),
+    "The visible navigation glass layer must finish drawing before capture",
+  ).toHaveCount(0, { timeout: 10_000 });
   const overflow = await page.evaluate(
     () =>
       document.documentElement.scrollWidth -
@@ -122,15 +130,23 @@ async function capture(page: Page, origin: string, scene: Scene) {
       caret: "hide",
       scale: "css",
     });
+  const deadline = Date.now() + 10_000;
   let previous = await shot();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (;;) {
     const next = await shot();
     if (previous.equals(next)) return next;
+    if (Date.now() >= deadline) {
+      for (const [name, body] of Object.entries({ previous, next }))
+        await test.info().attach(`unstable-${name}.png`, {
+          body,
+          contentType: "image/png",
+        });
+      throw Error(
+        `Unstable rendering at ${url}. Inspect the last two frames, animations, deferred content and fonts.`,
+      );
+    }
     previous = next;
   }
-  throw Error(
-    `Unstable rendering at ${url}. Check animations, deferred content and fonts.`,
-  );
 }
 
 for (const scene of scenes) {
@@ -154,6 +170,7 @@ for (const scene of scenes) {
       contextOptions: { reducedMotion: "reduce" },
     });
     test("pixels", async ({ page, baseURL, browser }, info) => {
+      test.setTimeout(60_000);
       if (!process.env.UI_REFERENCE || !process.env.UI_BASE || !baseURL)
         throw Error("Run bun run check:ui " + site + " to build the reference");
       const reference = await browser.newPage();

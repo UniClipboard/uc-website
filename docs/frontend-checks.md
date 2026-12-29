@@ -123,8 +123,10 @@ CI pixels can differ, so use the CI evidence when reviewing a PR.
 
 The full-page samples include English, Chinese and Arabic RTL. Overlays
 use viewport captures so fixed layers retain their actual placement. The
-test waits for the expected state, image decoding, fonts and two identical
-frames. Unstable rendering fails. Every changed RGBA pixel counts, including
+test waits for the expected state, image decoding, fonts and the visible
+navigation glass layer's first paint. Each capture requires two consecutive
+identical frames within a 10-second sampling window. Unstable rendering
+fails and attaches the last two frames. Every changed RGBA pixel counts, including
 antialiasing and added or missing rows. The tolerance is zero. The separate
 download audit uses its own context without forced image loading.
 

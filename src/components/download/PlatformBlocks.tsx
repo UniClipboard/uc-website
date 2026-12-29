@@ -9,6 +9,7 @@ import {
   type IosTestFlightLabels,
 } from "@/components/landing/IosTestFlightCta";
 import { PlatformGlyph as Glyph } from "@/components/landing/PlatformGlyphs";
+import { detectPlatform } from "@/lib/detect-platform";
 
 export type PlatformBlockItem = {
   arch: string;
@@ -64,20 +65,6 @@ export type PlatformBlocksProps = {
   };
 };
 
-function detectOS(): PlatformBlock["os"] | null {
-  if (typeof navigator === "undefined") return null;
-  const ua = (navigator.userAgent || "").toLowerCase();
-  const plat = (navigator.platform || "").toLowerCase();
-  const isIPadOS = plat === "macintel" && (navigator.maxTouchPoints ?? 0) > 1;
-  if (/iphone|ipad|ipod/.test(ua) || /iphone|ipad|ipod/.test(plat) || isIPadOS)
-    return "ios";
-  if (/android/.test(ua)) return "android";
-  if (/win/.test(plat) || /windows/.test(ua)) return "win";
-  if (/linux/.test(plat) || /linux/.test(ua)) return "linux";
-  if (/mac/.test(plat) || /mac os/.test(ua)) return "mac";
-  return null;
-}
-
 const MOBILE_PLATFORMS: PlatformBlock["os"][] = ["ios", "android"];
 
 export function PlatformBlocks({
@@ -90,7 +77,7 @@ export function PlatformBlocks({
   const [detected, setDetected] = useState<PlatformBlock["os"] | null>(null);
 
   useEffect(() => {
-    setDetected(detectOS());
+    setDetected(detectPlatform());
   }, []);
 
   if (blocks.length === 0) return null;

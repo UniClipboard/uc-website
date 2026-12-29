@@ -43,7 +43,7 @@
       "themeLight": "ライト",
       "themeDark": "ダーク",
       "sponsor": "支援する",
-      "try": "オンラインで試す",
+      "try": "ウェブ転送",
       "resources": "リソース",
       "blogDesc": "設計の舞台裏、同期アーキテクチャ、リリース記事",
       "compareDesc": "AirDrop や LocalSend などとの詳細比較",
@@ -51,15 +51,15 @@
     },
     "hero": {
       "eyebrow": "UNIC · ネイティブ · GO コア · 非 ELECTRON",
-      "title": "すべてのコピーを、",
-      "titleLine2": "もっと価値あるものに。",
+      "title": "一度コピーして、",
+      "titleLine2": "どこでも使える。",
       "titleCopy": "{platform}でコピー、",
       "titlePaste": "{platform}でペースト。",
       "titleA11y": "あるデバイスでコピーして、別のデバイスでペースト。Mac、Windows、Linux、iPhone、Android に対応。",
-      "description": "ネイティブかつローカルファーストなクリップボードワークスペースと暗号化 P2P 同期。ログイン不要ですぐに使えます。",
-      "descriptionMobile": "ネイティブ・クリップボードワークスペース＆暗号化 P2P 同期。ログイン不要ですぐ開始。",
+      "description": "クリップボードの履歴から探して、書式を外し、別の端末にも貼り付け。\n無料のオープンソースで、エンドツーエンド暗号化に対応。直接同期にログインは不要です。",
+      "descriptionMobile": "履歴から探して、書式を外し、別の端末に貼り付け。\n無料・オープンソース。エンドツーエンド暗号化に対応。",
       "mobileBadge": "スマートフォンではどう使う？ →",
-      "mobileBadgeIOS": "App Store でダウンロード →",
+      "mobileBadgeIOS": "App Store でダウンロード",
       "mobileBadgeAndroid": "Android 版をダウンロード",
       "secondaryCta": "技術ホワイトペーパー",
       "starsSuffix": "GitHub での評価",
@@ -78,15 +78,11 @@
       "videoFallbackHint": "埋め込みプレーヤーを利用できないため、ローカル版を再生しています。",
       "tryCta": "6 桁コード Web 転送を試す →",
       "iosBanner": {
-        "title": "iOS 版 UniClipboard",
-        "subtitle": "米国 App Store で配信中",
-        "cta": "インストール",
         "fallbackPrefix": "米国以外の Apple Account の場合",
-        "fallbackCta": "TestFlight を使う",
-        "dismiss": "iOS アプリバナーを閉じる"
+        "fallbackCta": "TestFlight を使う"
       },
       "videoFilm": {
-        "watch": "プロダクト動画を見る",
+        "watch": "デモを見る",
         "replay": "もう一度再生",
         "withSound": "1080p60 · 音声あり",
         "mute": "ミュート",
@@ -97,154 +93,123 @@
         "prevShot": "前のチャプター",
         "nextShot": "次のチャプター",
         "filmLangLabel": "動画の言語",
-        "playError": "再生ボタンを押して続行してください。"
-      }
+        "playError": "読み込みに失敗しました。もう一度再生してください。"
+      },
+      "downloadFor": "{platform} 版をダウンロード"
     },
     "features": {
-      "eyebrow": "UNIC ワークスペース",
-      "title": "コピーしたすべてを、すぐ手元に。",
-      "moreEyebrow": "毎日の作業を快適に",
-      "moreTitle": "OS 標準のように馴染む、細部へのこだわり。",
+      "eyebrow": "機能",
       "h1": {
-        "eyebrow": "01 — クイックパネル＆スマートワークスペース",
-        "title": "数か月前のコピーも、ミリ秒で呼び出す。",
-        "lede": "どのアプリからでも ⌘ ⌃ V（Windows / Linux は Ctrl Alt V）で数か月分の履歴を検索。<badge>#タグ</badge>、<badge>@デバイス</badge>、<badge>/種別</badge> で絞り込み、そのままペーストできます。",
-        "b1Title": "構造化フィルター",
-        "b1Desc": "キーワードに <badge>#タグ</badge>、<badge>@デバイス</badge>、<badge>/種別</badge>、お気に入りを組み合わせて検索。コピーしたリンクはページタイトルや要約からも探せます。",
-        "b2Title": "自動タグ＆リンクカード",
-        "b2Desc": "URL、カラーコード、セマンティックバージョン、UUID、IP アドレスを自動検出し（カスタム正規表現にも対応）、リッチなリンクプレビューを生成します。",
-        "b3Title": "思い通りのペースト",
-        "b3Desc": "Enter で書式付きのままペースト、Shift+Enter で書式を外してプレーンテキストとしてペーストできます。"
+        "eyebrow": "クイックパネル",
+        "title": "10 件前のコピーを貼り付けたい？",
+        "lede": "リンクやメモをまとめてコピー。週報を書くときに履歴から探せます。"
       },
       "h2": {
-        "eyebrow": "02 — 同期、フォルダ＆6 桁コード転送",
-        "title": "数秒でペアリング——ペアリングなしでも送信可能。",
-        "lede": "テキスト、リッチテキスト、画像、ファイル、そしてディレクトリ構造を保ったフォルダ丸ごとを、全 6 プラットフォーム間で同期します。",
-        "b1Title": "6 桁コードペアリング＋フィンガープリント",
-        "b1Desc": "6 桁のコードを入力し、両デバイスでフィンガープリントの一致を確認して承認するだけ。デバイスを削除すればアクセス権は即座に失効します。",
-        "b2Title": "ペアリング不要の 6 桁受取コード",
-        "b2Desc": "unic send を実行すると転送リンクと 6 桁の受取コードを表示。受け取る側は CLI またはブラウザから取得でき、デバイス履歴は一切残りません。",
-        "b3Title": "直接 P2P＋オプションのハイブリッドリレー",
-        "b3Desc": "標準はログイン不要の暗号化 P2P 直接同期。必要に応じて Unic Cloud ハイブリッドリレーを有効にすれば、オフラインのデバイスも復帰時に暗号化アイテムを受け取れます。"
-      },
-      "h3": {
-        "eyebrow": "03 — ACTION、プラグイン＆UNIC CLI",
-        "title": "Action、Go/Lua プラグイン、CLI ですべての履歴を拡張。",
-        "lede": "キーボードやターミナルから手を離さず、単なるコピー＆ペーストを超えた操作を。",
-        "b1Title": "非破壊 Action",
-        "b1Desc": "元の履歴エントリを書き換えることなく、テキスト変換、書式除去、画像やファイルの共有リンク化などを実行できます。",
-        "b2Title": "ワンクリック Go / Lua プラグイン",
-        "b2Desc": "設定画面からコミュニティ製や自作の Go / Lua プラグインをワンクリックで導入可能。メール自動タグ付け用の Text Tools なども利用できます。",
-        "b3Title": "充実した unic CLI＆ヘッドレス unicd",
-        "b3Desc": "ターミナル、SSH、スクリプトからファイル・フォルダ送信、6 桁コード受信、Action 実行、履歴の絞り込みまで完結。unicd はヘッドレス動作にも対応します。"
+        "eyebrow": "端末間の同期",
+        "title": "別の端末で作業を続ける。",
+        "lede": "スマホでコピーした写真をパソコンに貼り付け。フォルダも構成を保ったまま送信できます。",
+        "paired": "ペア同期",
+        "encryption": "エンドツーエンド暗号化"
       },
       "more": {
-        "f1Title": "グローバル・クイックパネル",
-        "f1Desc": "macOS は ⌘ ⌃ V、Windows / Linux は Ctrl Alt V。どのアプリからでも即座に検索＆ペースト。",
-        "f4Title": "構造を保ったフォルダ同期",
-        "f4Desc": "ディレクトリ階層をそのまま維持して、ペアリング済みデバイス間でフォルダ丸ごと送信できます。",
-        "f6Title": "Go / Lua プラグイン",
-        "f6Desc": "設定画面からワンクリックでプラグインを追加し、独自の Action や自動タグ付けルールを拡張できます。",
         "f5Title": "6 桁受取コード",
         "f5Desc": "一時的なテキストやファイルをリンクや 6 桁コードで共有。ペアリング不要でデバイス履歴も残りません。",
-        "f7Title": "Go コア、非 Electron",
-        "f7Desc": "ヘッドレス動作も可能な軽量 Go デーモン（unicd）とネイティブデスクトップ UI で軽快に動作します。",
-        "f9Title": "履歴の保存期間を調整",
-        "f9Desc": "標準は 30 日。7 日や無期限にも変更できます。デバイス別・種類別に削除したり、いつでも履歴をすべて消去したりできます。",
-        "f10Title": "オプションのハイブリッドリレー",
         "f10Desc": "ローカル利用と P2P 同期は完全ログイン不要。暗号化オフライン配送が必要なときだけ Unic Cloud を有効化できます。",
-        "f11Title": "プレーンテキストペースト",
-        "f11Desc": "Enter で書式付きペースト、Shift+Enter でスタイルを取り除いたプレーンテキストとしてきれいにペースト。",
-        "f12Title": "ゼロログのプライバシー設計",
-        "f12Desc": "クリップボードの内容、ファイルパス、デバイスアドレスは一切ログに記録されません。",
         "f13Title": "v1 からのスムーズな移行",
-        "f13Desc": "UniClipboard v1 のテキスト、画像、ファイル、タグ履歴をワンクリックで丸ごとインポートできます。"
+        "f13Desc": "「設定 → ストレージとバックアップ」から v1 のテキスト、画像、ファイル、タグをインポートできます。"
+      },
+      "keys": {
+        "rich": "書式を保持",
+        "plain": "プレーンテキストで貼り付け"
+      },
+      "actions": {
+        "eyebrow": "デスクトップ版プラグインマーケット",
+        "title": "クリップボードを\n自分好みに。",
+        "description": "必要なプラグインをインストール。Lua や Go で自作すれば、社内リンクに「仕事」タグを自動で付けられます。",
+        "guard": "<b>秘密鍵を検出</b>したら、履歴への保存と同期を自動でブロック。",
+        "share": "<b>Wormhole</b> で選んだ画像やファイルの一時共有リンクを作成。",
+        "sync": "<b>WebDAV</b> 経由で Nextcloud とテキストや画像を双方向に同期。"
+      },
+      "control": {
+        "eyebrow": "ローカル監査ログ",
+        "title": "さっきのスクショ、\nどの端末に届いた？",
+        "description": "タイムラインには、受信済みの端末と確認待ちの端末が並びます。コピー内容の記録をブロックした理由や、新しい端末の承認履歴もわかります。",
+        "privacy": "監査は初期設定でオフです。オンにするとログはこの端末にのみ保存され、クリップボードの内容やファイルパスは記録されません。"
+      },
+      "terminal": "ターミナルや SSH で Unic を使う",
+      "terminalDescription": "ターミナル、SSH、スクリプトからファイル・フォルダ送信、6 桁コード受信、Action 実行、履歴の絞り込みまで完結。unicd はヘッドレス動作にも対応します。",
+      "stack": {
+        "title": "3 件コピーして、3 欄に貼り付け。",
+        "description": "Floating Stack を開き、名前、メールアドレス、URL をコピー。フォームに戻って、各欄に 1 件ずつ順番に貼り付けられます。",
+        "history": "クイックパネルで履歴を複数選択し、<key>Shift + Enter</key> を押すと、選んだ順に貼り付け待ちのキューに追加できます。",
+        "name": "Floating Stack"
+      },
+      "cue": {
+        "title": "届いたファイルを、その場で開く。",
+        "description": "転送状況は画面下部で確認。Unic に切り替えずに、届いたファイルを開いたり、保存先のフォルダで表示したりできます。",
+        "hint": "通知が出ても作業中のアプリにフォーカスが残ります。受け取ったリンクを開いたり、プラグインのアクションを実行したりすることもできます。",
+        "name": "Action Cue"
       }
     },
     "comparison": {
       "eyebrow": "比較",
-      "title": "他のツールとの比較。",
-      "subtitle": "全 6 プラットフォームで同期できるネイティブ＆ローカルファーストなワークスペース。Electron の重さもベンダーロックインもありません。",
+      "title": "どのクリップボードが自分に合う？",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud ユニバーサル",
-        "selfhost": "セルフホスト同期",
-        "manager": "有料 Mac 管理アプリ"
-      },
-      "toolsShort": {
-        "uc": "Unic",
-        "icloud": "iCloud",
-        "selfhost": "セルフホスト",
+        "icloud": "Apple ユニバーサルクリップボード",
+        "selfhost": "セルフホスト型同期",
         "manager": "Paste"
       },
       "rows": {
-        "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "全 6 プラットフォーム",
-          "uc": "全 6 環境＋Web 転送",
-          "icloud": "Apple 製品のみ",
-          "selfhost": "実装による",
-          "manager": "Apple 製品のみ"
+        "useCase": {
+          "label": "おすすめの用途",
+          "uc": "異なる OS 間でのコピーと履歴検索",
+          "icloud": "近くの Apple デバイス間でペースト",
+          "selfhost": "同期サービスを自分で運用",
+          "manager": "Apple デバイスで履歴を整理"
         },
-        "e2e": {
-          "label": "Go ネイティブコア（非 Electron）＋AGPL-3.0",
-          "labelMobile": "ネイティブ＆OSS",
-          "uc": "Go＋ネイティブ UI · OSS",
-          "icloud": "クローズドソース",
-          "selfhost": "多くが Electron/Web",
-          "manager": "クローズドソース"
+        "platforms": {
+          "label": "対応環境",
+          "uc": "macOS、Windows、Linux、iOS、Android",
+          "icloud": "Apple デバイス",
+          "selfhost": "ソフトウェアによる",
+          "manager": "Apple デバイス"
         },
-        "infra": {
-          "label": "クイックパネル、自動タグ＆Go/Lua プラグイン",
-          "labelMobile": "ワークスペース",
-          "uc": "標準搭載＋ワンクリック拡張",
-          "icloud": "履歴・UI なし",
-          "selfhost": "基本同期のみ",
-          "manager": "プラグイン・CLI なし"
+        "sync": {
+          "label": "同期方法",
+          "uc": "直接接続、必要に応じて Unic Cloud で中継",
+          "icloud": "Bluetooth と Wi-Fi",
+          "selfhost": "自前のサーバー",
+          "manager": "iCloud"
         },
-        "history": {
-          "label": "テキスト・画像・ファイル・フォルダ＋6 桁受取コード",
-          "labelMobile": "フォルダ＆6 桁転送",
-          "uc": "フォルダ＋ペアリング不要コード",
-          "icloud": "フォルダ・コード非対応",
-          "selfhost": "一部対応",
-          "manager": "6 桁受取コードなし"
+        "account": {
+          "label": "ログイン",
+          "uc": "Unic Cloud 利用時のみ",
+          "icloud": "同じ Apple Account",
+          "selfhost": "サーバーの設定による",
+          "manager": "同期には Apple Account が必要"
         },
-        "noAccount": {
-          "label": "ローカル利用・P2P 同期はログイン不要",
-          "labelMobile": "ログイン不要",
-          "uc": "6 桁コード＋フィンガープリント",
-          "icloud": "Apple ID が必要",
-          "selfhost": "サーバーログインが必要",
-          "manager": "Apple ID が必要"
-        },
-        "transport": {
-          "label": "P2P 直接同期＋オプション暗号化オフラインリレー",
-          "labelMobile": "P2P＋オフライン",
-          "uc": "直接同期＋Unic Cloud（任意）",
-          "icloud": "近距離のみ",
-          "selfhost": "サーバー必須",
-          "manager": "iCloud のみ"
-        },
-        "price": {
-          "label": "価格",
-          "labelMobile": "価格",
-          "uc": "無料 · AGPL-3.0",
-          "icloud": "無料",
-          "selfhost": "サーバー費用",
-          "manager": "年額 $30"
+        "cost": {
+          "label": "料金",
+          "uc": "無料のオープンソースアプリ",
+          "icloud": "OS に標準搭載",
+          "selfhost": "サーバー費用は自己負担",
+          "manager": "サブスクリプションまたは買い切り"
         }
-      }
+      },
+      "criterion": "比較項目"
     },
     "howItWorks": {
       "eyebrow": "クイックスタート",
       "title": "3 ステップですぐに開始。",
-      "step1Title": "ダウンロード＆インストール",
-      "step1Desc": "macOS (.dmg)、Windows (.exe/.zip)、Linux (.deb/.rpm/.AppImage)、iOS、Android APK、または npm i -g @uniclipboard/cli で CLI を導入します。",
-      "step2Title": "すぐに使い始める",
-      "step2Desc": "普段通りコピーして、どのアプリからでも ⌘ ⌃ V（Windows / Linux は Ctrl Alt V）を押すだけで履歴を検索・プレビュー・ペーストできます。",
-      "step3Title": "2 台目をペアリング（任意）",
-      "step3Desc": "「デバイス → デバイスを追加」で 6 桁コードを表示し、もう 1 台で入力。フィンガープリントの一致を確認して「承認」をクリックすれば完了です。"
+      "step1Title": "Unic をインストール",
+      "step1Desc": "案内に沿って設定します。登録は不要です。",
+      "step2Title": "履歴から貼り付け",
+      "step2Desc": "コピー後、{shortcut} を押し、項目を選んで Enter で貼り付けます。",
+      "step3Title": "別の端末とペアリング",
+      "step3Desc": "6 桁のコードを入力。フィンガープリントが一致したら両端末で承認します。",
+      "optional": "任意",
+      "platform": "パソコンの OS を選択"
     },
     "download": {
       "eyebrow": "最新版をダウンロード",
@@ -276,7 +241,7 @@
       "degradedNotice": "リリース情報を一時的に取得できません。",
       "metadataUnavailable": "メタデータを取得できません",
       "unavailableValue": "利用できません",
-      "ctaPrimaryGeneric": "今すぐダウンロード",
+      "ctaPrimaryGeneric": "ダウンロードを選択",
       "ctaPrimaryWith": "ダウンロード対象",
       "ctaOtherPlatforms": "その他のプラットフォーム",
       "ctaLinuxX64": "Linux · x64",
@@ -306,7 +271,7 @@
       },
       "item3": {
         "q": "ペアリング不要の 6 桁コード転送はどう機能しますか？",
-        "a": "`unic send \"temporary\"`（またはファイル／フォルダ送信）を実行すると、転送リンクと利用可能な場合は 6 桁の受取コードが表示されます。受信側は `unic recv <code>` またはブラウザから取得でき、デバイス履歴は一切残りません。"
+        "a": "`unic send \"temporary\"`（またはファイル送信）を実行すると、転送リンクと利用可能な場合は 6 桁の受取コードが表示されます。受信側は `unic recv <code>` またはブラウザから取得でき、デバイス履歴は一切残りません。"
       },
       "item4": {
         "q": "Action と Go / Lua プラグインでは何ができますか？",
@@ -430,18 +395,6 @@
         "claimMailSubject": "UniClipboard のスポンサー一覧への掲載希望",
         "claimMailBody": "こんにちは。UniClipboard を支援しました。スポンサー一覧のプロフィールリンクを希望します。 /  / 支援プラットフォーム： / 支援者名・注文情報： /  / よろしくお願いします。"
       }
-    },
-    "why": {
-      "eyebrow": "UNIC が選ばれる理由",
-      "title": "1 台で快適。複数台でシームレス。",
-      "c1Title": "ローカルファーストな作業場＋6 プラットフォーム同期",
-      "c1Desc": "高速な履歴検索、クイックパネル、自動タグ、リンクプレビューを標準装備。デバイスを追加すればテキスト、画像、ファイル、フォルダも暗号化同期できます。",
-      "c2Title": "真のネイティブ、非 Electron",
-      "c2Desc": "Go コア（unicd）とネイティブデスクトップ UI で構築。メインウィンドウを閉じるとプロセスを終了し、unicd はヘッドレスサーバーでも単体動作します。",
-      "c3Title": "ログイン不要",
-      "c3Desc": "アカウントなしでローカル履歴と E2E 暗号化 P2P 同期を利用可能。オフライン配送が必要な場合のみ、任意で Unic Cloud の公式ハイブリッドリレーを使えます。",
-      "c4Title": "コピー＆ペーストを超えた拡張性",
-      "c4Desc": "非破壊 Action の実行、Go / Lua プラグインのワンクリック導入、unic CLI によるターミナル・SSH・スクリプトの自動化まで対応しています。"
     }
   },
   "downloadPage": {

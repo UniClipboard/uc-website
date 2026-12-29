@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
 
 import { Navigation } from "@/components/landing/Navigation";
@@ -201,14 +201,89 @@ describe("Navigation", () => {
     );
   });
 
-  it("renders the download CTA inside the mobile menu", () => {
-    render(<Navigation />);
+  const featureMenu = {
+    label: "Features",
+    items: [{ href: "#actions", label: "Actions and plugins" }],
+  };
 
-    fireEvent.click(screen.getByTestId("menu-toggle"));
-    const dialog = screen.getByRole("dialog");
+  it("opens the homepage section links and restores focus on Escape", () => {
+    render(<Navigation featureMenu={featureMenu} />);
+    const trigger = screen.getByRole("button", { name: "Features" });
+    fireEvent.click(trigger);
+    const link = screen.getByRole("link", { name: "Actions and plugins" });
+    expect(link).toHaveAttribute("href", "#actions");
+    fireEvent.keyDown(link, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByTestId("resources-trigger"));
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
 
-    expect(dialog.querySelector('a[href="/download"]')).toHaveTextContent(
-      "download",
+  describe("mobile navigation", () => {
+    const originalMatchMedia = window.matchMedia;
+    const media = new Map<string, EventTarget>();
+
+    beforeEach(() => {
+      window.matchMedia = jest.fn().mockImplementation((query: string) => {
+        const target = new EventTarget();
+        media.set(query, target);
+        return target;
+      });
+    });
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+      media.clear();
+      document.body.style.overflow = "";
+    });
+
+    it("focuses the menu and returns focus to its toggle on Escape", () => {
+      render(<Navigation />);
+      const toggle = screen.getByTestId("menu-toggle");
+      fireEvent.click(toggle);
+      const dialog = screen.getByRole("dialog", { name: "menu" });
+      expect(dialog).toHaveFocus();
+      expect(dialog.querySelector('a[href="/download"]')).toHaveTextContent(
+        "download",
+      );
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(toggle).toHaveFocus();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it.each(["(min-width: 64rem)", "(orientation: landscape)"])(
+      "releases the scroll lock when %s changes",
+      (query) => {
+        document.body.style.overflow = "auto";
+        render(<Navigation />);
+        fireEvent.click(screen.getByTestId("menu-toggle"));
+        expect(document.body.style.overflow).toBe("hidden");
+        act(() => {
+          media.get(query)!.dispatchEvent(new Event("change"));
+        });
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+        expect(document.body.style.overflow).toBe("auto");
+      },
     );
+
+    it("dismisses the menu on a tap outside", () => {
+      render(<Navigation />);
+      fireEvent.click(screen.getByTestId("menu-toggle"));
+      fireEvent.pointerDown(document.body);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(document.body.style.overflow).toBe("");
+    });
+
+    it("unlocks the page when jumping to a feature", () => {
+      render(<Navigation featureMenu={featureMenu} />);
+      fireEvent.click(screen.getByTestId("menu-toggle"));
+      const dialog = screen.getByRole("dialog");
+      fireEvent.click(dialog.querySelector("summary")!);
+      fireEvent.click(dialog.querySelector('a[href="#actions"]')!);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(document.body.style.overflow).toBe("");
+    });
   });
 });

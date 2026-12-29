@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowDown,
   ArrowUpRight,
   ChevronDown,
   Download,
@@ -39,7 +40,12 @@ function NavLinkPending() {
   );
 }
 
-export function Navigation() {
+type FeatureMenu = {
+  label: string;
+  items: { href: string; label: string }[];
+};
+
+export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
   const t = useTranslations("landing.navigation");
   const { theme, setTheme } = useTheme();
   const locale = useLocale();
@@ -47,8 +53,13 @@ export function Navigation() {
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const resourcesRef = useRef<HTMLDivElement>(null);
+  const [dropdown, setDropdown] = useState<"features" | "resources" | null>(
+    null,
+  );
+  const resourcesOpen = dropdown === "resources";
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -63,35 +74,71 @@ export function Navigation() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setResourcesOpen(false);
+    setDropdown(null);
   }, [pathname]);
 
   useEffect(() => {
-    if (!resourcesOpen) return;
-    const onMouseDown = (event: MouseEvent) => {
+    if (!dropdown) return;
+    const onOutside = (event: Event) => {
       if (
-        resourcesRef.current &&
-        !resourcesRef.current.contains(event.target as Node)
+        event.target instanceof Node &&
+        !dropdownRef.current?.contains(event.target)
       ) {
-        setResourcesOpen(false);
+        setDropdown(null);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setResourcesOpen(false);
+      if (event.key === "Escape") {
+        dropdownRef.current
+          ?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')
+          ?.focus();
+        setDropdown(null);
+      }
     };
-    document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [resourcesOpen]);
+  }, [dropdown]);
 
   useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const landscape = window.matchMedia("(orientation: landscape)");
+    const close = () => setMenuOpen(false);
+    const onOutside = (event: Event) => {
+      if (
+        event.target instanceof Node &&
+        !menuRef.current?.contains(event.target) &&
+        !menuToggleRef.current?.contains(event.target)
+      ) {
+        close();
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      menuToggleRef.current?.focus();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.focus({ preventScroll: true });
+    desktop.addEventListener("change", close);
+    landscape.addEventListener("change", close);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", close);
+      landscape.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
     };
   }, [menuOpen]);
 
@@ -192,8 +239,26 @@ export function Navigation() {
 
   const desktopPillClass = (active: boolean) =>
     active
-      ? "inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-medium text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all dark:bg-white/[0.16] dark:text-white"
-      : "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white";
+      ? "inline-flex items-center gap-1 rounded-full bg-white px-2 py-1.5 font-medium whitespace-nowrap text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all xl:px-3 dark:bg-white/[0.16] dark:text-white"
+      : "inline-flex items-center gap-1 rounded-full px-2 py-1.5 font-medium whitespace-nowrap text-[#6e6e73] transition-colors hover:text-[#1d1d1f] xl:px-3 dark:text-[#a1a1a6] dark:hover:text-white";
+
+  const featureLinks = featureMenu?.items.map(({ href, label }) => (
+    <a
+      key={href}
+      href={href}
+      onClick={() => {
+        setDropdown(null);
+        setMenuOpen(false);
+      }}
+      className="group flex min-h-11 items-center justify-between gap-4 rounded-xl px-3 py-2 text-sm font-medium hover:bg-black/5 hover:text-[#0064cc] focus-visible:outline-2 focus-visible:outline-[#0064cc] dark:hover:bg-white/10 dark:hover:text-[#9dc7ff]"
+    >
+      {label}
+      <ArrowDown
+        aria-hidden
+        className="size-4 shrink-0 opacity-60 group-hover:opacity-100"
+      />
+    </a>
+  ));
 
   const renderDesktopLink = (item: (typeof primaryItems)[number]) => {
     const active = isItemActive(item.matchPrefix);
@@ -226,7 +291,7 @@ export function Navigation() {
   return (
     <header className="apple-surface pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <nav
-        className={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out ${
+        className={`pointer-events-auto mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ease-out lg:min-w-fit lg:gap-2 ${
           scrolled
             ? "h-[52px] max-w-[1040px] border-black/[0.09] bg-white/82 px-2.5 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-2xl backdrop-saturate-180 dark:border-white/[0.14] dark:bg-[#111114]/82 dark:shadow-[0_18px_48px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.09)]"
             : "h-[58px] max-w-[1160px] border-black/[0.07] bg-white/70 px-3 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.11] dark:bg-[#111114]/70 dark:shadow-[0_10px_34px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.07)]"
@@ -247,9 +312,32 @@ export function Navigation() {
 
         {/* Center Floating Pill */}
         <div
-          ref={resourcesRef}
-          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] md:flex dark:bg-white/[0.06]"
+          ref={dropdownRef}
+          className="relative hidden items-center gap-0.5 rounded-full bg-black/[0.035] p-1 text-[13px] lg:flex lg:max-[72rem]:text-xs dark:bg-white/[0.06]"
         >
+          {featureMenu && (
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={dropdown === "features"}
+                onClick={() =>
+                  setDropdown(dropdown === "features" ? null : "features")
+                }
+                className={`cursor-pointer ${desktopPillClass(dropdown === "features")}`}
+              >
+                {featureMenu.label}
+                <ChevronDown
+                  aria-hidden
+                  className={`size-3 transition-transform ${dropdown === "features" ? "rotate-180" : ""}`}
+                />
+              </button>
+              {dropdown === "features" && (
+                <div className="absolute start-0 top-full z-50 mt-3 max-h-[calc(100dvh-5.5rem)] w-64 overflow-y-auto rounded-[20px] border border-black/10 bg-white p-2 text-[#1d1d1f] shadow-[0_16px_44px_-12px_rgba(0,0,0,0.2)] dark:border-white/10 dark:bg-[#18181b] dark:text-[#f5f5f7]">
+                  {featureLinks}
+                </div>
+              )}
+            </div>
+          )}
           {renderDesktopLink(primaryItems[0])}
           {renderDesktopLink(primaryItems[1])}
 
@@ -258,7 +346,7 @@ export function Navigation() {
             data-testid="resources-trigger"
             aria-haspopup="menu"
             aria-expanded={resourcesOpen}
-            onClick={() => setResourcesOpen((v) => !v)}
+            onClick={() => setDropdown(resourcesOpen ? null : "resources")}
             className={`cursor-pointer ${desktopPillClass(resourcesActive || resourcesOpen)}`}
           >
             <span>{t("resources")}</span>
@@ -283,7 +371,7 @@ export function Navigation() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setResourcesOpen(false)}
+                    onClick={() => setDropdown(null)}
                     aria-current={active ? "page" : undefined}
                     className={`group flex items-start gap-3 rounded-[14px] px-3 py-2.5 text-start transition-colors ${
                       active
@@ -318,10 +406,10 @@ export function Navigation() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-1.5">
-          <div className="hidden sm:block">
-            <LangSwitcher />
+          <div className="hidden sm:block lg:max-[72rem]:hidden">
+            <LangSwitcher className="lg:max-w-28" />
           </div>
-          <div className="sm:hidden">
+          <div className="sm:hidden lg:max-[72rem]:block">
             <LangSheetButton />
           </div>
 
@@ -330,7 +418,7 @@ export function Navigation() {
             aria-label={themeLabels[currentTheme]}
             title={mounted ? themeLabels[currentTheme] : undefined}
             onClick={() => setTheme(nextTheme)}
-            className="hidden size-8 cursor-pointer items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
+            className="hidden size-8 cursor-pointer items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] sm:inline-flex lg:max-[72rem]:hidden dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
             suppressHydrationWarning
           >
             {themeIcon}
@@ -360,12 +448,15 @@ export function Navigation() {
           </div>
 
           <button
+            ref={menuToggleRef}
             type="button"
             data-testid="menu-toggle"
             aria-label={menuOpen ? t("menuClose") : t("menu")}
+            aria-haspopup="dialog"
+            aria-controls={menuOpen ? "mobile-navigation" : undefined}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] md:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/[0.04] text-[#1d1d1f] transition-colors hover:bg-black/[0.08] lg:hidden dark:bg-white/[0.08] dark:text-[#f5f5f7] dark:hover:bg-white/[0.14]"
           >
             {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -375,11 +466,28 @@ export function Navigation() {
       {/* Mobile Floating Glass Sheet */}
       {menuOpen && (
         <div
-          className="pointer-events-auto mx-auto mt-2.5 max-w-[1160px] rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl md:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
+          ref={menuRef}
+          id="mobile-navigation"
+          tabIndex={-1}
+          className="pointer-events-auto mx-auto mt-2.5 max-h-[calc(100dvh-5.75rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[26px] border border-black/[0.08] bg-white/94 p-4 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.24)] backdrop-blur-2xl outline-none lg:hidden dark:border-white/[0.12] dark:bg-[#141417]/94"
           role="dialog"
-          aria-modal="true"
+          aria-label={t("menu")}
         >
           <div className="grid gap-1">
+            {featureMenu && (
+              <details className="group/features text-[#1d1d1f] dark:text-[#f5f5f7]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-[14px] px-3 py-2.5 text-[15px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06] [&::-webkit-details-marker]:hidden">
+                  {featureMenu.label}
+                  <ChevronDown
+                    aria-hidden
+                    className="size-4 text-[#86868b] group-open/features:rotate-180"
+                  />
+                </summary>
+                <div className="ms-3 border-s border-[var(--apple-hairline-strong)] ps-1">
+                  {featureLinks}
+                </div>
+              </details>
+            )}
             {mobileNavItems.map((item) => {
               const active = isItemActive(item.matchPrefix);
               const itemClass = `flex items-center justify-between rounded-[14px] px-3 py-2.5 text-[15px] font-medium transition-colors ${
@@ -425,7 +533,7 @@ export function Navigation() {
             })}
           </div>
 
-          <div className="mt-3 flex items-center gap-2 border-t border-black/[0.06] pt-3 dark:border-white/[0.08]">
+          <div className="mt-3 flex items-center gap-2 border-t border-black/[0.06] pt-3 md:hidden dark:border-white/[0.08]">
             <Link
               href="/download"
               onClick={() => setMenuOpen(false)}
@@ -439,7 +547,7 @@ export function Navigation() {
               aria-label={themeLabels[currentTheme]}
               title={mounted ? themeLabels[currentTheme] : undefined}
               onClick={() => setTheme(nextTheme)}
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors sm:hidden dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
               suppressHydrationWarning
             >
               {themeIcon}
@@ -450,7 +558,7 @@ export function Navigation() {
               rel="noopener noreferrer"
               aria-label={t("github")}
               title={t("github")}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-black/[0.03] text-[#1d1d1f] transition-colors sm:hidden dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#f5f5f7]"
             >
               <Github className="size-4" />
             </a>

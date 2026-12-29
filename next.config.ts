@@ -1,5 +1,16 @@
+import { realpathSync } from "node:fs";
+import { isAbsolute, relative } from "node:path";
+
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+// Next resolves the project root but joins manifest paths against cwd.
+// A Windows junction across drives makes the "relative" path absolute.
+if (process.platform === "win32") {
+  const cwd = process.cwd();
+  const resolved = realpathSync(cwd);
+  if (isAbsolute(relative(cwd, resolved))) process.chdir(resolved);
+}
 
 const STATIC_ASSET_PATTERN =
   "/((?!api/).*)\\.(jpg|jpeg|png|webp|avif|svg|ico|woff|woff2)";

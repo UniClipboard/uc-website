@@ -2,7 +2,7 @@ import { Github, Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
-import { IOS_APP_STORE_URL } from "@/lib/mobile-releases";
+import { IOS_APP_STORE_URL, IOS_TESTFLIGHT_URL } from "@/lib/mobile-releases";
 
 import { defaultHeroFilmLang } from "./hero-film-config";
 import { HeroDownloadCta } from "./HeroDownloadCta";
@@ -40,18 +40,16 @@ export async function HeroSection({
   return (
     <section
       id="top"
-      className="relative isolate overflow-clip pt-22 pb-4 sm:pt-24 lg:pt-[96px] lg:pb-8"
+      className="relative isolate overflow-clip pt-24 pb-3 sm:pt-[100px]"
     >
-      {/* Centered soft radial wash aligned with the floating navbar and cinema stage */}
       <div
         aria-hidden
         className="hero-editorial-wash pointer-events-none absolute inset-x-0 top-0 -z-20 h-[620px]"
       />
 
       <div className="landing-shell">
-        <div className="mx-auto max-w-[1040px]">
-          {/* Centered Keynote Header — unified visual axis, zero empty gaps, zero duplicate play buttons */}
-          <div className="mx-auto flex max-w-[820px] flex-col items-center text-center">
+        <div className="mx-auto max-w-[960px]">
+          <div className="mx-auto flex max-w-[960px] flex-col items-center text-center">
             <div className="mb-3 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-black/[0.08] bg-white/80 px-3.5 py-1 text-[12.5px] font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-md dark:border-white/[0.11] dark:bg-white/[0.06]">
               <span className="inline-flex items-center gap-1.5 font-semibold tracking-[0.04em] text-[var(--apple-blue)] uppercase">
                 <span
@@ -88,7 +86,7 @@ export async function HeroSection({
               </a>
             </div>
 
-            <h1 className="text-[clamp(2.25rem,7.8vw,3.75rem)] leading-[1.08] font-bold tracking-[-0.04em] text-balance lg:text-[clamp(2.9rem,4.3vw,3.75rem)]">
+            <h1 className="text-[clamp(2rem,4.5vw,4rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance [&:lang(zh)]:text-[clamp(2.4rem,4.8vw,4rem)]">
               <span className="inline-block">{t("title")}</span>
               {isCjk ? "" : " "}
               <span className="inline-block text-[var(--apple-blue)]">
@@ -96,30 +94,12 @@ export async function HeroSection({
               </span>
             </h1>
 
-            <p className="mt-3 max-w-[36rem] text-[15.5px] leading-[1.56] text-pretty text-[var(--apple-ink-secondary)] sm:mt-3.5 sm:text-[17.5px]">
+            <p className="mt-3 max-w-[39rem] text-base leading-[1.6] text-balance whitespace-pre-line text-[var(--apple-ink-secondary)] sm:text-[18px]">
               <span className="md:hidden">{t("descriptionMobile")}</span>
               <span className="hidden md:inline">{t("description")}</span>
             </p>
-
-            <div className="mt-5 flex w-full flex-col items-stretch justify-center sm:w-auto sm:flex-row sm:items-center">
-              <HeroDownloadCta
-                defaultLabel={tDl("ctaPrimaryGeneric")}
-                iosLabel={t("mobileBadgeIOS")}
-                iosHref={IOS_APP_STORE_URL}
-                androidLabel={t("mobileBadgeAndroid")}
-                androidUrl={androidUrl}
-              />
-            </div>
-
-            <a
-              href="#faq-mobile"
-              className="mt-2 inline-flex min-h-9 items-center rounded-md text-[13.5px] font-medium text-[var(--apple-ink-secondary)] underline-offset-4 hover:text-[var(--apple-ink)] hover:underline md:hidden"
-            >
-              {t("mobileBadge")}
-            </a>
           </div>
 
-          {/* Edge-aligned 16:9 Cinema Stage — shares exact horizontal margins with navbar & platform bar */}
           <HeroFilmStage
             defaultLang={defaultFilmLang}
             labels={{
@@ -129,7 +109,6 @@ export async function HeroSection({
               play: t("videoPlay"),
               pause: t("videoPause"),
               duration: t("videoDuration"),
-              withSound: tFilm("withSound"),
               mute: tFilm("mute"),
               unmute: tFilm("unmute"),
               fullscreen: tFilm("fullscreen"),
@@ -140,12 +119,27 @@ export async function HeroSection({
               filmLangLabel: tFilm("filmLangLabel"),
               playError: tFilm("playError"),
             }}
-          />
+          >
+            <HeroDownloadCta
+              defaultLabel={tDl("ctaPrimaryGeneric")}
+              desktopLabels={{
+                win: t("downloadFor", { platform: "Windows" }),
+                mac: t("downloadFor", { platform: "macOS" }),
+                linux: t("downloadFor", { platform: "Linux" }),
+              }}
+              iosLabel={t("mobileBadgeIOS")}
+              iosHref={IOS_APP_STORE_URL}
+              iosFallbackHref={IOS_TESTFLIGHT_URL}
+              iosFallbackLabel={t("iosBanner.fallbackCta")}
+              iosFallbackPrefix={t("iosBanner.fallbackPrefix")}
+              androidLabel={t("mobileBadgeAndroid")}
+              androidUrl={androidUrl}
+            />
+          </HeroFilmStage>
 
-          {/* Architectural 6-platform bar — edge-aligned with the cinema stage */}
           <nav
             aria-label={tDl("ctaOtherPlatforms")}
-            className="mt-8 grid grid-cols-3 border-y border-[var(--apple-hairline-strong)] py-2.5 sm:mt-10 sm:grid-cols-6 sm:py-4"
+            className="mt-4 grid grid-cols-3 border-b border-[var(--apple-hairline-strong)] pb-4 sm:mt-6 sm:grid-cols-6 sm:pb-6"
           >
             {platforms.map(([os, label]) => (
               <Link

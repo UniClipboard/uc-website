@@ -1,8 +1,9 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { Link } from "@/i18n/intent-link";
+
 import { BrandLogo } from "./BrandLogo";
-import { GlassLinkButton } from "./GlassLinkButton";
 
 type FinalDownloadCtaProps = {
   version: string | null;
@@ -37,12 +38,17 @@ export async function FinalDownloadCta({ version }: FinalDownloadCtaProps) {
                 style={{
                   fontSize: "clamp(2.1rem, 4.8vw, 3.5rem)",
                   fontWeight: 600,
-                  letterSpacing: "-0.036em",
-                  lineHeight: 1.08,
+                  lineHeight: 1.16,
                   textWrap: "balance",
                 }}
               >
-                {t("title")}
+                {t("title")
+                  .split("\n")
+                  .map((part) => (
+                    <span className="inline-block" key={part}>
+                      {part}
+                    </span>
+                  ))}
               </h2>
 
               <p
@@ -51,36 +57,33 @@ export async function FinalDownloadCta({ version }: FinalDownloadCtaProps) {
                   fontSize: "clamp(1rem, 1.55vw, 1.18rem)",
                   lineHeight: 1.55,
                   maxWidth: 560,
-                  textWrap: "pretty",
+                  textWrap: "balance",
                 }}
               >
                 {t("subtitle")}
               </p>
 
               <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <GlassLinkButton
+                <Link
                   href="/download"
-                  material="tinted"
-                  size="lg"
-                  icon={<Download className="size-4" strokeWidth={2} />}
-                  iconPosition="start"
-                  className="max-w-full bg-[#006bd6] whitespace-normal! text-white"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0064cc] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#0056b3]"
                 >
+                  <Download aria-hidden className="size-[18px] shrink-0" />
                   {t("primary")}
-                </GlassLinkButton>
+                </Link>
 
-                <GlassLinkButton
+                <a
                   href="https://github.com/UniClipboard/UniClipboard"
-                  external
-                  material="clear"
-                  size="lg"
-                  tint={0.14}
-                  icon={<ArrowUpRight className="size-4" />}
-                  iconPosition="end"
-                  className="max-w-full whitespace-normal! text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/15"
                 >
                   {t("secondary")}
-                </GlassLinkButton>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-4 shrink-0 rtl:-rotate-90"
+                  />
+                </a>
               </div>
 
               <p className="mt-7 text-[13px] font-medium text-white/70">

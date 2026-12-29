@@ -43,7 +43,7 @@
       "themeLight": "Claro",
       "themeDark": "Escuro",
       "sponsor": "Apoiar",
-      "try": "Testar on-line",
+      "try": "Envio pela web",
       "resources": "Recursos",
       "blogDesc": "Notas de engenharia, arquitetura de sincronização e novidades",
       "compareDesc": "Comparações com AirDrop, LocalSend e outras alternativas",
@@ -51,15 +51,15 @@
     },
     "hero": {
       "eyebrow": "UNIC · NATIVO · NÚCLEO GO · SEM ELECTRON",
-      "title": "Torne cada cópia",
-      "titleLine2": "mais útil.",
+      "title": "Copie uma vez.",
+      "titleLine2": "Cole onde quiser.",
       "titleCopy": "Copie no {platform}",
       "titlePaste": "cole no {platform}",
       "titleA11y": "Copie em um dispositivo e cole em outro: Mac, Windows, Linux, iPhone e Android.",
-      "description": "Área de trabalho nativa e local-first para a área de transferência, com sincronização P2P criptografada. Pronta para usar sem fazer login.",
-      "descriptionMobile": "Área de transferência nativa e sincronização P2P criptografada. Pronta sem fazer login.",
+      "description": "Pesquise no histórico, remova a formatação e cole em qualquer dispositivo.\nGrátis, com código aberto e criptografia de ponta a ponta. Sincronização direta sem login.",
+      "descriptionMobile": "Pesquise, remova a formatação e cole em qualquer dispositivo.\nGrátis, com código aberto e criptografia de ponta a ponta.",
       "mobileBadge": "Como funciona no meu celular? →",
-      "mobileBadgeIOS": "Baixar na App Store →",
+      "mobileBadgeIOS": "Baixar na App Store",
       "mobileBadgeAndroid": "Baixar para Android",
       "secondaryCta": "Documento técnico",
       "starsSuffix": "no GitHub",
@@ -78,15 +78,11 @@
       "videoFallbackHint": "Player incorporado indisponível — reproduzindo cópia local.",
       "tryCta": "Testar transferência web com 6 dígitos →",
       "iosBanner": {
-        "title": "UniClipboard para iOS",
-        "subtitle": "Na App Store dos EUA",
-        "cta": "Instalar",
         "fallbackPrefix": "Sua Conta Apple é de outra região?",
-        "fallbackCta": "Usar TestFlight",
-        "dismiss": "Fechar banner do app iOS"
+        "fallbackCta": "Usar TestFlight"
       },
       "videoFilm": {
-        "watch": "Assistir ao filme",
+        "watch": "Ver demonstração",
         "replay": "Assistir novamente",
         "withSound": "1080p60 · Som",
         "mute": "Silenciar",
@@ -97,154 +93,123 @@
         "prevShot": "Capítulo anterior",
         "nextShot": "Próximo capítulo",
         "filmLangLabel": "Idioma do vídeo",
-        "playError": "Toque em reproduzir para continuar."
-      }
+        "playError": "Não foi possível carregar o vídeo. Tente novamente."
+      },
+      "downloadFor": "Baixar para {platform}"
     },
     "features": {
-      "eyebrow": "ESPAÇO DE TRABALHO UNIC",
-      "title": "Tudo o que você copia, sempre à mão.",
-      "moreEyebrow": "FEITO PARA O RITMO DO DIA A DIA",
-      "moreTitle": "Pequenos detalhes que fazem o Unic parecer nativo.",
+      "eyebrow": "Funções",
       "h1": {
-        "eyebrow": "01 — PAINEL RÁPIDO E ESPAÇO INTELIGENTE",
-        "title": "Recupere qualquer coisa em milissegundos.",
-        "lede": "Pressione ⌘ ⌃ V (Ctrl Alt V no Windows / Linux) em qualquer app para pesquisar meses de histórico, filtrar por <badge>#tag</badge>, <badge>@dispositivo</badge> ou <badge>/tipo</badge> e colar com precisão.",
-        "b1Title": "Filtros estruturados",
-        "b1Desc": "Combine palavras-chave com <badge>#tag</badge>, <badge>@dispositivo</badge>, <badge>/tipo</badge> e favoritos — e pesquise até links pelo título e resumo da página.",
-        "b2Title": "Tags automáticas e cartões de link",
-        "b2Desc": "Detecta automaticamente URLs, cores, versões semver, UUIDs e IPs (com regras regex personalizadas) e cria pré-visualizações ricas de links.",
-        "b3Title": "Cole do seu jeito",
-        "b3Desc": "Pressione Enter para colar com formatação ou Shift+Enter para colar como texto simples."
+        "eyebrow": "Painel rápido",
+        "title": "Copiou dez itens e precisa do primeiro?",
+        "lede": "Copie links e notas ao longo do dia. Encontre tudo no histórico ao escrever seu relatório semanal."
       },
       "h2": {
-        "eyebrow": "02 — SINCRONIZAÇÃO, PASTAS E CÓDIGO DE 6 DÍGITOS",
-        "title": "Pareie em segundos — ou envie sem parear.",
-        "lede": "Sincronize texto, texto formatado, imagens, arquivos e pastas inteiras preservando a estrutura de diretórios nas 6 plataformas.",
-        "b1Title": "Pareamento de 6 dígitos + impressão digital",
-        "b1Desc": "Digite um código de 6 dígitos, confirme se as impressões digitais coincidem nos dois dispositivos e aceite. Dispositivos removidos perdem o acesso imediatamente.",
-        "b2Title": "Retirada com 6 dígitos sem parear",
-        "b2Desc": "Execute unic send para gerar um link de transferência e um código de retirada de 6 dígitos. Quem recebe baixa pela CLI ou pelo navegador — sem manter registro do dispositivo.",
-        "b3Title": "P2P direto + Hybrid Relay opcional",
-        "b3Desc": "P2P criptografado sem login por padrão; opcionalmente ative o Unic Cloud Hybrid Relay para que dispositivos offline recebam os itens criptografados ao voltar a ficar online."
-      },
-      "h3": {
-        "eyebrow": "03 — AÇÕES, PLUGINS E UNIC CLI",
-        "title": "Estenda cada item com Ações, plugins Go/Lua e CLI.",
-        "lede": "Vá muito além do copiar e colar básico sem tirar as mãos do teclado ou sair do terminal.",
-        "b1Title": "Ações não destrutivas",
-        "b1Desc": "Transforme textos, remova estilos ou transforme imagens e arquivos em links compartilháveis sem alterar o item original no histórico.",
-        "b2Title": "Plugins Go e Lua em um clique",
-        "b2Desc": "Instale plugins da comunidade ou personalizados em Go e Lua direto nas Configurações — incluindo o Text Tools opcional para marcar e-mails com tags.",
-        "b3Title": "CLI unic completa e unicd headless",
-        "b3Desc": "Envie arquivos ou pastas, receba com um código de 6 dígitos, execute Ações e filtre o histórico direto do terminal, via SSH ou em scripts."
+        "eyebrow": "Sincronização",
+        "title": "Continue em outro dispositivo.",
+        "lede": "Copie uma foto no celular e cole no computador. Envie pastas preservando a estrutura.",
+        "paired": "Pareados",
+        "encryption": "Criptografia de ponta a ponta"
       },
       "more": {
-        "f1Title": "Painel Rápido global",
-        "f1Desc": "⌘ ⌃ V no macOS, Ctrl Alt V no Windows e Linux — busca e colagem instantâneas em qualquer app.",
-        "f4Title": "Pastas com estrutura preservada",
-        "f4Desc": "Envie diretórios inteiros entre dispositivos pareados preservando toda a hierarquia de pastas.",
-        "f6Title": "Plugins Go e Lua",
-        "f6Desc": "Instale plugins em um clique pelas Configurações para adicionar Ações personalizadas e classificadores automáticos.",
         "f5Title": "Código de retirada de 6 dígitos",
         "f5Desc": "Compartilhe texto ou arquivos pontuais por link ou código de 6 dígitos — sem parear e sem registro de dispositivo.",
-        "f7Title": "Núcleo Go, sem Electron",
-        "f7Desc": "Interface desktop nativa apoiada por um daemon Go leve (unicd) que também roda em modo headless.",
-        "f9Title": "Retenção de histórico ajustável",
-        "f9Desc": "30 dias por padrão; escolha 7 dias ou para sempre. Limpe por dispositivo ou tipo, ou apague todo o histórico quando quiser.",
-        "f10Title": "Hybrid Relay opcional",
         "f10Desc": "Uso local e P2P não exigem login; ative o Unic Cloud quando quiser entrega criptografada para dispositivos offline.",
-        "f11Title": "Colagem em texto simples",
-        "f11Desc": "Pressione Enter para manter a formatação ou Shift+Enter para remover estilos ao colar.",
-        "f12Title": "Privacidade sem logs",
-        "f12Desc": "O conteúdo da área de transferência, caminhos de arquivos e endereços de dispositivos nunca são gravados em logs.",
         "f13Title": "Migração simples da v1",
-        "f13Desc": "Importe todo o seu histórico do UniClipboard v1 — textos, imagens, arquivos e tags — em um clique."
+        "f13Desc": "Importe textos, imagens, arquivos e tags da v1 em Configurar → Armazenamento e backup."
+      },
+      "keys": {
+        "rich": "Manter formatação",
+        "plain": "Colar como texto simples"
+      },
+      "actions": {
+        "eyebrow": "Catálogo de plugins para computador",
+        "title": "Personalize o Unic com plugins.",
+        "description": "Instale plugins ou crie o seu em Lua ou Go para marcar os links da empresa com a etiqueta “Trabalho” automaticamente.",
+        "guard": "As <b>chaves de acesso</b> detectadas não entram no histórico nem são sincronizadas.",
+        "share": "Selecione uma imagem ou um arquivo e gere um link temporário com o <b>Wormhole</b>.",
+        "sync": "Sincronize textos e imagens nos dois sentidos com o Nextcloud via <b>WebDAV</b>."
+      },
+      "control": {
+        "eyebrow": "Registro de auditoria local",
+        "title": "Quais dispositivos receberam sua captura?",
+        "description": "Veja na linha do tempo quais dispositivos confirmaram o recebimento e quais ainda estão pendentes. Confira por que uma cópia foi bloqueada ou quando você autorizou um novo dispositivo.",
+        "privacy": "A auditoria vem desativada por padrão. Os registros ficam apenas neste dispositivo e não incluem o conteúdo da área de transferência nem os caminhos de arquivos."
+      },
+      "terminal": "Use o Unic no terminal ou via SSH",
+      "terminalDescription": "Envie arquivos ou pastas, receba com um código de 6 dígitos, execute Ações e filtre o histórico direto do terminal, via SSH ou em scripts.",
+      "stack": {
+        "title": "Copie três dados. Preencha três campos.",
+        "description": "Ative o Floating Stack e copie um nome, um e-mail e um endereço de site. Volte ao formulário e cole um dado por vez, na mesma ordem.",
+        "history": "Você também pode selecionar vários itens no painel rápido e pressionar <key>Shift + Enter</key> para colocá-los na fila na ordem escolhida.",
+        "name": "Floating Stack"
+      },
+      "cue": {
+        "title": "Arquivo recebido. Abra na hora.",
+        "description": "Acompanhe as transferências na parte inferior da tela. Quando um arquivo chegar, abra-o ou veja em que pasta está sem mudar para o Unic.",
+        "hint": "O app atual continua em foco. O aviso também permite abrir links recebidos e pode sugerir ações de plugins.",
+        "name": "Action Cue"
       }
     },
     "comparison": {
       "eyebrow": "COMPARAR",
-      "title": "Como o Unic se compara.",
-      "subtitle": "Uma área de trabalho nativa e local-first que também sincroniza nas 6 plataformas — sem o peso do Electron nem aprisionamento a um ecossistema.",
+      "title": "Qual área de transferência combina com você?",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud Universal",
+        "icloud": "Área de Transferência Universal da Apple",
         "selfhost": "Sincronização auto-hospedada",
-        "manager": "Gerenciadores pagos p/ Mac"
-      },
-      "toolsShort": {
-        "uc": "Unic",
-        "icloud": "iCloud",
-        "selfhost": "Auto-hosp.",
         "manager": "Paste"
       },
       "rows": {
-        "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "6 plataformas",
-          "uc": "Todas as 6 + transferência web",
-          "icloud": "Apenas Apple",
-          "selfhost": "Varia",
-          "manager": "Apenas Apple"
+        "useCase": {
+          "label": "Ideal para",
+          "uc": "Copiar entre sistemas e pesquisar no histórico",
+          "icloud": "Colar entre dispositivos Apple próximos",
+          "selfhost": "Administrar seu próprio serviço de sincronização",
+          "manager": "Organizar o histórico em dispositivos Apple"
         },
-        "e2e": {
-          "label": "Núcleo Go nativo (sem Electron) + AGPL-3.0",
-          "labelMobile": "Nativo e OSS",
-          "uc": "Go + UI nativa · OSS",
-          "icloud": "Código fechado",
-          "selfhost": "Geralmente Electron/Web",
-          "manager": "Código fechado"
+        "platforms": {
+          "label": "Plataformas",
+          "uc": "macOS, Windows, Linux, iOS e Android",
+          "icloud": "Dispositivos Apple",
+          "selfhost": "Depende do software",
+          "manager": "Dispositivos Apple"
         },
-        "infra": {
-          "label": "Painel Rápido, tags automáticas e plugins Go/Lua",
-          "labelMobile": "Workspace",
-          "uc": "Integrado + plugins em 1 clique",
-          "icloud": "Sem histórico nem UI",
-          "selfhost": "Apenas sincronização básica",
-          "manager": "Sem plugins nem CLI"
+        "sync": {
+          "label": "Sincronização",
+          "uc": "Direta ou via Unic Cloud",
+          "icloud": "Bluetooth e Wi-Fi",
+          "selfhost": "Servidor próprio",
+          "manager": "iCloud"
         },
-        "history": {
-          "label": "Texto, imagens, arquivos e pastas + código de 6 dígitos",
-          "labelMobile": "Arquivos e 6 dígitos",
-          "uc": "Pastas + código sem parear",
-          "icloud": "Sem pastas nem códigos",
-          "selfhost": "Parcial",
-          "manager": "Sem código de 6 dígitos"
+        "account": {
+          "label": "Login",
+          "uc": "Apenas para o Unic Cloud",
+          "icloud": "Mesma Conta Apple",
+          "selfhost": "Depende da configuração do servidor",
+          "manager": "Conta Apple para sincronizar"
         },
-        "noAccount": {
-          "label": "Sem login para uso local e P2P",
-          "labelMobile": "Sem login",
-          "uc": "6 dígitos + impressão digital",
-          "icloud": "Exige Apple ID",
-          "selfhost": "Login no servidor",
-          "manager": "Exige Apple ID"
-        },
-        "transport": {
-          "label": "P2P direto + relay criptografado offline opcional",
-          "labelMobile": "P2P + Offline",
-          "uc": "Direto + Unic Cloud opcional",
-          "icloud": "Apenas proximidade",
-          "selfhost": "Exige servidor",
-          "manager": "Apenas iCloud"
-        },
-        "price": {
-          "label": "Preço",
-          "labelMobile": "Preço",
-          "uc": "Grátis · AGPL-3.0",
-          "icloud": "Grátis",
-          "selfhost": "Custo de servidor",
-          "manager": "US$ 30/ano"
+        "cost": {
+          "label": "Custo",
+          "uc": "Aplicativo gratuito e de código aberto",
+          "icloud": "Incluído no sistema",
+          "selfhost": "Hospedagem por sua conta",
+          "manager": "Assinatura ou compra única"
         }
-      }
+      },
+      "criterion": "Critério"
     },
     "howItWorks": {
       "eyebrow": "INÍCIO RÁPIDO",
       "title": "Pronto para usar em 3 passos.",
-      "step1Title": "Baixe e instale",
-      "step1Desc": "Baixe o instalador nativo para macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK ou instale a CLI com npm i -g @uniclipboard/cli.",
-      "step2Title": "Use na hora",
-      "step2Desc": "Copie como sempre e pressione ⌘ ⌃ V (Ctrl Alt V no Windows/Linux) em qualquer app para pesquisar o histórico, pré-visualizar itens e colar.",
-      "step3Title": "Pareie um segundo dispositivo (opcional)",
-      "step3Desc": "Abra Dispositivos → Adicionar dispositivo para gerar um código de 6 dígitos, digite-o no segundo dispositivo, verifique se a impressão digital coincide e clique em Aceitar."
+      "step1Title": "Instale o Unic",
+      "step1Desc": "Siga as instruções. Não é preciso criar uma conta.",
+      "step2Title": "Cole pelo histórico",
+      "step2Desc": "Copie algo. Use {shortcut}, escolha um item e tecle Enter.",
+      "step3Title": "Pareie um dispositivo",
+      "step3Desc": "Digite os 6 dígitos. Se as impressões digitais coincidirem, confirme nos dois.",
+      "optional": "Opcional",
+      "platform": "Escolha o sistema operacional do seu computador"
     },
     "download": {
       "eyebrow": "Baixar a versão mais recente",
@@ -276,7 +241,7 @@
       "degradedNotice": "Os detalhes da versão estão temporariamente indisponíveis.",
       "metadataUnavailable": "Metadados indisponíveis",
       "unavailableValue": "Indisponível",
-      "ctaPrimaryGeneric": "Baixar agora",
+      "ctaPrimaryGeneric": "Escolher versão",
       "ctaPrimaryWith": "Baixar para",
       "ctaOtherPlatforms": "Outras plataformas",
       "ctaLinuxX64": "Linux · x64",
@@ -306,7 +271,7 @@
       },
       "item3": {
         "q": "Como funciona a transferência de 6 dígitos sem pareamento?",
-        "a": "Execute `unic send \"temporary\"` (ou envie um arquivo/pasta). O Unic exibe um link de transferência e, quando disponível, um código de retirada de 6 dígitos. Quem recebe baixa com `unic recv <code>` ou pelo navegador — sem deixar nenhum registro do dispositivo."
+        "a": "Execute `unic send \"temporary\"` (ou envie um arquivo). O Unic exibe um link de transferência e, quando disponível, um código de retirada de 6 dígitos. Quem recebe baixa com `unic recv <code>` ou pelo navegador — sem deixar nenhum registro do dispositivo."
       },
       "item4": {
         "q": "O que as Ações e os plugins Go / Lua podem fazer?",
@@ -430,18 +395,6 @@
         "claimMailSubject": "Quero entrar no mural de apoiadores do UniClipboard",
         "claimMailBody": "Olá, apoiei o UniClipboard e gostaria de receber o link do meu perfil no mural de apoiadores. /  / Plataforma de apoio: / Nome do apoiador / informações do pedido: /  / Obrigado!"
       }
-    },
-    "why": {
-      "eyebrow": "POR QUE O UNIC",
-      "title": "Ótimo em uma máquina. Fluido em todas.",
-      "c1Title": "Workspace local-first, sincronização em 6 plataformas",
-      "c1Desc": "Busca rápida no histórico, Painel Rápido, tags automáticas e pré-visualização de links prontos para uso — além de sincronização criptografada de texto, imagens, arquivos e pastas quando você adiciona mais dispositivos.",
-      "c2Title": "Verdadeiramente nativo, sem Electron",
-      "c2Desc": "Construído com núcleo Go (unicd) e interface desktop nativa. Fechar a janela principal encerra seu processo, e o unicd também roda de forma independente em servidores headless.",
-      "c3Title": "Sem precisar fazer login",
-      "c3Desc": "Use o histórico local e a sincronização P2P criptografada E2E sem conta. Opcionalmente entre no Unic Cloud para usar o Hybrid Relay oficial com entrega offline.",
-      "c4Title": "Extensível além de copiar e colar",
-      "c4Desc": "Execute Ações não destrutivas, instale plugins Go ou Lua em um clique e automatize fluxos de trabalho com a CLI unic em terminais, SSH e scripts."
     }
   },
   "downloadPage": {

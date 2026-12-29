@@ -96,6 +96,18 @@ async function capture(page: Page, origin: string, scene: Scene) {
   await page.waitForLoadState("networkidle");
   await interact(page, scene);
   const fullPage = scene.state === "page";
+  // Full-page screenshots don't trigger IntersectionObserver below the fold.
+  // Visit each lazy scene before decoding images, then restore the header.
+  if (fullPage && !transfer && homepages.includes(scene.path)) {
+    for (const frame of await page.locator("#features [data-scene]").all()) {
+      await frame.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await expect(frame.locator("img").first()).toBeVisible();
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(page.locator("main h1")).toBeInViewport();
+  }
   await page.evaluate(async (full) => {
     const images = [...document.images].filter(
       (img) =>

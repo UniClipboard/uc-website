@@ -1,22 +1,402 @@
 {
-  "website.mobile.home.menu": {
+  "website.compact.home.page": {
+    "win32": {
+      "digest": "5c622dc4adfc36273e0e00d450d267650ee8f73d9de521f512cd6278f75a15ed",
+      "reason": "The narrow hero stacks the download and demo actions to fit 320px. Seven product scenes and the illustrated setup guide replace the old feature list. Reviewed 320x12842 to 320x10503."
+    },
     "linux": {
-      "digest": "41e242b05a3e6b9cc384887ef534b0ce867987ca4eb8f5f601d5fa5226fd7cd2",
-      "reason": "UI-COVER-004 enables scrolling on short screens. On Ubuntu Chromium the 91 changed pixels are icon edges, including the arrows and download glyph. Maximum channel difference is 7. Text and button geometry are unchanged."
+      "digest": "d5a3fed690d9e64846f8055dc45e61ab2ccf084cd9e644c4c68b2ffbecd2028a",
+      "reason": "The narrow hero stacks the download and demo actions to fit 320px. Seven product scenes and the illustrated setup guide replace the old feature list. Reviewed 320x12907 to 320x10549."
+    }
+  },
+  "website.desktop.ar.page": {
+    "win32": {
+      "digest": "5ba3784bdf1cc0cfc8a132845537bbebf7e530c7953133e6f091f210fac753eb",
+      "reason": "The Arabic hero keeps RTL alignment. Alternating product closeups and the localized setup guide move the comparison section down. Reviewed 1366x7417 to 1366x7797."
+    },
+    "linux": {
+      "digest": "01ff6ade5e397def873432e54f59bb08e771cd903919e1b1da173335191990e5",
+      "reason": "The Arabic hero keeps RTL alignment. Alternating product closeups and the localized setup guide move the comparison section down. Reviewed 1366x7758 to 1366x8084."
+    }
+  },
+  "website.desktop.blog-language-fixture.page": {
+    "linux": {
+      "digest": "a93600c6540d826f16474ba59588d92c08e56ae0f8a93df8dc183a51a1771172",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
     },
     "win32": {
-      "digest": "c8c3835ecaad145b7bdef6e39b41423d45df2109aea85eefe7c0f94dde46a1eb",
-      "reason": "UI-COVER-004 makes the menu scrollable on short screens. Windows Chromium changed 91 antialiased icon pixels in the open menu. Labels, targets and spacing are unchanged."
+      "digest": "97ddf33fa40df9f18149c072c4f046b3a50c79dab7e78d3744e67becb0526fe4",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.blog.page": {
+    "linux": {
+      "digest": "3289ff0dd2e1e1a0e1c79337d110a268b61d368124f4cf0befb72259c86aa99f",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "5192a94cd88544cc5fc2782ba5e44f5b19a2de8b76286c11f085241b641098ec",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.changelog-9.8.7.page": {
+    "linux": {
+      "digest": "8d43abee2b06eb55851625acf319aef5105f890f5f12e677a846e0ca4564c75e",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3446 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "93490abca6023f04e5949272b40d930c10d2a316cd2cdd0ccb3ca8f36c989c2e",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3639 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.changelog.page": {
+    "linux": {
+      "digest": "5af95f26101d38bf0bb0d84a5e17789a6b0190481d12c86662f5ceeda9c40cbb",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3446 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "05959e56f7203080097c59706a1aad5a8e539151805a3e8ba8dee11815631d56",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3639 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.compare-maccy.page": {
+    "linux": {
+      "digest": "000cd7a5e9022a81916427c5ac83e261fdf667caa6ccdbdcdf2f9318afb90db2",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "71db23caeb667ca2ba858b6644291f8d94f19a3f5935109200cc9747407aef7e",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.compare.page": {
+    "linux": {
+      "digest": "345d2ccddb8d36d4126f18b1a4b186acbffa6c814210996dbb059ce1e5cd20f5",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "a38e1ed1708f54baab0d66f701c97e586b90c09e14df652f038d4440d80f275f",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.download.page": {
+    "win32": {
+      "digest": "b9dcadf4977f8c797734b256e29e1b82a6b27db5c5033c1ef640d6ae042c8529",
+      "reason": "The platform selector replaces the long installer catalog. The detected installer and package commands sit side by side with help and previous releases below. Reviewed 1366x4727 to 1366x1351."
+    },
+    "linux": {
+      "digest": "6deb59572b42410542b1ed4596109edc15560971868687e4f34bc2a37aba813c",
+      "reason": "The platform selector replaces the long installer catalog. The detected installer and package commands sit side by side with help and previous releases below. Reviewed 1366x4727 to 1366x1362."
+    }
+  },
+  "website.desktop.home.empty": {
+    "linux": {
+      "digest": "060dba80530493f07afc6965b08eb20d82e363e5ab26bd23f7eaa75067c0373e",
+      "reason": "The empty language search remains visible over the revised hero. Changes outside the popover follow the new navigation and demo spacing. Reviewed 743054 pixels at x46-1315, y21-899."
+    },
+    "win32": {
+      "digest": "93dda146890df3280c1af776f89a9fb00ac28264364cc2083605a40c56a74f54",
+      "reason": "The empty language search remains visible over the revised hero. Changes outside the popover follow the new navigation and demo spacing. Reviewed 745781 pixels at x46-1315, y21-899."
+    }
+  },
+  "website.desktop.home.languages": {
+    "linux": {
+      "digest": "6f2776a530e4f7900fdf533f0fab43ad9d566f4228e57466c41c4d5d594348e0",
+      "reason": "The open language list stays aligned to its trigger over the new hero. Differences below the header reflect the new demo position. Reviewed 619773 pixels at x46-1315, y21-899."
+    },
+    "win32": {
+      "digest": "ccadfdceb5fc351608585a9b28e01aac187ec64b9d264d991e2983c5884b105a",
+      "reason": "The open language list stays aligned to its trigger over the new hero. Differences below the header reflect the new demo position. Reviewed 621886 pixels at x46-1315, y21-899."
+    }
+  },
+  "website.desktop.home.menu": {
+    "linux": {
+      "digest": "78e4e6f7fe8b8fbc579877777f3d2c9b8e19c75ae34b0bf9e49de07ebdb3396c",
+      "reason": "Features and Web transfer reposition the Resources trigger. Its menu stays anchored above the revised headline and demo. Reviewed 758691 pixels at x46-1315, y21-899."
+    },
+    "win32": {
+      "digest": "7a87f1823350b6ac28047d94e783067fd7375a1eb7b3175f2a06837ac40a8388",
+      "reason": "Features and Web transfer reposition the Resources trigger. Its menu stays anchored above the revised headline and demo. Reviewed 761637 pixels at x46-1315, y21-899."
+    }
+  },
+  "website.desktop.home.page": {
+    "win32": {
+      "digest": "1f2bf53d7e5ce92b699db91839d24eb992a39d34eda024957ad30e4a8682c3e9",
+      "reason": "The new headline and demo spacing introduce seven alternating product scenes. The three illustrated setup steps precede the comparison section. Reviewed 1366x7643 to 1366x8123."
+    },
+    "linux": {
+      "digest": "7e6819851033252b2fedbb3bcd27b051b9031fea82e4f340001a82e5dceedb57",
+      "reason": "The new headline and demo spacing introduce seven alternating product scenes. The three illustrated setup steps precede the comparison section. Reviewed 1366x7643 to 1366x8123."
+    }
+  },
+  "website.desktop.privacy.page": {
+    "linux": {
+      "digest": "f49e0328ab4d16b2d6cecfda588650b67bd265ef36d5431a201172680d2d8cdc",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 2637 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "2934e42460331d129529306a606292e91810771fff0801e249080dcdcfda33f6",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 2816 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.sponsor.page": {
+    "linux": {
+      "digest": "ad1992cabdc2fece2606ed0f8a569ad36fe153f5566991bcf83752f8a6842095",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3114 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "e9f9f7759f763a13446a284b9b587da0562110c39e633604c4d18291c938da5d",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3296 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.terms.page": {
+    "linux": {
+      "digest": "5f6d52391a7cb64e84be4b61a688743d030704da837572f329c0e605e8519f4a",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 2637 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "ffb8949db0bc97ef5632dd3aa844e1f83e1955229a6a50a2f06453c565c5c05f",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 2816 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.try.page": {
+    "linux": {
+      "digest": "79e14d1a51020023a2ec97284b9d7c218e4dca246182bba86354be5203c98365",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3485 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "389acb05b45f848352b64045cbca10dc4addc3f16b6909f2aca57852cc930b11",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3687 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.use-cases-mac-to-windows-clipboard.page": {
+    "linux": {
+      "digest": "9567b95faa7626a9b7c8dc3436188aa3b52c3bc0173acbf7fc129782f7ffae95",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "a2e8a6a281ed0acae2c0d4b9b4057b7e3466f63fcd5e7e826c4911dbb45e4725",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.use-cases.page": {
+    "linux": {
+      "digest": "25d50f9cdae1fd04a09734b2a4bcbb256c38884c4b300e3d21879fce023fe02d",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3747 pixels at x367-828, y21-60."
+    },
+    "win32": {
+      "digest": "9eeb3ed875982613e9a6ffeeb1e56d43300e1da30e2f46a94cf4fae7bcc8817b",
+      "reason": "Renaming Try online to Web transfer widens the center navigation pill. The active link stays aligned and the page below is unchanged. Reviewed 3935 pixels at x373-825, y21-60."
+    }
+  },
+  "website.desktop.zh.page": {
+    "win32": {
+      "digest": "3f8ce73cd164e3ae1bde399cabaad6e57f5432812ff360122c19f3a95a22e290",
+      "reason": "The two-tone Chinese headline stays on one line above the demo. Localized product closeups and setup instructions replace the old cards. Reviewed 1366x7314 to 1366x7778."
+    },
+    "linux": {
+      "digest": "2291a8ebdbd34ec4b05842027c705a1cb98e3eb0841aa35d3b4e7a60dbd9c457",
+      "reason": "The two-tone Chinese headline stays on one line above the demo. Localized product closeups and setup instructions replace the old cards. Reviewed 1366x7314 to 1366x7778."
+    }
+  },
+  "website.mobile.ar.page": {
+    "win32": {
+      "digest": "d40f1d1b53eee8e5ebf53b3f9c792d9baabf631fd12bb27291c41238f3792606",
+      "reason": "The RTL hero stacks the demo below the primary action. The new product closeups and setup steps follow the right-aligned copy. Reviewed 375x10808 to 375x9464."
+    },
+    "linux": {
+      "digest": "4aff0cc9dbc517a09b53d11b20e77a7137f3fc2b0508b6ec9e3673b1fa8c5519",
+      "reason": "The RTL hero stacks the demo below the primary action. The new product closeups and setup steps follow the right-aligned copy. Reviewed 375x11463 to 375x9883."
+    }
+  },
+  "website.mobile.blog-language-fixture.page": {
+    "linux": {
+      "digest": "bb7e9f40976fdb2c9eb9ccdf57a49a76cf2ed2ff3b1085f1c2640d2375d60eba",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "2c5391032607b38a8dee6983b33c43b45c1901f84154a2d5373400c6deab744f",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.blog.page": {
+    "linux": {
+      "digest": "14c5108c2e1ff90e6ae472f5a10a22c2d98d89435bcbe78a0e56b8298cdb5bdf",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "e93e1fc9b8cb5e88a1117d089adf6ac978ce4c79ef9cd3dcb2242fd4ee583852",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.changelog-9.8.7.page": {
+    "linux": {
+      "digest": "bb365c583c033876f42019fd8885a82845e45384ce6c8017ba5a9132eb0de9c6",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "46e2d1b26fb3c48282945fda6693fe04f5777950d43356968d6fe7bb06fde2a2",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.changelog.page": {
+    "linux": {
+      "digest": "891b62d0736210c42002f874d5000e56311d93dd4a636d3a5c557b3538ed1b57",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "02130189ae2bf5600a2d40fda3ddd99139f82d0c015ade05ace55cafb1ef4d9e",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.compare-maccy.page": {
+    "linux": {
+      "digest": "bf5d1f5e6a603d64aaeabf5edd61feec5262ee2c2c03602274e6318930670e78",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "6c10d82ded347aad9d0eca8f15a7564dcf437a061a167e4d44fa398e07feca4e",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.compare.page": {
+    "linux": {
+      "digest": "d51ec74833ff005ee12b8c04105a668680182f9d3a9d4e7bd455c751f5475bf2",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "aea6c52dc3bf8b0aeec6e1b20895b1e55e0b3eb9e9c07e4dcb20709c16c7cc9f",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.download.page": {
+    "win32": {
+      "digest": "038756a103d4ecf7c3c845d1dfdd4445dc771fe4fa2b7cd4030ad38fe142b42a",
+      "reason": "Two rows of platform tabs replace the full catalog. The selected installer, package commands and installation help follow in one column. Reviewed 375x8591 to 375x2310."
+    },
+    "linux": {
+      "digest": "4bdb67377149c86b50b5324ffabc4c9a6a41559cc5034a38f203a16c55a82558",
+      "reason": "Two rows of platform tabs replace the full catalog. The selected installer, package commands and installation help follow in one column. Reviewed 375x8786 to 375x2310."
+    }
+  },
+  "website.mobile.home.languages": {
+    "linux": {
+      "digest": "bb368d5bec7c9d39318d03bf05eab0606504aa80a5463a3ba0db457314432891",
+      "reason": "The wider menu button shifts the selected language control left under the dimmer. The sheet still covers the hero. Reviewed 3602 pixels at x50-349, y21-94."
+    },
+    "win32": {
+      "digest": "82d5d16ad3384a1ad93c6c70b48601cb2d7142462e60cb2d3677021aff76fb98",
+      "reason": "The wider menu button shifts the selected language control left under the dimmer. The sheet still covers the hero. Reviewed 3605 pixels at x50-349, y21-94."
+    }
+  },
+  "website.mobile.home.menu": {
+    "linux": {
+      "digest": "16f5482804a5518471509f9e5756305797b037fe5628726db68df060dcc12a6f",
+      "reason": "Features opens from a new row above Web transfer. The taller menu keeps the install action visible below Sponsor. Reviewed 245621 pixels at x0-374, y19-809."
+    },
+    "win32": {
+      "digest": "b90e1d9be9f0e46a64016c8db8e4bc199d6aede2c6e3050341266b8394602ce6",
+      "reason": "Features opens from a new row above Web transfer. The taller menu keeps the install action visible below Sponsor. Reviewed 245632 pixels at x0-374, y19-809."
+    }
+  },
+  "website.mobile.home.page": {
+    "win32": {
+      "digest": "37cc6f8cf0b7edc4ea1c2449ab9f1340b0d3532fb49b98cc58eb3dd9af77f48d",
+      "reason": "The updated hero leads into a single column of seven product demonstrations and three illustrated setup steps. Reviewed 375x11530 to 375x10128."
+    },
+    "linux": {
+      "digest": "f64e2df55c6f39c04ee50eba565b229f2a05171b2fcfb395be2612602613e085",
+      "reason": "The updated hero leads into a single column of seven product demonstrations and three illustrated setup steps. Reviewed 375x11595 to 375x10125."
+    }
+  },
+  "website.mobile.privacy.page": {
+    "linux": {
+      "digest": "68cc8f8b33833f6501a9f3dd7115ffa96b337acf960f6ba87e5d7a8aeafd9b1d",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "f213bb7a3c53a4620e4e3a8452dec16f23147f151ee9f88c92453bf256c18e11",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.sponsor.page": {
+    "linux": {
+      "digest": "d3e6ebd0b5282ee2d279d65058bc35c45a42addbc10ac542c131e609dd350cb8",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1708 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "08cf862577fb1a927e706a10467fd1af93c36315aa29d36ca8a227e9ff3f901b",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1711 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.terms.page": {
+    "linux": {
+      "digest": "41a9db4b61ed95b6f6dab697380c011b95812a335611d57166dcfb0400f6fa57",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "06e526f266148c4a6f33cb170042faad92d62c4f02ac414b21e0aaa2d818d6c0",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.try.page": {
+    "linux": {
+      "digest": "7d1baafd9a7e7f6bec8160eff1dae4e69eda5c788228ca07e710d8055849901f",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "9ebda002de519ab0dd1c3482e806594bff5d2770cf91d640662ec8c9e2ffafa9",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.use-cases-mac-to-windows-clipboard.page": {
+    "linux": {
+      "digest": "27f4db7b2a8f1676a5aca60d47b3335f50d36a67cdf81eb5d714583a30a8726c",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "ea531553fc462c2f760910e211276d0a2add6519a814e7d1488164a64cb91133",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.use-cases.page": {
+    "linux": {
+      "digest": "3e0600f71b3ff6ad46f4b1dd81429eae3145886bb5256a97cc3e4097b12081a9",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1703 pixels at x242-349, y21-60."
+    },
+    "win32": {
+      "digest": "6e079999f8ce34b9a4e1f700f9f40559d2f009c3c26419ec2489414003029a36",
+      "reason": "The menu target grows from 32 to 40px for touch input. The language switch moves left by 8px with no change below the header. Reviewed 1706 pixels at x242-349, y21-60."
+    }
+  },
+  "website.mobile.zh.page": {
+    "win32": {
+      "digest": "9efd14334aace98faeeefbb452b291d79a234b828a929c41ae4db7c46f90fede",
+      "reason": "Two centered lines keep the Chinese headline balanced above the download and demo actions. The new feature sequence uses localized images. Reviewed 375x10697 to 375x9380."
+    },
+    "linux": {
+      "digest": "9bfdbcc769265d6bbf8dc063b941e64a2a0ea79ed0afe35cee111e5750893bde",
+      "reason": "Two centered lines keep the Chinese headline balanced above the download and demo actions. The new feature sequence uses localized images. Reviewed 375x10671 to 375x9357."
     }
   },
   "website.tablet.home.page": {
     "linux": {
-      "digest": "8049862e3aff17940ed7a207e12071957298847ce32b5da2666e07edfa3bc263",
-      "reason": "UI-NAV-001 and UI-NAV-002 move secondary links into the menu so the clipped Install button fits at 768px. The 31,895 changed pixels on Ubuntu Chromium are confined to x122–767, y12–70. The rest of the 9,750px page is unchanged."
+      "digest": "6c57e2f087ecad94f18bf9b214c1ef44d84d96b915c9116963216639f5b139dd",
+      "reason": "The tablet keeps compact navigation and stacks product images with their descriptions. Three illustrated steps replace the previous setup list. Reviewed 768x9750 to 768x10306."
     },
     "win32": {
-      "digest": "21d163be41a79e9fc50b0415654581768a59b24796aadec1c1a2fb6b9ea233cc",
-      "reason": "UI-NAV-001 and UI-NAV-002 move secondary links into the menu so Install fits at 768px. Reviewed the Windows Chromium diff at x122–767, y12–70. The hero and all content below the header are unchanged."
+      "digest": "efeb848e8f0cb0b17c403d035b3d85daee4c183aa59566def978645c55f0255a",
+      "reason": "The tablet keeps compact navigation and stacks product images with their descriptions. Three illustrated steps replace the previous setup list. Reviewed 768x9641 to 768x10235."
+    }
+  },
+  "website.wide.home.page": {
+    "win32": {
+      "digest": "1c0218793c8798593a2001ea0792c5c66c16dc9c5b280318294ef9799c760062",
+      "reason": "The wider hero keeps the demo centered. The seven product sections use alternating text and image columns above the new quick start. Reviewed 1440x7645 to 1440x8127."
+    },
+    "linux": {
+      "digest": "adade891aae2520fdbb5770038b2c1936699f7ea2745e15111f8d729a6f5df5d",
+      "reason": "The wider hero keeps the demo centered. The seven product sections use alternating text and image columns above the new quick start. Reviewed 1440x7645 to 1440x8127."
     }
   }
 }

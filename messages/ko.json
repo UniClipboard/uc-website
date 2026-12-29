@@ -43,7 +43,7 @@
       "themeLight": "라이트",
       "themeDark": "다크",
       "sponsor": "후원",
-      "try": "온라인 체험",
+      "try": "웹 전송",
       "resources": "리소스",
       "blogDesc": "엔지니어링 노트, 동기화 아키텍처, 릴리스 이야기",
       "compareDesc": "AirDrop, LocalSend 등과의 기능 비교",
@@ -51,15 +51,15 @@
     },
     "hero": {
       "eyebrow": "UNIC · 네이티브 · GO 코어 · 비 ELECTRON",
-      "title": "모든 복사를",
-      "titleLine2": "더 유용하게.",
+      "title": "한 번만 복사하세요.",
+      "titleLine2": "어디서든 쓸 수 있어요.",
       "titleCopy": "{platform}에서 복사하고,",
       "titlePaste": "{platform}에서 붙여넣기.",
       "titleA11y": "한 기기에서 복사하고 다른 기기에서 붙여넣으세요. Mac, Windows, Linux, iPhone, Android를 지원합니다.",
-      "description": "네이티브, 로컬 우선 클립보드 워크스페이스와 암호화 P2P 동기화. 로그인 없이 바로 시작하세요.",
-      "descriptionMobile": "네이티브 클립보드 워크스페이스 및 암호화 P2P 동기화. 로그인 없이 바로 사용.",
+      "description": "클립보드 기록을 검색하고 서식을 지운 뒤 다른 기기에 붙여넣으세요.\n종단간 암호화를 지원하는 무료 오픈 소스 앱입니다. 직접 동기화에는 로그인이 필요 없어요.",
+      "descriptionMobile": "기록을 찾고 서식을 지워 다른 기기에 붙여넣으세요.\n무료 오픈 소스에 종단간 암호화까지 지원해요.",
       "mobileBadge": "휴대폰에서는 어떻게 사용하나요? →",
-      "mobileBadgeIOS": "App Store에서 다운로드 →",
+      "mobileBadgeIOS": "App Store에서 다운로드",
       "mobileBadgeAndroid": "Android 다운로드",
       "secondaryCta": "기술 백서",
       "starsSuffix": "GitHub에서",
@@ -78,15 +78,11 @@
       "videoFallbackHint": "내장 플레이어를 사용할 수 없어 로컬 사본을 재생합니다.",
       "tryCta": "6자리 코드 웹 전송 체험하기 →",
       "iosBanner": {
-        "title": "iOS용 UniClipboard",
-        "subtitle": "미국 App Store 출시",
-        "cta": "설치",
         "fallbackPrefix": "미국 외 Apple 계정이신가요?",
-        "fallbackCta": "TestFlight 사용",
-        "dismiss": "iOS 앱 배너 닫기"
+        "fallbackCta": "TestFlight 사용"
       },
       "videoFilm": {
-        "watch": "제품 영상 보기",
+        "watch": "데모 보기",
         "replay": "다시 재생",
         "withSound": "1080p60 · 사운드",
         "mute": "음소거",
@@ -97,154 +93,123 @@
         "prevShot": "이전 챕터",
         "nextShot": "다음 챕터",
         "filmLangLabel": "영상 언어",
-        "playError": "재생 버튼을 눌러 계속하세요."
-      }
+        "playError": "동영상을 불러오지 못했습니다. 다시 재생해 주세요."
+      },
+      "downloadFor": "{platform}용 다운로드"
     },
     "features": {
-      "eyebrow": "UNIC 워크스페이스",
-      "title": "복사한 모든 것을, 필요할 때 바로.",
-      "moreEyebrow": "매일의 흐름에 맞춘 설계",
-      "moreTitle": "네이티브 도구처럼 자연스러운 디테일.",
+      "eyebrow": "주요 기능",
       "h1": {
-        "eyebrow": "01 — 퀵 패널 및 스마트 워크스페이스",
-        "title": "몇 달 전 복사한 내용도 밀리초 만에 찾기.",
-        "lede": "어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 몇 달 치 기록을 검색하고 <badge>#태그</badge>, <badge>@기기</badge>, <badge>/유형</badge>으로 필터링해 깔끔하게 붙여넣으세요.",
-        "b1Title": "구조화된 필터",
-        "b1Desc": "키워드에 <badge>#태그</badge>, <badge>@기기</badge>, <badge>/유형</badge>, 즐겨찾기를 조합해 검색하세요. 복사한 링크는 페이지 제목과 요약으로도 찾을 수 있습니다.",
-        "b2Title": "자동 태그 및 링크 카드",
-        "b2Desc": "URL, 색상 코드, 시맨틱 버전, UUID, IP 주소를 자동으로 감지하고(사용자 지정 정규식 지원) 풍부한 링크 미리보기를 생성합니다.",
-        "b3Title": "원하는 방식으로 붙여넣기",
-        "b3Desc": "Enter를 누르면 서식을 유지해 붙여넣고, Shift+Enter를 누르면 서식을 제거한 일반 텍스트로 붙여넣습니다."
+        "eyebrow": "빠른 패널",
+        "title": "열 번 복사하고 첫 번째 항목이 필요할 때",
+        "lede": "링크와 메모를 복사한 후 주간 보고서를 작성할 때 기록에서 찾으세요."
       },
       "h2": {
-        "eyebrow": "02 — 동기화, 폴더 및 6자리 픽업 코드",
-        "title": "몇 초 만에 페어링 — 페어링 없이도 전송.",
-        "lede": "텍스트, 서식 있는 텍스트, 이미지, 파일은 물론 디렉터리 구조를 그대로 유지한 폴더 전체를 6개 플랫폼 전반에서 동기화합니다.",
-        "b1Title": "6자리 페어링 + 지문 확인",
-        "b1Desc": "6자리 코드를 입력하고 양쪽 기기에서 지문이 일치하는지 확인한 뒤 수락하세요. 제거된 기기는 즉시 접근 권한을 잃습니다.",
-        "b2Title": "페어링 없는 6자리 픽업 코드",
-        "b2Desc": "unic send를 실행하면 전송 링크와 6자리 픽업 코드가 출력됩니다. 받는 사람은 CLI나 브라우저로 바로 받을 수 있으며 기기 기록이 남지 않습니다.",
-        "b3Title": "직접 P2P + 선택형 하이브리드 릴레이",
-        "b3Desc": "기본은 로그인 없는 암호화 P2P 직접 동기화입니다. 필요시 Unic Cloud 하이브리드 릴레이를 켜면 오프라인 기기도 다시 연결될 때 암호화된 항목을 받을 수 있습니다."
-      },
-      "h3": {
-        "eyebrow": "03 — 액션, 플러그인 및 UNIC CLI",
-        "title": "액션, Go/Lua 플러그인, CLI로 모든 항목을 확장하세요.",
-        "lede": "키보드와 터미널을 벗어나지 않고 단순 복사·붙여넣기를 넘어선 워크플로를 만드세요.",
-        "b1Title": "비파괴 액션",
-        "b1Desc": "원본 기록 항목을 변경하지 않고 텍스트 변환, 서식 제거, 이미지·파일의 공유 링크 생성 등을 실행할 수 있습니다.",
-        "b2Title": "원클릭 Go / Lua 플러그인",
-        "b2Desc": "설정에서 커뮤니티 또는 사용자 지정 Go / Lua 플러그인을 원클릭으로 설치하세요. 이메일 자동 태깅을 위한 선택형 Text Tools도 제공합니다.",
-        "b3Title": "완전한 unic CLI 및 헤드리스 unicd",
-        "b3Desc": "터미널, SSH, 스크립트에서 파일·폴더 전송, 6자리 코드 수신, 액션 실행, 기록 필터링을 수행하고, unicd를 헤드리스로 실행할 수 있습니다."
+        "eyebrow": "기기 동기화",
+        "title": "기기를 바꿔도 이어서 작업하세요.",
+        "lede": "휴대폰에서 복사한 사진을 컴퓨터에 붙여넣으세요. 폴더 구조도 그대로 전송됩니다.",
+        "paired": "페어링 동기화",
+        "encryption": "종단 간 암호화"
       },
       "more": {
-        "f1Title": "전역 퀵 패널",
-        "f1Desc": "macOS는 ⌘ ⌃ V, Windows / Linux는 Ctrl Alt V — 어떤 앱에서든 즉시 검색하고 붙여넣기.",
-        "f4Title": "구조를 유지한 폴더 전송",
-        "f4Desc": "폴더 계층 구조를 그대로 보존해 페어링된 기기 간에 디렉터리 전체를 전송합니다.",
-        "f6Title": "Go / Lua 플러그인",
-        "f6Desc": "설정에서 원클릭으로 플러그인을 설치해 사용자 지정 액션과 자동 태거를 추가하세요.",
         "f5Title": "6자리 픽업 코드",
         "f5Desc": "일회성 텍스트나 파일을 링크나 6자리 코드로 공유하세요. 페어링도, 기기 기록도 남지 않습니다.",
-        "f7Title": "Go 코어, 비 Electron",
-        "f7Desc": "헤드리스로도 실행되는 가벼운 Go 데몬(unicd)과 네이티브 데스크톱 UI로 빠르고 가볍습니다.",
-        "f9Title": "기록 보관 기간 설정",
-        "f9Desc": "기본 30일이며 7일 또는 무기한으로 바꿀 수 있습니다. 기기나 종류별로 삭제하거나 언제든 전체 기록을 지울 수 있습니다.",
-        "f10Title": "선택형 하이브리드 릴레이",
         "f10Desc": "로컬과 P2P는 로그인 없이 사용하며, 암호화 오프라인 전달이 필요할 때만 Unic Cloud를 선택적으로 켤 수 있습니다.",
-        "f11Title": "일반 텍스트 붙여넣기",
-        "f11Desc": "Enter로 서식을 유지해 붙여넣거나 Shift+Enter로 스타일을 깔끔하게 제거해 붙여넣으세요.",
-        "f12Title": "제로 로그 프라이버시",
-        "f12Desc": "클립보드 내용, 파일 경로, 기기 주소는 로그에 절대 기록되지 않습니다.",
         "f13Title": "매끄러운 v1 마이그레이션",
-        "f13Desc": "텍스트, 이미지, 파일, 태그까지 UniClipboard v1의 전체 기록을 원클릭으로 가져오세요."
+        "f13Desc": "‘설정 → 저장 공간 및 백업’에서 v1의 텍스트, 이미지, 파일, 태그를 가져오세요."
+      },
+      "keys": {
+        "rich": "서식 유지",
+        "plain": "일반 텍스트로 붙여넣기"
+      },
+      "actions": {
+        "eyebrow": "데스크톱 플러그인 마켓",
+        "title": "플러그인으로 만드는\n나만의 클립보드",
+        "description": "필요한 플러그인을 설치하거나 Lua 또는 Go로 직접 만들어 회사 링크에 ‘업무’ 태그를 자동으로 붙여 보세요.",
+        "guard": "<b>비밀 키를 감지하면</b> 기록에 저장하거나 동기화하지 않아요.",
+        "share": "<b>Wormhole</b>로 선택한 이미지나 파일의 임시 공유 링크를 만들어요.",
+        "sync": "<b>WebDAV</b>로 텍스트와 이미지를 Nextcloud와 양방향으로 동기화해요."
+      },
+      "control": {
+        "eyebrow": "로컬 감사 로그",
+        "title": "방금 찍은 스크린샷,\n어떤 기기가 받았을까요?",
+        "description": "타임라인에서 기기별로 수신 확인이 끝났는지, 아직 확인을 기다리는지 살펴보세요. 복사한 내용의 수집이 차단된 이유와 새 기기 승인 기록도 볼 수 있어요.",
+        "privacy": "감사 기능은 기본적으로 꺼져 있어요. 켜면 로그는 이 기기에만 저장되며 클립보드 내용과 파일 경로는 기록되지 않아요."
+      },
+      "terminal": "터미널이나 SSH에서 Unic 사용하기",
+      "terminalDescription": "터미널, SSH, 스크립트에서 파일·폴더 전송, 6자리 코드 수신, 액션 실행, 기록 필터링을 수행하고, unicd를 헤드리스로 실행할 수 있습니다.",
+      "stack": {
+        "title": "세 개를 복사해 세 칸에 붙여넣기.",
+        "description": "Floating Stack을 켜고 이름, 이메일 주소, 웹사이트 주소를 차례로 복사하세요. 양식으로 돌아와 각 칸에 하나씩 순서대로 붙여넣으면 됩니다.",
+        "history": "빠른 패널에서 여러 항목을 선택하고 <key>Shift + Enter</key>를 눌러도 돼요. 선택한 순서대로 붙여넣기 대기열에 추가됩니다.",
+        "name": "Floating Stack"
+      },
+      "cue": {
+        "title": "받은 파일을 바로 여세요.",
+        "description": "화면 아래에서 전송 진행 상황을 확인하세요. Unic으로 전환하지 않고도 받은 파일을 바로 열거나 폴더에서 볼 수 있어요.",
+        "hint": "알림이 떠도 사용 중인 앱에 포커스가 유지됩니다. 받은 링크를 열거나 플러그인 액션을 실행할 수도 있어요.",
+        "name": "Action Cue"
       }
     },
     "comparison": {
       "eyebrow": "비교",
-      "title": "Unic과 다른 도구 비교.",
-      "subtitle": "6개 플랫폼 전체를 동기화하는 네이티브 로컬 우선 워크스페이스 — Electron의 무거움도, 생태계 종속도 없습니다.",
+      "title": "어떤 클립보드가 나에게 맞을까요?",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud 범용 클립보드",
+        "icloud": "Apple 공통 클립보드",
         "selfhost": "자체 호스팅 동기화",
-        "manager": "유료 Mac 클립보드"
-      },
-      "toolsShort": {
-        "uc": "Unic",
-        "icloud": "iCloud",
-        "selfhost": "자체 호스팅",
         "manager": "Paste"
       },
       "rows": {
-        "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "6개 플랫폼",
-          "uc": "6개 플랫폼 + 웹 전송",
-          "icloud": "Apple 전용",
-          "selfhost": "구현에 따라 다름",
-          "manager": "Apple 전용"
+        "useCase": {
+          "label": "추천 용도",
+          "uc": "서로 다른 운영체제에서 복사하고 기록 검색",
+          "icloud": "근처 Apple 기기 간에 붙여넣기",
+          "selfhost": "동기화 서비스 직접 운영",
+          "manager": "Apple 기기에서 클립보드 기록 정리"
         },
-        "e2e": {
-          "label": "네이티브 Go 코어(비 Electron) + AGPL-3.0",
-          "labelMobile": "네이티브 & 오픈 소스",
-          "uc": "Go + 네이티브 UI · OSS",
-          "icloud": "비공개 소스",
-          "selfhost": "주로 Electron/웹",
-          "manager": "비공개 소스"
+        "platforms": {
+          "label": "지원 플랫폼",
+          "uc": "macOS, Windows, Linux, iOS, Android",
+          "icloud": "Apple 기기",
+          "selfhost": "소프트웨어에 따라 다름",
+          "manager": "Apple 기기"
         },
-        "infra": {
-          "label": "퀵 패널, 자동 태그 및 Go/Lua 플러그인",
-          "labelMobile": "워크스페이스",
-          "uc": "내장 + 원클릭 플러그인",
-          "icloud": "기록·UI 없음",
-          "selfhost": "기본 동기화만",
-          "manager": "플러그인·CLI 없음"
+        "sync": {
+          "label": "동기화 방식",
+          "uc": "직접 연결 또는 Unic Cloud 중계",
+          "icloud": "Bluetooth 및 Wi-Fi",
+          "selfhost": "자체 서버",
+          "manager": "iCloud"
         },
-        "history": {
-          "label": "텍스트·이미지·파일·폴더 + 6자리 픽업 코드",
-          "labelMobile": "폴더 & 6자리 코드",
-          "uc": "폴더 + 무페어링 코드",
-          "icloud": "폴더·코드 미지원",
-          "selfhost": "부분 지원",
-          "manager": "6자리 픽업 코드 없음"
+        "account": {
+          "label": "로그인",
+          "uc": "Unic Cloud 사용 시에만 필요",
+          "icloud": "동일한 Apple 계정",
+          "selfhost": "서버 설정에 따라 다름",
+          "manager": "동기화에 Apple 계정 필요"
         },
-        "noAccount": {
-          "label": "로컬 및 P2P 동기화 로그인 불필요",
-          "labelMobile": "로그인 불필요",
-          "uc": "6자리 코드 + 지문 확인",
-          "icloud": "Apple ID 필요",
-          "selfhost": "서버 로그인 필요",
-          "manager": "Apple ID 필요"
-        },
-        "transport": {
-          "label": "P2P 직접 연결 + 선택형 암호화 오프라인 릴레이",
-          "labelMobile": "P2P + 오프라인",
-          "uc": "직접 연결 + Unic Cloud 선택",
-          "icloud": "근거리만 지원",
-          "selfhost": "서버 필수",
-          "manager": "iCloud 전용"
-        },
-        "price": {
-          "label": "가격",
-          "labelMobile": "가격",
-          "uc": "무료 · AGPL-3.0",
-          "icloud": "무료",
-          "selfhost": "서버 비용 발생",
-          "manager": "연 $30"
+        "cost": {
+          "label": "비용",
+          "uc": "무료 오픈 소스 앱",
+          "icloud": "운영체제에 내장",
+          "selfhost": "호스팅 비용 직접 부담",
+          "manager": "구독 또는 일시불 구매"
         }
-      }
+      },
+      "criterion": "비교 항목"
     },
     "howItWorks": {
       "eyebrow": "빠른 시작",
       "title": "3단계로 바로 시작하기.",
-      "step1Title": "다운로드 및 설치",
-      "step1Desc": "macOS(.dmg), Windows(.exe/.zip), Linux(.deb/.rpm/.AppImage), iOS, Android APK 네이티브 설치 파일을 받거나 npm i -g @uniclipboard/cli로 CLI를 설치하세요.",
-      "step2Title": "바로 사용하기",
-      "step2Desc": "평소처럼 복사한 뒤 어느 앱에서나 ⌘ ⌃ V(Windows / Linux는 Ctrl Alt V)를 눌러 기록을 검색하고 미리 보고 붙여넣으세요.",
-      "step3Title": "두 번째 기기 페어링(선택)",
-      "step3Desc": "「기기 → 기기 추가」에서 6자리 코드를 받아 다른 기기에 입력하고, 지문이 일치하는지 확인한 뒤 「수락」을 클릭하세요."
+      "step1Title": "Unic 설치하기",
+      "step1Desc": "안내에 따라 설정하세요. 회원가입은 필요 없어요.",
+      "step2Title": "기록에서 붙여넣기",
+      "step2Desc": "복사 후 {shortcut}를 눌러 항목을 선택하고 Enter로 붙여넣으세요.",
+      "step3Title": "다른 기기와 페어링",
+      "step3Desc": "6자리 코드를 입력하세요. 지문이 일치하면 두 기기에서 승인하세요.",
+      "optional": "선택 사항",
+      "platform": "컴퓨터 운영 체제 선택"
     },
     "download": {
       "eyebrow": "최신 버전 다운로드",
@@ -276,7 +241,7 @@
       "degradedNotice": "릴리스 정보를 일시적으로 불러올 수 없습니다.",
       "metadataUnavailable": "메타데이터를 불러올 수 없음",
       "unavailableValue": "사용할 수 없음",
-      "ctaPrimaryGeneric": "지금 다운로드",
+      "ctaPrimaryGeneric": "버전 선택",
       "ctaPrimaryWith": "다운로드 대상",
       "ctaOtherPlatforms": "다른 플랫폼",
       "ctaLinuxX64": "Linux · x64",
@@ -306,7 +271,7 @@
       },
       "item3": {
         "q": "페어링 없는 6자리 코드 전송은 어떻게 작동하나요?",
-        "a": "`unic send \"temporary\"`를 실행하거나 파일·폴더를 전송하면 Unic이 전송 링크와(가능한 경우) 6자리 픽업 코드를 출력합니다. 받는 사람은 `unic recv <code>` 또는 브라우저로 바로 받을 수 있으며 기기 기록이 남지 않습니다."
+        "a": "`unic send \"temporary\"`를 실행하거나 파일를 전송하면 Unic이 전송 링크와(가능한 경우) 6자리 픽업 코드를 출력합니다. 받는 사람은 `unic recv <code>` 또는 브라우저로 바로 받을 수 있으며 기기 기록이 남지 않습니다."
       },
       "item4": {
         "q": "액션과 Go / Lua 플러그인으로 무엇을 할 수 있나요?",
@@ -430,18 +395,6 @@
         "claimMailSubject": "UniClipboard 후원자 목록에 등록하고 싶습니다",
         "claimMailBody": "안녕하세요. UniClipboard를 후원했으며 후원자 프로필 링크를 받고 싶습니다. /  / 후원 플랫폼: / 후원자 이름 및 주문 정보: /  / 감사합니다!"
       }
-    },
-    "why": {
-      "eyebrow": "왜 UNIC인가요",
-      "title": "한 대에서도 뛰어나고, 여러 대에선 매끄럽게.",
-      "c1Title": "로컬 우선 워크스페이스 + 6개 플랫폼 동기화",
-      "c1Desc": "빠른 기록 검색, 퀵 패널, 자동 태그, 링크 미리보기를 기본 제공하며, 기기를 추가하면 텍스트·이미지·파일·폴더를 암호화 동기화합니다.",
-      "c2Title": "진짜 네이티브, 비 Electron",
-      "c2Desc": "Go 코어(unicd)와 네이티브 데스크톱 UI로 제작되었습니다. 메인 창을 닫으면 프로세스가 종료되며, unicd는 헤드리스 서버에서도 단독 실행됩니다.",
-      "c3Title": "로그인 불필요",
-      "c3Desc": "계정 없이 로컬 기록과 E2E 암호화 P2P 동기화를 사용하세요. 오프라인 전달이 필요할 때만 선택적으로 Unic Cloud 공식 하이브리드 릴레이를 이용할 수 있습니다.",
-      "c4Title": "복사·붙여넣기를 넘어선 확장성",
-      "c4Desc": "비파괴 액션을 실행하고 Go / Lua 플러그인을 원클릭으로 설치하며, unic CLI로 터미널·SSH·스크립트 워크플로를 자동화하세요."
     }
   },
   "downloadPage": {
@@ -452,29 +405,13 @@
     "breadcrumbHome": "홈",
     "breadcrumbCurrent": "다운로드",
     "hero": {
-      "eyebrow": "UniClipboard 받기",
-      "title": "UniClipboard 다운로드.",
-      "subtitle": "기기마다 한 번 설치하고 페어링하면 클립보드가 따라옵니다. 기기에 맞는 설치 파일이나 아래 패키지 관리자를 선택하세요.",
-      "versionLabel": "최신 안정판",
-      "publishedLabel": "게시일",
-      "stableTag": "안정판",
-      "releaseUnavailable": "릴리스 정보를 일시적으로 불러올 수 없습니다. GitHub 릴리스 페이지에서 현재 설치 파일을 받을 수 있습니다.",
-      "badgeFree": "무료 오픈 소스",
-      "badgeEncrypted": "종단간 암호화",
+      "title": "Unic 다운로드",
       "badgeSignedMac": "macOS 공증 완료",
       "badgeSignedWin": "Authenticode 서명 완료",
       "openLatest": "GitHub에서 릴리스 열기"
     },
     "direct": {
-      "eyebrow": "직접 다운로드",
-      "title": "플랫폼을 선택하세요.",
-      "description": "모든 설치 파일은 서명되어 있으며 최소 OS 버전을 표시합니다. 감지한 플랫폼을 강조하지만 다른 옵션도 한 번에 선택할 수 있습니다.",
-      "degradedNotice": "릴리스 정보를 일시적으로 불러올 수 없습니다. 아래 GitHub 릴리스 페이지를 이용하세요.",
-      "noDownloads": "아직 다운로드할 파일이 없습니다.",
       "downloadsUnavailable": "설치 파일 링크를 불러오지 못했습니다. GitHub에서 UniClipboard를 다운로드하세요.",
-      "fallback": "GitHub의 모든 릴리스",
-      "downloadAction": "다운로드",
-      "recommended": "감지됨",
       "platformMacOS": "macOS",
       "platformWindows": "Windows",
       "platformLinux": "Linux",
@@ -483,26 +420,17 @@
       "archArm": "Apple Silicon",
       "archIntel": "Intel",
       "archX64": "x64",
-      "archAppimage": "x64",
-      "minOSMac": "macOS 13+",
-      "minOSWin": "Windows 10/11",
-      "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
-      "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "미국 App Store",
       "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "arm64-v8a를 지원하는 Android 시스템용입니다.",
-      "androidHintArmV7": "오래된 32비트 Android 휴대폰 전용입니다.",
-      "androidHintX64": "Android 에뮬레이터나 드문 Intel 기반 기기용입니다.",
-      "androidHintUniversal": "모든 아키텍처를 포함합니다. 파일은 가장 크지만 어느 구성에나 설치할 수 있습니다.",
+      "androidHintArm64": "대부분의 휴대폰과 태블릿, 64비트 ARM TV 셋톱박스",
+      "androidHintArmV7": "Fire TV Stick 4K Max(2세대) 등의 32비트 ARM TV 셋톱박스",
+      "androidHintX64": "64비트 Android 앱을 지원하는 Intel 또는 AMD 기반 Chromebook",
+      "androidHintUniversal": "기종을 모르면 이 버전을 선택하세요. 파일 크기는 더 큽니다.",
       "winPortableLabel": "포터블",
-      "winPortableHint": "설치 없이 압축을 풀고 실행하세요. USB 드라이브나 관리자 권한이 없는 컴퓨터에 적합합니다.",
-      "blockMacDescription": "macOS 13 Ventura 이상이 필요합니다.",
-      "blockWinDescription": "Windows 10 및 11용 Authenticode 서명 설치 파일과 설치 없이 실행하는 포터블 .zip을 제공합니다.",
+      "winPortableHint": "압축을 풀고 바로 실행하세요.",
       "blockLinuxDescription": "Linux 배포판과 CPU 아키텍처에 맞는 패키지를 선택하세요.",
-      "blockIosDescription": "iPhone 및 iPad용 정식 버전이 미국 App Store에 출시되었습니다. 다른 지역의 Apple 계정을 사용 중이라면 아래 TestFlight로 설치할 수 있습니다.",
-      "blockAndroidDescription": "서명된 APK입니다. Android 11(API 30) 이상과 64비트 ARM을 지원하는 Android 시스템이 필요합니다.",
-      "detectedBadge": "감지됨",
+      "blockAndroidDescription": "Android 11 이상이 필요합니다. 대부분의 휴대폰에서는 기본 버전을 선택하세요.",
       "iosTestFlight": {
         "appStoreCta": "미국 App Store에서 다운로드",
         "fallbackTitle": "미국 외 지역 Apple 계정이신가요?",
@@ -514,18 +442,41 @@
       },
       "platformCli": "CLI",
       "blockCliDescription": "터미널, SSH 서버, 스크립트 자동화를 위한 unic CLI. macOS, Windows, Linux를 지원합니다.",
-      "cliInstallLabel": "npm으로 전역 설치",
-      "cliExamplesLabel": "빠른 명령어",
       "cliSourceLabel": "GitHub에서 CLI 소스 보기"
     },
     "pkg": {
       "copy": "명령어 복사",
       "copied": "복사됨"
     },
+    "installer": {
+      "platform": "플랫폼 선택",
+      "installer": "{platform}용 설치 파일",
+      "packageTitle": "패키지 관리자로 설치",
+      "packageNote": "패키지 저장소에 따라 버전이 다를 수 있습니다.",
+      "windowsNote": "PowerShell에서 실행하세요. 저장소에 따라 버전이 다를 수 있습니다.",
+      "scoopNote": "먼저 Extras 버킷을 추가한 다음 Unic을 설치하세요.",
+      "selectPackage": "설치 파일 선택",
+      "other": "{platform}용 다른 다운로드",
+      "otherHint": "다른 아키텍처 및 패키지 형식",
+      "windowsOther": "ARM64용 설치 파일 및 포터블 ZIP 파일",
+      "help": "설치 도움말",
+      "helpHint": "시스템 요구 사항 및 자주 묻는 질문",
+      "history": "이전 버전",
+      "cliTitle": "CLI 설치",
+      "cliInit": "초기 설정",
+      "cliInitHint": "새 데이터 디렉터리마다 한 번씩 실행하세요.",
+      "copyFailed": "텍스트를 선택한 후 직접 복사하세요.",
+      "androidTitle": "Android APK",
+      "androidOther": "다른 기기용 설치 파일",
+      "androidHint": "내 기기에는 어떤 버전이 맞나요?",
+      "iosTitle": "iPhone 및 iPad",
+      "details": "릴리스 노트",
+      "architecture": "프로세서 종류는 어떻게 확인하나요?",
+      "winArch": "설정 → 시스템 → 정보에서 ‘시스템 종류’를 확인하세요. ARM 기반 프로세서라면 ARM64를, x64 기반 프로세서라면 x64를 선택하세요.",
+      "macArch": "Apple 메뉴에서 ‘이 Mac에 관하여’를 여세요. Apple M 시리즈 칩이라면 Apple Silicon을, Intel 프로세서라면 Intel을 선택하세요."
+    },
     "sysreq": {
       "eyebrow": "시스템 요구 사항",
-      "title": "실행에 필요한 환경.",
-      "description": "UniClipboard는 작은 데스크톱 앱입니다. 대기 중 CPU 사용량이 매우 적고 복사할 때만 네트워크를 사용합니다.",
       "colPlatform": "플랫폼",
       "colMinOS": "최소 OS",
       "colArch": "아키텍처",
@@ -563,7 +514,7 @@
         {
           "platform": "Android",
           "minOS": "Android 11 (API 30) 이상",
-          "arch": "arm64-v8a",
+          "arch": "arm64-v8a, armeabi-v7a, x86_64",
           "memory": "—",
           "disk": "약 100 MB"
         },
@@ -577,11 +528,8 @@
       ]
     },
     "older": {
-      "eyebrow": "이전 버전을 찾고 있나요?",
-      "title": "모든 릴리스를 보관합니다.",
-      "description": "지난 버전을 삭제하지 않습니다. 변경 기록을 살펴보거나 GitHub 릴리스 페이지에서 필요한 설치 파일을 바로 받으세요.",
-      "changelogCta": "변경 기록 보기",
-      "allReleasesCta": "GitHub의 모든 릴리스"
+      "description": "GitHub에서 이전 버전을 다운로드하세요.",
+      "changelogCta": "변경 기록 보기"
     },
     "faq": {
       "eyebrow": "설치 문제 해결",
@@ -593,7 +541,7 @@
         },
         {
           "q": "Windows SmartScreen에서 “인식할 수 없는 앱” 경고가 표시됩니다.",
-          "a": "새로 나온 버전은 서명되어 있어도 해당 파일에 대한 SmartScreen 평판이 아직 쌓이지 않았을 수 있습니다. “추가 정보” → “실행”을 누르세요. 설치 수가 늘어나면 보통 며칠 안에 경고가 사라집니다."
+          "a": "설치 파일의 출처와 디지털 서명을 확인하세요. 확실하지 않으면 파일을 실행하지 말고 고객 지원팀에 문의하세요."
         },
         {
           "q": "Linux에서 AppImage를 어떻게 실행하나요?",

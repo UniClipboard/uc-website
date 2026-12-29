@@ -82,7 +82,7 @@ export function QaSection({
                     <p>{docsHelp.lede}</p>
                     <a
                       href={docsHelp.href}
-                      className="mt-2 inline-flex items-center gap-1 font-medium text-[#0071e3] transition-opacity hover:opacity-80 dark:text-[#2997ff]"
+                      className="mt-2 inline-flex items-center gap-1 font-medium text-[var(--apple-blue)] transition-opacity hover:opacity-80 dark:text-[#2997ff]"
                     >
                       <span>{docsHelp.ctaLabel}</span>
                       <ArrowUpRight className="size-3.5" aria-hidden />

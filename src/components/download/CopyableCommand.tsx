@@ -1,21 +1,13 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, ChevronRight, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export type CopyableCommandProps = {
   command: string;
   copyLabel: string;
   copiedLabel: string;
-  /**
-   * "wrap": multi-line, wraps long commands (use in narrow cards).
-   * "nowrap": single line with horizontal scroll (use when the command should
-   * read as one shell line).
-   */
-  layout?: "wrap" | "nowrap";
-  /** Show a leading `$` prompt glyph. */
-  prompt?: boolean;
-  /** Render on an always-dark obsidian surface. */
+  copyFailedLabel?: string;
   dark?: boolean;
 };
 
@@ -23,77 +15,97 @@ export function CopyableCommand({
   command,
   copyLabel,
   copiedLabel,
-  layout = "wrap",
-  prompt = false,
-  dark = false,
+  copyFailedLabel,
+  dark,
 }: CopyableCommandProps) {
-  const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const codeRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (status === "idle") return;
+    const timer = setTimeout(
+      () => setStatus("idle"),
+      status === "failed" ? 6000 : 2000,
+    );
+    return () => clearTimeout(timer);
+  }, [status]);
 
-  useEffect(
-    () => () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    },
-    [],
-  );
-
-  const onCopy = async () => {
+  async function copy() {
     try {
       await navigator.clipboard.writeText(command);
-      setCopied(true);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => setCopied(false), 1800);
+      setStatus("copied");
     } catch {
-      // copy may fail in privacy modes; silently degrade
+      if (codeRef.current)
+        window.getSelection()?.selectAllChildren(codeRef.current);
+      setStatus("failed");
     }
-  };
+  }
 
+  const label = status === "copied" ? copiedLabel : copyLabel;
   return (
-    <div
-      className={
-        dark
-          ? "group/cmd relative flex items-start gap-2 rounded-[14px] border border-white/[0.12] bg-white/[0.06] px-3.5 py-2.5 transition-colors hover:border-white/[0.22]"
-          : "group/cmd relative flex items-start gap-2 rounded-[14px] border border-black/[0.08] bg-[#111114]/[0.04] px-3.5 py-2.5 transition-colors hover:border-black/[0.14] dark:border-white/[0.1] dark:bg-black/45 dark:hover:border-white/[0.18]"
-      }
-    >
-      {prompt && (
-        <span
-          aria-hidden
-          className={
-            dark
-              ? "shrink-0 font-mono text-[12px] leading-[1.6] text-[#2997ff] select-none"
-              : "shrink-0 font-mono text-[12px] leading-[1.6] text-[#0071e3] select-none dark:text-[#2997ff]"
-          }
-        >
-          $
-        </span>
-      )}
-      <code
-        className={
-          layout === "nowrap"
-            ? `min-w-0 flex-1 overflow-x-auto font-mono text-[12.5px] leading-[1.6] tracking-[-0.005em] whitespace-nowrap [-webkit-overflow-scrolling:touch] ${dark ? "text-[#f5f5f7]" : "text-[#1d1d1f] dark:text-[#f5f5f7]"}`
-            : `block min-w-0 flex-1 font-mono text-[12.5px] leading-[1.6] tracking-[-0.005em] [overflow-wrap:anywhere] whitespace-pre-wrap ${dark ? "text-[#f5f5f7]" : "text-[#1d1d1f] dark:text-[#f5f5f7]"}`
-        }
-      >
-        {command}
-      </code>
-      <button
-        type="button"
-        onClick={onCopy}
-        aria-label={copied ? copiedLabel : copyLabel}
-        title={copied ? copiedLabel : copyLabel}
+    <div className="flex min-w-0 flex-col">
+      <div
         className={
           dark
-            ? "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-white/65 transition-colors hover:bg-white/[0.12] hover:text-white md:size-7"
-            : "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-[#6e6e73] transition-colors hover:bg-black/[0.06] hover:text-[#1d1d1f] md:size-7 dark:text-[#a1a1a6] dark:hover:bg-white/[0.1] dark:hover:text-white"
+            ? "flex items-center gap-2 rounded-[14px] border border-white/15 bg-white/[0.06] px-3.5 py-2.5"
+            : "flex min-h-14 grow items-center gap-2 rounded-[13px] bg-[#1c212c] px-4 py-2 text-white dark:bg-[#0b0c10] dark:ring-1 dark:ring-white/15"
         }
       >
-        {copied ? (
-          <Check size={14} className="text-emerald-400" />
-        ) : (
-          <Copy size={14} />
+        {!dark && !command.startsWith("https://") && (
+          <ChevronRight
+            size={16}
+            aria-hidden
+            className="hidden text-blue-300 xl:block"
+          />
         )}
-      </button>
+        <code
+          ref={codeRef}
+          dir="ltr"
+          className={`min-w-0 flex-1 font-mono [overflow-wrap:anywhere] break-words whitespace-pre-wrap text-[#f5f5f7] select-all ${dark ? "text-[12.5px] leading-relaxed" : "text-[13px] leading-[1.45] sm:text-[14px]"}`}
+        >
+          {command}
+        </code>
+        <button
+          type="button"
+          data-copied={status === "copied" || undefined}
+          onClick={copy}
+          aria-label={label}
+          title={label}
+          className="inline-flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-1 text-white/90 hover:bg-white/10 hover:text-white motion-safe:transition-colors"
+        >
+          {status === "copied" ? (
+            <Check aria-hidden size={17} className="text-emerald-300" />
+          ) : (
+            <Copy aria-hidden size={17} />
+          )}
+          {!dark && (
+            <span
+              aria-hidden
+              className="hidden max-w-32 text-start text-[13px] leading-tight font-medium lg:grid"
+            >
+              <span
+                className={`col-start-1 row-start-1 ${status === "copied" ? "invisible" : ""}`}
+              >
+                {copyLabel}
+              </span>
+              <span
+                className={`col-start-1 row-start-1 ${status === "copied" ? "" : "invisible"}`}
+              >
+                {copiedLabel}
+              </span>
+            </span>
+          )}
+        </button>
+      </div>
+      <span
+        role="status"
+        className={status === "failed" ? "mt-2 block text-sm" : "sr-only"}
+      >
+        {status === "failed"
+          ? copyFailedLabel
+          : status === "copied"
+            ? copiedLabel
+            : ""}
+      </span>
     </div>
   );
 }

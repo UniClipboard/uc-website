@@ -43,7 +43,7 @@
       "themeLight": "Hell",
       "themeDark": "Dunkel",
       "sponsor": "Unterstützen",
-      "try": "Online testen",
+      "try": "Webtransfer",
       "resources": "Ressourcen",
       "blogDesc": "Technik-Einblicke, Sync-Architektur und Release-Stories",
       "compareDesc": "Direkter Vergleich mit AirDrop, LocalSend und mehr",
@@ -51,15 +51,15 @@
     },
     "hero": {
       "eyebrow": "UNIC · NATIV · GO-KERN · KEIN ELECTRON",
-      "title": "Mach jedes Kopieren",
-      "titleLine2": "nützlicher.",
+      "title": "Einmal kopieren.",
+      "titleLine2": "Überall einfügen.",
       "titleCopy": "Auf {platform} kopieren,",
       "titlePaste": "auf {platform} einfügen.",
       "titleA11y": "Auf einem Gerät kopieren, auf einem anderen einfügen – Mac, Windows, Linux, iPhone und Android.",
-      "description": "Nativer, Local-first-Zwischenablage-Workspace mit verschlüsselter P2P-Synchronisierung. Ohne Anmeldung sofort einsatzbereit.",
-      "descriptionMobile": "Nativer Zwischenablage-Workspace & verschlüsselte P2P-Sync. Ohne Anmeldung einsatzbereit.",
+      "description": "Durchsuche den Verlauf, entferne Formatierungen und füge Inhalte auf jedem Gerät ein.\nKostenlos, quelloffen und Ende-zu-Ende-verschlüsselt. Direkter Abgleich ohne Anmeldung.",
+      "descriptionMobile": "Suchen, Formatierung entfernen und überall einfügen.\nKostenlos, quelloffen und Ende-zu-Ende-verschlüsselt.",
       "mobileBadge": "Wie funktioniert das auf meinem Handy? →",
-      "mobileBadgeIOS": "Im App Store laden →",
+      "mobileBadgeIOS": "Im App Store laden",
       "mobileBadgeAndroid": "Für Android herunterladen",
       "secondaryCta": "Technisches Whitepaper",
       "starsSuffix": "auf GitHub",
@@ -78,15 +78,11 @@
       "videoFallbackHint": "Eingebetteter Player nicht verfügbar — lokale Kopie wird abgespielt.",
       "tryCta": "6-stelligen Web-Transfer testen →",
       "iosBanner": {
-        "title": "UniClipboard für iOS",
-        "subtitle": "Jetzt im US App Store",
-        "cta": "Laden",
         "fallbackPrefix": "Kein US-Apple-Account?",
-        "fallbackCta": "TestFlight nutzen",
-        "dismiss": "iOS-App-Banner schließen"
+        "fallbackCta": "TestFlight nutzen"
       },
       "videoFilm": {
-        "watch": "Produktfilm ansehen",
+        "watch": "Demo ansehen",
         "replay": "Erneut abspielen",
         "withSound": "1080p60 · Ton",
         "mute": "Stummschalten",
@@ -97,154 +93,123 @@
         "prevShot": "Vorheriges Kapitel",
         "nextShot": "Nächstes Kapitel",
         "filmLangLabel": "Filmsprache",
-        "playError": "Zum Fortfahren auf Wiedergabe tippen."
-      }
+        "playError": "Video nicht verfügbar. Erneut abspielen."
+      },
+      "downloadFor": "Für {platform} laden"
     },
     "features": {
-      "eyebrow": "UNIC WORKSPACE",
-      "title": "Alles, was du kopierst — sofort griffbereit.",
-      "moreEyebrow": "FÜR DEN ALLTAG GEMACHT",
-      "moreTitle": "Kleine Details, durch die sich Unic wie ein natives Systemtool anfühlt.",
+      "eyebrow": "Funktionen",
       "h1": {
-        "eyebrow": "01 — SCHNELLPANEL & SMARTER WORKSPACE",
-        "title": "Alles in Millisekunden wiederfinden.",
-        "lede": "Drücke ⌘ ⌃ V (Ctrl Alt V unter Windows / Linux) in jeder App, um monatelangen Verlauf zu durchsuchen, nach <badge>#Tag</badge>, <badge>@Gerät</badge> oder <badge>/Typ</badge> zu filtern und sauber einzufügen.",
-        "b1Title": "Strukturierte Filter",
-        "b1Desc": "Kombiniere Suchbegriffe mit <badge>#Tag</badge>, <badge>@Gerät</badge>, <badge>/Typ</badge> und Favoriten — durchsuche sogar Links nach Seitentitel und Zusammenfassung.",
-        "b2Title": "Auto-Tags & Link-Karten",
-        "b2Desc": "Erkennt automatisch URLs, Farben, Semver-Versionen, UUIDs und IP-Adressen (auch mit eigenen Regex-Regeln) und erstellt reichhaltige Link-Vorschauen.",
-        "b3Title": "Einfügen nach deiner Art",
-        "b3Desc": "Drücke Enter zum Einfügen mit Formatierung oder Shift+Enter zum Einfügen als Klartext."
+        "eyebrow": "Schnellzugriff",
+        "title": "Zehn Dinge kopiert und das erste fehlt?",
+        "lede": "Sammle Links und Notizen. Finde sie beim Schreiben deines Wochenberichts im Verlauf wieder."
       },
       "h2": {
-        "eyebrow": "02 — SYNC, ORDNER & 6-STELLIGE ABHOLUNG",
-        "title": "In Sekunden gekoppelt — oder ganz ohne Kopplung senden.",
-        "lede": "Synchronisiere Text, Rich Text, Bilder, Dateien und ganze Ordner samt Verzeichnisstruktur über alle 6 Plattformen hinweg.",
-        "b1Title": "6-stellige Kopplung + Fingerabdruck",
-        "b1Desc": "6-stelligen Code eingeben, übereinstimmende Fingerabdrücke auf beiden Geräten prüfen und bestätigen. Entfernte Geräte verlieren sofort den Zugriff.",
-        "b2Title": "6-stelliger Abholcode ohne Kopplung",
-        "b2Desc": "Führe unic send aus, um einen Transfer-Link und einen 6-stelligen Abholcode auszugeben. Empfänger holen den Inhalt per CLI oder Browser ab — ohne Geräteeintrag.",
-        "b3Title": "Direktes P2P + optionales Hybrid Relay",
-        "b3Desc": "Standardmäßig verschlüsseltes P2P ohne Anmeldung; optional kannst du Unic Cloud Hybrid Relay aktivieren, damit Offline-Geräte verschlüsselte Einträge erhalten, sobald sie wieder online sind."
-      },
-      "h3": {
-        "eyebrow": "03 — ACTIONS, PLUGINS & UNIC CLI",
-        "title": "Erweitere jeden Eintrag mit Actions, Go/Lua-Plugins und CLI.",
-        "lede": "Weit mehr als einfaches Kopieren und Einfügen — ohne Tastatur oder Terminal zu verlassen.",
-        "b1Title": "Nicht-destruktive Actions",
-        "b1Desc": "Wandle Text um, entferne Formatierungen oder mache aus Bildern und Dateien Freigabelinks, ohne den ursprünglichen Verlaufseintrag zu verändern.",
-        "b2Title": "Go- & Lua-Plugins mit einem Klick",
-        "b2Desc": "Installiere Community- oder eigene Go- & Lua-Plugins direkt in den Einstellungen — einschließlich optionaler Text Tools zum Taggen von E-Mails.",
-        "b3Title": "Vollständige unic CLI & Headless-unicd",
-        "b3Desc": "Sende Dateien oder Ordner, empfange per 6-stelligem Code, führe Actions aus und filtere den Verlauf direkt über Terminal, SSH oder Skripte."
+        "eyebrow": "Gerätesynchronisierung",
+        "title": "Auf einem anderen Gerät weitermachen.",
+        "lede": "Kopiere ein Foto am Handy und füge es am Computer ein. Übertrage auch ganze Ordner mit allen Unterordnern.",
+        "paired": "Gekoppelt",
+        "encryption": "Ende-zu-Ende-verschlüsselt"
       },
       "more": {
-        "f1Title": "Globales Schnellpanel",
-        "f1Desc": "⌘ ⌃ V unter macOS, Ctrl Alt V unter Windows & Linux — sofort suchen und einfügen in jeder App.",
-        "f4Title": "Ordner mit Struktur",
-        "f4Desc": "Sende ganze Verzeichnisse zwischen gekoppelten Geräten unter Beibehaltung der vollständigen Ordnerhierarchie.",
-        "f6Title": "Go- & Lua-Plugins",
-        "f6Desc": "Ein-Klick-Plugin-Installation in den Einstellungen für eigene Actions und Auto-Tagger.",
         "f5Title": "6-stelliger Abholcode",
         "f5Desc": "Teile einmalig Text oder Dateien per Link oder 6-stelligem Code — ohne Kopplung, ohne Geräteeintrag.",
-        "f7Title": "Go-Kern, kein Electron",
-        "f7Desc": "Native Desktop-Oberfläche auf Basis eines schlanken Go-Daemons (unicd), der auch headless läuft.",
-        "f9Title": "Verlauf nach deinen Vorgaben",
-        "f9Desc": "Standardmäßig 30 Tage; wähle 7 Tage oder unbegrenzt. Lösche nach Gerät oder Typ oder leere den gesamten Verlauf jederzeit.",
-        "f10Title": "Optionales Hybrid Relay",
         "f10Desc": "Lokal & P2P funktionieren ganz ohne Anmeldung; aktiviere Unic Cloud optional für verschlüsselte Offline-Zustellung.",
-        "f11Title": "Einfügen als Klartext",
-        "f11Desc": "Drücke Enter für formatierten Text oder Shift+Enter, um beim Einfügen sauber alle Stile zu entfernen.",
-        "f12Title": "Zero-Log-Datenschutz",
-        "f12Desc": "Zwischenablage-Inhalte, Dateipfade und Geräteadressen werden niemals in Protokolle geschrieben.",
         "f13Title": "Reibungslose v1-Migration",
-        "f13Desc": "Importiere deinen gesamten UniClipboard-v1-Verlauf — Text, Bilder, Dateien und Tags — mit einem Klick."
+        "f13Desc": "Importiere Texte, Bilder, Dateien und Tags aus v1 unter „Einstellungen“ → „Speicher & Sicherung“."
+      },
+      "keys": {
+        "rich": "Formatierung beibehalten",
+        "plain": "Als reinen Text einfügen"
+      },
+      "actions": {
+        "eyebrow": "Plugin-Marktplatz für die Desktop-App",
+        "title": "Plugins für deine Zwischenablage.",
+        "description": "Installiere fertige Plugins oder schreibe eigene in Lua oder Go, um Firmenlinks automatisch als „Arbeit“ zu markieren.",
+        "guard": "Erkannte <b>Zugangsschlüssel</b> landen nicht im Verlauf und werden nicht synchronisiert.",
+        "share": "Wähle ein Bild oder eine Datei aus und erstelle mit <b>Wormhole</b> einen temporären Link.",
+        "sync": "Synchronisiere Text und Bilder per <b>WebDAV</b> mit Nextcloud in beide Richtungen."
+      },
+      "control": {
+        "eyebrow": "Lokales Prüfprotokoll",
+        "title": "Wo ist dein Screenshot angekommen?",
+        "description": "In der Zeitleiste siehst du, welche Geräte den Empfang bestätigt haben und welche Bestätigungen noch ausstehen. Prüfe, warum ein Kopiervorgang blockiert wurde oder wann du ein neues Gerät zugelassen hast.",
+        "privacy": "Die Protokollierung ist standardmäßig aus. Das Protokoll bleibt auf diesem Gerät und enthält weder Inhalte der Zwischenablage noch Dateipfade."
+      },
+      "terminal": "Unic im Terminal oder per SSH nutzen",
+      "terminalDescription": "Sende Dateien oder Ordner, empfange per 6-stelligem Code, führe Actions aus und filtere den Verlauf direkt über Terminal, SSH oder Skripte.",
+      "stack": {
+        "title": "Dreimal kopieren. Drei Felder ausfüllen.",
+        "description": "Starte Floating Stack und kopiere einen Namen, eine E-Mail-Adresse und eine Webadresse. Wechsle zum Formular und füge sie der Reihe nach ein.",
+        "history": "Oder wähle im Schnellzugriff mehrere Einträge aus. Mit <key>Shift + Enter</key> stellst du sie in der gewählten Reihenfolge zum Einfügen bereit.",
+        "name": "Floating Stack"
+      },
+      "cue": {
+        "title": "Datei erhalten. Gleich öffnen.",
+        "description": "Verfolge Übertragungen am unteren Bildschirmrand. Öffne empfangene Dateien direkt oder lass sie dir im Ordner anzeigen, ohne zu Unic zu wechseln.",
+        "hint": "Deine aktuelle App behält den Fokus. Der Hinweis kann auch empfangene Links öffnen oder Plugin-Aktionen anbieten.",
+        "name": "Action Cue"
       }
     },
     "comparison": {
       "eyebrow": "VERGLEICH",
-      "title": "So schneidet Unic im Vergleich ab.",
-      "subtitle": "Ein nativer Local-first-Workspace, der auch über alle 6 Plattformen synchronisiert — ohne Electron-Ballast oder Herstellerbindung.",
+      "title": "Welche Zwischenablage passt zu dir?",
       "tools": {
         "uc": "Unic",
-        "icloud": "iCloud Universell",
-        "selfhost": "Selbst gehosteter Sync",
-        "manager": "Kostenpflichtige Mac-Manager"
-      },
-      "toolsShort": {
-        "uc": "Unic",
-        "icloud": "iCloud",
-        "selfhost": "Selbstgehostet",
+        "icloud": "Apple Zwischenablage",
+        "selfhost": "Selbst gehostete Synchronisierung",
         "manager": "Paste"
       },
       "rows": {
-        "crossPlatform": {
-          "label": "macOS / Windows / Linux / iOS / Android / CLI",
-          "labelMobile": "6 Plattformen",
-          "uc": "Alle 6 + Web-Transfer",
-          "icloud": "Nur Apple",
-          "selfhost": "Variiert",
-          "manager": "Nur Apple"
+        "useCase": {
+          "label": "Geeignet für",
+          "uc": "Systemübergreifendes Kopieren und Durchsuchen des Verlaufs",
+          "icloud": "Einfügen auf Apple-Geräten in der Nähe",
+          "selfhost": "Betrieb eines eigenen Sync-Dienstes",
+          "manager": "Verwalten des Verlaufs auf Apple-Geräten"
         },
-        "e2e": {
-          "label": "Nativer Go-Kern (kein Electron) + AGPL-3.0",
-          "labelMobile": "Nativ & OSS",
-          "uc": "Go + native UI · OSS",
-          "icloud": "Closed Source",
-          "selfhost": "Oft Electron/Web",
-          "manager": "Closed Source"
+        "platforms": {
+          "label": "Plattformen",
+          "uc": "macOS, Windows, Linux, iOS und Android",
+          "icloud": "Apple-Geräte",
+          "selfhost": "Je nach Software",
+          "manager": "Apple-Geräte"
         },
-        "infra": {
-          "label": "Schnellpanel, Auto-Tags & Go/Lua-Plugins",
-          "labelMobile": "Workspace",
-          "uc": "Integriert + 1-Klick-Plugins",
-          "icloud": "Kein Verlauf oder UI",
-          "selfhost": "Nur Basis-Sync",
-          "manager": "Keine Plugins oder CLI"
+        "sync": {
+          "label": "Synchronisierung",
+          "uc": "Direkt, optional über Unic Cloud",
+          "icloud": "Bluetooth und WLAN",
+          "selfhost": "Eigener Server",
+          "manager": "iCloud"
         },
-        "history": {
-          "label": "Text, Bilder, Dateien & Ordner + 6-stellige Abholung",
-          "labelMobile": "Dateien & 6-stellig",
-          "uc": "Ordner + Code ohne Kopplung",
-          "icloud": "Keine Ordner oder Codes",
-          "selfhost": "Teilweise",
-          "manager": "Keine 6-stellige Abholung"
+        "account": {
+          "label": "Anmeldung",
+          "uc": "Nur für Unic Cloud",
+          "icloud": "Derselbe Apple Account",
+          "selfhost": "Je nach Serverkonfiguration",
+          "manager": "Apple Account für die Synchronisierung"
         },
-        "noAccount": {
-          "label": "Keine Anmeldung für lokal & P2P erforderlich",
-          "labelMobile": "Ohne Anmeldung",
-          "uc": "6-stellig + Fingerabdruck",
-          "icloud": "Apple-ID erforderlich",
-          "selfhost": "Server-Login",
-          "manager": "Apple-ID erforderlich"
-        },
-        "transport": {
-          "label": "Direktes P2P + optionales verschlüsseltes Offline-Relay",
-          "labelMobile": "P2P + Offline",
-          "uc": "Direkt + Unic Cloud optional",
-          "icloud": "Nur in der Nähe",
-          "selfhost": "Server erforderlich",
-          "manager": "Nur iCloud"
-        },
-        "price": {
-          "label": "Preis",
-          "labelMobile": "Preis",
-          "uc": "Kostenlos · AGPL-3.0",
-          "icloud": "Kostenlos",
-          "selfhost": "Serverkosten",
-          "manager": "30 $/Jahr"
+        "cost": {
+          "label": "Kosten",
+          "uc": "Kostenlose Open-Source-App",
+          "icloud": "Im System enthalten",
+          "selfhost": "Eigene Hostingkosten",
+          "manager": "Abo oder Einmalkauf"
         }
-      }
+      },
+      "criterion": "Merkmal"
     },
     "howItWorks": {
       "eyebrow": "SCHNELLSTART",
       "title": "In 3 Schritten startklar.",
-      "step1Title": "Herunterladen & installieren",
-      "step1Desc": "Hol dir das native Installationsprogramm für macOS (.dmg), Windows (.exe/.zip), Linux (.deb/.rpm/.AppImage), iOS, Android APK oder die CLI via npm i -g @uniclipboard/cli.",
-      "step2Title": "Sofort loslegen",
-      "step2Desc": "Kopiere wie gewohnt und drücke dann ⌘ ⌃ V (Ctrl Alt V unter Windows/Linux) in jeder App, um den Verlauf zu durchsuchen, Einträge anzusehen und einzufügen.",
-      "step3Title": "Zweites Gerät koppeln (optional)",
-      "step3Desc": "Öffne Geräte → Gerät hinzufügen für einen 6-stelligen Code, gib ihn auf dem zweiten Gerät ein, prüfe den übereinstimmenden Fingerabdruck und klicke auf Akzeptieren."
+      "step1Title": "Unic installieren",
+      "step1Desc": "Öffne Unic und kopiere einen Text. Kein Konto nötig.",
+      "step2Title": "Aus dem Verlauf einfügen",
+      "step2Desc": "Drücke {shortcut}, wähle einen Eintrag und drücke Enter.",
+      "step3Title": "Gerät koppeln",
+      "step3Desc": "Gib 6 Ziffern ein. Fingerabdrücke gleich? Bestätige auf beiden Geräten.",
+      "optional": "Optional",
+      "platform": "Wähle das Betriebssystem deines Computers"
     },
     "download": {
       "eyebrow": "Neueste Version herunterladen",
@@ -276,7 +241,7 @@
       "degradedNotice": "Versionsdetails sind vorübergehend nicht verfügbar.",
       "metadataUnavailable": "Metadaten nicht verfügbar",
       "unavailableValue": "Nicht verfügbar",
-      "ctaPrimaryGeneric": "Jetzt herunterladen",
+      "ctaPrimaryGeneric": "Version wählen",
       "ctaPrimaryWith": "Herunterladen für",
       "ctaOtherPlatforms": "Andere Plattformen",
       "ctaLinuxX64": "Linux · x64",
@@ -306,7 +271,7 @@
       },
       "item3": {
         "q": "Wie funktioniert der 6-stellige Transfer ohne Kopplung?",
-        "a": "Führe `unic send \"temporary\"` aus (oder sende eine Datei/einen Ordner). Unic gibt einen Transfer-Link und, wenn verfügbar, einen 6-stelligen Abholcode aus. Empfänger laden den Inhalt mit `unic recv <code>` oder über den Browser — ganz ohne Geräteeintrag."
+        "a": "Führe `unic send \"temporary\"` aus (oder sende eine Datei). Unic gibt einen Transfer-Link und, wenn verfügbar, einen 6-stelligen Abholcode aus. Empfänger laden den Inhalt mit `unic recv <code>` oder über den Browser — ganz ohne Geräteeintrag."
       },
       "item4": {
         "q": "Was können Actions und Go- / Lua-Plugins?",
@@ -430,18 +395,6 @@
         "claimMailSubject": "Bitte nehmt mich in die UniClipboard-Sponsorenwand auf",
         "claimMailBody": "Hallo, ich habe UniClipboard unterstützt und möchte den Profillink für die Sponsorenwand erhalten. /  / Unterstützungsplattform: / Name / Bestellinformationen: /  / Vielen Dank!"
       }
-    },
-    "why": {
-      "eyebrow": "WARUM UNIC",
-      "title": "Stark auf einem Gerät. Nahtlos auf allen.",
-      "c1Title": "Local-first-Workspace, Sync auf 6 Plattformen",
-      "c1Desc": "Schnelle Verlaufssuche, Schnellpanel, Auto-Tags und Link-Vorschauen direkt ab Werk — plus verschlüsselte Synchronisierung für Text, Bilder, Dateien und Ordner, sobald du weitere Geräte hinzufügst.",
-      "c2Title": "Wirklich nativ, kein Electron",
-      "c2Desc": "Gebaut mit einem Go-Kern (unicd) und nativer Desktop-Oberfläche. Beim Schließen des Hauptfensters wird dessen Prozess beendet, und unicd läuft auch eigenständig auf Headless-Servern.",
-      "c3Title": "Keine Anmeldung erforderlich",
-      "c3Desc": "Nutze lokalen Verlauf und E2E-verschlüsselte P2P-Synchronisierung ohne Konto. Melde dich optional bei Unic Cloud an, um das offizielle Hybrid Relay für Offline-Zustellung zu nutzen.",
-      "c4Title": "Erweiterbar weit über Copy-Paste hinaus",
-      "c4Desc": "Führe nicht-destruktive Actions aus, installiere Go- oder Lua-Plugins mit einem Klick und automatisiere Workflows mit der unic CLI über Terminal, SSH und Skripte."
     }
   },
   "downloadPage": {
@@ -452,29 +405,13 @@
     "breadcrumbHome": "Startseite",
     "breadcrumbCurrent": "Herunterladen",
     "hero": {
-      "eyebrow": "UniClipboard holen",
-      "title": "UniClipboard herunterladen.",
-      "subtitle": "Einmal pro Gerät installieren und koppeln — schon folgt dir deine Zwischenablage. Wähle den passenden Installer oder nutze unten einen Paketmanager.",
-      "versionLabel": "Neueste stabile Version",
-      "publishedLabel": "Veröffentlicht",
-      "stableTag": "stabil",
-      "releaseUnavailable": "Versionsdetails sind vorübergehend nicht verfügbar. Auf der GitHub-Releases-Seite findest du immer die aktuellen Installer.",
-      "badgeFree": "Kostenlos und quelloffen",
-      "badgeEncrypted": "Ende-zu-Ende-verschlüsselt",
+      "title": "Unic herunterladen",
       "badgeSignedMac": "Für macOS notarisiert",
       "badgeSignedWin": "Authenticode-signiert",
       "openLatest": "Version auf GitHub öffnen"
     },
     "direct": {
-      "eyebrow": "Direkte Downloads",
-      "title": "Wähle deine Plattform.",
-      "description": "Jeder Installer ist signiert und zeigt das benötigte Mindestbetriebssystem. Die erkannte Plattform wird hervorgehoben, alle anderen Optionen sind nur einen Klick entfernt.",
-      "degradedNotice": "Versionsdetails sind vorübergehend nicht verfügbar. Nutze stattdessen die GitHub-Releases-Seite unten.",
-      "noDownloads": "Noch keine Downloads verfügbar.",
       "downloadsUnavailable": "Die Downloadlinks konnten gerade nicht geladen werden. Lade UniClipboard stattdessen von GitHub herunter.",
-      "fallback": "Alle Versionen auf GitHub",
-      "downloadAction": "Herunterladen",
-      "recommended": "Erkannt",
       "platformMacOS": "macOS",
       "platformWindows": "Windows",
       "platformLinux": "Linux",
@@ -483,26 +420,17 @@
       "archArm": "Apple Silicon",
       "archIntel": "Intel",
       "archX64": "x64",
-      "archAppimage": "x64",
-      "minOSMac": "macOS 13+",
-      "minOSWin": "Windows 10/11",
-      "minOSLinuxX64": ".deb / .rpm / AppImage · x86_64",
-      "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "iosBetaBadge": "US App Store",
       "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "Für Android-Systeme mit Unterstützung für arm64-v8a.",
-      "androidHintArmV7": "Nur für ältere 32-Bit-Android-Handys.",
-      "androidHintX64": "Android-Emulatoren oder seltene Intel-Geräte.",
-      "androidHintUniversal": "Alle Architekturen in einer Datei — größer, aber überall installierbar.",
+      "androidHintArm64": "Die meisten Handys und Tablets sowie TV-Boxen mit 64-Bit-ARM.",
+      "androidHintArmV7": "TV-Boxen mit 32-Bit-ARM, z. B. Fire TV Stick 4K Max (2. Generation).",
+      "androidHintX64": "Intel- oder AMD-Chromebooks, die 64-Bit-Android-Apps unterstützen.",
+      "androidHintUniversal": "Wähle diese Version, wenn du dein Modell nicht kennst. Die Datei ist größer.",
       "winPortableLabel": "Portabel",
-      "winPortableHint": "Keine Installation nötig — entpacken und starten. Gut für USB-Sticks oder Computer ohne Administratorrechte.",
-      "blockMacDescription": "Erfordert macOS 13 Ventura oder neuer.",
-      "blockWinDescription": "Authenticode-signierter Installer für Windows 10 und 11 sowie eine portable .zip-Datei ohne Installation.",
+      "winPortableHint": "Entpacken und direkt starten.",
       "blockLinuxDescription": "Wähle das Paket für deine Linux-Distribution und Prozessorarchitektur.",
-      "blockIosDescription": "Für iPhone und iPad im US App Store verfügbar. Falls dein Apple Account einer anderen Region zugeordnet ist, kannst du unten über TestFlight installieren.",
-      "blockAndroidDescription": "Signierte APK. Erfordert Android 11 (API 30) oder neuer und ein 64-Bit-ARM-Android-System.",
-      "detectedBadge": "Erkannt",
+      "blockAndroidDescription": "Android 11 oder neuer erforderlich. Für die meisten Handys passt die Standardversion.",
       "iosTestFlight": {
         "appStoreCta": "Im US App Store laden",
         "fallbackTitle": "Kein US-Apple-Account?",
@@ -514,18 +442,41 @@
       },
       "platformCli": "CLI",
       "blockCliDescription": "Headless unic-CLI für Terminal, SSH-Server und Shell-Automatisierung unter macOS, Windows und Linux.",
-      "cliInstallLabel": "Global via npm installieren",
-      "cliExamplesLabel": "Schnellbefehle",
       "cliSourceLabel": "CLI-Quellcode auf GitHub ansehen"
     },
     "pkg": {
       "copy": "Befehl kopieren",
       "copied": "Kopiert"
     },
+    "installer": {
+      "platform": "Plattform wählen",
+      "installer": "Installer für {platform}",
+      "packageTitle": "Per Paketmanager installieren",
+      "packageNote": "Die Version kann je nach Paketquelle variieren.",
+      "windowsNote": "In PowerShell ausführen. Die Version kann je nach Quelle variieren.",
+      "scoopNote": "Füge zuerst den Bucket „extras“ hinzu und installiere dann Unic.",
+      "selectPackage": "Installer wählen",
+      "other": "Weitere Downloads für {platform}",
+      "otherHint": "Andere Architekturen und Paketformate",
+      "windowsOther": "ARM64 und portable ZIP-Versionen",
+      "help": "Installationshilfe",
+      "helpHint": "Systemanforderungen und häufige Fragen",
+      "history": "Frühere Versionen",
+      "cliTitle": "CLI installieren",
+      "cliInit": "Ersteinrichtung",
+      "cliInitHint": "Führe diesen Befehl für jedes neue Datenverzeichnis einmal aus.",
+      "copyFailed": "Markiere den Text und kopiere ihn manuell.",
+      "androidTitle": "Android-APK",
+      "androidOther": "Installationsdateien für andere Geräte",
+      "androidHint": "Welche Version passt zu meinem Gerät?",
+      "iosTitle": "iPhone und iPad",
+      "details": "Versionshinweise",
+      "architecture": "Welchen Prozessor habe ich?",
+      "winArch": "Öffne „Einstellungen“ → „System“ → „Info“ und prüfe den „Systemtyp“. Wähle für einen ARM-basierten Prozessor ARM64 und für einen x64-basierten Prozessor x64.",
+      "macArch": "Öffne das Apple-Menü → „Über diesen Mac“. Wähle bei einem Apple-Chip der M-Serie „Apple Silicon“ und bei einem Intel-Prozessor „Intel“."
+    },
     "sysreq": {
       "eyebrow": "Systemanforderungen",
-      "title": "Das brauchst du dafür.",
-      "description": "UniClipboard ist eine kleine Desktop-App. Im Leerlauf benötigt sie sehr wenig CPU und nutzt das Netzwerk nur, wenn du etwas kopierst.",
       "colPlatform": "Plattform",
       "colMinOS": "Mindestbetriebssystem",
       "colArch": "Architekturen",
@@ -563,7 +514,7 @@
         {
           "platform": "Android",
           "minOS": "Android 11 (API 30) oder neuer",
-          "arch": "arm64-v8a",
+          "arch": "arm64-v8a, armeabi-v7a, x86_64",
           "memory": "—",
           "disk": "≈ 100 MB"
         },
@@ -577,11 +528,8 @@
       ]
     },
     "older": {
-      "eyebrow": "Du suchst eine ältere Version?",
-      "title": "Jede Version archiviert.",
-      "description": "Wir löschen keine früheren Versionen. Durchsuche das Änderungsprotokoll oder öffne direkt die GitHub-Releases-Seite, um den gewünschten Installer zu laden.",
-      "changelogCta": "Änderungsprotokoll ansehen",
-      "allReleasesCta": "Alle Versionen auf GitHub"
+      "description": "Frühere Versionen findest du auf GitHub.",
+      "changelogCta": "Änderungsprotokoll ansehen"
     },
     "faq": {
       "eyebrow": "Installationsprobleme lösen",
@@ -593,7 +541,7 @@
         },
         {
           "q": "Windows SmartScreen meldet eine „unbekannte App“.",
-          "a": "Bei einer ganz neuen Version hat SmartScreen für genau diese signierte Datei noch keine Reputation aufgebaut. Klicke auf „Weitere Informationen“ → „Trotzdem ausführen“. Mit zunehmenden Installationen verschwindet die Warnung normalerweise innerhalb weniger Tage."
+          "a": "Prüfe die Downloadquelle und die digitale Signatur der Datei. Wenn du unsicher bist, wende dich vor der Installation an den Support."
         },
         {
           "q": "Wie starte ich eine AppImage unter Linux?",

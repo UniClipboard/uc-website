@@ -96,6 +96,18 @@ async function capture(page: Page, origin: string, scene: Scene) {
   await page.waitForLoadState("networkidle");
   await interact(page, scene);
   const fullPage = scene.state === "page";
+  // Full-page screenshots don't trigger IntersectionObserver below the fold.
+  // Visit each lazy scene before decoding images, then restore the header.
+  if (fullPage && !transfer && homepages.includes(scene.path)) {
+    for (const frame of await page.locator("#features [data-scene]").all()) {
+      await frame.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await expect(frame.locator("img").first()).toBeVisible();
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(page.locator("main h1")).toBeInViewport();
+  }
   await page.evaluate(async (full) => {
     const images = [...document.images].filter(
       (img) =>
@@ -122,8 +134,18 @@ async function capture(page: Page, origin: string, scene: Scene) {
     ),
     "The visible navigation glass layer must finish drawing before capture",
   ).toHaveCount(0, { timeout: 10_000 });
-  if (!transfer && scene.path === "/download") {
-    // The clear button caches a sample of the background behind it. Ask
+  if (
+    !transfer &&
+    scene.path === "/download" &&
+    (await page.getByRole("tablist").count())
+  ) {
+    // Wait for OS detection to replace the server's default selection.
+    await expect(
+      page.locator('main [data-ready] [role="tab"][aria-selected="true"]'),
+    ).toBeVisible();
+    await expect(page.getByRole("tabpanel")).toBeVisible();
+  } else if (!transfer && scene.path === "/download") {
+    // The previous download page caches a sample behind its glass button. Ask
     // the renderer to measure the final geometry after webfonts settle.
     const release = page.locator(
       "main > section:first-child a[data-glass-host]",

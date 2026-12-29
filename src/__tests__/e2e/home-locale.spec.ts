@@ -26,8 +26,10 @@ async function expectHome(page: Page, locale: Locale, tail = "") {
   );
   const heading = page.locator("main h1");
   await expect(heading).toBeVisible();
-  await expect(heading).toContainText(title, { useInnerText: true });
-  await expect(heading).toContainText(titleLine2, { useInnerText: true });
+  // Mobile Chinese punctuation is screen-reader-only. innerText can insert
+  // a layout-dependent line break before it, while textContent keeps it intact.
+  await expect(heading).toContainText(title);
+  await expect(heading).toContainText(titleLine2);
   await test.info().attach("home", {
     contentType: "application/json",
     body: JSON.stringify({

@@ -7,10 +7,8 @@ import { FinalDownloadCta } from "@/components/landing/FinalDownloadCta";
 import { Footer } from "@/components/landing/Footer";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HomeLocaleRedirect } from "@/components/landing/LangSwitcher";
-import { IosAppBanner } from "@/components/landing/mobile/IosAppBanner";
 import { Navigation } from "@/components/landing/Navigation";
 import { QuickStartSection } from "@/components/landing/QuickStartSection";
-import { WhyUnicSection } from "@/components/landing/WhyUnicSection";
 import { browserLocaleMap } from "@/i18n/browser-locales";
 import { localePathPrefix, metaFor } from "@/i18n/locale-meta";
 import { routing } from "@/i18n/routing";
@@ -18,8 +16,6 @@ import { fetchGitHubStars } from "@/lib/github-stars";
 import {
   getAndroidPrimaryDownloadUrl,
   getAndroidRelease,
-  IOS_APP_STORE_URL,
-  IOS_TESTFLIGHT_URL,
 } from "@/lib/mobile-releases";
 import { getDesktopStableVersion } from "@/lib/release-feed/flarerelease-downloads";
 import { siteConfig } from "@/lib/site-config";
@@ -57,16 +53,16 @@ const LandingPage = async ({ params }: LandingPageProps) => {
     androidRelease,
     tFaq,
     tHow,
-    tIosBanner,
     tSeo,
+    features,
   ] = await Promise.all([
     getDesktopStableVersion().catch(() => null),
     fetchGitHubStars(),
     getAndroidRelease(),
     getTranslations({ locale, namespace: "landing.faq" }),
     getTranslations({ locale, namespace: "landing.howItWorks" }),
-    getTranslations({ locale, namespace: "landing.hero.iosBanner" }),
     getTranslations({ locale, namespace: "seo" }),
+    getTranslations({ locale, namespace: "landing.features" }),
   ]);
   const stars = starsResult.stars;
 
@@ -164,8 +160,17 @@ const LandingPage = async ({ params }: LandingPageProps) => {
     step: [1, 2, 3].map((i) => ({
       "@type": "HowToStep",
       position: i,
-      name: tHow(`step${i}Title`),
-      text: tHow(`step${i}Desc`),
+      name:
+        i === 3
+          ? `${tHow("step3Title")} (${tHow("optional")})`
+          : tHow(`step${i}Title`),
+      text:
+        i === 2
+          ? tHow("step2Desc", {
+              shortcut:
+                "Control+Command+V (macOS) / Ctrl+Alt+V (Windows, Linux)",
+            })
+          : tHow(`step${i}Desc`),
       url: `${pageUrl}#how-it-works`,
     })),
   };
@@ -178,13 +183,26 @@ const LandingPage = async ({ params }: LandingPageProps) => {
           <HomeLocaleRedirect />
         </>
       )}
-      <Navigation />
+      <Navigation
+        featureMenu={{
+          label: features("eyebrow"),
+          items: [
+            { href: "#features", label: features("h1.eyebrow") },
+            { href: "#floating-stack", label: features("stack.name") },
+            { href: "#sync", label: features("h2.eyebrow") },
+            { href: "#action-cue", label: features("cue.name") },
+            { href: "#actions", label: features("actions.eyebrow") },
+            { href: "#local-control", label: features("control.eyebrow") },
+            { href: "#cli", label: "unic CLI" },
+            { href: "#how-it-works", label: tHow("eyebrow") },
+          ],
+        }}
+      />
       <main className="landing-home">
         <HeroSection
           stars={stars}
           androidUrl={getAndroidPrimaryDownloadUrl(androidRelease)}
         />
-        <WhyUnicSection />
         <FeaturesSection />
         <QuickStartSection />
         <ComparisonSection />
@@ -192,18 +210,6 @@ const LandingPage = async ({ params }: LandingPageProps) => {
         <FinalDownloadCta version={latestVersion} />
       </main>
       <Footer />
-      <IosAppBanner
-        appStoreUrl={IOS_APP_STORE_URL}
-        testFlightUrl={IOS_TESTFLIGHT_URL}
-        labels={{
-          title: tIosBanner("title"),
-          subtitle: tIosBanner("subtitle"),
-          cta: tIosBanner("cta"),
-          fallbackPrefix: tIosBanner("fallbackPrefix"),
-          fallbackCta: tIosBanner("fallbackCta"),
-          dismiss: tIosBanner("dismiss"),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

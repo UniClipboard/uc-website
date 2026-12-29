@@ -59,6 +59,8 @@ export async function inject(page: Page, { target, rule }: Case) {
           );
           break;
         case "clipped":
+          // A button's minimum touch height otherwise wins over max-height.
+          set("min-height", "0");
           set("max-height", "8px");
           set("overflow", "hidden");
           set("padding-block", "0");

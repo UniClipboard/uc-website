@@ -12,7 +12,13 @@ import {
   VolumeX,
 } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import {
   HERO_FILM_CUTS,
@@ -28,7 +34,6 @@ export type HeroFilmLabels = {
   play: string;
   pause: string;
   duration: string;
-  withSound: string;
   mute: string;
   unmute: string;
   fullscreen: string;
@@ -41,6 +46,7 @@ export type HeroFilmLabels = {
 };
 
 type HeroFilmStageProps = {
+  children: ReactNode;
   defaultLang: HeroFilmLang;
   labels: HeroFilmLabels;
 };
@@ -69,7 +75,11 @@ function formatClock(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
-export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
+export function HeroFilmStage({
+  defaultLang,
+  labels,
+  children,
+}: HeroFilmStageProps) {
   const [filmLang, setFilmLang] = useState<HeroFilmLang>(defaultLang);
   const [quality, setQuality] = useState<"1080p" | "4k">("1080p");
   const [started, setStarted] = useState(false);
@@ -256,6 +266,7 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
       const video = videoRef.current;
       if (!video || !started) return;
 
+      setNotice("");
       const targetTime = pendingRef.current?.time ?? video.currentTime;
       const shouldResume =
         pendingRef.current?.resume ?? (!video.paused && !video.ended);
@@ -418,8 +429,47 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
   const showHud =
     started && (!playing || hudActive || hoveredChapter !== null || ended);
 
-  return (
-    <div className="relative mt-6 sm:mt-7">
+  const actions = (
+    <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:mt-[clamp(24px,calc(6svh-18px),36px)] sm:gap-x-7">
+      {children}
+      <button
+        type="button"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-[15px] font-semibold text-[var(--apple-blue)] underline-offset-4 hover:underline"
+        onClick={() => {
+          const stage = stageRef.current;
+          if (
+            stage &&
+            stage.getBoundingClientRect().bottom > window.innerHeight
+          ) {
+            stage.scrollIntoView({ block: "center" });
+          }
+          togglePlayPause();
+        }}
+      >
+        {playing ? (
+          <Pause aria-hidden className="size-4 fill-current" />
+        ) : (
+          <Play aria-hidden className="size-4 fill-current" />
+        )}
+        {playing
+          ? labels.pause
+          : ended
+            ? labels.replay
+            : started
+              ? labels.play
+              : labels.watch}
+        <span
+          className="text-sm font-medium text-[var(--apple-ink-secondary)] tabular-nums"
+          dir="ltr"
+        >
+          {labels.duration}
+        </span>
+      </button>
+    </div>
+  );
+
+  const film = (
+    <div className="relative mt-8 sm:mt-[clamp(32px,calc(12svh-52px),56px)]">
       {/* Soft twilight glow harmonizing the dark cinema viewport with light and dark canvases */}
       <div
         aria-hidden
@@ -431,6 +481,7 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
         ref={stageRef}
         role="region"
         aria-label={labels.videoLabel}
+        onFocus={bumpHud}
         onMouseMove={started ? bumpHud : undefined}
         onMouseLeave={
           started && playing
@@ -452,7 +503,7 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
             priority
             fetchPriority="high"
             quality={92}
-            sizes="(min-width: 1168px) 1022px, (min-width: 1024px) calc(100vw - 146px), (min-width: 768px) calc(100vw - 114px), (min-width: 640px) calc(100vw - 66px), calc(100vw - 62px)"
+            sizes="(min-width: 1088px) 942px, (min-width: 1024px) calc(100vw - 146px), (min-width: 768px) calc(100vw - 114px), (min-width: 640px) calc(100vw - 66px), calc(100vw - 62px)"
             className={`object-cover transition-opacity duration-300 ${
               started && hasFrame ? "opacity-0" : "opacity-100"
             }`}
@@ -468,6 +519,12 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
             aria-label={labels.videoLabel}
             onClick={togglePlayPause}
             onDoubleClick={toggleFullscreen}
+            onError={() => {
+              pendingRef.current = null;
+              setHasFrame(false);
+              setPlaying(false);
+              setNotice(labels.playError);
+            }}
             onLoadedData={() => setHasFrame(true)}
             onPlay={() => {
               setPlaying(true);
@@ -528,25 +585,15 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
             </div>
           </div>
 
-          {/* Idle state: crisp unobstructed poster + ONE clean bottom-anchored Play pill */}
           {!started && (
             <button
               type="button"
               onClick={() => startPlayback(0)}
-              aria-label={`${labels.watch} (${labels.duration})`}
-              className="group/play absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-gradient-to-t from-[#050814]/50 via-transparent via-28% to-transparent pb-3 transition-colors hover:from-[#050814]/60 sm:pb-5 md:pb-6"
+              aria-label={labels.play}
+              className="absolute inset-0 z-10 grid cursor-pointer place-items-center bg-black/0 opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#fffaf3]/95 px-3.5 py-1.5 text-[12.5px] font-semibold tracking-[-0.01em] text-[#111626] shadow-[0_12px_36px_rgba(4,8,24,0.48),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all duration-200 group-hover/play:-translate-y-0.5 group-hover/play:bg-[#ffecd9] sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[14.5px]">
-                <span className="grid size-5 place-items-center rounded-full bg-[#111626] text-[#fffaf3] transition-transform duration-200 group-hover/play:scale-105 sm:size-6">
-                  <Play className="ms-0.5 size-2.5 fill-current sm:size-3" />
-                </span>
-                <span>{labels.watch}</span>
-                <span className="font-mono text-[11.5px] font-medium text-[#545a6e] tabular-nums sm:text-[13px]">
-                  {labels.duration}
-                </span>
-                <span className="hidden border-s border-[#111626]/15 ps-2.5 text-[11.5px] font-medium text-[#545a6e] sm:inline">
-                  {labels.withSound}
-                </span>
+              <span className="grid size-14 place-items-center rounded-full bg-white/95 text-[#111626] shadow-lg">
+                <Play aria-hidden className="ms-1 size-6 fill-current" />
               </span>
             </button>
           )}
@@ -744,5 +791,12 @@ export function HeroFilmStage({ defaultLang, labels }: HeroFilmStageProps) {
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <>
+      {actions}
+      {film}
+    </>
   );
 }

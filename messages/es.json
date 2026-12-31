@@ -312,6 +312,8 @@
       "releases": "Versiones",
       "docs": "Documentación",
       "stackTitle": "Creado con",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "Contacto",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "Descarga versiones anteriores en GitHub.",
       "changelogCta": "Ver el registro de cambios"
     },

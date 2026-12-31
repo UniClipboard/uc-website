@@ -54,7 +54,7 @@ before handoff. The runner rejects unknown IDs and missing observations.
 | Risk | IDs | Evidence |
 | --- | --- | --- |
 | Obstruction | UI-COVER-001…004 | Navigation and heading rectangles, five hit tests on RTL dialog controls, scrolling a short landscape menu and dismissal |
-| Truncation | UI-TEXT-001…003 | Chinese and German text ranges, clipping ancestors, long filename ellipsis, full name and removal |
+| Truncation | UI-TEXT-001…004 | Chinese and German text ranges, clipping ancestors, long filename ellipsis, full name and removal, Brazilian Portuguese language switcher at 1151–1153 px |
 | Responsive layout | UI-NAV-001…003 | Header bounds and pairwise control intersections around 640, 768 and 1120 CSS px, German labels, download access and scroll restoration on resize |
 | Interaction | UI-STATE-001…005 | Pending lookup, expired code, attachment limit and empty submissions, with recovery |
 | Accessibility | UI-A11Y-001…004 | Dark-mode Send button contrast via axe, keyboard traversal and visible outline on each language trigger |

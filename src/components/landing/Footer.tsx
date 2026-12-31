@@ -122,8 +122,8 @@ export async function Footer() {
             </div>
             <div className="flex flex-col gap-1 text-[13.5px]">
               {[
-                { href: "https://go.dev/", label: "Go (unicd core)" },
-                { href: "https://www.lua.org/", label: "Lua Plugins" },
+                { href: "https://go.dev/", label: t("goCore") },
+                { href: "https://www.lua.org/", label: t("luaPlugins") },
                 {
                   href: "https://github.com/UniClipboard/UniClipboard/tree/main/app/service",
                   label: "unic CLI",

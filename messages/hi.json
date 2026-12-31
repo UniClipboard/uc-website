@@ -312,6 +312,8 @@
       "releases": "रिलीज़",
       "docs": "दस्तावेज़",
       "stackTitle": "इससे बना",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "संपर्क",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "GitHub से पुराने संस्करण डाउनलोड करें।",
       "changelogCta": "बदलावों का इतिहास देखें"
     },

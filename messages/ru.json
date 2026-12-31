@@ -312,6 +312,8 @@
       "releases": "Релизы",
       "docs": "Документация",
       "stackTitle": "Собрано на",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "Контакты",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "Скачайте предыдущие версии на GitHub.",
       "changelogCta": "Смотреть историю изменений"
     },

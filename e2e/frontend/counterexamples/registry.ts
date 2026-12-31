@@ -26,6 +26,7 @@ export type Example = {
   dark?: boolean;
   state:
     | "page"
+    | "language-trigger"
     | "languages"
     | "short-menu"
     | "file"
@@ -155,6 +156,19 @@ const examples: Example[] = [
     rule: "filename",
     invariant:
       "Long filenames keep an ellipsis, full accessible name and reachable remove button.",
+  },
+  {
+    id: "UI-TEXT-004",
+    site: "website",
+    category: "truncation",
+    path: "/pt-BR",
+    widths: [1151, 1152, 1153],
+    state: "language-trigger",
+    target:
+      'header [data-testid="language-trigger"] bdi:visible, header [data-testid="language-sheet-trigger"] span:visible',
+    rule: "clipped",
+    invariant:
+      "The language switcher shows PT-BR or Português (Brasil) without clipping across the desktop breakpoint.",
   },
   {
     id: "UI-STATE-001",

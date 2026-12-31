@@ -3,6 +3,40 @@ import { expect, test } from "@playwright/test";
 test.skip(process.env.FRONTEND_SITE === "transfer", "Marketing site only");
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
+test("Brazilian Portuguese stays selected from the homepage through installation help", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByTestId("language-trigger").click();
+  await page.getByRole("option", { name: /Português \(Brasil\)/ }).click();
+  await expect(page).toHaveURL("/pt-BR");
+  await expect(page.getByTestId("language-trigger")).toHaveText(
+    "Português (Brasil)",
+  );
+  await expect(page.locator("main h1")).toHaveText(
+    "Copie uma vez. Cole onde quiser.",
+  );
+  await expect(page.locator("footer")).toContainText("Plugins em Lua");
+  await page
+    .getByRole("navigation", { name: "Outras plataformas" })
+    .getByRole("link", { name: "Windows" })
+    .click();
+  await expect(page).toHaveURL("/pt-BR/download#platform-win");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.locator("main h1")).toHaveText("Baixar o Unic");
+  await expect(
+    page
+      .getByRole("tabpanel")
+      .getByRole("link", { name: /Baixar para Windows/ }),
+  ).toHaveAttribute("href", /-windows-amd64\.setup\.exe$/);
+  await expect(page.locator("#older")).toContainText("Ver no GitHub");
+  await page.getByText("Ajuda com a instalação", { exact: true }).click();
+  await page.getByText(/Windows SmartScreen/).click();
+  await expect(
+    page.getByText(/Propriedades → Assinaturas Digitais/),
+  ).toBeVisible();
+});
+
 test("an explicit Windows link overrides detection and copies the selected command", async ({
   page,
 }) => {

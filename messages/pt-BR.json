@@ -1,9 +1,9 @@
 {
   "seo": {
-    "title": "UniClipboard | Área de transferência criptografada entre dispositivos",
+    "title": "UniClipboard | Sincronize a área de transferência com segurança",
     "titleTemplate": "%s | UniClipboard",
-    "description": "Sincronize sua área de transferência entre Mac, Windows, Linux, iPhone e Android. Código aberto e criptografia de ponta a ponta, sem conta na nuvem nem servidor para administrar.",
-    "softwareDescription": "Área de transferência universal gratuita, de código aberto e com criptografia de ponta a ponta para macOS, Windows, Linux, iOS e Android. Copie em um dispositivo e cole em outro, sem conta nem servidor.",
+    "description": "Sincronize a área de transferência entre Mac, Windows, Linux, iPhone e Android. Código aberto e criptografia de ponta a ponta, sem conta nem servidor próprio.",
+    "softwareDescription": "O UniClipboard é um gerenciador de área de transferência gratuito e de código aberto para macOS, Windows, Linux, iOS e Android. Sincronize seus dispositivos com criptografia de ponta a ponta, sem precisar criar uma conta ou configurar um servidor.",
     "keywords": "UniClipboard, área de transferência universal, sincronizar área de transferência, área de transferência multiplataforma, área de transferência Mac Windows, sincronização Linux, área de transferência iPhone, área de transferência Android, sincronização móvel, código aberto, criptografia de ponta a ponta, alternativa à área de transferência universal do iCloud, gerenciador de área de transferência, copiar e colar entre dispositivos",
     "ogAlt": "UniClipboard — uma área de transferência para todos os seus dispositivos"
   },
@@ -33,7 +33,7 @@
       "useCases": "Casos de uso",
       "docs": "Documentação",
       "changelog": "Histórico de versões",
-      "download": "Instalar",
+      "download": "Baixar",
       "github": "GitHub",
       "menu": "Menu",
       "menuClose": "Fechar menu",
@@ -56,8 +56,8 @@
       "titleCopy": "Copie no {platform}",
       "titlePaste": "cole no {platform}",
       "titleA11y": "Copie em um dispositivo e cole em outro: Mac, Windows, Linux, iPhone e Android.",
-      "description": "Pesquise no histórico, remova a formatação e cole em qualquer dispositivo.\nGrátis, com código aberto e criptografia de ponta a ponta. Sincronização direta sem login.",
-      "descriptionMobile": "Pesquise, remova a formatação e cole em qualquer dispositivo.\nGrátis, com código aberto e criptografia de ponta a ponta.",
+      "description": "Pesquise no histórico, use plugins e cole em outro dispositivo.\nGrátis e de código aberto. Sincronização direta e criptografada, sem conta.",
+      "descriptionMobile": "Pesquise no histórico, remova a formatação e cole em outro dispositivo.\nGrátis, de código aberto e com criptografia de ponta a ponta.",
       "mobileBadge": "Como funciona no meu celular? →",
       "mobileBadgeIOS": "Baixar na App Store",
       "mobileBadgeAndroid": "Baixar para Android",
@@ -66,7 +66,7 @@
       "starsFallback": "GitHub",
       "free": "Go nativo · Sem Electron",
       "e2e": "Criptografia E2E · Sem login",
-      "videoLabel": "Unic — Filme do produto",
+      "videoLabel": "Demonstração do Unic",
       "videoPlay": "Reproduzir demonstração",
       "videoPause": "Pausar",
       "videoDuration": "0:32",
@@ -78,7 +78,7 @@
       "videoFallbackHint": "Player incorporado indisponível — reproduzindo cópia local.",
       "tryCta": "Testar transferência web com 6 dígitos →",
       "iosBanner": {
-        "fallbackPrefix": "Sua Conta Apple é de outra região?",
+        "fallbackPrefix": "Sua Conta Apple é de fora dos EUA?",
         "fallbackCta": "Usar TestFlight"
       },
       "videoFilm": {
@@ -93,30 +93,30 @@
         "prevShot": "Capítulo anterior",
         "nextShot": "Próximo capítulo",
         "filmLangLabel": "Idioma do vídeo",
-        "playError": "Não foi possível carregar o vídeo. Tente novamente."
+        "playError": "Não foi possível carregar o vídeo. Toque em Reproduzir para tentar novamente."
       },
       "downloadFor": "Baixar para {platform}"
     },
     "features": {
       "eyebrow": "Funções",
       "h1": {
-        "eyebrow": "Painel rápido",
+        "eyebrow": "Histórico da área de transferência",
         "title": "Copiou dez itens e precisa do primeiro?",
-        "lede": "Copie links e notas ao longo do dia. Encontre tudo no histórico ao escrever seu relatório semanal."
+        "lede": "Copie links e anotações ao longo do dia. No painel rápido, busque por conteúdo ou tipo de item, veja prévias dos links e salve seus favoritos."
       },
       "h2": {
-        "eyebrow": "Sincronização",
-        "title": "Continue em outro dispositivo.",
-        "lede": "Copie uma foto no celular e cole no computador. Envie pastas preservando a estrutura.",
-        "paired": "Pareados",
+        "eyebrow": "Sincronização entre dispositivos",
+        "title": "Copie no celular. Cole no computador.",
+        "lede": "Sincronize textos, fotos e arquivos entre dispositivos pareados. Envie uma pasta inteira sem alterar a estrutura das subpastas.",
+        "paired": "Dispositivos pareados",
         "encryption": "Criptografia de ponta a ponta"
       },
       "more": {
-        "f5Title": "Código de retirada de 6 dígitos",
-        "f5Desc": "Compartilhe texto ou arquivos pontuais por link ou código de 6 dígitos — sem parear e sem registro de dispositivo.",
-        "f10Desc": "Uso local e P2P não exigem login; ative o Unic Cloud quando quiser entrega criptografada para dispositivos offline.",
-        "f13Title": "Migração simples da v1",
-        "f13Desc": "Importe textos, imagens, arquivos e tags da v1 em Configurar → Armazenamento e backup."
+        "f5Title": "Código de 6 dígitos",
+        "f5Desc": "Envie um arquivo por link ou código de 6 dígitos sem precisar parear os dispositivos.",
+        "f10Desc": "A sincronização direta dispensa uma conta. Se quiser receber conteúdo criptografado quando o dispositivo voltar a ficar online, entre no Unic Cloud.",
+        "f13Title": "Já usa a versão 1?",
+        "f13Desc": "Importe textos, imagens, arquivos e etiquetas em Configurações → Armazenamento e backup."
       },
       "keys": {
         "rich": "Manter formatação",
@@ -125,22 +125,22 @@
       "actions": {
         "eyebrow": "Catálogo de plugins para computador",
         "title": "Personalize o Unic com plugins.",
-        "description": "Instale plugins ou crie o seu em Lua ou Go para marcar os links da empresa com a etiqueta “Trabalho” automaticamente.",
-        "guard": "As <b>chaves de acesso</b> detectadas não entram no histórico nem são sincronizadas.",
-        "share": "Selecione uma imagem ou um arquivo e gere um link temporário com o <b>Wormhole</b>.",
-        "sync": "Sincronize textos e imagens nos dois sentidos com o Nextcloud via <b>WebDAV</b>."
+        "description": "Instale um plugin do catálogo ou crie o seu em Lua ou Go para marcar automaticamente os links da empresa com a etiqueta “Trabalho”.",
+        "guard": "O Unic não salva no histórico nem sincroniza os <b>dados sigilosos</b> que identifica.",
+        "share": "Compartilhe uma captura de tela com um link temporário do <b>Wormhole</b>.",
+        "sync": "Sincronize textos e imagens com o Nextcloud via <b>WebDAV</b>."
       },
       "control": {
         "eyebrow": "Registro de auditoria local",
-        "title": "Quais dispositivos receberam sua captura?",
-        "description": "Veja na linha do tempo quais dispositivos confirmaram o recebimento e quais ainda estão pendentes. Confira por que uma cópia foi bloqueada ou quando você autorizou um novo dispositivo.",
+        "title": "Quais dispositivos receberam sua captura de tela?",
+        "description": "Veja na linha do tempo quais dispositivos confirmaram o recebimento e quais ainda não responderam. Confira por que uma cópia foi bloqueada ou quando você autorizou um novo dispositivo.",
         "privacy": "A auditoria vem desativada por padrão. Os registros ficam apenas neste dispositivo e não incluem o conteúdo da área de transferência nem os caminhos de arquivos."
       },
-      "terminal": "Use o Unic no terminal ou via SSH",
-      "terminalDescription": "Envie arquivos ou pastas, receba com um código de 6 dígitos, execute Ações e filtre o histórico direto do terminal, via SSH ou em scripts.",
+      "terminal": "Envie e receba pelo terminal ou via SSH.",
+      "terminalDescription": "Com a CLI unic, você pode pesquisar no histórico, executar ações e enviar arquivos por meio de scripts. Em servidores sem interface gráfica, execute o unicd.",
       "stack": {
-        "title": "Copie três dados. Preencha três campos.",
-        "description": "Ative o Floating Stack e copie um nome, um e-mail e um endereço de site. Volte ao formulário e cole um dado por vez, na mesma ordem.",
+        "title": "Copie três itens. Preencha três campos.",
+        "description": "Ative o Floating Stack e copie um nome, um e-mail e o endereço de um site. Volte ao formulário e cole os itens um por um, na mesma ordem.",
         "history": "Você também pode selecionar vários itens no painel rápido e pressionar <key>Shift + Enter</key> para colocá-los na fila na ordem escolhida.",
         "name": "Floating Stack"
       },
@@ -203,11 +203,11 @@
       "eyebrow": "INÍCIO RÁPIDO",
       "title": "Pronto para usar em 3 passos.",
       "step1Title": "Instale o Unic",
-      "step1Desc": "Siga as instruções. Não é preciso criar uma conta.",
-      "step2Title": "Cole pelo histórico",
-      "step2Desc": "Copie algo. Use {shortcut}, escolha um item e tecle Enter.",
-      "step3Title": "Pareie um dispositivo",
-      "step3Desc": "Digite os 6 dígitos. Se as impressões digitais coincidirem, confirme nos dois.",
+      "step1Desc": "Siga as instruções de instalação. Você não precisa criar uma conta.",
+      "step2Title": "Cole a partir do histórico",
+      "step2Desc": "Copie um texto. Pressione {shortcut}, escolha um item e pressione Enter.",
+      "step3Title": "Pareie outro dispositivo",
+      "step3Desc": "Digite o código de 6 dígitos. Se as impressões digitais coincidirem, confirme o pareamento nos dois dispositivos.",
       "optional": "Opcional",
       "platform": "Escolha o sistema operacional do seu computador"
     },
@@ -215,10 +215,10 @@
       "eyebrow": "Baixar a versão mais recente",
       "title": "Escolha sua plataforma.",
       "description": "Detectamos sua plataforma. Se precisar, escolha outra abaixo. Cada instalador informa desde o início o sistema operacional exigido.",
-      "descriptionMobile": "No iPhone, instale pela App Store dos EUA (ou TestFlight em outras regiões); no Android, instale o APK diretamente. Para Mac, Windows e Linux há instaladores assinados.",
+      "descriptionMobile": "No iPhone, use a App Store dos EUA ou o TestFlight em outras regiões. No Android, instale o APK. Para Mac, Windows e Linux, há instaladores assinados.",
       "mobileAndroidAllArchs": "Detalhes do download para Android",
       "mobileDesktopPlatforms": "Mac · Windows · Linux",
-      "mobileDesktopHint": "Instaladores de desktop são executados em um computador. Envie o link para seu computador e continue por lá.",
+      "mobileDesktopHint": "Envie o link para o computador e continue a instalação por lá.",
       "versionLabel": "Versão",
       "publishedLabel": "Publicação",
       "channelLabel": "Canal",
@@ -241,7 +241,7 @@
       "degradedNotice": "Os detalhes da versão estão temporariamente indisponíveis.",
       "metadataUnavailable": "Metadados indisponíveis",
       "unavailableValue": "Indisponível",
-      "ctaPrimaryGeneric": "Escolher versão",
+      "ctaPrimaryGeneric": "Baixar o Unic",
       "ctaPrimaryWith": "Baixar para",
       "ctaOtherPlatforms": "Outras plataformas",
       "ctaLinuxX64": "Linux · x64",
@@ -252,7 +252,7 @@
       "minOSLinuxArm": ".deb / .rpm / AppImage · ARM64",
       "platformIOS": "iOS",
       "platformAndroid": "Android",
-      "iosBetaBadge": "App Store EUA",
+      "iosBetaBadge": "App Store dos EUA",
       "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk"
     },
@@ -262,63 +262,65 @@
       "docsHelpLede": "Procurando comandos da CLI ou guias de plugins?",
       "docsHelpCta": "Ler a documentação",
       "item1": {
-        "q": "O Unic é realmente nativo — sem Electron?",
-        "a": "Sim. O Unic é construído sobre um núcleo Go leve (unicd) com interface desktop nativa. Fechar a janela principal encerra seu processo de forma limpa, e o unicd também pode rodar de forma independente em servidores Linux sem interface gráfica (headless)."
+        "q": "O Unic é um aplicativo nativo, sem Electron?",
+        "a": "Sim. O Unic tem uma interface nativa e um núcleo leve escrito em Go (unicd). Ao fechar a janela principal, você encerra o processo da interface. O unicd também pode ser executado separadamente em servidores Linux sem interface gráfica."
       },
       "item2": {
         "q": "Preciso de uma conta para usar o Unic?",
-        "a": "Não. O histórico local da área de transferência, o Painel Rápido, os plugins e a sincronização P2P criptografada de ponta a ponta entre dispositivos pareados funcionam totalmente sem login. Você pode opcionalmente entrar no Unic Cloud para ativar o Hybrid Relay oficial para entregas offline."
+        "a": "Não. Você pode usar o histórico local, o painel rápido e os plugins sem fazer login. A sincronização direta entre dispositivos pareados também funciona sem conta e usa criptografia de ponta a ponta. Se quiser receber itens quando um dispositivo voltar a ficar online, entre no Unic Cloud e ative o Hybrid Relay."
       },
       "item3": {
-        "q": "Como funciona a transferência de 6 dígitos sem pareamento?",
-        "a": "Execute `unic send \"temporary\"` (ou envie um arquivo). O Unic exibe um link de transferência e, quando disponível, um código de retirada de 6 dígitos. Quem recebe baixa com `unic recv <code>` ou pelo navegador — sem deixar nenhum registro do dispositivo."
+        "q": "Como envio um arquivo com um código de 6 dígitos sem parear os dispositivos?",
+        "a": "Envie um arquivo ou execute `unic send \"temporary\"` para enviar um texto. O Unic mostra um link e, quando disponível, um código de 6 dígitos. A outra pessoa pode abrir o link no navegador ou usar `unic recv <code>` com o código recebido. Nenhum dispositivo fica cadastrado."
       },
       "item4": {
-        "q": "O que as Ações e os plugins Go / Lua podem fazer?",
-        "a": "As Ações atuam de forma não destrutiva em qualquer item do histórico (transformar texto, remover formatação, transformar imagens ou arquivos em links compartilháveis). Você pode instalar plugins Go ou Lua em um clique pelas Configurações ou escrever os seus próprios."
+        "q": "O que posso fazer com as ações e os plugins em Go ou Lua?",
+        "a": "Você pode alterar textos, remover a formatação ou gerar links para compartilhar imagens e arquivos sem modificar o item original no histórico. Nas Configurações, instale plugins em Go ou Lua com um clique. Você também pode criar seus próprios plugins."
       },
       "item5": {
         "q": "Como instalo o Unic no iOS e no Android?",
-        "a": "O iOS está disponível na App Store dos EUA (e globalmente via TestFlight). O Android é distribuído como APK direto no GitHub Releases. Os instaladores de desktop cobrem macOS, Windows e Linux, e a CLI pode ser instalada com `npm install -g @uniclipboard/cli`.",
-        "downloadCta": "Abrir página de downloads"
+        "a": "No iPhone ou iPad, baixe o Unic pela App Store dos EUA ou use o TestFlight em outras regiões. No Android, baixe o APK na página de versões do projeto no GitHub. Também há instaladores para macOS, Windows e Linux. Para instalar a CLI, execute `npm install -g @uniclipboard/cli`.",
+        "downloadCta": "Ver opções de download"
       },
       "item6": {
         "q": "Posso migrar meu histórico do UniClipboard v1?",
-        "a": "Sim. O Unic importa todo o seu histórico da v1 — textos, imagens, arquivos e tags — na primeira abertura ou a qualquer momento em Configurações › Armazenamento › Migrar da v1."
+        "a": "Sim. Ao abrir o Unic pela primeira vez, você pode importar todo o histórico da versão 1, incluindo textos, imagens, arquivos e etiquetas. Se preferir fazer isso depois, acesse Configurações → Armazenamento → Migrar da v1."
       },
       "item7": {
         "q": "Como minha privacidade é protegida?",
-        "a": "O conteúdo é criptografado de ponta a ponta entre dispositivos e cada novo dispositivo exige verificação de impressão digital. Conteúdo da área de transferência, caminhos de arquivos e endereços de dispositivos nunca são gravados em logs. Diagnósticos anônimos podem ser desativados a qualquer momento nas Configurações."
+        "a": "O Unic usa criptografia de ponta a ponta e pede que você confira a impressão digital de cada novo dispositivo. Os registros não incluem o conteúdo da área de transferência, caminhos de arquivos nem endereços dos dispositivos. Você pode desativar o envio de diagnósticos anônimos a qualquer momento nas Configurações."
       },
       "item8": {
         "q": "Posso usar o Unic em terminais, SSH e scripts de shell?",
-        "a": "Sim. A CLI `unic` permite enviar textos, arquivos ou pastas (`unic send --to all -f ./photos`), receber com um código de 6 dígitos (`unic recv 482913`), executar Ações e filtrar o histórico diretamente do seu terminal."
+        "a": "Sim. Com a CLI `unic`, você pode enviar textos, arquivos ou pastas (`unic send --to all -f ./photos`), receber itens com um código de 6 dígitos (`unic recv 482913`), executar ações e filtrar o histórico pelo terminal."
       }
     },
     "finalCta": {
       "title": "Torne cada cópia mais útil.",
-      "subtitle": "Nativo, local-first e pronto nas 6 plataformas — sem precisar fazer login.",
+      "subtitle": "O Unic mantém seu histórico no dispositivo e funciona sem login em todas as seis plataformas.",
       "primary": "Baixar o Unic",
       "secondary": "Ver no GitHub",
       "platformsLine": "macOS · Windows · Linux · iOS · Android · CLI",
-      "versionPrefix": "Mais recente"
+      "versionPrefix": "Versão mais recente"
     },
     "footer": {
       "thanksTitle": "Obrigado",
-      "thanksDesc": "Área de trabalho nativa e local-first para a área de transferência, com sincronização P2P criptografada. Código aberto sob AGPL-3.0.",
+      "thanksDesc": "Gerenciador nativo da área de transferência com histórico local e sincronização criptografada entre dispositivos. Código aberto sob a licença AGPL-3.0.",
       "linksTitle": "Links",
       "repo": "Repositório",
-      "issues": "Issues",
+      "issues": "Relatar problemas",
       "releases": "Versões",
       "docs": "Documentação",
-      "stackTitle": "Feito com",
+      "stackTitle": "Tecnologias",
+      "goCore": "Núcleo em Go (unicd)",
+      "luaPlugins": "Plugins em Lua",
       "contactTitle": "Contato",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
       "bilibili": "Bilibili · @mkdir700",
       "email": "hello@uniclipboard.app",
       "copyright": "© 2026 mkdir700",
-      "rustNote": "Built with Go · Native UI · AGPL-3.0",
+      "rustNote": "Desenvolvido em Go · Interface nativa · AGPL-3.0",
       "sponsor": "Apoiar",
       "privacy": "Política de Privacidade",
       "terms": "Termos de Serviço"
@@ -398,20 +400,20 @@
     }
   },
   "downloadPage": {
-    "seoTitle": "Baixar UniClipboard — instaladores para macOS, Windows e Linux + Homebrew e Snap",
-    "seoDescription": "Baixe a versão assinada mais recente do UniClipboard para macOS, Windows e Linux. Instale com Homebrew no Mac, Snap no Linux ou pelo instalador direto. Gratuito, de código aberto e com criptografia de ponta a ponta.",
-    "seoKeywords": "baixar uniclipboard, instalar uniclipboard, brew install uniclipboard, snap install uniclipboard, uniclipboard mac, uniclipboard windows, uniclipboard linux, sincronização área de transferência appimage",
-    "ogAlt": "Baixar UniClipboard para macOS, Windows e Linux",
+    "seoTitle": "Baixar o Unic para computador e celular",
+    "seoDescription": "Baixe o Unic para macOS, Windows, Linux, Android ou iOS. Escolha o instalador ou use um gerenciador de pacotes como Homebrew, WinGet ou Snap.",
+    "seoKeywords": "baixar UniClipboard, instalar UniClipboard, brew install uniclipboard, snap install uniclipboard, UniClipboard para Mac, UniClipboard para Windows, UniClipboard para Linux, AppImage, APK para Android, UniClipboard para iOS",
+    "ogAlt": "Baixar o UniClipboard para macOS, Windows, Linux, Android e iOS",
     "breadcrumbHome": "Início",
     "breadcrumbCurrent": "Baixar",
     "hero": {
       "title": "Baixar o Unic",
-      "badgeSignedMac": "Reconhecido pela Apple no macOS",
+      "badgeSignedMac": "Autenticado pela Apple",
       "badgeSignedWin": "Assinado com Authenticode",
       "openLatest": "Abrir versão no GitHub"
     },
     "direct": {
-      "downloadsUnavailable": "Não foi possível carregar os links dos instaladores agora. Baixe o UniClipboard pelo GitHub.",
+      "downloadsUnavailable": "Não foi possível carregar os links dos instaladores. Baixe o Unic pelo GitHub.",
       "platformMacOS": "macOS",
       "platformWindows": "Windows",
       "platformLinux": "Linux",
@@ -420,29 +422,29 @@
       "archArm": "Apple Silicon",
       "archIntel": "Intel",
       "archX64": "x64",
-      "iosBetaBadge": "App Store EUA",
+      "iosBetaBadge": "App Store dos EUA",
       "androidMinOS": "Android 11+",
       "androidExtLabel": ".apk",
-      "androidHintArm64": "A maioria dos celulares e tablets, além de TV boxes com ARM de 64 bits.",
-      "androidHintArmV7": "TV boxes com ARM de 32 bits, como o Fire TV Stick 4K Max (2ª geração).",
-      "androidHintX64": "Chromebooks com Intel ou AMD compatíveis com apps Android de 64 bits.",
-      "androidHintUniversal": "Se não souber o modelo, escolha esta versão. O arquivo é maior.",
+      "androidHintArm64": "Para a maioria dos celulares e tablets, além de TV boxes com processador ARM de 64 bits.",
+      "androidHintArmV7": "Para dispositivos de TV com processador ARM de 32 bits, como o Fire TV Stick 4K Max (2ª geração).",
+      "androidHintX64": "Para Chromebooks com processador Intel ou AMD que executam apps Android de 64 bits.",
+      "androidHintUniversal": "Na dúvida, escolha esta versão. O arquivo é maior.",
       "winPortableLabel": "Portátil",
       "winPortableHint": "Extraia e execute sem instalar.",
-      "blockLinuxDescription": "Escolha o pacote para sua distribuição Linux e a arquitetura do processador.",
-      "blockAndroidDescription": "Requer Android 11 ou posterior. Para a maioria dos celulares, escolha a versão padrão.",
+      "blockLinuxDescription": "Escolha o pacote compatível com sua distribuição Linux e seu processador.",
+      "blockAndroidDescription": "Requer Android 11 ou posterior. A versão padrão funciona na maioria dos celulares.",
       "iosTestFlight": {
         "appStoreCta": "Baixar na App Store dos EUA",
-        "fallbackTitle": "Não usa uma Conta Apple dos EUA?",
+        "fallbackTitle": "Sua Conta Apple é de fora dos EUA?",
         "joinCta": "Instalar via TestFlight",
-        "joinHint": "Se a App Store dos EUA não estiver disponível na sua região, use nosso convite público do TestFlight. Instale primeiro o app TestFlight da Apple, se ainda não tiver.",
-        "shareLabel": "No computador? Copie o link da App Store para o celular",
+        "joinHint": "Se você não tem acesso à App Store dos EUA, instale o app TestFlight da Apple e abra nosso convite público no iPhone ou iPad.",
+        "shareLabel": "Está no computador? Copie o link da App Store e envie para o celular.",
         "copy": "Copiar link",
         "copied": "Copiado"
       },
       "platformCli": "CLI",
-      "blockCliDescription": "CLI unic sem interface gráfica para terminais, servidores SSH e automação no macOS, Windows e Linux.",
-      "cliSourceLabel": "Ver código-fonte da CLI no GitHub"
+      "blockCliDescription": "Use a linha de comando do Unic no terminal, em sessões SSH ou em scripts de automação no macOS, Windows e Linux.",
+      "cliSourceLabel": "Ver o código-fonte da CLI no GitHub"
     },
     "pkg": {
       "copy": "Copiar comando",
@@ -451,9 +453,9 @@
     "installer": {
       "platform": "Escolha uma plataforma",
       "installer": "Instalador para {platform}",
-      "packageTitle": "Instalar com gerenciador de pacotes",
+      "packageTitle": "Instalar com um gerenciador de pacotes",
       "packageNote": "A versão pode variar conforme o repositório.",
-      "windowsNote": "Execute o comando no PowerShell. A versão pode variar conforme a fonte.",
+      "windowsNote": "Execute o comando no PowerShell. A versão pode variar conforme o repositório.",
       "scoopNote": "Adicione o repositório “extras” antes de instalar o Unic.",
       "selectPackage": "Escolha um instalador",
       "other": "Mais downloads para {platform}",
@@ -468,20 +470,20 @@
       "copyFailed": "Selecione o texto e copie manualmente.",
       "androidTitle": "APK para Android",
       "androidOther": "Instaladores para outros dispositivos",
-      "androidHint": "Qual versão usar no meu dispositivo?",
+      "androidHint": "Qual APK devo baixar?",
       "iosTitle": "iPhone e iPad",
       "details": "Notas da versão",
-      "architecture": "Como identifico meu processador?",
-      "winArch": "Abra Configurações → Sistema → Sobre e confira “Tipo de sistema”. Escolha ARM64 para processadores ARM ou x64 para processadores x64.",
-      "macArch": "Abra o menu Apple → Sobre Este Mac. Escolha “Apple Silicon” para chips Apple da série M ou “Intel” para processadores Intel."
+      "architecture": "Como descubro qual é o meu processador?",
+      "winArch": "No Windows, abra Configurações → Sistema → Sobre e procure “Tipo de sistema”. Se o processador for baseado em ARM, escolha ARM64. Se for baseado em x64, escolha x64.",
+      "macArch": "No Mac, abra o menu Apple → Sobre Este Mac. Escolha “Apple Silicon” para chips da série M da Apple ou “Intel” para processadores Intel."
     },
     "sysreq": {
       "eyebrow": "Requisitos do sistema",
       "colPlatform": "Plataforma",
-      "colMinOS": "Sistema mínimo",
+      "colMinOS": "Versão mínima do sistema",
       "colArch": "Arquiteturas",
       "colMemory": "Memória",
-      "colDisk": "Disco",
+      "colDisk": "Espaço em disco",
       "rows": [
         {
           "platform": "macOS",
@@ -492,7 +494,7 @@
         },
         {
           "platform": "Windows",
-          "minOS": "Windows 10 (build 19041+) ou Windows 11",
+          "minOS": "Windows 10 (compilação 19041 ou posterior) ou Windows 11",
           "arch": "x86_64, ARM64",
           "memory": "≈ 70 MB em repouso",
           "disk": "≈ 90 MB"
@@ -506,7 +508,7 @@
         },
         {
           "platform": "iOS",
-          "minOS": "iOS 16.4 ou posterior (App Store EUA / TestFlight)",
+          "minOS": "iOS 16.4 ou posterior (App Store dos EUA ou TestFlight)",
           "arch": "iPhone / iPad (arm64)",
           "memory": "—",
           "disk": "≈ 108 MB"
@@ -528,32 +530,33 @@
       ]
     },
     "older": {
+      "source": "Ver no GitHub",
       "description": "Baixe versões anteriores no GitHub.",
-      "changelogCta": "Ver histórico de versões"
+      "changelogCta": "Histórico de versões"
     },
     "faq": {
       "eyebrow": "Resolver problemas de instalação",
-      "title": "Dúvidas comuns.",
+      "title": "Perguntas frequentes",
       "items": [
         {
-          "q": "O macOS diz que “UniClipboard.app está danificado e não pode ser aberto”.",
-          "a": "Se o macOS informar que o app está danificado, não abra essa cópia. Baixe novamente o DMG correto na página oficial de releases do UniClipboard no GitHub e compare o SHA-256 com o valor em SHA256SUMS.txt da mesma versão. Se o aviso persistir, entre em contato com o suporte."
+          "q": "O macOS diz que o UniClipboard.app está danificado. O que faço?",
+          "a": "Não abra essa cópia. Baixe novamente o DMG correto na página oficial de versões do UniClipboard no GitHub. Compare o SHA-256 do arquivo baixado com o valor indicado em SHA256SUMS.txt para a mesma versão. Se o aviso persistir, fale com o suporte."
         },
         {
-          "q": "O Windows SmartScreen avisa “aplicativo não reconhecido”.",
-          "a": "Confira a origem do download e a assinatura digital do arquivo. Se tiver dúvidas, fale com o suporte antes de instalar."
+          "q": "O Windows SmartScreen não reconhece o aplicativo. O que faço?",
+          "a": "Confira a origem do download. Clique com o botão direito no instalador e verifique a assinatura em Propriedades → Assinaturas Digitais. Em caso de dúvida, interrompa a instalação e fale com o suporte."
         },
         {
-          "q": "Como executar uma AppImage no Linux?",
-          "a": "Após baixar, torne o arquivo executável com chmod +x UniClipboard-x86_64.AppImage e dê um clique duplo ou execute pelo terminal. Para registrá-lo no menu de aplicativos, use AppImageLauncher ou appimaged."
+          "q": "Como executo um arquivo AppImage no Linux?",
+          "a": "Depois de baixar o arquivo, execute chmod +x UniClipboard-x86_64.AppImage para dar permissão de execução. Em seguida, clique duas vezes no arquivo ou abra-o pelo terminal. Para adicioná-lo ao menu de aplicativos, use o AppImageLauncher ou o appimaged."
         },
         {
-          "q": "O pacote Snap precisa de confinamento --classic?",
-          "a": "Não. O snap usa o confinamento padrão e solicita apenas as interfaces necessárias: network, home e password-manager-service. Você pode verificá-las com snap connections uniclipboard."
+          "q": "Preciso usar a opção --classic ao instalar pelo Snap?",
+          "a": "Não. O pacote usa o confinamento padrão do Snap e solicita apenas as interfaces network, home e password-manager-service. Para conferir as permissões, execute snap connections uniclipboard."
         },
         {
-          "q": "Como desinstalar o cask do Homebrew?",
-          "a": "Execute brew uninstall --cask uniclipboard. Para remover também o tap, execute depois brew untap uniclipboard/tap. Seu histórico local na pasta pessoal não é removido por esses comandos. Para começar do zero, exclua ~/Library/Application Support/UniClipboard."
+          "q": "Como desinstalo o Unic pelo Homebrew?",
+          "a": "Execute brew uninstall --cask uniclipboard. Para remover também o repositório, execute brew untap uniclipboard/tap. Esses comandos preservam o histórico local. Se quiser apagar os dados do Unic, exclua a pasta ~/Library/Application Support/UniClipboard."
         }
       ]
     }

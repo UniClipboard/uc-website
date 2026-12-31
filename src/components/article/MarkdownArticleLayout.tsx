@@ -11,7 +11,6 @@ import {
 } from "@/i18n/locale-meta";
 import {
   ARTICLE_LOCALES,
-  type ArticleCategoryValue,
   type ArticleLocale,
   type MarkdownArticleContent,
 } from "@/lib/article-content";
@@ -19,22 +18,14 @@ import { renderArticleMarkdown } from "@/lib/article-markdown";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const HUB_BASE_PATH: Partial<Record<ArticleCategoryValue, string>> = {
-  blog: "/blog",
-};
-
-const HUB_NAMESPACE: Partial<Record<ArticleCategoryValue, string>> = {
-  blog: "blogHub",
-};
-
 export type MarkdownArticleEntry = {
   slug: string;
-  category: ArticleCategoryValue;
+  category: "blog" | "use-cases";
   datePublished: string;
 };
 
 const articlePagePath = (entry: MarkdownArticleEntry) =>
-  `${HUB_BASE_PATH[entry.category] ?? "/blog"}/${entry.slug}`;
+  `/${entry.category}/${entry.slug}`;
 
 export async function buildMarkdownArticleMetadata(
   entry: MarkdownArticleEntry,
@@ -191,6 +182,9 @@ const proseClasses = [
   "[&_hr]:my-10",
   "[&_hr]:border-[var(--bento-border)]",
   "[&_img]:my-6",
+  "[&_img]:h-auto",
+  "[&_img]:mx-auto",
+  "[overflow-wrap:anywhere]",
   "[&_img]:max-w-full",
   "[&_img]:rounded-[18px]",
   "[&_img]:border",
@@ -206,18 +200,20 @@ export async function MarkdownArticleLayout({
   content: MarkdownArticleContent;
   locale: ArticleLocale;
 }) {
-  const namespace = HUB_NAMESPACE[entry.category] ?? "blogHub";
+  const namespace = entry.category === "blog" ? "blogHub" : "useCasesHub";
   const hubT = await getTranslations({ locale, namespace });
   const breadcrumbHome = hubT("breadcrumbHome");
   const breadcrumbParent = hubT("breadcrumbCurrent");
-  const tocLabel = hubT("tableOfContents");
+  const tocLabel = (await getTranslations({ locale, namespace: "blogHub" }))(
+    "tableOfContents",
+  );
 
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const homePath = localePathPrefix(locale) || "/";
   const pagePath = articlePagePath(entry);
   const canonical = `${localePathPrefix(locale)}${pagePath}`;
   const pageUrl = `${baseUrl}${canonical}`;
-  const parentPath = HUB_BASE_PATH[entry.category] ?? "/blog";
+  const parentPath = `/${entry.category}`;
   const parentUrl = `${baseUrl}${localePathPrefix(locale)}${parentPath}`;
   const ogImage = `${baseUrl}${metaFor(locale).ogImage}`;
   const logoUrl = `${baseUrl}/favicon/apple-touch-icon.png`;
@@ -226,9 +222,9 @@ export async function MarkdownArticleLayout({
     .map((k) => k.trim())
     .filter(Boolean);
 
-  const blogPostingSchema = {
+  const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": entry.category === "blog" ? "BlogPosting" : "Article",
     headline: content.seo.title,
     description: content.seo.description,
     image: ogImage,
@@ -418,7 +414,7 @@ export async function MarkdownArticleLayout({
         </section>
       </Article>
       <Footer />
-      <JsonLd data={[blogPostingSchema, breadcrumbSchema]} />
+      <JsonLd data={[articleSchema, breadcrumbSchema]} />
     </div>
   );
 }

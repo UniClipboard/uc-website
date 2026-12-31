@@ -124,6 +124,57 @@ try {
     }
     assert.ok(updated);
   });
+  await check(
+    "bilingual Markdown use case stays private until published",
+    async () => {
+      const guide = (title) => ({
+        ...content(title),
+        body: `## ${title}\n\n![${title}](/favicon/apple-touch-icon.png)`,
+      });
+      const draft = {
+        slug,
+        category: "use-cases",
+        datePublished: "2026-11-09",
+        status: "draft",
+        translations: { en: guide("Guide"), zh: guide("指南") },
+      };
+      const created = await request("/api/v1/articles", {
+        method: "POST",
+        headers: authed,
+        body: JSON.stringify(draft),
+      });
+      assert.equal(created.status, 201, await created.clone().text());
+      const { id } = await created.json();
+      const endpoint = `/api/v1/articles/${id}`;
+      try {
+        const path = `/use-cases/${slug}`;
+        assert.equal((await request(path)).status, 404);
+        assert.ok(!(await (await request("/use-cases")).text()).includes(path));
+        const published = await request(endpoint, {
+          method: "PUT",
+          headers: authed,
+          body: JSON.stringify({ ...draft, status: "published" }),
+        });
+        assert.equal(published.status, 200);
+        for (const [prefix, title] of [
+          ["", "Guide"],
+          ["/zh", "指南"],
+        ]) {
+          const page = await request(prefix + path);
+          assert.equal(page.status, 200);
+          const html = await page.text();
+          assert.ok(html.includes(`alt="${title}"`));
+          assert.ok(html.includes('src="/favicon/apple-touch-icon.png"'));
+          assert.ok(html.includes(`/use-cases/${slug}"`));
+          assert.match(html, /<link rel="canonical" href="[^"]*\/use-cases\//);
+        }
+      } finally {
+        assert.ok(
+          (await request(endpoint, { method: "DELETE", headers: authed })).ok,
+        );
+      }
+    },
+  );
   await check("concurrent invitation consumption is atomic", async () => {
     const submit = () =>
       request(`/api/sponsor-invite/${invite}`, {

@@ -171,10 +171,7 @@ export async function ArticleHubLayout({ config, locale }: HubProps) {
           url: itemUrl,
           name: article.content.hero.title,
           item: {
-            "@type":
-              article.content.contentType === "markdown"
-                ? "BlogPosting"
-                : "Article",
+            "@type": article.category === "blog" ? "BlogPosting" : "Article",
             "@id": itemUrl,
             url: itemUrl,
             headline: article.content.hero.title,

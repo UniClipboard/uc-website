@@ -1,6 +1,6 @@
 ---
 name: publish-article
-description: Publish, update, list, or delete articles on the UniClipboard marketing site via the token-authenticated /api/v1/articles endpoint. Supports all categories — blog (markdown), compare and use-cases (template). Use when the user asks to "publish a blog post", "ship a comparison page", "add a use-cases landing page", "update an article", or supplies content to be posted.
+description: Publish, update, list, or delete articles on the UniClipboard marketing site via the token-authenticated /api/v1/articles endpoint. Supports all categories — blog (markdown), compare and use-cases (markdown or template). Use when the user asks to "publish a blog post", "ship a comparison page", "add a use-cases landing page", "update an article", or supplies content to be posted.
 user-invokable: true
 args:
   - name: action
@@ -47,13 +47,13 @@ If `.env.local` does not exist yet, you may create it (it's the standard Next.js
 
 ## Categories and content types
 
-Each category maps to one content type, enforced by Zod on the server. `translations.en.contentType` and `translations.zh.contentType` must match the category's expected value.
+Both translations must use the same format. The server validates the allowed formats for each category. Choose Markdown for illustrated use cases and preserve the format of existing guides.
 
 | Category | URL pattern | `contentType` | Used for |
 | --- | --- | --- | --- |
 | `blog` | `/blog/{slug}` | `markdown` | Long-form posts, release notes, narrative SEO |
 | `compare` | `/compare/{slug}` | `template` | "X vs UniClipboard" head-to-head landing pages |
-| `use-cases` | `/use-cases/{slug}` | `template` | "How to do X with UniClipboard" use-case landing pages |
+| `use-cases` | `/use-cases/{slug}` | `markdown` or `template` | "How to do X with UniClipboard" use-case landing pages |
 
 ## Common payload shape
 
@@ -76,7 +76,7 @@ Both `en` and `zh` translations are required. If the user only gave you English 
 
 Default `status` to `draft` unless the user explicitly says "publish" / "ship live".
 
-## Markdown content (category: `blog`)
+## Markdown content (`blog` or `use-cases`)
 
 Each translation must be:
 
@@ -266,7 +266,7 @@ curl -sS -X DELETE "$UC_API_BASE/api/v1/articles/$ID" \
 ## Common errors
 
 - **`401 Invalid or missing API token`** — the token is wrong, revoked, or `Authorization` header isn't being sent. Re-export `UC_API_TOKEN` from a fresh shell.
-- **`400 Invalid payload`** — Zod parse failure. The `details` field is a stringified Zod error; read it carefully — usually a missing `seo` field, an empty string in a required field, or a `contentType` that doesn't match the article's category (`blog` → `markdown`, `compare`/`use-cases` → `template`).
+- **`400 Invalid payload`** — Zod parse failure. The `details` field is a stringified Zod error; read it carefully — usually a missing `seo` field, an empty string in a required field, or a `contentType` that doesn't match the article's category (`blog` → `markdown`, `compare` → `template`, `use-cases` → either format).
 - **`409 An article with this category and slug already exists`** — pick a different slug or PUT against the existing article's id.
 
 ## Don't

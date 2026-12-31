@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download the public build snapshot
+        id: snapshot
         env:
           BUILD_KEY: ${{ secrets.WEBSITE_BUILD_SSH_KEY }}
           BUILD_TARGET: ${{ secrets.WEBSITE_BUILD_TARGET }}
@@ -35,7 +36,20 @@ jobs:
           chmod 600 .build-inputs/*
           ssh -i .build-inputs/key -p "$BUILD_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.build-inputs/known_hosts "$BUILD_TARGET" > .build-inputs/public.sqlite
           test -s .build-inputs/public.sqlite
-          gzip -c .build-inputs/public.sqlite > .build-inputs/public.sqlite.gz
+          # BuildKit limits each secret to 500 KiB. Keep all parts out of the build context.
+          gzip -cn .build-inputs/public.sqlite | split -b 480k -a 5 - .build-inputs/build_db_
+          mounts=""
+          echo 'files<<EOF' >> "$GITHUB_OUTPUT"
+          for part in .build-inputs/build_db_*; do
+            id=${part##*/}
+            mounts+="--mount=type=secret,id=$id,required=true "
+            echo "$id=$part" >> "$GITHUB_OUTPUT"
+          done
+          echo 'build_env=.build-inputs/build.env' >> "$GITHUB_OUTPUT"
+          echo 'EOF' >> "$GITHUB_OUTPUT"
+          marker='--mount=type=secret,id=build_db,required=true'
+          test "$(grep -Fc -- "$marker" Dockerfile)" = 1
+          sed "s/$marker/$mounts/" Dockerfile > .build-inputs/Dockerfile
           digest=$(cat .build-inputs/public.sqlite .build-inputs/build.env | sha256sum | cut -d ' ' -f 1)
           echo "BUILD_INPUT_DIGEST=$digest" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@v3
@@ -49,6 +63,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: .build-inputs/Dockerfile
           target: website
           platforms: linux/amd64
           push: true
@@ -56,9 +71,7 @@ jobs:
           build-args: |
             SOURCE_REVISION=${{ github.sha }}
             BUILD_INPUT_DIGEST=${{ env.BUILD_INPUT_DIGEST }}
-          secret-files: |
-            build_db=.build-inputs/public.sqlite.gz
-            build_env=.build-inputs/build.env
+          secret-files: ${{ steps.snapshot.outputs.files }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build and publish scheduler
@@ -66,6 +79,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: .build-inputs/Dockerfile
           target: scheduler
           platforms: linux/amd64
           push: true
@@ -73,9 +87,7 @@ jobs:
           build-args: |
             SOURCE_REVISION=${{ github.sha }}
             BUILD_INPUT_DIGEST=${{ env.BUILD_INPUT_DIGEST }}
-          secret-files: |
-            build_db=.build-inputs/public.sqlite.gz
-            build_env=.build-inputs/build.env
+          secret-files: ${{ steps.snapshot.outputs.files }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build and publish database maintenance image

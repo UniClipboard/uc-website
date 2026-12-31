@@ -17,6 +17,16 @@ Each environment has a separate forced-command SSH key.
 The public build-snapshot key remains a separate read-only credential.
 Actions does not receive production SQLite data, Clerk secrets, R2 credentials, or a 1Panel API token.
 
+## Website build inputs
+
+BuildKit limits each secret to 500 KiB. The workflow splits the compressed public
+SQLite snapshot into ordered 480 KiB parts. It expands the single `build_db`
+mount in a temporary Dockerfile and supplies the same required secrets to the
+website and scheduler builds. The build verifies the reconstructed database
+and environment against the original input digest before running migrations.
+Keep `.build-inputs` excluded from the build context. The maintenance and HTTP
+checks use the original snapshot on the runner.
+
 ## Server deployment program
 
 The program is `/opt/uc-deploy/deploy.py`.

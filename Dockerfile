@@ -14,7 +14,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ARG BUILD_INPUT_DIGEST
 RUN --mount=type=secret,id=build_db,required=true \
     --mount=type=secret,id=build_env,required=true \
-    test -n "$BUILD_INPUT_DIGEST" && gunzip -c /run/secrets/build_db > /tmp/build.sqlite && \
+    cat /run/secrets/build_db* | gzip -dc > /tmp/build.sqlite && \
+    test "$BUILD_INPUT_DIGEST" = "$(cat /tmp/build.sqlite /run/secrets/build_env | sha256sum | cut -d ' ' -f 1)" && \
     SQLITE_PATH=/tmp/build.sqlite node --import tsx scripts/migrate.ts && \
     SQLITE_PATH=/tmp/build.sqlite node --env-file=/run/secrets/build_env node_modules/next/dist/bin/next build && \
     rm -f /tmp/build.sqlite /tmp/build.sqlite-wal /tmp/build.sqlite-shm && \

@@ -5,10 +5,9 @@ import { homepages, paths, profiles, referencePort, transfer } from "./samples";
 import reviews from "./visual-reviews.json";
 
 const site = transfer ? "transfer" : "website";
-// Repaint complete tiles when transfer popovers open. Partial repaints can
-// leave a different antialiased SVG edge in Chromium.
-if (transfer)
-  test.use({ launchOptions: { args: ["--disable-partial-raster"] } });
+// Repaint complete tiles on both sides of the comparison. Opening the mobile
+// menu or a transfer popover can otherwise change antialiasing at curved edges.
+test.use({ launchOptions: { args: ["--disable-partial-raster"] } });
 
 const screens = {
   ...profiles,
@@ -134,6 +133,8 @@ async function capture(page: Page, origin: string, scene: Scene) {
     ),
     "The visible navigation glass layer must finish drawing before capture",
   ).toHaveCount(0, { timeout: 10_000 });
+  const hasGlassDownload =
+    !transfer && ["/download", "/changelog"].includes(scene.path);
   if (
     !transfer &&
     scene.path === "/download" &&
@@ -144,9 +145,9 @@ async function capture(page: Page, origin: string, scene: Scene) {
       page.locator('main [data-ready] [role="tab"][aria-selected="true"]'),
     ).toBeVisible();
     await expect(page.getByRole("tabpanel")).toBeVisible();
-  } else if (!transfer && scene.path === "/download") {
-    // The previous download page caches a sample behind its glass button. Ask
-    // the renderer to measure the final geometry after webfonts settle.
+  } else if (hasGlassDownload) {
+    // The changelog and the old download page cache the background behind
+    // the button. Measure it after the fonts and the first canvas paint.
     const release = page.locator(
       "main > section:first-child a[data-glass-host]",
     );
@@ -157,7 +158,7 @@ async function capture(page: Page, origin: string, scene: Scene) {
       el.dispatchEvent(new Event("glass-measure")),
     );
   }
-  if (scene.state !== "page" || scene.path === "/download") {
+  if (scene.state !== "page" || hasGlassDownload) {
     await page.evaluate(async () => {
       await Promise.all(
         document

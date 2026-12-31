@@ -23,7 +23,7 @@ export const templateHeroSchema = z.object({
   lede: nonEmpty,
 });
 
-// Markdown (blog) — relaxed hero, only title is required
+// Markdown (blog / use-cases) — relaxed hero, only title is required
 export const markdownHeroSchema = z.object({
   title: nonEmpty,
   subtitle: z.string().trim().default(""),
@@ -159,15 +159,14 @@ export type ArticleFaqItem = z.infer<typeof articleFaqItemSchema>;
 export const ARTICLE_CATEGORIES = ["compare", "use-cases", "blog"] as const;
 export type ArticleCategoryValue = (typeof ARTICLE_CATEGORIES)[number];
 
-// Each category currently maps to a single content type. Keep this as the
-// source of truth so the editor / UI can derive the right form from category.
-export const CATEGORY_CONTENT_TYPE: Record<
+// The first supported format is the default for new articles.
+export const CATEGORY_CONTENT_TYPES: Record<
   ArticleCategoryValue,
-  ArticleContent["contentType"]
+  readonly [ArticleContent["contentType"], ...ArticleContent["contentType"][]]
 > = {
-  compare: "template",
-  "use-cases": "template",
-  blog: "markdown",
+  compare: ["template"],
+  "use-cases": ["markdown", "template"],
+  blog: ["markdown"],
 };
 
 export {
@@ -203,15 +202,15 @@ export const articleUpsertSchema = z
   })
   .refine(
     (data) => {
-      const expected = CATEGORY_CONTENT_TYPE[data.category];
+      const { en, zh } = data.translations;
       return (
-        data.translations.en.contentType === expected &&
-        data.translations.zh.contentType === expected
+        en.contentType === zh.contentType &&
+        CATEGORY_CONTENT_TYPES[data.category].includes(en.contentType)
       );
     },
     {
       message:
-        "translations.contentType must match the category's content type",
+        "Both languages must use the same format supported by this category",
       path: ["translations"],
     },
   );

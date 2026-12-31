@@ -13,11 +13,11 @@ import {
   type ArticleContent,
   type ArticleLocale,
   type ArticleUpsertInput,
-  CATEGORY_CONTENT_TYPE,
+  CATEGORY_CONTENT_TYPES,
   type MarkdownArticleContent,
   type TemplateArticleContent,
 } from "@/lib/article-content";
-import { emptyContentForCategory } from "@/lib/empty-article";
+import { emptyArticleContent } from "@/lib/empty-article";
 
 type Props = {
   mode: "create" | "edit";
@@ -816,6 +816,7 @@ function MarkdownContentForm({
         <p className="text-muted-foreground mb-3 text-[11px]">
           GitHub-Flavored Markdown. Use <code>##</code> for sections,{" "}
           <code>###</code> for subsections — H1 is reserved for the hero title.
+          Add images with <code>![Alt text](/path/image.webp)</code>.
         </p>
 
         <div
@@ -881,24 +882,25 @@ export function ArticleEditor({ mode, articleId, initial }: Props) {
   const [activeLocale, setActiveLocale] = useState<ArticleLocale>("en");
   const [state, setState] = useState<ArticleUpsertInput>(initial);
 
-  const onCategoryChange = (next: ArticleCategoryValue) => {
-    if (next === state.category) return;
-    const expectedType = CATEGORY_CONTENT_TYPE[next];
+  const changeFormat = (
+    next: ArticleCategoryValue,
+    expectedType = CATEGORY_CONTENT_TYPES[next][0],
+  ) => {
     const currentType = state.translations.en.contentType;
     if (currentType === expectedType) {
       setState((s) => ({ ...s, category: next }));
       return;
     }
     const ok = window.confirm(
-      `Switching category from "${state.category}" to "${next}" changes the editor format and will reset both EN and ZH content. Continue?`,
+      `Switching to ${expectedType} will reset both EN and ZH content. Continue?`,
     );
     if (!ok) return;
     setState((s) => ({
       ...s,
       category: next,
       translations: {
-        en: emptyContentForCategory(next),
-        zh: emptyContentForCategory(next),
+        en: emptyArticleContent(expectedType),
+        zh: emptyArticleContent(expectedType),
       },
     }));
   };
@@ -939,9 +941,29 @@ export function ArticleEditor({ mode, articleId, initial }: Props) {
           {mode === "create" ? "New article" : "Edit article"}
         </h1>
         <div className="flex items-center gap-3">
-          <span className="text-muted-foreground bg-bg2 border-border rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide uppercase">
-            {contentType}
-          </span>
+          {CATEGORY_CONTENT_TYPES[state.category].length > 1 ? (
+            <select
+              aria-label="Article format"
+              className="border-border bg-background rounded-md border px-2 py-1 text-sm"
+              value={contentType}
+              onChange={(e) =>
+                changeFormat(
+                  state.category,
+                  e.target.value as ArticleContent["contentType"],
+                )
+              }
+            >
+              {CATEGORY_CONTENT_TYPES[state.category].map((format) => (
+                <option key={format} value={format}>
+                  {format}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span className="text-muted-foreground bg-bg2 border-border rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide uppercase">
+              {contentType}
+            </span>
+          )}
           <button
             type="button"
             disabled={pending}
@@ -976,7 +998,7 @@ export function ArticleEditor({ mode, articleId, initial }: Props) {
           <select
             value={state.category}
             onChange={(e) =>
-              onCategoryChange(e.target.value as ArticleCategoryValue)
+              changeFormat(e.target.value as ArticleCategoryValue)
             }
             className="border-border bg-background focus:border-foreground rounded-md border px-3 py-2 text-sm outline-none"
           >

@@ -5,6 +5,10 @@ import {
   ArticleLayout,
   buildArticleMetadata,
 } from "@/components/article/ArticleLayout";
+import {
+  buildMarkdownArticleMetadata,
+  MarkdownArticleLayout,
+} from "@/components/article/MarkdownArticleLayout";
 import { getAllPublishedSlugs, getArticle } from "@/db/articles";
 import { ARTICLE_LOCALES, isArticleLocale } from "@/lib/article-locales";
 
@@ -31,35 +35,35 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   if (!isArticleLocale(locale)) return {};
   const article = await getArticle(CATEGORY, slug, locale);
-  if (!article || article.content.contentType !== "template") return {};
-  return buildArticleMetadata(
-    {
-      slug: article.slug,
-      category: CATEGORY,
-      datePublished: article.datePublished,
-    },
-    article.content,
-    locale,
-  );
+  if (!article) return {};
+  const entry = {
+    slug,
+    category: CATEGORY,
+    datePublished: article.datePublished,
+  } as const;
+  return article.content.contentType === "markdown"
+    ? buildMarkdownArticleMetadata(entry, article.content, locale)
+    : buildArticleMetadata(entry, article.content, locale);
 }
 
 export default async function UseCaseArticlePage({ params }: PageProps) {
   const { locale, slug } = await params;
-  // `articleTranslations.locale` is a Postgres enum of ARTICLE_LOCALES only, so
-  // a locale outside that set must be rejected before it reaches the query.
   if (!isArticleLocale(locale)) notFound();
   const article = await getArticle(CATEGORY, slug, locale);
-  if (!article || article.content.contentType !== "template") notFound();
+  if (!article) notFound();
 
-  return (
-    <ArticleLayout
-      entry={{
-        slug: article.slug,
-        category: CATEGORY,
-        datePublished: article.datePublished,
-      }}
+  const entry = {
+    slug,
+    category: CATEGORY,
+    datePublished: article.datePublished,
+  } as const;
+  return article.content.contentType === "markdown" ? (
+    <MarkdownArticleLayout
+      entry={entry}
       content={article.content}
       locale={locale}
     />
+  ) : (
+    <ArticleLayout entry={entry} content={article.content} locale={locale} />
   );
 }

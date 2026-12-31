@@ -1,7 +1,7 @@
 import {
   type ArticleCategoryValue,
   type ArticleContent,
-  CATEGORY_CONTENT_TYPE,
+  CATEGORY_CONTENT_TYPES,
   type MarkdownArticleContent,
   type TemplateArticleContent,
 } from "./article-content";
@@ -67,5 +67,5 @@ export function emptyArticleContent(
 export function emptyContentForCategory(
   category: ArticleCategoryValue,
 ): ArticleContent {
-  return emptyArticleContent(CATEGORY_CONTENT_TYPE[category]);
+  return emptyArticleContent(CATEGORY_CONTENT_TYPES[category][0]);
 }

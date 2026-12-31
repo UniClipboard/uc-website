@@ -312,6 +312,8 @@
       "releases": "Releases",
       "docs": "文档",
       "stackTitle": "技术栈",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "联系",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "前往 GitHub Releases 下载历史版本。",
       "changelogCta": "查看更新日志"
     },

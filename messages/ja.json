@@ -312,6 +312,8 @@
       "releases": "リリース",
       "docs": "ドキュメント",
       "stackTitle": "使用技術",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "お問い合わせ",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "以前のバージョンは GitHub からダウンロードできます。",
       "changelogCta": "更新履歴を見る"
     },

@@ -112,6 +112,12 @@ export async function prepare(page: Page, baseURL: string, c: Case) {
   return async () => {
     release();
     switch (c.state) {
+      case "language-trigger":
+        await target.click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(page.getByRole("dialog")).toBeHidden();
+        break;
       case "short-menu":
         await page.getByTestId("menu-toggle").click();
         await expect(page.getByRole("dialog")).toHaveCount(0);

@@ -312,6 +312,8 @@
       "releases": "版本發布",
       "docs": "文件",
       "stackTitle": "技術棧",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "聯絡",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "前往 GitHub 下載舊版。",
       "changelogCta": "檢視更新紀錄"
     },

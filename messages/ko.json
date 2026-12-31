@@ -312,6 +312,8 @@
       "releases": "릴리스",
       "docs": "문서",
       "stackTitle": "사용 기술",
+      "goCore": "Go (unicd core)",
+      "luaPlugins": "Lua Plugins",
       "contactTitle": "문의",
       "twitter": "X · @uniclipboard",
       "authorTwitter": "X · @mkdir700",
@@ -528,6 +530,7 @@
       ]
     },
     "older": {
+      "source": "GitHub Releases",
       "description": "GitHub에서 이전 버전을 다운로드하세요.",
       "changelogCta": "변경 기록 보기"
     },

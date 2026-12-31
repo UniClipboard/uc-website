@@ -407,7 +407,7 @@ export function Navigation({ featureMenu }: { featureMenu?: FeatureMenu }) {
         {/* Right Controls */}
         <div className="flex items-center gap-1.5">
           <div className="hidden sm:block min-[70rem]:max-[72rem]:hidden">
-            <LangSwitcher className="min-[70rem]:max-w-28" />
+            <LangSwitcher />
           </div>
           <div className="sm:hidden min-[70rem]:max-[72rem]:block">
             <LangSheetButton />

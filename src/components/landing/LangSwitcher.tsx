@@ -81,7 +81,7 @@ const triggerClassName =
 const loadLangCombobox = () => import("./LangCombobox");
 const LangCombobox = lazy(loadLangCombobox);
 
-export function LangSwitcher({ className }: { className?: string }) {
+export function LangSwitcher() {
   const t = useTranslations("languagePicker");
   const locale = useLocale();
   const current = items.find((item) => item.code === locale) ?? items[0];
@@ -91,7 +91,7 @@ export function LangSwitcher({ className }: { className?: string }) {
       type="button"
       data-testid="language-trigger"
       aria-label={`${t("label")}: ${current.nativeName}`}
-      className={`${triggerClassName} ${className ?? ""}`}
+      className={triggerClassName}
       aria-haspopup="dialog"
       onPointerEnter={loadLangCombobox}
       onFocus={loadLangCombobox}

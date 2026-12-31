@@ -359,7 +359,7 @@ export default async function DownloadPage({ params }: LocaleParam) {
           >
             <History className={styles.rowIcon} aria-hidden />
             <strong>{t("installer.history")}</strong>
-            <span className={styles.external}>GitHub Releases</span>
+            <span className={styles.external}>{t("older.source")}</span>
             <ArrowUpRight size={19} aria-hidden />
           </a>
         </div>
